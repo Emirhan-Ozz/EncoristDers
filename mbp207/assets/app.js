@@ -203,7 +203,7 @@
   EXAMS.forEach(function (e) {
     var mode = e.mode || 'exam';
     TESTS.push({
-      id: e.id, group: e.group || 'vize', title: e.title, desc: e.desc, mode: mode, featured: e.featured, showTopic: true,
+      id: e.id, group: e.group || 'vize', title: e.title, desc: e.desc, mode: mode, featured: e.featured, showTopic: true, label: e.label,
       count: e.questions.length,
       build: function () { return e.questions.map(function (q) { return copy(q); }); }
     });
@@ -216,13 +216,20 @@
       // RX.openMax varsa yazma sayısı open..openMax arasında değişir, toplam aynı kalır
       var nOpen = RX.open || 0;
       if (RX.openMax) nOpen += Math.floor(Math.random() * (RX.openMax - nOpen + 1));
-      var qs = pickSpread(poolOf('mc'), (RX.mc || 0) - (nOpen - (RX.open || 0)));
+      var qs = pickSpread(poolOf('mc').filter(function (q) { return !q.fin; }), (RX.mc || 0) - (nOpen - (RX.open || 0)));
       if (RX.fill) qs = qs.concat(pickSpread(poolOf('fill'), RX.fill));
       if (RX.code) qs = qs.concat(freshFirst(codePool()).slice(0, RX.code));
       if (nOpen) qs = qs.concat(pickSpread(poolOf('open'), nOpen));
       return qs;
     }
   });
+  if (EXAMS.some(function (e) { return e.questions.some(function (q) { return q.fin; }); })) {
+    TESTS.push({
+      id: 'rastgele-final', group: 'fin-rastgele', title: 'Rastgele final', label: 'Final modu', retryText: 'Yeni rastgele final',
+      desc: 'Her açılışta farklı 20 soru: bütün konulardan, az gördüklerin önce.', mode: 'exam', random: true, showTopic: true, count: 20,
+      build: function () { return pickSpread(poolOf('mc').filter(function (q) { return q.fin; }), 20); }
+    });
+  }
   TOPICS.forEach(function (t, i) {
     TESTS.push({
       id: 'konu-' + t.id, group: 'konu', title: (i + 1) + '. ' + t.title, mode: 'practice', count: TQ[t.id].length,
@@ -346,7 +353,7 @@
       var b = best[t.id];
       var bestTxt = b == null ? '' : '<span class="badge best">En iyi: ' + (t.mode === 'exam' ? b + '/100' : '%' + b) + '</span>';
       var meta = t.mode === 'exam'
-        ? '<span class="badge exam">Vize modu</span><span>' + t.count + ' soru · 100 puan</span>'
+        ? '<span class="badge exam">' + (t.label || 'Vize modu') + '</span><span>' + t.count + ' soru · 100 puan</span>'
         : '<span>' + t.count + ' soru · anında kontrol</span>';
       return '<a class="test-card' + (t.featured ? ' featured' : '') + '" href="#test/' + t.id + '">' +
         '<div class="t">' + esc(t.title) + '</div>' + (t.desc ? '<div class="d">' + esc(t.desc) + '</div>' : '') +
@@ -361,8 +368,13 @@
     app.innerHTML = '<h1>Test</h1>' +
       '<p class="lead">' + fmt(C.testLead || '') + '</p>' +
       group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
+      group('Final · Bütün dönem', 'fin-genel', 'Her deneme 20 soru, 5 puan: 11 vize öncesi + 9 vize sonrası. Cevaplar sonda puanlanır.') +
+      group('Final · Vize sonrası', 'fin-sonra', 'Sadece vizeden sonraki konular: sınıf ve nesne, özel metotlar, hata yakalama, property ve kalıtım.') +
+      group('Final · Kahoot + karma', 'fin-karma', 'Hocanın Kahoot sorularının sayıları ve şıkları değişmiş 5 soru + 8 vize sonrası + 7 vize öncesi.') +
+      group('Final · Rastgele', 'fin-rastgele') +
+      group('Hocanın Kahoot’ları', 'kahoot', 'Hocanın derste çözdürdüğü 5 Kahoot, 77 soru birebir. Her soru anında kontrol edilir.') +
       group('Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
-      group('Vize formatında (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +
+      group('Vize · Deneme sınavları (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +
       group('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.') +
       group('Ek pratik', 'ek');
   }
@@ -379,7 +391,7 @@
     return answers.some(function (a) { return cands.some(function (c) { return c !== '' && n(c) === n(a); }); });
   }
 
-  function qPoints(q) { return POINTS[q.type] || 5; }
+  function qPoints(q) { return q.pts || POINTS[q.type] || 5; }
 
   function codeWithBlanks(q, i) {
     var src = q.type === 'fill'
@@ -447,7 +459,7 @@
 
     var exam = t.mode === 'exam';
     var head = '<div class="test-head"><a class="back" href="#test">← Testler</a><h1>' + esc(t.title) + '</h1><div class="info">' +
-      (exam ? '<span class="badge exam">Vize modu</span><span>' + qs.length + ' soru · 100 puan · cevaplar sonda puanlanır</span>'
+      (exam ? '<span class="badge exam">' + (t.label || 'Vize modu') + '</span><span>' + qs.length + ' soru · 100 puan · cevaplar sonda puanlanır</span>'
             : '<span>' + qs.length + ' soru · her soru anında kontrol edilir</span>') +
       '</div></div><div id="result"></div>';
 
@@ -677,7 +689,7 @@
 
     document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + total + ' <small>/ 100</small></div>' +
       '<div class="rows">' + rows + '</div>' + wl +
-      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? 'Yeni rastgele vize' : 'Tekrar çöz') + '</button>' +
+      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? (S.t.retryText || 'Yeni rastgele vize') : 'Tekrar çöz') + '</button>' +
       '<a class="btn ghost" href="#test">Testlere dön</a></div></div>';
 
     var prog = document.getElementById('prog');
