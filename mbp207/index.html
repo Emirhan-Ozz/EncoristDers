@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python Vize + Final · MBP 207</title>
-  <meta name="description" content="MBP 207 Python vize ve final çalışma sitesi: final denemeleri, hocanın Kahoot soruları, test, boşluk doldurma ve kod soruları.">
-  <link rel="stylesheet" href="assets/style.css?v=20261113j">
+  <title>Python Final · MBP 207</title>
+  <meta name="description" content="MBP 207 Python final çalışma sitesi: final denemeleri, hocanın Kahoot soruları, konu testleri.">
+  <link rel="stylesheet" href="assets/style.css?v=20261209b">
   <script>
     (function () {
       var t = localStorage.getItem('phpvize-theme');
@@ -34,10 +34,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     <div class="topbar-inner">
       <nav class="tabs" aria-label="Bölümler">
         <a href="#test" data-tab="test">Test</a>
-        <a href="#ders" data-tab="ders">Konu Anlatımı</a>
-        <a href="#kod" data-tab="kod">Kod Alıştırmaları</a>
-        <a href="#kopya" data-tab="kopya">Kopya Kağıdı Fikirleri</a>
-        <a href="#prova" data-tab="prova">Hazırsanız Başlayalım</a>
+        <a href="#ders" data-tab="ders" data-vize hidden>Konu Anlatımı</a>
+        <a href="#kod" data-tab="kod" data-vize hidden>Kod Alıştırmaları</a>
+        <a href="#kopya" data-tab="kopya" data-vize hidden>Kopya Kağıdı Fikirleri</a>
+        <a href="#prova" data-tab="prova" data-vize hidden>Hazırsanız Başlayalım</a>
       </nav>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>
     </div>
@@ -45,16 +45,18 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 
   <main id="app" class="container"></main>
 
-  <script src="content.js?v=20261209a"></script>
+  <script src="content.js?v=20261209b"></script>
   <script src="questions.js?v=20261209a"></script>
   <script src="final.js?v=20261209a"></script>
+  <!-- Vize bölümleri (konu anlatımı, kod alıştırmaları, kopya kağıdı, prova) final modunda yüklenmiyor; dosyalar duruyor.
   <script src="kod.js?v=20261113g"></script>
   <script src="ders.js?v=20261113f"></script>
   <script src="kopya.js?v=20261111b"></script>
   <script src="prova-data.js?v=20261111c"></script>
   <script src="prova.js?v=20261113f"></script>
-  <script src="assets/app.js?v=20261209a"></script>
+  -->
+  <script src="assets/app.js?v=20261209c"></script>
 <script src="../kit.js?v=20261113h"></script>
-<script src="kit-init.js?v=20261111n"></script>
+<script src="kit-init.js?v=20261209b"></script>
 </body>
 </html>

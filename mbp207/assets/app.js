@@ -230,10 +230,15 @@
       build: function () { return pickSpread(poolOf('mc').filter(function (q) { return q.fin; }), 20); }
     });
   }
-  TOPICS.forEach(function (t, i) {
+  var HIDE = !!C.hideVize;
+  function topicQs(id) { return (TQ[id] || []).filter(function (q) { return !HIDE || q.fin; }); }
+  var konuNo = 0;
+  TOPICS.forEach(function (t) {
+    if (!topicQs(t.id).length) return;
+    konuNo++;
     TESTS.push({
-      id: 'konu-' + t.id, group: 'konu', title: (i + 1) + '. ' + t.title, mode: 'practice', count: TQ[t.id].length,
-      build: function () { return TQ[t.id].map(function (q) { return copy(q, { topic: t.id }); }); }
+      id: 'konu-' + t.id, group: 'konu', title: konuNo + '. ' + t.title, mode: 'practice', count: topicQs(t.id).length,
+      build: function () { return topicQs(t.id).map(function (q) { return copy(q, { topic: t.id }); }); }
     });
   });
   if (codePool().length) {
@@ -251,9 +256,11 @@
   TESTS.push({
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
-    get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    get count() { var w = getWrong(); return Object.keys(w).filter(function (k) { return !HIDE || w[k].q.fin; }).length; },
+    build: function () { var w = getWrong(); return shuffle(Object.keys(w).filter(function (k) { return !HIDE || w[k].q.fin; }).map(function (k) { return copy(w[k].q); })); }
   });
+  // Final modu: vizeden kalan testler (hoca, deneme vizeleri, rastgele vize, ek pratik) listeden ve adresten kalkar
+  if (HIDE) TESTS = TESTS.filter(function (t) { return /^(fin-|kahoot$|konu$|yanlis$)/.test(t.group); });
 
   /* ---------- Sekmeler ---------- */
   function setTab(name) {
@@ -443,6 +450,7 @@
 
   function renderTest(id) {
     var t = TESTS.filter(function (x) { return x.id === id; })[0];
+    if (!t && HIDE) { location.replace('#test'); return; }
     if (!t) {
       app.innerHTML = '<a class="back" href="#test">← Testler</a><p class="empty">Test bulunamadı.</p>';
       return;
@@ -798,6 +806,7 @@
       window.scrollTo(0, 0);
       return;
     }
+    if (HIDE && /^(ders|kod|prova|kopya)$/.test(page)) { location.replace('#test'); return; }
     if (page === 'ders' && window.KonuDers) { setTab('ders'); current = 'ders'; S = null; window.KonuDers.render(app, arg); return; }
     if (page === 'kod' && window.KodAlistirma) { setTab('kod'); current = 'kod'; S = null; window.KodAlistirma.render(app, arg, parts[2]); return; }
     if (page === 'prova' && window.Prova) { setTab('prova'); current = 'prova'; S = null; window.Prova.render(app, arg); return; }

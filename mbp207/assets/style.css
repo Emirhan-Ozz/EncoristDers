@@ -652,3 +652,6 @@ code { overflow-wrap: anywhere; }
   .chips { top: 86px; }
   html { scroll-padding-top: 140px; }
 }
+
+/* Final modu: gizlenen vize sekmeleri */
+.tabs a[hidden] { display: none; }
