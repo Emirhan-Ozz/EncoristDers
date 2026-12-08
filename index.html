@@ -218,6 +218,55 @@
     background:color-mix(in srgb, var(--panel) 70%, transparent); color:var(--mute); max-width:640px}
   .final-empty b{color:var(--ink); font-size:1.25rem}
   .final-empty a{margin-top:8px; color:var(--c1); font-weight:600; text-decoration:none}
+  /* ---------- final geri sayımı ---------- */
+  .next-strip{align-self:flex-start; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 30px; padding:9px 16px 9px 14px;
+    border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 80%, transparent); color:var(--mute);
+    text-decoration:none; font-size:.9rem; max-width:100%; transition:border-color .2s, background .2s}
+  .next-strip:hover, .next-strip:focus-visible{border-color:color-mix(in srgb, var(--c) 60%, var(--line)); outline:none}
+  .next-strip .dot{width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 0 0 var(--c); animation:cd-pulse 2s infinite}
+  @keyframes cd-pulse{ 0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)} 70%{box-shadow:0 0 0 8px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+  @media (prefers-reduced-motion: reduce){ .next-strip .dot{animation:none} }
+  .next-strip b{color:var(--ink); font-weight:700}
+  .next-strip .t{font-variant-numeric:tabular-nums; font-weight:700; color:var(--c)}
+  .next-strip .ar{color:var(--mute)}
+  .cd{margin:22px 0 0; max-width:860px}
+  .cd-hero{position:relative; overflow:hidden; padding:26px 28px; border-radius:22px; border:1px solid var(--line);
+    background:color-mix(in srgb, var(--panel) 85%, transparent)}
+  .cd-hero::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c)}
+  .cd-hero::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(70% 90% at 100% 0%, color-mix(in srgb,var(--c) 14%,transparent), transparent 70%)}
+  .cd-hero > *{position:relative; z-index:1}
+  .cd-hero .lbl{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:700}
+  .cd-hero h2{margin:8px 0 4px; font-size:clamp(1.5rem,3.6vw,2.2rem); letter-spacing:-.02em; line-height:1.15}
+  .cd-hero h2 em{font-style:normal; color:var(--c); margin-right:10px}
+  .cd-hero .when{color:var(--mute); font-size:.98rem}
+  .cd-boxes{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:20px; max-width:520px}
+  .cd-boxes div{display:flex; flex-direction:column; align-items:center; padding:12px 4px 10px; border-radius:14px; border:1px solid var(--line);
+    background:color-mix(in srgb, var(--bg) 60%, transparent)}
+  .cd-boxes b{font-size:clamp(1.6rem,5vw,2.4rem); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .cd-boxes span{margin-top:6px; font-size:.75rem; color:var(--mute); text-transform:uppercase; letter-spacing:.08em}
+  .cd-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .cd-list li{display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:14px; align-items:center; padding:11px 16px 11px 12px; border-radius:14px;
+    border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 78%, transparent); position:relative; overflow:hidden}
+  .cd-list li::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--c)}
+  .cd-day{display:flex; flex-direction:column; align-items:center; line-height:1.1}
+  .cd-day b{font-size:1.45rem; font-variant-numeric:tabular-nums}
+  .cd-day span{font-size:.72rem; color:var(--mute); text-transform:uppercase; letter-spacing:.06em}
+  .cd-name{min-width:0}
+  .cd-name b{display:block; font-size:.98rem; overflow-wrap:anywhere}
+  .cd-name b em{font-style:normal; font-size:.74rem; font-weight:800; letter-spacing:.05em; color:var(--c); margin-right:8px}
+  .cd-name span{font-size:.84rem; color:var(--mute)}
+  .cd-left{font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; text-align:right}
+  .cd-list li.next{border-color:color-mix(in srgb, var(--c) 55%, var(--line))}
+  .cd-list li.now .cd-left{color:var(--c)}
+  .cd-list li.past{opacity:.45}
+  .cd-list li.past .cd-left{color:var(--mute); font-weight:500}
+  .cd-done{padding:22px 24px; border-radius:18px; border:1px dashed var(--line); color:var(--mute)}
+  .cd + .final-empty{margin-top:34px}
+  @media (max-width:520px){
+    .next-strip{border-radius:16px; margin-bottom:22px}
+    .cd-hero{padding:22px 18px} .cd-boxes{gap:6px} .cd-boxes div{padding:10px 2px 8px}
+    .cd-list li{grid-template-columns:48px minmax(0,1fr); gap:10px} .cd-left{grid-column:2; text-align:left}
+  }
   [hidden]{display:none !important}
 </style>
 <style id="vt-slide">
@@ -239,6 +288,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 <body>
 <main>
   <section class="home" id="home">
+    <a class="next-strip" id="nextStrip" href="#final" hidden></a>
     <p class="eyebrow">Emirhan Öz · EncoristDers</p>
     <h1 class="ask">Ne çalışmak istiyorsun?</h1>
     <div class="big-grid">
@@ -461,6 +511,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     <a class="back-link" href="#">← Ne çalışmak istiyorsun?</a>
     <p class="eyebrow">EncoristDers</p>
     <h1>Güz 2026–2027 Final</h1>
+    <div class="cd" id="cd" aria-live="off"></div>
     <div class="final-empty">
       <b>Henüz burada bir şey yok</b>
       <span>Final çalışma siteleri hazırlandıkça bu sayfaya kart olarak eklenecek. Vize siteleri bu arada açık.</span>
@@ -507,6 +558,83 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();
+})();
+</script>
+<script>
+/* Final geri sayımı. Saatler Türkiye saati (UTC+3). */
+(function(){
+  var EXAMS = [
+    ['2027-01-04','13:00','14:00','MBP207','Görsel Programlama II','#7095ff'],
+    ['2027-01-04','18:15','19:15','ING101','İngilizce I','#e0b04a'],
+    ['2027-01-05','14:45','16:15','MBP205','Nesne Tabanlı Programlama II','#ff8a2a'],
+    ['2027-01-06','14:45','15:45','MISG101','İşçi Sağlığı ve İş Güvenliği','#e5484d'],
+    ['2027-01-07','14:45','15:45','GER101','Almanca I','#ff2bd6'],
+    ['2027-01-07','18:15','19:45','MBP281','İnternet Programcılığı II','#2aa3bd'],
+    ['2027-01-08','11:15','12:15','MBP251','Yapay Zeka ve Blok Zincirleri','#9b7bff'],
+    ['2027-01-13','13:00','14:00','MBP208','Sunucu İşletim Sistemi','#4fc79a'],
+    ['2027-01-13','18:15','19:15','MTOI225','Girişimcilik','#d4897a']
+  ].map(function(e){
+    return { s:new Date(e[0]+'T'+e[1]+':00+03:00'), e:new Date(e[0]+'T'+e[2]+':00+03:00'),
+             t1:e[1], t2:e[2], code:e[3], name:e[4], c:e[5] };
+  }).sort(function(a,b){ return a.s - b.s; });
+  var AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  var GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  function trParts(d){ // tarih bileşenleri Türkiye saatine göre
+    var x = new Date(d.getTime() + 3*3600e3);
+    return { d:x.getUTCDate(), m:x.getUTCMonth(), w:x.getUTCDay() };
+  }
+  function longDate(x){ var p = trParts(x.s); return p.d+' '+AY[p.m]+' '+GUN[p.w]+' · '+x.t1+'–'+x.t2; }
+  function split(ms){ var s = Math.max(0, Math.floor(ms/1000));
+    return { d:Math.floor(s/86400), h:Math.floor(s%86400/3600), m:Math.floor(s%3600/60), s:s%60 }; }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function short(ms){ var t = split(ms);
+    if (t.d) return t.d+' gün '+t.h+' sa';
+    if (t.h) return t.h+' sa '+t.m+' dk';
+    return t.m+' dk '+pad(t.s)+' sn'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  var cd = document.getElementById('cd'), strip = document.getElementById('nextStrip');
+  // liste bir kez kurulur, her saniye sadece metinler güncellenir
+  cd.innerHTML = '<div class="cd-hero" id="cdHero"></div><h2 class="sec" style="margin-top:28px">Bütün finaller</h2><ol class="cd-list">'+
+    EXAMS.map(function(x,i){ var p = trParts(x.s);
+      return '<li style="--c:'+x.c+'" data-i="'+i+'"><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m].slice(0,3)+'</span></div>'+
+        '<div class="cd-name"><b><em>'+esc(x.code)+'</em>'+esc(x.name)+'</b><span>'+GUN[p.w]+' · '+x.t1+'–'+x.t2+'</span></div>'+
+        '<div class="cd-left"></div></li>'; }).join('')+'</ol>';
+  var hero = document.getElementById('cdHero'), rows = cd.querySelectorAll('.cd-list li'), heroKey = '';
+
+  function tick(){
+    var now = Date.now(), cur = null;
+    EXAMS.forEach(function(x,i){
+      var li = rows[i], left = li.querySelector('.cd-left'), st;
+      if (now >= x.e){ st = 'past'; left.textContent = 'Bitti'; }
+      else if (now >= x.s){ st = 'now'; left.textContent = 'Şu an sürüyor'; }
+      else { st = 'up'; left.textContent = short(x.s - now); }
+      if (!cur && st !== 'past') cur = x;
+      li.className = st + (cur === x ? ' next' : '');
+    });
+    if (!cur){
+      if (heroKey !== 'done'){ heroKey = 'done'; hero.className = 'cd-done'; hero.textContent = 'Bütün finaller bitti. Geçmiş olsun!'; }
+      strip.hidden = true; return;
+    }
+    var live = now >= cur.s, t = split((live ? cur.e : cur.s) - now);
+    var key = cur.code + (live ? '-now' : '');
+    if (heroKey !== key){
+      heroKey = key; hero.className = 'cd-hero'; hero.style.setProperty('--c', cur.c);
+      hero.innerHTML = '<span class="lbl">'+(live ? 'Şu an sınavda · bitmesine' : 'Sıradaki final')+'</span>'+
+        '<h2><em>'+esc(cur.code)+'</em>'+esc(cur.name)+'</h2><div class="when">'+longDate(cur)+'</div>'+
+        '<div class="cd-boxes"><div><b data-k="d"></b><span>gün</span></div><div><b data-k="h"></b><span>saat</span></div>'+
+        '<div><b data-k="m"></b><span>dakika</span></div><div><b data-k="s"></b><span>saniye</span></div></div>';
+    }
+    hero.querySelector('[data-k=d]').textContent = t.d;
+    hero.querySelector('[data-k=h]').textContent = pad(t.h);
+    hero.querySelector('[data-k=m]').textContent = pad(t.m);
+    hero.querySelector('[data-k=s]').textContent = pad(t.s);
+    strip.hidden = false; strip.style.setProperty('--c', cur.c);
+    strip.setAttribute('aria-label', 'Sıradaki final: '+cur.code+' '+cur.name+', '+longDate(cur)+'. Finaller sayfasını aç');
+    strip.innerHTML = '<i class="dot"></i><span>'+(live ? 'Şu an sınavda' : 'Sıradaki final')+'</span><b>'+esc(cur.code)+' · '+esc(cur.name)+'</b>'+
+      '<span class="t">'+(live ? short(cur.e - now)+' kaldı' : t.d+'g '+pad(t.h)+':'+pad(t.m)+':'+pad(t.s))+'</span><span class="ar">→</span>';
+  }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
