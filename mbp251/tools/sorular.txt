@@ -1,0 +1,721 @@
+1. Aşağıdakilerden hangisi hedefe olan tahmini uzaklığın veya maliyet bilgisinin kullanıldığı arama yöntemidir? 
+a) Yinelemeli 
+b) Tahmini 
+c) Bilgisiz 
+d) Bilgili 
+ 
+2. Aşağıdakilerden hangisi denetimsiz öğrenme algoritmasıdır? 
+a) Karar ağaçları 
+b) Sinir ağları 
+c) PCA 
+d) Destek vektör makinesi 
+  
+3. Ajanın gözlemlerinin tam olmadığı ortamlarda hangi tür ajan kullanılmaktadır? 
+a) Öğrenen 
+b) Hedef Tabanlı 
+c) Öğreten 
+d) Model Tabanlı 
+ 
+4. Aşağıdakilerden hangisi bilgili arama yöntemlerinde hedefe ulaşmada kullanılan parametredir? 
+a) Hedef düğün günü 
+b) Bağlantı sayısı 
+c) Başlangıç düğüm sayısı 
+d) Hedefe olan tahmini uzaklık 
+ 
+5. Aşağıdakilerden hangisi denetimli öğrenmede kullanılan algoritmalar içerisinde yer almaz? 
+a) Naive bayes 
+b) Destek vektör makinesi 
+c) Kümeleme 
+d) Rastgele orman 
+ 
+6. k-En yakın komşu algoritmasında belirtilen k parametresi aşağıdakilerden hangisini ifade etmektedir? 
+a) Komşu sayısı 
+b) Bias 
+c) En kısa mesafe 
+d) Gürultü 
+ 
+7. Turing Testi aşağıda verilen hangi soruya yanıt aramak için geliştirilen bir düşünce deneyidir? 
+a) Makine elektrik olmadan çalışabilir mi? 
+b) Her şeyi bilmek mümkün mü? 
+c) Yapay zekâ bize zarar verebilir mi? 
+d) Makine kahve yapabilir mi? 
+ 
+8. Aşağıdakilerden hangisi takviyeli öğrenme algoritması değildir? 
+a) Monte-Carlo Ağaç Arama 
+b) Q-Öğrenme 
+c) Zamansal Fark 
+d) T-SNE 
+ 
+9. Aşağıdakilerden hangisi kümeleme algoritmaları içerisinde yer almaz? 
+a) Lojistik 
+b) Ağırlıklı ortalama oteleme 
+c) Hiyerarşik 
+d) K-means 
+ 
+ 
+ 
+ 
+10. Aşağıdakilerden hangisi eğitim ve test verisinin kullanılmasının gerektiği öğrenme türüdür? 
+a) Denetimli 
+b) Bilgili 
+c) Takviyeli 
+d) Bilgisiz 
+ 
+11. Aşağıdakilerden hangisi algoritma performansı ve stratejilerinin belirlenmesinde kullanılan kriterler arasında yer 
+almaz? 
+a) Zaman karmaşıklığı 
+b) Optimizasyon maliyeti 
+c) Bellek karmaşıklığı 
+d) En iyi çözüm 
+ 
+12. Aşağıdakilerden hangisi mantıklı ajan tanımlayan kriterler arasında yer almaz? 
+a) Yapabileceği eylemler 
+b) Ortam hakkındaki ön bilgisi 
+c) Algı dizisi 
+d) Tasarımcı istekleri 
+ 
+13. Aşağıda verilen arama yöntemlerinden hangisi optimal maliyetli arama yöntemi değildir? 
+a) Sığ öncelikli 
+b) Derinlik sınırlamalı 
+c) Yinelemeli derinleşen 
+d) Eşit maliyetli 
+ 
+14. Yapay zekâ araştırmalarının en temel hedefi ____________  geliştirmektir. 
+Yukarıdaki cümlede verilen boşluğa aşağıdakilerden hangisi gelmelidir? 
+a) mantıklı davranabilen sistemler 
+b) mantıklı düşünebilen sistemler 
+c) insan gibi davranan sistemler 
+d) makine gibi davranan sistemler 
+ 
+15. Türkiye'de veri korunmasını sağlamak için çıkarılan kanun aşağıdakilerden hangisidir? 
+a) Genel Veri Koruma Yönetmeliği 
+b) Özel Hayatı Koruma Kanunu 
+c) Kişisel Verileri Koruma Kanunu 
+d) Doğal Afet sigortası (DASK) 
+ 
+16. MNIST veri seti hangi problemin çözümünde kullanılabilecek bir veri kümesidir? 
+a) Doğal dil işleme 
+b) Ses tanıma 
+c) El yazısı tanıma 
+d) Hastalık teşhisi 
+ 
+17. Aşağıdakilerden hangisi insan sinir hücresinde yer alan yapılardan biri değildir? 
+a) Sinaps 
+b) Dendrit 
+c) Sentriyol 
+d) Akson 
+ 
+18. Aşağıdaki sınıflandırma algoritmalarının hangisinde eğitim verisi kullanılmaz? 
+a) Destek vektör makinesi 
+b) Karar ağacı 
+c) K-en yakın komşu 
+d) Naive Bayes 
+ 
+ 
+19. Aşağıdakilerden hangisi sınıf etiketleri için kullanılan veri tipidir? 
+a) Ayrık 
+b) Reel sayı 
+c) Sürekli 
+d) Metinsel 
+ 
+20. Aşağıdakilerden hangisi, makine gerçekten düşünebilir mi? Sorusunun cevabını bulmak için geliştirilmiş bir teorik 
+testtir. 
+a) Çin odası testi 
+b) Turing testi 
+c) Sınıflandırma testi 
+d) Kümeleme testi 
+ 
+21. Derin öğrenmede sıklıkla kullanılan ImageNet hangi tür bir veri kümesidir? 
+a) Sağlık 
+b) Görüntü 
+c) Metin 
+d) Ses 
+ 
+22. Aşağıdakilerden hangisi el yazısıyla üretilmiş rakamların sınıflandırılması için kullanılan veri setidir? 
+a) MNIST 
+b) ImageNet 
+c) GPT 
+d) Jeopardy 
+ 
+23. Dış uyarıcı ve girdilerin bilgi işleme sistemine iletildiği alt sistem aşağıdakilerden hangisidir? 
+a) Motor bellek 
+b) Kavramsal bellek 
+c) Dış bellek 
+d) Algısal bellek 
+ 
+24. Yapay zekâ etiği ile ilgili aşağıdakilerden hangisi doğrudur? 
+a) Yapay zekâ, insan haklarına saygı göstermeli ve ayrımcılık yapmamalıdır. 
+b) Yapay zekânın sadece işletmeler tarafından kullanılması gerekmektedir. 
+c) Yapay zekânın kullanımı için yasal bir düzenleme yoktur. 
+d) Yapay zekânın insanlar üzerinde hiçbir etkisi yoktur. 
+ 
+25. Ajanın şimdiye kadar ortamdan topladığı bilgilerin tüm geçmişine ne ad verilir? 
+a) Sistem günlüğü 
+b) Algı haritası 
+c) Akış diyagramı 
+d) Algı dizisi 
+ 
+26. Canlıların karakterini belirleyen ve bilgi taşıyan en küçük birimine ne ad verilir? 
+a) Popülasyon 
+b) Gen 
+c) Ribozom 
+d) Kromozom 
+ 
+27. Derin öğrenmede tahminî değer ve gerçek değer arasındaki farkın hesaplandığı fonksiyon aşağıdakilerden 
+hangisidir? 
+a) Güncelleme 
+b) Maliyet 
+c) Bildirim 
+d) Kayıp 
+ 
+ 
+28. Rulet yöntemi genetik algoritmanın hangi aşamasında kullanılmaktadır? 
+a) Uygunluk fonksiyonu hesaplaması 
+b) Çaprazlama 
+c) Kodlama 
+d) Uygun neslin seçimi 
+ 
+29. Bir ajanın bulunduğu ortamda tespit ettiği ya da ajana girdi olarak verilen içeriğe ne ad verilir? 
+a) Algı 
+b) Eylem 
+c) Davranış 
+d) Fonksiyon 
+ 
+30. Aşağıdakilerden hangisi problem çözme aşamaları arasında yer almaz? 
+a) Optimizasyon 
+b) Kriterlerin belirlenmesi 
+c) Uygulama 
+d) Problemin tespiti 
+ 
+31. Aşağıdakilerden hangisi kümeleme algoritmalarının kullandığı öğrenme yöntemidir? 
+a) Denetimsiz 
+b) Takviyeli 
+c) Bilgili 
+d) Denetimli 
+ 
+32. Aşağıdakilerden hangisi eğitim ve test verisinin kullanılmasının gerektiği öğrenme türüdür? 
+a) Denetimsiz 
+b) Takviyeli 
+c) Denetimli 
+d) Bilgili 
+ 
+33. Aşağıdakilerden hangisi bilgisiz arama yöntemleri arasında yer almaz? 
+a) Derinlik sınırlı 
+b) Açgözlü 
+c) Eşit maliyetli 
+d) Derinlik öncelikli 
+ 
+34. Aşağıdakilerden hangisi makine öğrenmesi geliştiricisinin mutlaka sahip olması gereken yetenekler arasında yer 
+almaz? 
+a) Veri modelleme 
+b) Veri toplama 
+c) Algoritma tasarımı 
+d) Programlama 
+ 
+35. Aşağıdakilerden hangisi hiyerarşik kümelemede temsil edilen ağaca verilen addır? 
+a) Düğüm 
+b) Diyagram 
+c) Dendogram 
+d) Şema 
+ 
+36. Aşağıdakilerden hangisi bir durumun, hedefe yakınlığının kestirilemediği arama yöntemidir? 
+a) Yinelemeli 
+b) Açgözlü 
+c) Merkezcil 
+d) Bilgisiz 
+ 
+ 
+ 
+ 
+37. Zihnin olaylar ve insanlar hakkındaki analiz yapabilme yeteneğine ne ad verilir? 
+a) Muhakeme 
+b) Planlama 
+c) Problem Çözme 
+d) Düşünme 
+ 
+38. Aşağıdakilerden hangisi yapay zekânın gelişmesini sağlayan eleştirel sorulardan biri değildir? 
+a) Makine neden düşünemez? 
+b) Makine düşünebilir mi? 
+c) Düşünen bilgisayarı nasıl test edebiliriz? 
+d) Çözüme nasıl ulaşırız? 
+ 
+39. Aşağıdakilerden hangisi ajanın matematiksel olarak ifade edilmesine verilen tanımdır? 
+a) Ajan fonksiyonu 
+b) Ajan programı 
+c) Ajan hesaplaması 
+d) Ajan durumu 
+ 
+40. Aşağıdakilerden hangisi bir nesnenin sayısal veya sembolik özelliklerinin gösterimine verilen addır? 
+a) Öznitelik 
+b) Özdeğer 
+c) İfade 
+d) Algoritma 
+ 
+41. Aşağıdakilerden hangisi hedefe olan tahmini uzaklığın veya maliyet bilgisinin kullanıldığı arama yöntemidir? 
+a) Bilgisiz 
+b) Tahmini 
+c) Yinelemeli 
+d) Bilgili 
+ 
+42. Aşağıdakilerden hangisi zekâ araştırmalarının temel olarak odaklandığı alandır? 
+a) Biyoloji 
+b) Felsefe 
+c) İnsan 
+d) Makine 
+ 
+43. Aşağıdakilerden hangisi görüntü işleme problemine ait öznitelikler arasında yer almaz? 
+a) Renk yoğunluğu 
+b) Piksel sayısı 
+c) Kenar değeri 
+d) Enerji değeri 
+ 
+44. Ortamı algılayabilen ve ortam içerisinde hareket edebilen canlı ve cansız nesnelere ne ad verilir? 
+a) Algı 
+b) Aktüatör 
+c) Sensör 
+d) Ajan 
+ 
+45. Aşağıdakilerden hangisi zekânın yeteneklerinden değildir? 
+a) Duygudurum 
+b) Cevap verme 
+c) Problem Çözme 
+d) Planlama 
+ 
+ 
+ 
+ 
+46. Aşağıdakilerden hangisi yapay zekânın olumlu kullanım örnekleri arasında yer almaz? 
+a) Eğitim 
+b) Ön yargılı karar verme sistemi 
+c) Doğal afet 
+d) Geri dönüşüm 
+ 
+47. Aşağıdakilerden hangisi güçlü yapay zekâ kavramını ifade eder? 
+a) Makinelerin deneyimden öğrenmesi 
+b) Makinelerin bilinçli olarak düşünmesi 
+c) Makinelerin akıllıymış gibi davranması 
+d) Makinelerin harekete geçmesi 
+ 
+48. Sınıflandırmanın amacı aşağıdakilerden hangisinde doğru olarak verilmiştir? 
+a) Verinin görselleştirilmesi 
+b) Veri uzayının belirli sayıda bölgelere ayrılması 
+c) Etiketsiz verilerin hiyerarşik olarak gruplandırılması 
+d) Eksik verilerin tamamlanması 
+ 
+49. Aşağıdakilerden hangisi yapay zekâ sisteminin güvenilirlik değerlendirilme aşamalarından değildir? 
+a) Test 
+b) Gözden geçirme 
+c) İzleme 
+d) Piyasa araştırması 
+ 
+50. Aşağıdakilerden hangisi genetik algoritmalarda kullanılan kodlama çeşitlerinden değildir? 
+a) İkili 
+b) Ağaç 
+c) Çapraz 
+d) Değer 
+ 
+51. Aşağıdakilerden hangisi algoritma performansı ve stratejilerinin belirlenmesinde kullanılan kriterler arasında yer 
+almaz? 
+a) Bellek karmaşıklığı 
+b) En iyi çözüm 
+c) Zaman karmaşıklığı 
+d) Optimizasyon maliyeti 
+ 
+52. Her seviyedeki düğümlerin tamamı arandıktan sonra, bir sonraki seviye düğümlere geçilen arama algoritması 
+aşağıdakilerden hangisidir? 
+a) Sığ öncelikli 
+b) Derinlik sınırlı 
+c) Derinlik öncelikli 
+d) Düğüm öncelikli 
+ 
+53. Aşağıdakilerden hangisi siber suç olarak değerlendirilmemektedir? 
+a) Kimlik avı 
+b) Fidye yazılımlar 
+c) E-posta dolandırıcılığı 
+d) Sistem açığı güvenlik testi 
+ 
+54. Aşağıdakilerden hangisi sınıflandırma algoritması değildir? 
+a) Karar ağacı 
+b) K-means 
+c) Destek vektör makinesi 
+d) Naive Bayes 
+ 
+ 
+55. Yapay zekâ sistemi geliştirmede problem tanımlamasından sonra yapılan işlem aşağıdakilerden hangisidir? 
+a) Model seçimi 
+b) Öznitelik çıkarma 
+c) Veri toplama 
+d) Veri görselleştirme 
+56. Aşağıdakilerden hangisi kümeleme algoritmaları içerisinde yer almaz? 
+a) Lojistik 
+b) Hiyerarşik 
+c) K-means 
+d) Gürültü yoğunluğuna dayalı konumsal 
+ 
+57. Yapay zekânın ortaya çıkmasını sağlayan ilk eleştirel soru aşağıdakilerden hangisidir? 
+a) Makine bilgi olmadan öğrenebilir mi? 
+b) Makine nasıl düşünür? 
+c) Makine düşünebilir mi? 
+d) Yapay zekâ bize zarar verebilir mi? 
+ 
+58. Aşağıdakilerden hangisinde öznitelik çıkarımı otomatik yapılmaktadır? 
+a) Karar ağacı 
+b) Doğrusal regresyon 
+c) Destek vektör makinesi 
+d) Derin öğrenme 
+ 
+59. İnsan beyninin hız, bağlantı sayısı ve bilgi erişimi özellikleri açısından doğru tanımlaması aşağıdakilerden 
+hangisidir? 
+a) Yüksek hız, düşük sayıda bağlantı, adres tabanlı erişim 
+b) Yüksek hız, düşük sayıda bağlantı, içerik tabanlı erişim 
+c) Düşük hız, yüksek sayıda bağlantı, adres tabanlı erişim 
+d) Düşük hız, yüksek sayıda bağlantı, içerik tabanlı erişim 
+ 
+60. Ortamı algılamak için kullanılan donanımlara verilen genel ad aşağıdakilerden hangisidir? 
+a) Ekran 
+b) Program 
+c) Sensör 
+d) Motor 
+ 
+61. Beynin fizyolojik ve yapısal değişikliğe uğrama yeteneğine ne ad verilmektedir? 
+a) Plastisite 
+b) Öğrenme 
+c) Mutasyon 
+d) Optimizasyon 
+ 
+62. Aşağıdakilerden hangisi çalışma kapsamı genişliği açısından büyükten küçüğe doğru sıralanmıştır? 
+a) Yapay zekâ, makine öğrenmesi, derin öğrenme 
+b) Makine öğrenmesi, derin öğrenme, yapay zekâ 
+c) Yapay zekâ, derin öğrenme, makine öğrenmesi 
+d) Derin öğrenme, makine öğrenmesi, yapay zekâ 
+ 
+63. Veriler içerisindeki benzerlikler ve farklılıkların belirlenmesi için insanlar veya makineler tarafından yapılan eylem 
+aşağıdakilerden hangisidir? 
+a) Gözlem 
+b) Optimizasyon 
+c) Çözüm sunma 
+d) Tasarım 
+ 
+ 
+ 
+64. Yapay Zekâ Nedir? 
+a) Yapay Zekâ, insanları daha zeki hale getirmeyi amaçlayan bir alandır. 
+b) Yapay Zekâ, güvenliği artırmayı amaçlayan bir alandır. 
+c) Yapay Zekâ, akıllı makineler geliştirmeyi amaçlayan bir alandır. 
+d) Yapay Zekâ, veri madenciliği yapmayı amaçlayan bir alandır. 
+ 
+65. Yapay Zekâ kavramını ilk yazan araştırmacı kimdir? 
+a) Geoffrey Hinton 
+b) Andrew Ng 
+c) John McCarthy 
+d) Jürgen Schmidhuber 
+ 
+66. Aşağıdakilerden hangisi Yapay Zekâ'nın bir dalıdır? 
+a) Makine Öğrenimi 
+b) Siber Adli Bilişim 
+c) Tam Yığın Geliştirici 
+d) Ağ Tasarımı 
+ 
+67. Yapay Zekâ'nın amacı nedir? 
+a) Yapay problemleri çözmek 
+b) Bilimsel nedenleri ortaya çıkarmak 
+c) Çeşitli zeka türlerini açıklamak 
+d) Gerçek dünya problemlerini çözmek 
+ 
+68. Aşağıdakilerden hangisi Yapay Zekâ'nın bir uygulamasıdır? 
+a) Şirketi güvence altına almak için güvenlik açıklarından yararlanmaya yardımcı olur 
+b) Dil anlama ve problem çözme (Metin analitiği ve NLP) 
+c) Web sitesi oluşturmayı kolaylaştırır 
+d) Uygulamaları buluta dağıtmaya yardımcı olur 
+ 
+69. Yapay Zekâ süreçleri kaç kategoriye ayrılır?  
+a) 5 kategoriye ayrılmıştır 
+b) İşlemler, sağlanan girdiye göre sınıflandırılır 
+c) 3 kategoriye ayrılmıştır 
+d) İşlemler kategorilendirilmez 
+ 
+70. Yapay Zekâ aşağıdaki parametrelerden hangisine göre sınıflandırılır? 
+a) Yalnızca işlevselliğe göre 
+b) Yalnızca yeteneklere göre 
+c) Yeteneklere ve işlevselliğe göre 
+d) Kategorilendirilmez 
+ 
+71. Aşağıdakilerden hangisi Yapay Zekâ'nın bir bileşenidir? 
+a) Öğrenme 
+b) Eğitim 
+c) Tasarım 
+d) Bulmaca 
+ 
+72. Bir Yapay Zekâ "Ajanı"nın işlevi nedir? 
+a) Hedef dizisinin bir eyleme eşlenmesi 
+b) İnsanların doğrudan müdahalesi olmadan çalışma 
+c) Emir dizisinin bir eyleme eşlenmesi 
+d) Ortam dizisinin bir eyleme eşlenmesi 
+ 
+ 
+ 
+ 
+73. Aşağıdakilerden hangisi bir Yapay Zekâ etkeni türü değildir? 
+a) Öğrenen Yapay Zekâ etkeni 
+b) Hedef tabanlı Yapay Zekâ etkeni 
+c) Basit refleks tabanlı Yapay Zekâ etkeni 
+d) Birlik tabanlı Yapay Zekâ etkeni 
+ 
+74. Aşağıdakilerden hangisi Yapay Zekâ için yaygın olarak kullanılan bir programlama dili değildir? 
+a) Perl 
+b) Java 
+c) Python 
+d) LISP 
+ 
+75. Aşağıdakilerden hangisi Yapay Zekânın bir uygulaması değildir? 
+a) Yüz tanıma sistemi 
+b) Sohbet robotları 
+c) LIDAR 
+d) VTYS 
+76. Aşağıdakilerden hangisi insanlardan girdi gerektiren ancak çıktıları kendisi yorumlayabilen bir makinedir? 
+a) Aktüatörler 
+b) Sensör 
+c) Etkenler 
+d) Yapay Zekâ Sistemi 
+ 
+77. Yapay Zekâ'daki önerme sembollerinin toplam sayısı ________ 
+a) 3 önerme sembolü 
+b) 1 önerme sembolü 
+c) 2 önerme sembolü 
+d) Önerme sembolü yok 
+ 
+78. Yapay Zekâ'daki mantıksal sembollerin toplam sayısı ____________ 
+a) 3 mantıksal sembol vardır 
+b) 5 mantıksal sembol vardır 
+c) Mantıksal sembol sayısı girdiye bağlıdır 
+d) Mantıksal semboller kullanılmaz 
+ 
+79. Aşağıdakilerden hangileri Yapay Zekâ'ya yaklaşımlardır?  
+a) Uygulamalı yaklaşım 
+b) Güçlü yaklaşım 
+c) Zayıf yaklaşım 
+d) Belirtilenlerin hepsi 
+ 
+80. Yüz Tanıma sistemi hangi yaklaşım türüne dayanmaktadır? 
+a) Zayıf Yapay Zekâ yaklaşımı 
+b) Uygulamalı Yapay Zekâ yaklaşımı 
+c) Bilişsel Yapay Zekâ yaklaşımı 
+d) Güçlü Yapay Zekâ yaklaşımı 
+81. Aşağıdakilerden hangisi Yapay Zekânın avantajlarından biridir? 
+a) Problemi çözmek için gereken süreyi azaltır 
+b) Güvenliği sağlamaya yardımcı olur 
+c) Düşünme yeteneğine sahip olduğundan işi kolaylaştırır 
+d) Yukarıdakilerin hepsi 
+ 
+82. Aşağıdakilerden hangisi bir Yapay Zekâ aracının performansını artırabilir? 
+a) Algılama 
+b) Öğrenme 
+c) Gözlemleme 
+d) Bahsedilenlerin hepsi 
+ 
+83. Aşağıdakilerden hangisi Yapay Zekâ araçlarının bileşimidir? 
+a) Yalnızca Program 
+b) Yalnızca Mimari 
+c) Hem Program hem de Mimari 
+d) Belirtilenlerin hiçbiri 
+ 
+84. Basit bir çizgi izleyen robot aşağıdaki yaklaşımlardan hangisine dayanır? 
+a) Uygulamalı yaklaşım 
+b) Zayıf yaklaşım 
+c) Güçlü yaklaşım 
+d) Bilişsel yaklaşım 
+ 
+85. Yapay Zekâ, _________ hariç tüm alanlarda son derece gelişmiştir. 
+a) Web madenciliği 
+b) Gerçek zamanlı dinamik sistemlerde plan oluşturma 
+c) Doğal dili güçlü bir şekilde anlama 
+d) Belirtilenlerin hepsi 
+ 
+86. Aşağıdakilerden hangisi Yapay Zekâ aracı/aracılarına bir örnektir? 
+a) Otonom Uzay Aracı 
+b) İnsan 
+c) Robot 
+d) Belirtilenlerin hepsi 
+ 
+87. Aşağıdakilerden hangisi Yapay Zekâ uygulamasının bir uzantısıdır? 
+a) Oyun Oynama 
+b) Planlama ve Programlama 
+c) Teşhis 
+d) Belirtilenlerin hepsi 
+ 
+88. Yapay Zekâ "aracı" nedir? 
+a) Çevreden girdi alır, zekasını kullanır ve istenen işlemleri gerçekleştirir. 
+b) Çizgi izleyen robotu kontrol eden gömülü bir program 
+c) Sensörler aracılığıyla çevresini algılar ve aktüatörler aracılığıyla bu ortama göre hareket eder. 
+d) Belirtilenlerin hepsi 
+ 
+89. Yapay Zekâ yazılımları üretilmesinde en çok kullanılan ekran kartı üreticisi Nvidia nın sahibinin adı nedir? 
+a) Jack Ma 
+b) Jensen Huang 
+c) Jackie Chan 
+d) Hattori Hanzo  
+ 
+90. Anthropic şirketinin Doğal Dil işleme yazılımının ismi nedir?  
+a) Deepseek 
+b) Gemini 
+c) Claude 
+d) ChatGPT  
+ 
+91.  OpenAI hangi ülke de faaliyet göstermektedir? 
+a) Çin 
+b) Kore 
+c) Japonya 
+d) Amerika  
+ 
+ 
+ 
+92. Aşağıdakilerden hangisi doğrudur? 
+a) Veri madenciliğinin yaygın kabul edilen tanımı, bilgi için model keşfetmek şeklindedir. 
+b) Derin öğrenme son yıllarda klasik yapay sinir ağlarının yerini almıştır. 
+c) Deep learning, çok sayıda katmanla öğrenmeyi ifade eder. 
+d) Hepsi doğru 
+ 
+93. Aşağıdakilerden hangisi doğrudur? 
+a) Makine öğrenmesinde ve derin öğrenmede, makinelere geçmiş verileri kullanarak tahmin yapma ve 
+öğrenme yeteneği kazandırılır 
+b) Makine öğrenmesinde istatistiksel metotlar yaygın kullanılır 
+c) Derin öğrenme, çok katmanlı sinir ağları ile hesaplama yapar. 
+d) Hepsi doğru 
+ 
+94.  Mantıklı ajanların tasarımı için PEAS bileşenleri belirlenmelidir, 
+PEAS bir ajanın hareketi sonucu oluşan sonucun objektif değerlendirmesi için gerekli bileşenler nedir? 
+a) Performance, Environment, Actuators, Sensors 
+b) Pek, Elverişli, Ajan, Sınaması 
+c) Paydaş, Eşlikçi, Ajan, Sorgulaması 
+d) Peynir, Elma, Armut, Susam 
+ 
+95. Zayıf Yapay Zekâ aynı zamanda ________ olarak da bilinir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Sinirsel Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+96. ________ Yapay Zekâ, özel bir görevi yerine getirebilir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Sinirsel Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+97. Zayıf Yapay Zekâ ____________'dır. 
+a) İnsan entelektüel yeteneklerinin bir bilgisayar içinde somutlaştırılması. 
+b) İnsanlar tarafından üretilmiş olsaydı zekayı yansıttığı düşünülecek çıktıyı üreten bir dizi bilgisayar programı. 
+c) Bir bilgisayarda uygulanan zihinsel modeller kullanılarak zihinsel yeteneklerin incelenmesi. 
+d) Yukarıdakilerin hepsi 
+ 
+98. Güçlü Yapay Zekâ ____________'dır. 
+a) İnsan entelektüel yeteneklerinin bir bilgisayar içinde somutlaştırılması. 
+b) İnsanlar tarafından üretilmiş olsaydı, zekayı yansıttığı düşünülecek çıktıyı üreten bir dizi bilgisayar programı. 
+c) Bilgisayarda uygulanan zihinsel modeller kullanılarak zihinsel yeteneklerin incelenmesi  
+d) Yukarıdakilerin hepsi 
+ 
+99. Yapay Zekâ ___________ 
+a) İnsan entelektüel yeteneklerinin bir bilgisayar içinde somutlaştırılması. 
+b) İnsanlar tarafından üretilmiş olsaydı, zekayı yansıttığı düşünülecek çıktılar üreten bir dizi bilgisayar 
+programı. 
+c) Bilgisayarda uygulanan zihinsel modeller kullanılarak zihinsel yeteneklerin incelenmesi  
+d) Yukarıdakilerin hepsi 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+100. Apple Siri, ______ Yapay Zekânın iyi bir örneğidir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Sinirsel Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+101. IBM Watson süper bilgisayarı ____ Yapay Zekâ kapsamına girer. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Sinirsel Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+102. _______ Yapay Zekâ, herhangi bir entelektüel görevi insan gibi verimlilikle gerçekleştirebilen bir zekâ türüdür. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+103. _________Yapay Zekânın ardındaki fikir, kendi başına insan gibi düşünebilen ve daha zeki olabilen bir sistem 
+yaratmaktır. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+104 Satranç oynamak, e-ticaret sitelerinde satın alma önerileri, sürücüsüz arabalar, konuşma tanıma ve görüntü 
+tanıma, _________ örneğidir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+105. __________Yapay Zekâ, herhangi bir entelektüel görevi insan gibi verimli bir şekilde gerçekleştirebilen bir zeka 
+türüdür. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+106. Bilişsel özelliklere sahip, insandan daha iyi herhangi bir görevi gerçekleştirebilen makineye __________Yapay 
+Zekâ denir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+107.  Kendi başına düşünme, bulmaca çözme, yargıda bulunma, planlama, öğrenme ve iletişim kurma yeteneği 
+_____________ Yapay Zekâ olarak bilinir. 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+ 
+ 
+ 
+ 
+108. _________ Yapay Zekâ, Yapay Zekânın varsayımsal bir kavramıdır. 
+ 
+a) Dar Yapay Zekâ 
+b) Genel Yapay Zekâ 
+c) Süper Yapay Zekâ 
+d) Yukarıdakilerin hiçbiri 
+ 
+ 
+ 
+109. Turing testi ile ilgilendirilen “Çin Odası Argümanı” nedir açıklayınız (10 Puan) 
+ 
+. 
+. 
+. 
+. 
+ 
+ 
+110. Şimdiye kadar kullandığınız en iyi Yapay Zekâ uygulaması nedir, örnekle açıklayınız. (10 Puan) 
+ 
+. 
+. 
+. 
+. 
+ 
+ 
+111.  Aşağıdaki önermelerden hangilerine katılıyorsunuz? (10 Puan) 
+1. Yapay Zekâ programları bilinç ve öz farkındalıktan yoksundur.  
+2. Asla bir mizah anlayışına sahip olamayacaklar.  
+3. Asla müzikten zevk alamayacaklar, âşık olamayacaklar ya da ağlayamayacaklar.  
+4. Sanatı  ve güzelliği asla takdir edemeyecekler.  
+5. Yalnızlık gibi bir duyguyu asla hissedemeyecekler.  
+. 
+. 
+. 
+. 
+ 

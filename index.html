@@ -103,6 +103,15 @@
   .oop{--accent:#d9600b; --band:linear-gradient(90deg,#ffb45c,#ff8a2a 50%,#5fa8e0); --soft:#33261a; --hi:#ffad5e; --g1:rgba(255,138,42,.15); --g2:rgba(95,168,224,.14)}
   .db{--accent:#00758f; --band:linear-gradient(90deg,#4cc3dc,#2aa3bd 45%,#f5a945); --soft:#14303a; --hi:#6fd6ec; --g1:rgba(76,195,220,.15); --g2:rgba(245,169,69,.14)}
 
+  .ing{--accent:#c99a2e; --band:linear-gradient(90deg,#f2c75c,#e08a3c); --soft:#33291a; --hi:#f5cf6e; --g1:rgba(242,199,92,.15); --g2:rgba(224,138,60,.14)}
+  .isg{--accent:#e5484d; --band:linear-gradient(90deg,#ff6b5e,#ffb020); --soft:#3a1a1c; --hi:#ff8a80; --g1:rgba(229,72,77,.17); --g2:rgba(255,176,32,.13)}
+  .web{--accent:#2aa3bd; --band:linear-gradient(90deg,#e34c26,#f0a030 45%,#2aa3bd); --soft:#14303a; --hi:#5fd0e6; --g1:rgba(227,76,38,.14); --g2:rgba(42,163,189,.16)}
+  .ai{--accent:#9b7bff; --band:linear-gradient(90deg,#9b7bff,#ff6fd8); --soft:#261d40; --hi:#b9a2ff; --g1:rgba(155,123,255,.18); --g2:rgba(255,111,216,.13)}
+  .srv{--accent:#3fae84; --band:linear-gradient(90deg,#4fc79a,#3f8cff); --soft:#14302a; --hi:#6fe0b4; --g1:rgba(79,199,154,.16); --g2:rgba(63,140,255,.13)}
+  .gir{--accent:#d4897a; --band:linear-gradient(90deg,#f0a58f,#c86bd6); --soft:#3a2420; --hi:#f4b3a1; --g1:rgba(240,165,143,.15); --g2:rgba(200,107,214,.13)}
+  .mini em.x{color:var(--hi); background:var(--soft)} .mini em.ok{color:#39d98a; background:rgba(57,217,138,.14)}
+  a.card.soon{cursor:default}
+  .soon-pill{align-self:flex-start; padding:3px 10px; border-radius:99px; border:1px dashed var(--line)}
   /* dokunmatik: takla yok, kart düz kalır */
   @media (prefers-reduced-motion: reduce){ .flip{transition:none} }
 
@@ -317,13 +326,13 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
           </div>
         </div>
       </a>
-      <a class="card big fin" href="#final" aria-label="Güz 2026–2027 Final: Python hazır, Almanca ve Java yakında">
+      <a class="card big fin" href="#final" aria-label="Güz 2026–2027 Final: Python ve Yapay Zeka hazır, 7 ders yakında">
         <div class="flip">
           <div class="face front">
             <span class="tag">Final</span>
-            <h2>Güz 2026–2027 Final<small>Python hazır · 2 ders yakında</small></h2>
-            <p>MBP207 Python finali hazır: 9 deneme ve hocanın 5 Kahoot’u. Almanca ve Java eklenecek.</p>
-            <div class="chips"><i style="--c:#8a90a2">Almanca</i><i style="--c:#7095ff">Python</i><i style="--c:#8a90a2">Java</i></div>
+            <h2>Güz 2026–2027 Final<small>9 ders · 2’si hazır</small></h2>
+            <p>Python finali (9 deneme + Kahoot) ve Yapay Zeka’nın 111 çalışma sorusu hazır. Diğerleri eklenecek.</p>
+            <div class="chips"><i style="--c:#7095ff">Python</i><i style="--c:#9b7bff">Yapay Zeka</i><i style="--c:#8a90a2">+7 yakında</i></div>
             <span class="hint">Üstüne gel: içeriği gör →</span>
           </div>
           <div class="face back" aria-hidden="true">
@@ -331,9 +340,9 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
             <div class="ui-body">
               <span class="b-title sm">Güz 2026–2027 · Final</span>
               <div class="rows">
-                <span style="--c:#8a90a2"><em>GER101</em>Almanca I<small>Yakında</small></span>
                 <span style="--c:#7095ff"><em>MBP207</em>Görsel Programlama<small>9 deneme · Kahoot</small></span>
-                <span style="--c:#8a90a2"><em>MBP205</em>Nesne Tabanlı Programlama II<small>Java · Yakında</small></span>
+                <span style="--c:#9b7bff"><em>MBP251</em>Yapay Zeka<small>111 soru</small></span>
+                <span style="--c:#8a90a2"><em>+7</em>Diğer dersler<small>Yakında</small></span>
               </div>
               <span class="go">Final sayfasını aç →</span>
             </div>
@@ -492,11 +501,11 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     </div>
     <div class="duo">
       <div class="panel"><h2 class="sec">Son eklenenler</h2><ol class="tl">
+        <li style="--c:#9b7bff"><b>MBP251 · Yapay Zeka finali</b><span>Hocanın 111 çalışma sorusu tek testte; şıkka basınca doğru cevap ve kısa açıklama hemen görünür. Final sayfası vize gibi renkli kartlarla yenilendi.</span></li>
         <li style="--c:#7095ff"><b>MBP207 · Python finali</b><span>9 final denemesi (bütün dönem, vize sonrası, Kahoot + karma; 20 soru, ortak soru yok), hocanın 5 Kahoot’u birebir (77 soru), rastgele final; bütün cevaplar Python ile çalıştırılarak doğrulandı.</span></li>
         <li style="--c:#00758f"><b>MBP203 · Veri Tabanı ve Yönetimi</b><span>Yeni site: 7 konu özeti (MySQL), ER diyagramları, 217 soru, 5 deneme sınavı (17 test + 2 boşluk + 1 eşleştirme); SQL cevapları gerçek veri tabanında doğrulandı.</span></li>
         <li style="--c:#7095ff"><b>Tüm siteler · yeni arayüz</b><span>Kartlar ve siteler Starter Python düzeninde. Piano notes DersForAll'a taşındı.</span></li>
         <li style="--c:#d9600b"><b>MBP205 · Nesne Tabanlı Programlama II</b><span>Yeni site: tahtadaki konular, UML çizimleri, 7 soruluk açık uçlu yazılı prova (21 soru, model cevaplar), 121 test sorusu.</span></li>
-        <li style="--c:#7095ff"><b>Tüm siteler · Yanlışlarım, arama, sesli okuma</b><span>Yanlış yaptığın sorular ayrı testte birikir; 🔍 ile site içinde ara; Almanca ve İngilizce kelimeleri dinle.</span></li>
               </ol></div>
       <div class="panel"><h2 class="sec">Nasıl çalışılır?</h2><ol class="steps">
         <li><div><b>Önce konu özetini oku</b><span>Tekrar bölümleri dersin ya da kitabın sırasını izler; tuzak notlarına özellikle bak.</span></div></li>
@@ -512,20 +521,194 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     <p class="eyebrow">EncoristDers</p>
     <h1>Güz 2026–2027 Final</h1>
     <div class="cd" id="cd" aria-live="off"></div>
-    <h2 class="sec" style="margin-top:34px">Hazır olanlar</h2>
-    <div class="ql-grid">
-      <div class="ql" style="--c:#7095ff">
-        <div class="ql-h"><i></i>MBP207 · Python<small>4 Ocak 13:00</small></div>
-        <a href="mbp207/#test">Final denemeleri (9 × 20 soru)<span>→</span></a>
-        <a href="mbp207/#test/fin-sonra-1">Vize sonrası denemesi<span>→</span></a>
-        <a href="mbp207/#test/k1">Hocanın Kahoot’ları (77 soru)<span>→</span></a>
-        <a href="mbp207/#test/rastgele-final">Rastgele final<span>→</span></a>
+    <ul class="stats"><li><b>9</b>ders</li><li><b>2</b>hazır</li><li>Sınav sırasına göre</li></ul>
+    <div class="grid">
+    <a class="card py" href="mbp207/" aria-label="MBP207 Görsel Programlama final sitesini aç">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP207</span>
+          <h2>Görsel Programlama II<small>4 Ocak · 13:00</small></h2>
+          <p>Python finali: 9 deneme (20 soru), hocanın 5 Kahoot’u, rastgele final.</p>
+          <span class="hint">Hazır →</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Python</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Kahoot</i><i>Rastgele</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP207 · Python Final</span>
+            <div class="code2"><span class="k">class</span> <span class="t">Kedi</span>:
+    <span class="k">def</span> <span class="f">__str__</span>(self):
+        <span class="k">return</span> <span class="s">"Miyav"</span></div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="final-empty">
-      <b>Sırada: Almanca ve Java</b>
-      <span>Diğer final çalışma siteleri hazırlandıkça buraya eklenecek. Vize siteleri bu arada açık.</span>
-      <a href="#vize">Vize sitelerine git →</a>
+    </a>
+
+    <a class="card ing soon" aria-disabled="true" aria-label="ING101 İngilizce I, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">ING101</span>
+          <h2>İngilizce I<small>4 Ocak · 18:15</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">English</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Grammar</i><i>Words</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">ING101 · İngilizce I</span>
+            <div class="mini"><b>Present Simple</b><span><em class="x">+</em>She works every day.</span><span><em class="x">−</em>She doesn’t work.</span><span><em class="x">?</em>Does she work?</span></div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card oop soon" aria-disabled="true" aria-label="MBP205 Nesne Tabanlı Programlama II, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP205</span>
+          <h2>Nesne Tabanlı Programlama II<small>5 Ocak · 14:45</small></h2>
+          <p>Java finali hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Java</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Yazılı prova</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP205 · NTP II (Java)</span>
+            <div class="code2"><span class="k">interface</span> <span class="t">Ucabilir</span> {
+    <span class="k">void</span> <span class="f">uc</span>();
+}</div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card isg soon" aria-disabled="true" aria-label="MISG101 İş Sağlığı ve Güvenliği, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MISG101</span>
+          <h2>İş Sağlığı ve Güvenliği<small>6 Ocak · 14:45</small></h2>
+          <p>Ders slaytlarından final soruları hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">İSG</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Slaytlar</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MISG101 · İSG</span>
+            <div class="mini"><b>Risk = Olasılık × Şiddet</b><span><em class="x">1</em>Tehlikeyi belirle</span><span><em class="x">2</em>Riski değerlendir</span><span><em class="x">3</em>Önlem al</span></div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card ger soon" aria-disabled="true" aria-label="GER101 Almanca I, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">GER101</span>
+          <h2>Almanca I<small>7 Ocak · 14:45</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Deutsch</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Kelimeler</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">GER101 · Almanca I</span>
+            <div class="mini"><b>Artikel</b><span><em class="der">der</em>Tisch</span><span><em class="die">die</em>Lampe</span><span><em class="das">das</em>Buch</span></div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card web soon" aria-disabled="true" aria-label="MBP281 İnternet Programcılığı II, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP281</span>
+          <h2>İnternet Programcılığı II<small>7 Ocak · 18:15</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Web</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Kod</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP281 · İnternet Prog. II</span>
+            <div class="code2"><span class="k">&lt;form</span> <span class="a">method</span>=<span class="s">"post"</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> <span class="a">name</span>=<span class="s">"ad"</span><span class="k">&gt;</span>
+<span class="k">&lt;/form&gt;</span></div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card ai" href="mbp251/" aria-label="MBP251 Yapay Zeka final sitesini aç">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP251</span>
+          <h2>Yapay Zeka ve Blok Zincirleri<small>8 Ocak · 11:15</small></h2>
+          <p>Hocanın 111 çalışma sorusu: şıkka basınca cevap hemen görünür.</p>
+          <span class="hint">Hazır →</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">AI</span>
+          <div class="ui-bar"><i class="on">111 soru</i><i>Yanlışlarım</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP251 · Yapay Zeka</span>
+            <div class="mini"><b>Denetimsiz öğrenme algoritması?</b><span><em class="x">A</em>Karar ağaçları</span><span><em class="ok">C</em>PCA</span></div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card srv soon" aria-disabled="true" aria-label="MBP208 Sunucu İşletim Sistemi, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP208</span>
+          <h2>Sunucu İşletim Sistemi<small>13 Ocak · 13:00</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Server</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Komutlar</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP208 · Sunucu İS</span>
+            <div class="code2"><span class="s">$</span> <span class="f">ipconfig</span> /all
+<span class="s">$</span> <span class="f">net user</span> ali /add</div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card gir soon" aria-disabled="true" aria-label="MTOI225 Girişimcilik, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MTOI225</span>
+          <h2>Girişimcilik<small>13 Ocak · 18:15</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Girişim</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Kavramlar</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MTOI225 · Girişimcilik</span>
+            <div class="mini"><b>İş planı</b><span><em class="x">1</em>Pazar analizi</span><span><em class="x">2</em>Finansman</span><span><em class="x">3</em>SWOT</span></div>
+            <span class="go">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </a>
     </div>
   </section>
 </main>
