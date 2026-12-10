@@ -271,6 +271,9 @@
   .cd-list li.next{border-color:color-mix(in srgb, var(--c) 55%, var(--line))}
   .cd-list li.now .cd-left{color:var(--c)}
   .cd-list li.past{opacity:.45}
+  .cd-list:not(.open) li[data-more]{display:none}
+  .cd-more{display:block; margin:10px auto 0; font:inherit; font-size:.9rem; font-weight:600; padding:8px 18px; border-radius:99px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 80%, transparent); color:var(--mute); cursor:pointer}
+  .cd-more:hover{color:var(--ink)}
   .cd-list li.past .cd-left{color:var(--mute); font-weight:500}
   .cd-done{padding:22px 24px; border-radius:18px; border:1px dashed var(--line); color:var(--mute)}
   .cd + .final-empty{margin-top:34px}
@@ -846,11 +849,20 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 
   var cd = document.getElementById('cd'), strip = document.getElementById('nextStrip');
   // liste bir kez kurulur, her saniye sadece metinler güncellenir
-  cd.innerHTML = '<div class="cd-hero" id="cdHero"></div><h2 class="sec" style="margin-top:28px">Bütün finaller</h2><ol class="cd-list">'+
+  // Matematik I'den (MMAT113) sonraki sınavlar başta gizli, "Daha fazla göster" ile açılır
+  var CUT = EXAMS.map(function(x){ return x.code; }).indexOf('MMAT113'), MORE = CUT < 0 ? 0 : EXAMS.length - CUT - 1;
+  cd.innerHTML = '<div class="cd-hero" id="cdHero"></div><h2 class="sec" style="margin-top:28px">Bütün finaller</h2><ol class="cd-list" id="cdList">'+
     EXAMS.map(function(x,i){ var p = trParts(x.s);
-      return '<li style="--c:'+x.c+'" data-i="'+i+'"><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m].slice(0,3)+'</span></div>'+
+      return '<li style="--c:'+x.c+'" data-i="'+i+'"'+(MORE && i > CUT ? ' data-more' : '')+'><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m].slice(0,3)+'</span></div>'+
         '<div class="cd-name"><b><em>'+esc(x.code)+'</em>'+esc(x.name)+'</b><span>'+GUN[p.w]+' · '+x.t1+'–'+x.t2+'</span></div>'+
-        '<div class="cd-left"></div></li>'; }).join('')+'</ol>';
+        '<div class="cd-left"></div></li>'; }).join('')+'</ol>'+
+    (MORE ? '<button type="button" class="cd-more" id="cdMore" aria-expanded="false" aria-controls="cdList">Daha fazla göster ('+MORE+' sınav)</button>' : '');
+  var moreBtn = document.getElementById('cdMore');
+  if (moreBtn) moreBtn.addEventListener('click', function(){
+    var open = document.getElementById('cdList').classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', open);
+    moreBtn.textContent = open ? 'Daha az göster' : 'Daha fazla göster ('+MORE+' sınav)';
+  });
   var hero = document.getElementById('cdHero'), rows = cd.querySelectorAll('.cd-list li'), heroKey = '';
 
   function tick(){
