@@ -4222,6 +4222,691 @@ window.FINAL = {
 "src": "Kahoot"
 }
 ]
+},
+{
+"id": "k6",
+"group": "kahoot",
+"title": "Kahoot 6 · Hocanın yeni Kahoot’u",
+"desc": "40 soru, birebir; şıkların sırası karıştırıldı.",
+"mode": "practice",
+"questions": [
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"`None`",
+"`[1, 2, 3]`",
+"`[3, 1, 2]`",
+"Hata verir"
+],
+"a": 1,
+"exp": "`sort()` listeyi **yerinde** sıralar; sonra `L` yazdırılınca sıralı hâli görünür.",
+"fin": 1,
+"pts": 5,
+"code": "L = [3, 1, 2]; L.sort(); print(L)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"`None`",
+"`[3, 2, 1]`",
+"`[1, 2, 3]`",
+"Hata verir"
+],
+"a": 0,
+"exp": "`sort()` listeyi yerinde değiştirir ve **None döndürür**. Sıralı kopya için `sorted(L)`.",
+"fin": 1,
+"pts": 5,
+"code": "L = [1, 2, 3]; print(L.sort())",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`2`",
+"`3`",
+"`4`"
+],
+"a": 2,
+"exp": "`append` verilen şeyi **tek eleman** olarak ekler: `[1, 2, [3, 4]]` → 3 eleman.",
+"fin": 1,
+"pts": 5,
+"code": "L = [1, 2]; L.append([3, 4]); print(len(L))",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`4`",
+"`3`",
+"`2`"
+],
+"a": 1,
+"exp": "`extend` elemanları tek tek ekler: `[1, 2, 3, 4]` → 4.",
+"fin": 1,
+"pts": 5,
+"code": "L = [1, 2]; L.extend([3, 4]); print(len(L))",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"`7`",
+"`5`",
+"`[5, 6]`",
+"`None`"
+],
+"a": 0,
+"exp": "`pop()` indeks verilmezse **son elemanı** çıkarır ve döndürür.",
+"fin": 1,
+"pts": 5,
+"code": "L = [5, 6, 7]; print(L.pop())",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`[3]`",
+"`[1, 2]`",
+"`[1, 2, 3]`"
+],
+"a": 3,
+"exp": "`b = a` kopya yapmaz; iki isim **aynı listeyi** gösterir. `b`’ye eklenen `a`’da da görünür.",
+"fin": 1,
+"pts": 5,
+"code": "a = [1, 2]; b = a; b.append(3); print(a)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`[1, 2, 2]`",
+"`[1, 2, 1, 2]`",
+"`[2, 4]`"
+],
+"a": 2,
+"exp": "Liste × sayı listeyi **tekrarlar**, elemanları çarpmaz.",
+"fin": 1,
+"pts": 5,
+"code": "print([1, 2] * 2)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "liste",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`[3]`",
+"`[1, 3]`",
+"`[1, 2]`"
+],
+"a": 2,
+"exp": "`remove(2)` indeksi değil **değeri 2 olan** elemanı siler. İndeksle silmek için `pop(i)` / `del`.",
+"fin": 1,
+"pts": 5,
+"code": "L = [1, 2, 3]; L.remove(2); print(L)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[20, 30]`",
+"`[20, 30, 40]`",
+"`[10, 20, 30]`",
+"`[30]`"
+],
+"a": 0,
+"exp": "Başlangıç dahil, bitiş **hariç**: indeks 1 ve 2 → `[20, 30]`.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30, 40, 50]; print(L[1:3])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[10, 20]`",
+"`[20, 30, 40, 50]`",
+"`[50]`",
+"`[40, 50]`"
+],
+"a": 3,
+"exp": "`-2` sondan ikinci eleman; `:` sona kadar → son iki eleman.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30, 40, 50]; print(L[-2:])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[20, 40]`",
+"`[10, 30, 50]`",
+"`[30]`",
+"`[10, 20]`"
+],
+"a": 1,
+"exp": "Adım 2: indeks 0, 2, 4.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30, 40, 50]; print(L[::2])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[50]`",
+"`[50, 40, 30, 20, 10]`",
+"`[10, 20, 30, 40, 50]`",
+"Hata verir"
+],
+"a": 1,
+"exp": "Adım -1 listeyi **ters çevirir**.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30, 40, 50]; print(L[::-1])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[10, 20, 30, 40, 50]`",
+"`[30]`",
+"Hata verir",
+"`[10, 20, 40, 50]`"
+],
+"a": 3,
+"exp": "`L[:2]` = [10, 20], `L[3:]` = [40, 50]; birleşince ortadaki 30 atlanır.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30, 40, 50]; print(L[:2] + L[3:])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`pytho`",
+"`ytho n`",
+"`ytho`",
+"`ython`"
+],
+"a": 2,
+"exp": "İndeks 1’den (y) sondan bire (n hariç) kadar → `ytho`.",
+"fin": 1,
+"pts": 5,
+"code": "s = \"Python\"; print(s[1:-1])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`[]`",
+"`None`",
+"`[30]`",
+"`IndexError`"
+],
+"a": 0,
+"exp": "Dilimleme sınır dışına taşarsa **hata vermez**, boş liste döner. Hata sadece `L[10]` gibi tek indekste olur.",
+"fin": 1,
+"pts": 5,
+"code": "L = [10, 20, 30]; print(L[10:])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "slice",
+"q": "Çıktısı nedir?",
+"opts": [
+"`aba`",
+"`rem`",
+"`abr`",
+"`mer`"
+],
+"a": 0,
+"exp": "Önce ters: \"abahrem\"; sonra ilk 3 harf → `aba`. (Kahoot’ta doğru cevap `abr` diye işaretliydi ama Python’da çalıştırınca `aba` çıkıyor; sınavda bu soru gelirse `aba`.)",
+"fin": 1,
+"pts": 5,
+"code": "s = \"merhaba\"; print(s[::-1][:3])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`None`",
+"`KeyError`",
+"`2`",
+"`0`"
+],
+"a": 3,
+"exp": "`get` anahtar yoksa hata vermez, verilen **varsayılanı** (0) döndürür.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": 1, \"b\": 2}; print(d.get(\"c\", 0))",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Bu kod ne yapar?",
+"opts": [
+"`0` yazar",
+"`None` yazar",
+"`KeyError`",
+"Boş string yazar"
+],
+"a": 2,
+"exp": "Olmayan anahtar köşeli parantezle okunursa **KeyError**.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": 1}; print(d[\"b\"])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`1 2`",
+"`a b`",
+"Hata verir",
+"`a 1 b 2`"
+],
+"a": 1,
+"exp": "Sözlükte `for` **anahtarlar** üzerinde döner; değerler için `d.values()`, ikisi için `d.items()`.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": 1, \"b\": 2}\nfor k in d:\n    print(k)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`None`",
+"`1`",
+"`2`",
+"`KeyError`"
+],
+"a": 2,
+"exp": "`get` 0 verir → x = 1; `+= 1` → 2.",
+"fin": 1,
+"pts": 5,
+"code": "d = {}; d[\"x\"] = d.get(\"x\", 0) + 1; d[\"x\"] += 1; print(d[\"x\"])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`0`",
+"`2`",
+"`1`"
+],
+"a": 3,
+"exp": "Anahtarlar tekildir: ikinci `\"a\"` ilkinin üzerine yazar → `{\"a\": 2}`, uzunluk 1.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": 1, \"a\": 2}; print(len(d))",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`1`",
+"`('a', 1)`",
+"`['a', 1]`",
+"`'a'`"
+],
+"a": 1,
+"exp": "`items()` (anahtar, değer) **demetleri** verir; ilki `('a', 1)`.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": 1, \"b\": 2}; print(list(d.items())[0])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`bir`",
+"`None`",
+"`KeyError`",
+"`1.0`"
+],
+"a": 0,
+"exp": "`1 == 1.0` ve hash’leri aynı, yani sözlükte **aynı anahtar** sayılırlar.",
+"fin": 1,
+"pts": 5,
+"code": "d = {1: \"bir\"}; print(d[1.0])",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sozluk",
+"q": "Çıktısı nedir?",
+"opts": [
+"`{'a': [1, 2]}`",
+"`{'a': 2}`",
+"Hata verir",
+"`{'a': [1]}`"
+],
+"a": 0,
+"exp": "Değer bir liste; `d[\"a\"]` o listeyi verir ve `append` onu yerinde değiştirir.",
+"fin": 1,
+"pts": 5,
+"code": "d = {\"a\": [1]}; d[\"a\"].append(2); print(d)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"`1 3 5 7 9`",
+"`1 4 7 10`",
+"`1 4 7`",
+"`3 6 9`"
+],
+"a": 2,
+"exp": "1’den başla, 3’er art, 10 **hariç**: 1, 4, 7.",
+"fin": 1,
+"pts": 5,
+"code": "for i in range(1, 10, 3): print(i, end=\" \")",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "`range(5)` döngüsünde çift sayılar `continue` ile atlanıp tekler toplanırsa sonuç nedir?",
+"opts": [
+"`6`",
+"`4`",
+"`0`",
+"`10`"
+],
+"a": 1,
+"exp": "range(5) = 0..4; tekler 1 ve 3 → 4.",
+"fin": 1,
+"pts": 5,
+"code": "t = 0\nfor i in range(5):\n    if i % 2 == 0:\n        continue\n    t += i\nprint(t)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"Sonsuz döngü",
+"`4`",
+"`2`",
+"`3`"
+],
+"a": 3,
+"exp": "i 3 olunca koşul False olur ve döngü biter; `print` döngü dışında → 3.",
+"fin": 1,
+"pts": 5,
+"code": "i = 0\nwhile i < 3:\n    i += 1\nprint(i)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"`bitti`",
+"`0 1 2`",
+"Hiçbir şey",
+"Hata verir"
+],
+"a": 0,
+"exp": "`for`’un `else`’i döngü **break olmadan** bitince çalışır. `pass` hiçbir şey yazdırmaz.",
+"fin": 1,
+"pts": 5,
+"code": "for i in range(3):\n    pass\nelse:\n    print(\"bitti\")",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Kaç satır yazılır?",
+"opts": [
+"`9`",
+"`3`",
+"`6`",
+"`5`"
+],
+"a": 2,
+"exp": "Dış döngü 2 kez × iç döngü 3 kez = 6 satır.",
+"fin": 1,
+"pts": 5,
+"code": "for i in range(2):\n    for j in range(3):\n        print(i, j)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`a 1 / b 2`",
+"`0 a / 1 b`",
+"`1 a / 2 b`"
+],
+"a": 3,
+"exp": "`enumerate(..., 1)` saymaya 1’den başlar ve önce sayı, sonra eleman verir.",
+"fin": 1,
+"pts": 5,
+"code": "for i, x in enumerate([\"a\", \"b\"], 1): print(i, x)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`5 7`",
+"`5 7 3`",
+"`4 5`"
+],
+"a": 1,
+"exp": "`zip` **kısa olan** liste bitince durur: 1+4, 2+5.",
+"fin": 1,
+"pts": 5,
+"code": "for a, b in zip([1, 2, 3], [4, 5]): print(a + b)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "dongu",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`[1, 2, 3]`",
+"`[2, 2, 2]`",
+"`[2, 4, 6]`"
+],
+"a": 1,
+"exp": "`x` sadece elemanın kopyası olan bir değişken; ona atama yapmak listeyi değiştirmez.",
+"fin": 1,
+"pts": 5,
+"code": "L = [1, 2, 3]\nfor x in L:\n    x *= 2\nprint(L)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sinif",
+"q": "Çıktısı nedir?",
+"opts": [
+"Hata verir",
+"`ad`",
+"`Ali`",
+"`k`"
+],
+"a": 2,
+"exp": "`__init__` gelen \"Ali\" değerini `self.ad`’a koyar.",
+"fin": 1,
+"pts": 5,
+"code": "class K:\n    def __init__(self, ad):\n        self.ad = ad\nk = K(\"Ali\"); print(k.ad)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sinif",
+"q": "Metotlardaki `self` neyi temsil eder?",
+"opts": [
+"Üst sınıfı",
+"Modülü",
+"Sınıfın adını",
+"O anki nesnenin kendisini"
+],
+"a": 3,
+"exp": "`self`, metodu çağıran **nesnedir**: `k.selam()` çağrısında `self` = `k`.",
+"fin": 1,
+"pts": 5,
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sinif",
+"q": "Çıktısı nedir?",
+"opts": [
+"`1`",
+"Hata verir",
+"`0`",
+"`2`"
+],
+"a": 0,
+"exp": "`sayac` **sınıf niteliği**: bütün nesneler paylaşır. `K.sayac` 1 olunca `b.sayac` da 1.",
+"fin": 1,
+"pts": 5,
+"code": "class K:\n    sayac = 0\na = K(); b = K(); K.sayac += 1; print(b.sayac)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "kalitim",
+"q": "Çıktısı nedir?",
+"opts": [
+"`AB`",
+"`B`",
+"`A`",
+"Hata verir"
+],
+"a": 1,
+"exp": "Alt sınıf aynı adlı metodu **ezer** (override); B nesnesinde B’nin metodu çalışır.",
+"fin": 1,
+"pts": 5,
+"code": "class A:\n    def selam(self): return \"A\"\nclass B(A):\n    def selam(self): return \"B\"\nprint(B().selam())",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "ozel",
+"q": "`__str__` metodu ne zaman otomatik çağrılır?",
+"opts": [
+"`print(nesne)` yazılınca",
+"Nesne oluşurken",
+"Sınıf tanımlanınca",
+"Nesne silinince"
+],
+"a": 0,
+"exp": "`print` ve `str()` nesnenin `__str__`’ini çağırır. Nesne oluşurken çalışan `__init__`’tir.",
+"fin": 1,
+"pts": 5,
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "ozel",
+"q": "`__str__` tanımlanmamış bir sınıfın nesnesi `print` edilirse ne görünür?",
+"opts": [
+"Nitelikler listesi",
+"Hata verir",
+"`<__main__.K object at 0x...>`",
+"`None`"
+],
+"a": 2,
+"exp": "Varsayılan gösterim: modül, sınıf adı ve bellek adresi.",
+"fin": 1,
+"pts": 5,
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "sinif",
+"q": "Çıktısı nedir?",
+"opts": [
+"`AttributeError`",
+"`None`",
+"`1`",
+"`2`"
+],
+"a": 3,
+"exp": "Python’da nesneye sonradan da nitelik eklenebilir; `a.y = 2` yeni nitelik oluşturur.",
+"fin": 1,
+"pts": 5,
+"code": "class A:\n    def __init__(self):\n        self.x = 1\na = A(); a.y = 2; print(a.y)",
+"src": "Kahoot"
+},
+{
+"type": "mc",
+"topic": "kalitim",
+"q": "Alt sınıfta `super().__init__(ad)` ifadesi ne yapar?",
+"opts": [
+"Üst sınıfın kurucusunu çağırır",
+"Nesneyi siler",
+"Yeni sınıf oluşturur",
+"Niteliği gizler"
+],
+"a": 0,
+"exp": "Üst sınıfın `__init__`’i çalışır ve onun kurduğu nitelikler (ör. `self.ad`) alt sınıfta da kurulur.",
+"fin": 1,
+"pts": 5,
+"src": "Kahoot"
+}
+]
 }
 ]
 };

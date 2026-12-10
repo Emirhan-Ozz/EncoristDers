@@ -379,7 +379,7 @@
       group('Final · Vize sonrası', 'fin-sonra', 'Sadece vizeden sonraki konular: sınıf ve nesne, özel metotlar, hata yakalama, property ve kalıtım.') +
       group('Final · Kahoot + karma', 'fin-karma', 'Hocanın Kahoot sorularının sayıları ve şıkları değişmiş 5 soru + 8 vize sonrası + 7 vize öncesi.') +
       group('Final · Rastgele', 'fin-rastgele') +
-      group('Hocanın Kahoot’ları', 'kahoot', 'Hocanın derste çözdürdüğü 5 Kahoot, 77 soru birebir. Her soru anında kontrol edilir.') +
+      group('Hocanın Kahoot’ları', 'kahoot', 'Hocanın 6 Kahoot’u, 117 soru birebir; Kahoot 6’yı hoca “sınavda böyle çıkabilir” diye paylaştı. Her soru anında kontrol edilir.') +
       group('Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
       group('Vize · Deneme sınavları (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +
       group('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.') +

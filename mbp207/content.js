@@ -10,7 +10,7 @@ window.COURSE = {
   noReview: true,
   // Final modu: vizeden kalan sekmeler, testler ve sorular gizlenir (silinmez). false yapınca hepsi geri gelir.
   hideVize: true,
-  testLead: 'Final 20 soruluk test. Denemeler 3 türde (bütün dönem, vize sonrası, Kahoot + karma), her biri 20 soru, 5 puan, denemeler arasında ortak soru yok; hocanın 5 Kahoot’u da birebir burada. Çok satırlı çıktılar şıklarda ` / ` ile ayrıldı. Bütün cevaplar Python ile çalıştırılarak kontrol edildi.',
+  testLead: 'Final 20 soruluk test. Denemeler 3 türde (bütün dönem, vize sonrası, Kahoot + karma), her biri 20 soru, 5 puan, denemeler arasında ortak soru yok; hocanın 6 Kahoot’u da birebir burada (6. Kahoot’u hoca “sınavda böyle çıkabilir” diye paylaştı). Çok satırlı çıktılar şıklarda ` / ` ile ayrıldı. Bütün cevaplar Python ile çalıştırılarak kontrol edildi.',
   testLeadVize: 'Hoca test sorusu vermedi; sorular derste yazılan kodlardan, Lab 1’den ve vize hazırlık sorularından üretildi. Bütün çıktılar Python ile çalıştırılarak kontrol edildi. Deneme vizeleri 100 puan: 10 test + 6 boşluk + 1 kod tamamlama + 1 yazma.',
   hocaNote: 'Hocanın vize hazırlık soruları (Gelir Analizi, Diyabet) ve Lab 1’in 6 görevi: hocanın çözüm koduna göre boşluk tamamlama ve model çözümler.',
   codeDesc: 'Hocanın vize hazırlık programları ve Lab 1 görevleri, boşluklu.',

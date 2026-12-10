@@ -1,4 +1,4 @@
-"""Hocanın Kahoot soruları (5 Kahoot, 77 soru), birebir.
+"""Hocanın Kahoot soruları (6 Kahoot), birebir.
 Kahoot dışa aktarımında bozulan yerler düzeltildi: ilk harfin küçülmesi (True → true) ve
 __init__ / __str__ alt çizgilerinin silinmesi. Soru metni ve şıklar aynı, sıra aynı.
 K(topic, soru, kod, dogru, [yanlislar], aciklama, run=..., chk='out'|'err', err=...)
@@ -187,10 +187,147 @@ def main():
       '`return` fonksiyondan erken çıkıştır; silinirse uyarıdan sonra alttaki satırlar da çalışır.'),
 ]
 
+# Kahoot 6: hocanın "böyle çıkabilir" dediği ilk Kahoot (liste, dilim, sözlük, döngü, sınıf). Kod satırları " | " ile
+# birleştirilmiş geldi; burada gerçek satırlara açıldı.
+O = 'Çıktısı nedir?'
+K6 = [
+    K('liste', O, 'L = [3, 1, 2]; L.sort(); print(L)', '`[1, 2, 3]`', ['`None`', '`[3, 1, 2]`', 'Hata verir'],
+      '`sort()` listeyi **yerinde** sıralar; sonra `L` yazdırılınca sıralı hâli görünür.', chk='out'),
+    K('liste', O, 'L = [1, 2, 3]; print(L.sort())', '`None`', ['Hata verir', '`[1, 2, 3]`', '`[3, 2, 1]`'],
+      '`sort()` listeyi yerinde değiştirir ve **None döndürür**. Sıralı kopya için `sorted(L)`.', chk='out'),
+    K('liste', O, 'L = [1, 2]; L.append([3, 4]); print(len(L))', '`3`', ['Hata verir', '`4`', '`2`'],
+      '`append` verilen şeyi **tek eleman** olarak ekler: `[1, 2, [3, 4]]` → 3 eleman.', chk='out'),
+    K('liste', O, 'L = [1, 2]; L.extend([3, 4]); print(len(L))', '`4`', ['`2`', 'Hata verir', '`3`'],
+      '`extend` elemanları tek tek ekler: `[1, 2, 3, 4]` → 4.', chk='out'),
+    K('liste', O, 'L = [5, 6, 7]; print(L.pop())', '`7`', ['`None`', '`5`', '`[5, 6]`'],
+      '`pop()` indeks verilmezse **son elemanı** çıkarır ve döndürür.', chk='out'),
+    K('liste', O, 'a = [1, 2]; b = a; b.append(3); print(a)', '`[1, 2, 3]`', ['Hata verir', '`[1, 2]`', '`[3]`'],
+      '`b = a` kopya yapmaz; iki isim **aynı listeyi** gösterir. `b`’ye eklenen `a`’da da görünür.', chk='out'),
+    K('liste', O, 'print([1, 2] * 2)', '`[1, 2, 1, 2]`', ['`[1, 2, 2]`', '`[2, 4]`', 'Hata verir'],
+      'Liste × sayı listeyi **tekrarlar**, elemanları çarpmaz.', chk='out'),
+    K('liste', O, 'L = [1, 2, 3]; L.remove(2); print(L)', '`[1, 3]`', ['`[3]`', 'Hata verir', '`[1, 2]`'],
+      '`remove(2)` indeksi değil **değeri 2 olan** elemanı siler. İndeksle silmek için `pop(i)` / `del`.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30, 40, 50]; print(L[1:3])', '`[20, 30]`', ['`[20, 30, 40]`', '`[30]`', '`[10, 20, 30]`'],
+      'Başlangıç dahil, bitiş **hariç**: indeks 1 ve 2 → `[20, 30]`.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30, 40, 50]; print(L[-2:])', '`[40, 50]`', ['`[10, 20]`', '`[50]`', '`[20, 30, 40, 50]`'],
+      '`-2` sondan ikinci eleman; `:` sona kadar → son iki eleman.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30, 40, 50]; print(L[::2])', '`[10, 30, 50]`', ['`[20, 40]`', '`[30]`', '`[10, 20]`'],
+      'Adım 2: indeks 0, 2, 4.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30, 40, 50]; print(L[::-1])', '`[50, 40, 30, 20, 10]`', ['Hata verir', '`[50]`', '`[10, 20, 30, 40, 50]`'],
+      'Adım -1 listeyi **ters çevirir**.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30, 40, 50]; print(L[:2] + L[3:])', '`[10, 20, 40, 50]`', ['Hata verir', '`[30]`', '`[10, 20, 30, 40, 50]`'],
+      '`L[:2]` = [10, 20], `L[3:]` = [40, 50]; birleşince ortadaki 30 atlanır.', chk='out'),
+    K('slice', O, 's = "Python"; print(s[1:-1])', '`ytho`', ['`ython`', '`ytho n`', '`pytho`'],
+      'İndeks 1’den (y) sondan bire (n hariç) kadar → `ytho`.', chk='out'),
+    K('slice', O, 'L = [10, 20, 30]; print(L[10:])', '`[]`', ['`None`', '`IndexError`', '`[30]`'],
+      'Dilimleme sınır dışına taşarsa **hata vermez**, boş liste döner. Hata sadece `L[10]` gibi tek indekste olur.', chk='out'),
+    K('slice', O, 's = "merhaba"; print(s[::-1][:3])', '`aba`', ['`abr`', '`rem`', '`mer`'],
+      'Önce ters: "abahrem"; sonra ilk 3 harf → `aba`. (Kahoot’ta doğru cevap `abr` diye işaretliydi ama Python’da çalıştırınca `aba` çıkıyor; sınavda bu soru gelirse `aba`.)', chk='out'),
+    K('sozluk', O, 'd = {"a": 1, "b": 2}; print(d.get("c", 0))', '`0`', ['`None`', '`KeyError`', '`2`'],
+      '`get` anahtar yoksa hata vermez, verilen **varsayılanı** (0) döndürür.', chk='out'),
+    K('sozluk', 'Bu kod ne yapar?', 'd = {"a": 1}; print(d["b"])', '`KeyError`', ['Boş string yazar', '`0` yazar', '`None` yazar'],
+      'Olmayan anahtar köşeli parantezle okunursa **KeyError**.', chk='err', err='KeyError'),
+    K('sozluk', O, C('''
+d = {"a": 1, "b": 2}
+for k in d:
+    print(k)
+'''), '`a b`', ['`a 1 b 2`', 'Hata verir', '`1 2`'],
+      'Sözlükte `for` **anahtarlar** üzerinde döner; değerler için `d.values()`, ikisi için `d.items()`.', chk='out', out='a / b'),
+    K('sozluk', O, 'd = {}; d["x"] = d.get("x", 0) + 1; d["x"] += 1; print(d["x"])', '`2`', ['`1`', '`KeyError`', '`None`'],
+      '`get` 0 verir → x = 1; `+= 1` → 2.', chk='out'),
+    K('sozluk', O, 'd = {"a": 1, "a": 2}; print(len(d))', '`1`', ['Hata verir', '`2`', '`0`'],
+      'Anahtarlar tekildir: ikinci `"a"` ilkinin üzerine yazar → `{"a": 2}`, uzunluk 1.', chk='out'),
+    K('sozluk', O, 'd = {"a": 1, "b": 2}; print(list(d.items())[0])', "`('a', 1)`", ["`'a'`", '`1`', "`['a', 1]`"],
+      '`items()` (anahtar, değer) **demetleri** verir; ilki `(\'a\', 1)`.', chk='out'),
+    K('sozluk', O, 'd = {1: "bir"}; print(d[1.0])', '`bir`', ['`None`', '`1.0`', '`KeyError`'],
+      '`1 == 1.0` ve hash’leri aynı, yani sözlükte **aynı anahtar** sayılırlar.', chk='out'),
+    K('sozluk', O, 'd = {"a": [1]}; d["a"].append(2); print(d)', "`{'a': [1, 2]}`", ['Hata verir', "`{'a': [1]}`", "`{'a': 2}`"],
+      'Değer bir liste; `d["a"]` o listeyi verir ve `append` onu yerinde değiştirir.', chk='out'),
+    K('dongu', O, 'for i in range(1, 10, 3): print(i, end=" ")', '`1 4 7`', ['`1 3 5 7 9`', '`3 6 9`', '`1 4 7 10`'],
+      '1’den başla, 3’er art, 10 **hariç**: 1, 4, 7.', chk='out'),
+    K('dongu', '`range(5)` döngüsünde çift sayılar `continue` ile atlanıp tekler toplanırsa sonuç nedir?', C('''
+t = 0
+for i in range(5):
+    if i % 2 == 0:
+        continue
+    t += i
+print(t)
+'''), '`4`', ['`0`', '`6`', '`10`'],
+      'range(5) = 0..4; tekler 1 ve 3 → 4.', chk='out'),
+    K('dongu', O, C('''
+i = 0
+while i < 3:
+    i += 1
+print(i)
+'''), '`3`', ['`4`', '`2`', 'Sonsuz döngü'],
+      'i 3 olunca koşul False olur ve döngü biter; `print` döngü dışında → 3.', chk='out'),
+    K('dongu', O, C('''
+for i in range(3):
+    pass
+else:
+    print("bitti")
+'''), '`bitti`', ['`0 1 2`', 'Hiçbir şey', 'Hata verir'],
+      '`for`’un `else`’i döngü **break olmadan** bitince çalışır. `pass` hiçbir şey yazdırmaz.', chk='out'),
+    K('dongu', 'Kaç satır yazılır?', C('''
+for i in range(2):
+    for j in range(3):
+        print(i, j)
+'''), '`6`', ['`5`', '`3`', '`9`'],
+      'Dış döngü 2 kez × iç döngü 3 kez = 6 satır.'),
+    K('dongu', O, 'for i, x in enumerate(["a", "b"], 1): print(i, x)', '`1 a / 2 b`', ['`a 1 / b 2`', 'Hata verir', '`0 a / 1 b`'],
+      '`enumerate(..., 1)` saymaya 1’den başlar ve önce sayı, sonra eleman verir.', chk='out'),
+    K('dongu', O, 'for a, b in zip([1, 2, 3], [4, 5]): print(a + b)', '`5 7`', ['`4 5`', '`5 7 3`', 'Hata verir'],
+      '`zip` **kısa olan** liste bitince durur: 1+4, 2+5.', chk='out', out='5 / 7'),
+    K('dongu', O, C('''
+L = [1, 2, 3]
+for x in L:
+    x *= 2
+print(L)
+'''), '`[1, 2, 3]`', ['`[2, 2, 2]`', '`[2, 4, 6]`', 'Hata verir'],
+      '`x` sadece elemanın kopyası olan bir değişken; ona atama yapmak listeyi değiştirmez.', chk='out'),
+    K('sinif', O, C('''
+class K:
+    def __init__(self, ad):
+        self.ad = ad
+k = K("Ali"); print(k.ad)
+'''), '`Ali`', ['`k`', 'Hata verir', '`ad`'],
+      '`__init__` gelen "Ali" değerini `self.ad`’a koyar.', chk='out'),
+    K('sinif', 'Metotlardaki `self` neyi temsil eder?', None, 'O anki nesnenin kendisini', ['Modülü', 'Sınıfın adını', 'Üst sınıfı'],
+      '`self`, metodu çağıran **nesnedir**: `k.selam()` çağrısında `self` = `k`.'),
+    K('sinif', O, C('''
+class K:
+    sayac = 0
+a = K(); b = K(); K.sayac += 1; print(b.sayac)
+'''), '`1`', ['`0`', '`2`', 'Hata verir'],
+      '`sayac` **sınıf niteliği**: bütün nesneler paylaşır. `K.sayac` 1 olunca `b.sayac` da 1.', chk='out'),
+    K('kalitim', O, C('''
+class A:
+    def selam(self): return "A"
+class B(A):
+    def selam(self): return "B"
+print(B().selam())
+'''), '`B`', ['Hata verir', '`AB`', '`A`'],
+      'Alt sınıf aynı adlı metodu **ezer** (override); B nesnesinde B’nin metodu çalışır.', chk='out'),
+    K('ozel', '`__str__` metodu ne zaman otomatik çağrılır?', None, '`print(nesne)` yazılınca', ['Nesne silinince', 'Sınıf tanımlanınca', 'Nesne oluşurken'],
+      '`print` ve `str()` nesnenin `__str__`’ini çağırır. Nesne oluşurken çalışan `__init__`’tir.'),
+    K('ozel', '`__str__` tanımlanmamış bir sınıfın nesnesi `print` edilirse ne görünür?', None, '`<__main__.K object at 0x...>`', ['Hata verir', '`None`', 'Nitelikler listesi'],
+      'Varsayılan gösterim: modül, sınıf adı ve bellek adresi.'),
+    K('sinif', O, C('''
+class A:
+    def __init__(self):
+        self.x = 1
+a = A(); a.y = 2; print(a.y)
+'''), '`2`', ['`AttributeError`', '`None`', '`1`'],
+      'Python’da nesneye sonradan da nitelik eklenebilir; `a.y = 2` yeni nitelik oluşturur.', chk='out'),
+    K('kalitim', 'Alt sınıfta `super().__init__(ad)` ifadesi ne yapar?', None, 'Üst sınıfın kurucusunu çağırır', ['Yeni sınıf oluşturur', 'Nesneyi siler', 'Niteliği gizler'],
+      'Üst sınıfın `__init__`’i çalışır ve onun kurduğu nitelikler (ör. `self.ad`) alt sınıfta da kurulur.'),
+]
+
 KAHOOTS = [
     ('k1', 'Kahoot 1 · Bütün dönem', K1),
     ('k2', 'Kahoot 2 · Sınıf ve nesne', K2),
     ('k3', 'Kahoot 3 · Fonksiyon, liste, sözlük', K3),
     ('k4', 'Kahoot 4 · Döngüler', K4),
     ('k5', 'Kahoot 5 · Koşullar', K5),
+    ('k6', 'Kahoot 6 · Hocanın yeni Kahoot’u', K6),
 ]
