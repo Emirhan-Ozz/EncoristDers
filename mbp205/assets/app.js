@@ -864,11 +864,7 @@
       window.Yazili.render(app, arg);
       return;
     }
-    if (page === 'final' && window.Ozet) {
-      setTab('final'); current = 'final'; S = null;
-      window.Ozet.render(app, 'final');
-      return;
-    }
+    if (page === 'final') { location.replace('#onemli'); return; }
     if (page === 'onemli' && window.Ozet) {
       setTab('onemli'); current = 'onemli'; S = null;
       window.Ozet.render(app, 'onemli');

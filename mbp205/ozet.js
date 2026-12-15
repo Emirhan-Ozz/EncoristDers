@@ -199,10 +199,11 @@
       }).join('') + '</table>';
   }
   /* Final: hocanın bu günkü tahtası (fotoğraf + başlıklar). Sadece tahtada yazanlar; tahtada olmayan açıklama eklenmedi. */
+  var FINAL_MODE = true;
   var FINAL = [
     { t: 'Tasarım desenleri (GoF)', m: ['**GoF = Gang of Four** (dörtlü çete)', 'Tahtada sadece başlık olarak yazılı: Tasarım Desenleri'] },
     { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım', 'Çok biçimlilik', 'Soyutlama', 'Kapsülleme'], link: ['#ozet', 'Özet: dört prensip, kısa örneklerle'] },
-    { t: 'Soyut sınıf ve Arayüz', tab: true, link: ['#onemli', 'Ayrıntı: ÖNEMLİ sayfası'] },
+    { t: 'Soyut sınıf ve Arayüz', tab: true },
     { t: 'Generic sınıflar (Jenerik sınıflar)', m: ['Örnek: `Kitap<T>`'] },
     { t: 'Exception handling (Hata ayıklama)', m: ['`try` – `catch` – `finally`'] },
     { t: 'List, HashSet, HashMap', m: ['Üç koleksiyon başlığı'] },
@@ -210,10 +211,10 @@
     { t: 'Spring Boot', m: ['**MVC:** Controller ↔ Model (data) ve View', 'Tahtada "Spring başka bir şey" notu ve sağda bir örnek yazısı var (el yazısı okunaklı değil)'] }
   ];
   function renderFinal(app) {
-    document.title = 'FİNAL · MBP205';
-    app.innerHTML = '<div class="oz-head"><h1>FİNAL: hocanın tahtası</h1><a class="oz-imp" href="#onemli">! ÖNEMLİ !</a></div>' +
+    document.title = '! ÖNEMLİ ! · MBP205';
+    app.innerHTML = head('onemli') +
       '<div class="oz-lead"><b>Final konuları:</b> hoca bu günkü derste tahtaya yazdı, sınav bu başlıklardan gelecek. Fotoğraf aşağıda, başlıkları listeye çevirdim.</div>' +
-      '<nav class="oz-nav">' + FINAL.map(function (f, i) { return '<a href="#final/' + (i + 1) + '">' + (i + 1) + '. ' + esc(f.t) + '</a>'; }).join('') + '</nav>' +
+      '<nav class="oz-nav">' + FINAL.map(function (f, i) { return '<a href="#onemli/' + (i + 1) + '">' + (i + 1) + '. ' + esc(f.t) + '</a>'; }).join('') + '</nav>' +
       FINAL.map(function (f, i) {
         return '<section class="oz-card" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
           (f.tab ? table(['', 'Soyut sınıf (Abstract Class)', 'Arayüz (Interface)'], ONEMLI.cesit, true) : '<ul>' + f.m.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>') +
@@ -221,7 +222,7 @@
       }).join('') +
       '<section class="oz-card"><h2><span>📷</span>Tahtanın fotoğrafı</h2><a href="assets/tahta-final.webp" target="_blank" rel="noopener"><img class="oz-img" src="assets/tahta-final.webp" alt="Hocanın final tahtası: tasarım desenleri, NTP prensipleri, soyut sınıf ve arayüz, generic, exception handling, List/HashSet/HashMap, UML, Spring Boot MVC"></a>' +
       '<p style="color:var(--muted);font-size:.88rem;margin:6px 0 0">Büyütmek için fotoğrafa tıkla.</p></section>';
-    var m = /^#final\/(\d+)/.exec(location.hash), el = m && document.getElementById('fn-' + m[1]);
+    var m = /^#onemli\/(\d+)/.exec(location.hash), el = m && document.getElementById('fn-' + m[1]);
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
   function head(active) {
@@ -281,8 +282,8 @@
 
   function render(app, arg) {
     if (!document.getElementById('oz-css')) { var st = document.createElement('style'); st.id = 'oz-css'; st.textContent = CSS; document.head.appendChild(st); }
-    if (arg === 'final') return renderFinal(app);
-    if (arg === 'onemli') { if (location.hash !== '#onemli') { location.replace('#onemli'); return; } return renderOnemli(app); }
+    /* Final modu: ÖNEMLİ sayfası artık yeni tahta. Eski (vize) tahtası ve el yazısı notlar silinmedi, gizli: FINAL_MODE = false yapınca geri gelir. */
+    if (arg === 'onemli') return FINAL_MODE ? renderFinal(app) : (location.hash !== '#onemli' ? location.replace('#onemli') : renderOnemli(app));
     document.title = 'Özet · MBP205';
     app.innerHTML = head('ozet') +
       '<div class="oz-lead">Tahtadaki 7 başlık: <b>kısa tanım + maddeler + sınavda yazılacak boyutta örnek</b>. ' +
