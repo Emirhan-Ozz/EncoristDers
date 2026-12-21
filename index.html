@@ -223,8 +223,12 @@
   /* dokunmatikte arka yüz görünmediği için ön yüzde ders çipleri var */
   .back-link{display:inline-flex; gap:8px; align-items:center; color:var(--mute); text-decoration:none; font-size:.92rem; margin:0 0 18px}
   .back-link:hover{color:var(--ink)}
-  .fin{--accent:#8a90a2; --band:linear-gradient(90deg,#6b7385,#aab1c2 50%,#6b7385); --soft:#22262f; --hi:#c6ccd9; --g1:rgba(170,177,194,.10); --g2:rgba(107,115,133,.12)}
-  .fin .front{border-style:dashed}
+  /* Vize artık arşiv: gri. Final: final derslerinin renkleri */
+  .all.old{--accent:#8a90a2; --band:linear-gradient(90deg,#6b7385,#aab1c2 50%,#6b7385); --soft:#22262f; --hi:#c6ccd9; --g1:rgba(170,177,194,.10); --g2:rgba(107,115,133,.12)}
+  .all.old .front{border-style:dashed}
+  .all.old .chips i, .all.old .rows span{filter:grayscale(1); opacity:.75}
+  .term-fin{--accent:#9b7bff; --band:linear-gradient(90deg,#7095ff,#9b7bff 25%,#ff8a2a 50%,#f0a58f 75%,#c86bd6); --soft:#261d40; --hi:#b9a2ff;
+    --g1:rgba(155,123,255,.17); --g2:rgba(240,165,143,.14)}
   .empty{display:flex; flex-direction:column; gap:6px; background:#161a22; border:1px dashed #3a4150; border-radius:12px; padding:22px 18px; color:#98a1b1; font-size:.92rem; text-align:center}
   .empty b{color:#e5e8ee; font-size:1.05rem}
   .final-empty{display:flex; flex-direction:column; gap:8px; align-items:flex-start; margin-top:26px; padding:34px 30px; border:1.5px dashed var(--line); border-radius:22px;
@@ -308,14 +312,14 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     <p class="eyebrow">Emirhan Öz · EncoristDers</p>
     <h1 class="ask">Ne çalışmak istiyorsun?</h1>
     <div class="big-grid">
-      <a class="card big all" href="#vize" aria-label="Güz 2026–2027 Vize: 5 dersin çalışma sitelerini aç">
+      <a class="card big all old" href="#vize" aria-label="Güz 2026–2027 Vize (arşiv): 5 dersin çalışma sitelerini aç">
         <div class="flip">
           <div class="face front">
             <span class="tag">Vize</span>
             <h2>Güz 2026–2027 Vize<small>5 dersin çalışma sitesi</small></h2>
-            <p>Konu özetleri, testler, deneme sınavları ve yazılı provalar. Vizeler bitti; siteler açık kalıyor.</p>
+            <p>Vizeler bitti; bu bölüm artık arşiv. Konu özetleri ve testler açık kalıyor.</p>
             <div class="chips"><i style="--c:#ff2bd6">Almanca</i><i style="--c:#2b59d1">Mobil</i><i style="--c:#7095ff">Python</i><i style="--c:#ff8a2a">Java</i><i style="--c:#2aa3bd">SQL</i></div>
-            <span class="hint">Üstüne gel: ders adlarını gör →</span>
+            <span class="hint">Arşiv · üstüne gel: ders adlarını gör →</span>
           </div>
           <div class="face back" aria-hidden="true">
             <div class="ui-bar"><i class="on">Dersler</i><i>Genel Tekrar</i><i>Test</i></div>
@@ -333,13 +337,13 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
           </div>
         </div>
       </a>
-      <a class="card big fin" href="#final" aria-label="Güz 2026–2027 Final: Python ve Yapay Zeka hazır, 10 ders yakında">
+      <a class="card big term-fin" href="#final" aria-label="Güz 2026–2027 Final: Python, Java, Yapay Zeka ve Girişimcilik açık">
         <div class="flip">
           <div class="face front">
             <span class="tag">Final</span>
-            <h2>Güz 2026–2027 Final<small>12 ders · 2’si hazır</small></h2>
-            <p>Python finali (9 deneme + Kahoot) ve Yapay Zeka’nın 111 çalışma sorusu hazır. Diğerleri eklenecek.</p>
-            <div class="chips"><i style="--c:#7095ff">Python</i><i style="--c:#9b7bff">Yapay Zeka</i><i style="--c:#8a90a2">+10 yakında</i></div>
+            <h2>Güz 2026–2027 Final<small>12 ders · 3’ü hazır</small></h2>
+            <p>Python finali (9 deneme + Kahoot), Yapay Zeka’nın 111 sorusu ve Girişimcilik’in 200 soruluk havuzu hazır; Java’nın final konuları açık.</p>
+            <div class="chips"><i style="--c:#7095ff">Python</i><i style="--c:#ff8a2a">Java</i><i style="--c:#9b7bff">Yapay Zeka</i><i style="--c:#f0a58f">Girişimcilik</i><i style="--c:#8a90a2">+8 yakında</i></div>
             <span class="hint">Üstüne gel: içeriği gör →</span>
           </div>
           <div class="face back" aria-hidden="true">
@@ -348,8 +352,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
               <span class="b-title sm">Güz 2026–2027 · Final</span>
               <div class="rows">
                 <span style="--c:#7095ff"><em>MBP207</em>Görsel Programlama<small>9 deneme · 6 Kahoot</small></span>
+                <span style="--c:#ff8a2a"><em>MBP205</em>NTP II (Java)<small>Final konuları</small></span>
                 <span style="--c:#9b7bff"><em>MBP251</em>Yapay Zeka<small>111 soru</small></span>
-                <span style="--c:#8a90a2"><em>+10</em>Diğer dersler<small>Yakında</small></span>
+                <span style="--c:#f0a58f"><em>MTOI225</em>Girişimcilik<small>200 soru · 8 deneme</small></span>
+                <span style="--c:#8a90a2"><em>+8</em>Diğer dersler<small>Yakında</small></span>
               </div>
               <span class="go">Final sayfasını aç →</span>
             </div>
@@ -505,14 +511,20 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         <a href="mbp203/#tekrar/iliskisel">ER diyagramı ve anahtarlar<span>→</span></a>
         <a href="mbp203/#tekrar/ileri2">JOIN türleri<span>→</span></a>
       </div>
+      <div class="ql" style="--c:#d4897a"><p class="ql-h"><i></i>MTOI225</p>
+        <a href="mtoi225/#test/deneme1">Final denemesi 1<span>→</span></a>
+        <a href="mtoi225/#tekrar/kanvas">Yalın Kanvas<span>→</span></a>
+        <a href="mtoi225/#tekrar/pazar">TAM, SAM, SOM<span>→</span></a>
+        <a href="mtoi225/#tekrar/pitch">Pitch<span>→</span></a>
+      </div>
     </div>
     <div class="duo">
       <div class="panel"><h2 class="sec">Son eklenenler</h2><ol class="tl">
+        <li style="--c:#d4897a"><b>MTOI225 · Girişimcilik finali</b><span>Yeni site: 10 konu özeti, 200 soruluk havuz, 8 final denemesi (25 soru, ortak soru yok), rastgele deneme. Ana ekranda Vize kartı arşiv olarak grileşti, Final kartı renklendi.</span></li>
         <li style="--c:#7095ff"><b>MBP207 · Kahoot 6</b><span>Hocanın “sınavda böyle çıkabilir” dediği yeni Kahoot (40 soru: liste, dilim, sözlük, döngü, sınıf) birebir eklendi; Python’la doğrulandı, Kahoot’taki 1 yanlış cevap düzeltildi.</span></li>
         <li style="--c:#9b7bff"><b>MBP251 · Yapay Zeka finali</b><span>Hocanın 111 çalışma sorusu tek testte; şıkka basınca doğru cevap ve kısa açıklama hemen görünür. Final sayfası vize gibi renkli kartlarla yenilendi.</span></li>
         <li style="--c:#7095ff"><b>MBP207 · Python finali</b><span>9 final denemesi (bütün dönem, vize sonrası, Kahoot + karma; 20 soru, ortak soru yok), hocanın 5 Kahoot’u birebir (77 soru), rastgele final; bütün cevaplar Python ile çalıştırılarak doğrulandı.</span></li>
         <li style="--c:#00758f"><b>MBP203 · Veri Tabanı ve Yönetimi</b><span>Yeni site: 7 konu özeti (MySQL), ER diyagramları, 217 soru, 5 deneme sınavı (17 test + 2 boşluk + 1 eşleştirme); SQL cevapları gerçek veri tabanında doğrulandı.</span></li>
-        <li style="--c:#7095ff"><b>Tüm siteler · yeni arayüz</b><span>Kartlar ve siteler Starter Python düzeninde. Piano notes DersForAll'a taşındı.</span></li>
               </ol></div>
       <div class="panel"><h2 class="sec">Nasıl çalışılır?</h2><ol class="steps">
         <li><div><b>Önce konu özetini oku</b><span>Tekrar bölümleri dersin ya da kitabın sırasını izler; tuzak notlarına özellikle bak.</span></div></li>
@@ -528,7 +540,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     <p class="eyebrow">EncoristDers</p>
     <h1>Güz 2026–2027 Final</h1>
     <div class="cd" id="cd" aria-live="off"></div>
-    <ul class="stats"><li><b>12</b>ders</li><li><b>2</b>hazır</li><li>Sınav sırasına göre</li></ul>
+    <ul class="stats"><li><b>12</b>ders</li><li><b>3</b>hazır</li><li>Sınav sırasına göre</li></ul>
     <div class="grid">
     <a class="card py" href="mbp207/" aria-label="MBP207 Görsel Programlama final sitesini aç">
       <div class="flip">
@@ -749,21 +761,21 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card gir soon" aria-disabled="true" aria-label="MTOI225 Girişimcilik, yakında">
+    <a class="card gir" href="mtoi225/" aria-label="MTOI225 Girişimcilik final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MTOI225</span>
           <h2>Girişimcilik<small>13 Ocak · 18:15</small></h2>
-          <p>Final çalışma sitesi hazırlanıyor.</p>
-          <span class="hint soon-pill">Yakında</span>
+          <p>Girişimcilik finali: 10 konu özeti, 200 soruluk havuz, 8 deneme (25 soru), rastgele deneme.</p>
+          <span class="hint ready-pill">Hazır →</span>
         </div>
         <div class="face back" aria-hidden="true">
           <span class="wm">Girişim</span>
           <div class="ui-bar"><i class="on">Test</i><i>Kavramlar</i></div>
           <div class="ui-body">
             <span class="b-title sm">MTOI225 · Girişimcilik</span>
-            <div class="mini"><b>İş planı</b><span><em class="x">1</em>Pazar analizi</span><span><em class="x">2</em>Finansman</span><span><em class="x">3</em>SWOT</span></div>
-            <span class="go">Yakında</span>
+            <div class="mini"><b>Pazar büyüklüğü</b><span><em class="x">1</em>TAM · toplam pazar</span><span><em class="x">2</em>SAM · hedef segment</span><span><em class="x">3</em>SOM · ulaşılabilir pay</span></div>
+            <span class="go">Siteyi aç →</span>
           </div>
         </div>
       </div>
