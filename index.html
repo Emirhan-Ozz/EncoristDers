@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EncoristDers · Çalışma siteleri</title>
-<meta name="description" content="GER101 Almanca, MBP221 Mobil Uygulamalar, MBP207 Görsel Programlama, MBP205 Nesne Tabanlı Programlama II ve MBP203 Veri Tabanı ve Yönetimi çalışma siteleri tek yerde.">
+<meta name="description" content="Güz 2026–2027 final çalışma siteleri ve sınav geri sayımı: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka, Girişimcilik.">
 <style>
 
   :root{
@@ -288,6 +288,37 @@
     .cd-hero{padding:22px 18px} .cd-boxes{gap:6px} .cd-boxes div{padding:10px 2px 8px}
     .cd-list li{grid-template-columns:48px minmax(0,1fr); gap:10px} .cd-left{grid-column:2; text-align:left}
   }
+  /* ---------- final sayfası ---------- */
+  #final h1{margin-bottom:0}
+  .sec.gap{margin:44px 0 14px}
+  #final .cd{max-width:none}
+  #cdAll{margin-top:0}
+  .cd-hero .in{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 32px}
+  .cd-hero .in .cd-boxes{flex:1 1 320px; margin-top:0}
+  .cd-go{display:inline-block; margin-top:16px; padding:9px 20px; border-radius:99px; border:1px solid color-mix(in srgb,var(--c) 55%,var(--line)); background:color-mix(in srgb,var(--c) 16%,transparent);
+    color:var(--ink); font-weight:700; text-decoration:none; transition:background .2s}
+  .cd-go:hover, .cd-go:focus-visible{background:color-mix(in srgb,var(--c) 32%,transparent)}
+  .cd-list a{color:inherit; text-decoration:none}
+  .cd-list a::after{content:""; position:absolute; inset:0; border-radius:14px}
+  .cd-list li:has(a):hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+  .cd-list a:focus-visible{outline:none} .cd-list li:has(a:focus-visible){box-shadow:0 0 0 2px var(--c)}
+  .grid.ready{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){ .grid.ready{grid-template-columns:1fr} }
+  .grid.ready a.card{height:272px}
+  .prog{display:block; font-size:.82rem; font-weight:600; color:var(--ink)}
+  .prog::after{content:""; display:block; height:5px; margin-top:6px; border-radius:9px;
+    background:linear-gradient(90deg,var(--accent) var(--p,0%),color-mix(in srgb,var(--mute) 22%,transparent) 0)}
+  /* hazırlanan dersler: küçük, dönmeyen kutular (kartın tamamı duruyor; "soon" kalkınca eski hâline döner) */
+  .soon-grid{gap:10px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .soon-grid a.card{height:auto; perspective:none; border-radius:14px}
+  .soon-grid .flip, .soon-grid .face{position:relative; inset:auto}
+  .soon-grid .front{padding:13px 16px 13px 18px; gap:4px; border-radius:14px; height:100%}
+  .soon-grid .flip{height:100%}
+  .soon-grid .front::before{inset:0 auto 0 0; width:4px; height:auto; background:var(--accent)}
+  .soon-grid .tag{padding:0; background:none}
+  .soon-grid h2{margin:0; font-size:1rem}
+  .soon-grid .back, .soon-grid .front p, .soon-grid .hint{display:none}
   [hidden]{display:none !important}
 </style>
 <style id="vt-slide">
@@ -338,13 +369,13 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
           </div>
         </div>
       </a>
-      <a class="card big term-fin" href="#final" aria-label="Güz 2026–2027 Final: Sosyal Psikoloji, Python, Java, Yapay Zeka ve Girişimcilik açık">
+      <a class="card big term-fin" href="#final" aria-label="Güz 2026–2027 Final: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka ve Girişimcilik açık">
         <div class="flip">
           <div class="face front">
             <span class="tag">Final</span>
-            <h2>Güz 2026–2027 Final<small>13 ders · 4’ü hazır</small></h2>
+            <h2>Güz 2026–2027 Final<small>13 ders · 5’i hazır</small></h2>
             <p>Sosyal Psikoloji (250 soru), Python finali (9 deneme + Kahoot), Yapay Zeka’nın 111 sorusu ve Girişimcilik (200 soru) hazır; Java’nın final konuları açık.</p>
-            <div class="chips"><i style="--c:#93ab45">Sosyal Psikoloji</i><i style="--c:#7095ff">Python</i><i style="--c:#ff8a2a">Java</i><i style="--c:#9b7bff">Yapay Zeka</i><i style="--c:#f0a58f">Girişimcilik</i><i style="--c:#8a90a2">+8 yakında</i></div>
+            <div class="chips"><i style="--c:#93ab45">Sosyal Psikoloji</i><i style="--c:#7095ff">Python</i><i style="--c:#ff8a2a">Java</i><i style="--c:#9b7bff">Yapay Zeka</i><i style="--c:#f0a58f">Girişimcilik</i><i style="--c:#e5484d">İSG</i><i style="--c:#8a90a2">+7 yakında</i></div>
             <span class="hint">Üstüne gel: içeriği gör →</span>
           </div>
           <div class="face back" aria-hidden="true">
@@ -355,9 +386,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
                 <span style="--c:#93ab45"><em>MPAZ114</em>Sosyal Psikoloji<small>250 soru · 6 deneme</small></span>
                 <span style="--c:#7095ff"><em>MBP207</em>Görsel Programlama<small>9 deneme · 6 Kahoot</small></span>
                 <span style="--c:#ff8a2a"><em>MBP205</em>NTP II (Java)<small>Final konuları</small></span>
+                <span style="--c:#e5484d"><em>MISG101</em>İş Sağlığı ve Güvenliği<small>240 soru · 2 deneme</small></span>
                 <span style="--c:#9b7bff"><em>MBP251</em>Yapay Zeka<small>111 soru</small></span>
                 <span style="--c:#f0a58f"><em>MTOI225</em>Girişimcilik<small>200 soru · 8 deneme</small></span>
-                <span style="--c:#8a90a2"><em>+8</em>Diğer dersler<small>Yakında</small></span>
+                <span style="--c:#8a90a2"><em>+7</em>Diğer dersler<small>Yakında</small></span>
               </div>
               <span class="go">Final sayfasını aç →</span>
             </div>
@@ -544,18 +576,18 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   </section>
 
   <section id="final" hidden>
-    <a class="back-link" href="#">← Ne çalışmak istiyorsun?</a>
-    <p class="eyebrow">EncoristDers</p>
+    <a class="back-link" href="#" data-vize>← Ne çalışmak istiyorsun?</a>
     <h1>Güz 2026–2027 Final</h1>
     <div class="cd" id="cd" aria-live="off"></div>
-    <ul class="stats"><li><b>13</b>ders</li><li><b>4</b>hazır</li><li>Sınav sırasına göre</li></ul>
-    <div class="grid">
+    <h2 class="sec gap">Çalışmaya başla</h2>
+    <div class="grid ready">
     <a class="card spz" href="mpaz114/" aria-label="MPAZ114 Sosyal Psikoloji final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MPAZ114</span>
           <h2>Sosyal Psikoloji<small>4 Ocak · 09:00</small></h2>
-          <p>Sosyal Psikoloji finali: 10 bölüm özeti, 250 soruluk havuz, 6 deneme (40 soru), rastgele deneme.</p>
+          <p>10 bölüm özeti, 250 soru, 6 deneme.</p>
+          <span class="prog" data-prog="MPAZ114" hidden></span>
           <span class="hint ready-pill">Hazır →</span>
         </div>
         <div class="face back" aria-hidden="true">
@@ -569,13 +601,13 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-
     <a class="card py" href="mbp207/" aria-label="MBP207 Görsel Programlama final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP207</span>
           <h2>Görsel Programlama II<small>4 Ocak · 13:00</small></h2>
-          <p>Python finali: 9 deneme (20 soru), hocanın 6 Kahoot’u (yenisi: “böyle çıkabilir”), rastgele final.</p>
+          <p>9 deneme, hocanın 6 Kahoot’u, rastgele final.</p>
+          <span class="prog" data-prog="MBP207" hidden></span>
           <span class="hint ready-pill">Hazır →</span>
         </div>
         <div class="face back" aria-hidden="true">
@@ -591,31 +623,12 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card ing soon" aria-disabled="true" aria-label="ING101 İngilizce I, yakında">
-      <div class="flip">
-        <div class="face front">
-          <span class="tag">ING101</span>
-          <h2>İngilizce I<small>4 Ocak · 18:15</small></h2>
-          <p>Final çalışma sitesi hazırlanıyor.</p>
-          <span class="hint soon-pill">Yakında</span>
-        </div>
-        <div class="face back" aria-hidden="true">
-          <span class="wm">English</span>
-          <div class="ui-bar"><i class="on">Test</i><i>Grammar</i><i>Words</i></div>
-          <div class="ui-body">
-            <span class="b-title sm">ING101 · İngilizce I</span>
-            <div class="mini"><b>Present Simple</b><span><em class="x">+</em>She works every day.</span><span><em class="x">−</em>She doesn’t work.</span><span><em class="x">?</em>Does she work?</span></div>
-            <span class="go">Yakında</span>
-          </div>
-        </div>
-      </div>
-    </a>
     <a class="card oop" href="mbp205/#onemli" aria-label="MBP205 Nesne Tabanlı Programlama II final konularını aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP205</span>
           <h2>Nesne Tabanlı Programlama II<small>5 Ocak · 14:45</small></h2>
-          <p>Java finali: hocanın tahtası ve final konuları. Testler hazırlanıyor.</p>
+          <p>Hocanın tahtası ve final konuları.</p>
           <span class="hint ready-pill">Konular →</span>
         </div>
         <div class="face back" aria-hidden="true">
@@ -631,20 +644,83 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card isg soon" aria-disabled="true" aria-label="MISG101 İş Sağlığı ve Güvenliği, yakında">
+    <a class="card isg" href="misg101/" aria-label="MISG101 İş Sağlığı ve Güvenliği final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MISG101</span>
           <h2>İş Sağlığı ve Güvenliği<small>6 Ocak · 14:45</small></h2>
-          <p>Ders slaytlarından final soruları hazırlanıyor.</p>
-          <span class="hint soon-pill">Yakında</span>
+          <p>240 soru: 10 konu testi, 2 deneme, rastgele final.</p>
+          <span class="prog" data-prog="MISG101" hidden></span>
+          <span class="hint ready-pill">Hazır →</span>
         </div>
         <div class="face back" aria-hidden="true">
           <span class="wm">İSG</span>
-          <div class="ui-bar"><i class="on">Test</i><i>Slaytlar</i></div>
+          <div class="ui-bar"><i class="on">Test</i><i>Deneme</i><i>Yanlışlarım</i></div>
           <div class="ui-body">
             <span class="b-title sm">MISG101 · İSG</span>
-            <div class="mini"><b>Risk = Olasılık × Şiddet</b><span><em class="x">1</em>Tehlikeyi belirle</span><span><em class="x">2</em>Riski değerlendir</span><span><em class="x">3</em>Önlem al</span></div>
+            <div class="mini"><b>LPG yangını hangi sınıftır?</b><span><em class="x">B</em>B sınıfı</span><span><em class="ok">C</em>C sınıfı</span></div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a class="card ai" href="mbp251/" aria-label="MBP251 Yapay Zeka final sitesini aç">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP251</span>
+          <h2>Yapay Zeka ve Blok Zincirleri<small>8 Ocak · 11:15</small></h2>
+          <p>Hocanın 111 çalışma sorusu.</p>
+          <span class="prog" data-prog="MBP251" hidden></span>
+          <span class="hint ready-pill">Hazır →</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">AI</span>
+          <div class="ui-bar"><i class="on">111 soru</i><i>Yanlışlarım</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP251 · Yapay Zeka</span>
+            <div class="mini"><b>Denetimsiz öğrenme algoritması?</b><span><em class="x">A</em>Karar ağaçları</span><span><em class="ok">C</em>PCA</span></div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a class="card gir" href="mtoi225/" aria-label="MTOI225 Girişimcilik final sitesini aç">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MTOI225</span>
+          <h2>Girişimcilik<small>13 Ocak · 18:15</small></h2>
+          <p>10 konu özeti, 200 soru, 8 deneme.</p>
+          <span class="prog" data-prog="MTOI225" hidden></span>
+          <span class="hint ready-pill">Hazır →</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">Girişim</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Kavramlar</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MTOI225 · Girişimcilik</span>
+            <div class="mini"><b>Pazar büyüklüğü</b><span><em class="x">1</em>TAM · toplam pazar</span><span><em class="x">2</em>SAM · hedef segment</span><span><em class="x">3</em>SOM · ulaşılabilir pay</span></div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
+      </div>
+    </a>
+    </div>
+    <h2 class="sec gap">Hazırlanıyor</h2>
+    <div class="grid soon-grid">
+    <a class="card ing soon" hidden aria-disabled="true" aria-label="ING101 İngilizce I, yakında">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">ING101</span>
+          <h2>İngilizce I<small>4 Ocak · 18:15</small></h2>
+          <p>Final çalışma sitesi hazırlanıyor.</p>
+          <span class="hint soon-pill">Yakında</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">English</span>
+          <div class="ui-bar"><i class="on">Test</i><i>Grammar</i><i>Words</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">ING101 · İngilizce I</span>
+            <div class="mini"><b>Present Simple</b><span><em class="x">+</em>She works every day.</span><span><em class="x">−</em>She doesn’t work.</span><span><em class="x">?</em>Does she work?</span></div>
             <span class="go">Yakında</span>
           </div>
         </div>
@@ -686,25 +762,6 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   <span class="k">&lt;input</span> <span class="a">name</span>=<span class="s">"ad"</span><span class="k">&gt;</span>
 <span class="k">&lt;/form&gt;</span></div>
             <span class="go">Yakında</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a class="card ai" href="mbp251/" aria-label="MBP251 Yapay Zeka final sitesini aç">
-      <div class="flip">
-        <div class="face front">
-          <span class="tag">MBP251</span>
-          <h2>Yapay Zeka ve Blok Zincirleri<small>8 Ocak · 11:15</small></h2>
-          <p>Hocanın 111 çalışma sorusu: şıkka basınca cevap hemen görünür.</p>
-          <span class="hint ready-pill">Hazır →</span>
-        </div>
-        <div class="face back" aria-hidden="true">
-          <span class="wm">AI</span>
-          <div class="ui-bar"><i class="on">111 soru</i><i>Yanlışlarım</i></div>
-          <div class="ui-body">
-            <span class="b-title sm">MBP251 · Yapay Zeka</span>
-            <div class="mini"><b>Denetimsiz öğrenme algoritması?</b><span><em class="x">A</em>Karar ağaçları</span><span><em class="ok">C</em>PCA</span></div>
-            <span class="go">Siteyi aç →</span>
           </div>
         </div>
       </div>
@@ -789,33 +846,16 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card gir" href="mtoi225/" aria-label="MTOI225 Girişimcilik final sitesini aç">
-      <div class="flip">
-        <div class="face front">
-          <span class="tag">MTOI225</span>
-          <h2>Girişimcilik<small>13 Ocak · 18:15</small></h2>
-          <p>Girişimcilik finali: 10 konu özeti, 200 soruluk havuz, 8 deneme (25 soru), rastgele deneme.</p>
-          <span class="hint ready-pill">Hazır →</span>
-        </div>
-        <div class="face back" aria-hidden="true">
-          <span class="wm">Girişim</span>
-          <div class="ui-bar"><i class="on">Test</i><i>Kavramlar</i></div>
-          <div class="ui-body">
-            <span class="b-title sm">MTOI225 · Girişimcilik</span>
-            <div class="mini"><b>Pazar büyüklüğü</b><span><em class="x">1</em>TAM · toplam pazar</span><span><em class="x">2</em>SAM · hedef segment</span><span><em class="x">3</em>SOM · ulaşılabilir pay</span></div>
-            <span class="go">Siteyi aç →</span>
-          </div>
-        </div>
-      </div>
-    </a>
     </div>
+    <h2 class="sec gap">Sınav takvimi</h2>
+    <div class="cd" id="cdAll"></div>
   </section>
 </main>
 <script>
 (function(){
   if (matchMedia('(hover: none)').matches) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = [].slice.call(document.querySelectorAll('a.card'));
+  var cards = [].slice.call(document.querySelectorAll('a.card:not(.soon)'));
   cards.forEach(function(c){
     var f = c.querySelector('.flip'), want = false;
     function on(){ want = true; c.classList.add('hov'); if (reduce) c.classList.add('settled'); else c.classList.add('p3d','flipped'); }
@@ -839,16 +879,20 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 </script>
 <script>
 (function(){
+  /* VİZE GİZLİ: geri getirmek için true → false yap. Gizliyken site doğrudan final sayfasıyla açılır. */
+  var VIZE_GIZLI = true;
   var V = { '': document.getElementById('home'), '#vize': document.getElementById('vize'), '#final': document.getElementById('final') };
   var T = { '': 'EncoristDers · Ne çalışmak istiyorsun?', '#vize': 'Güz 2026–2027 Vize · EncoristDers', '#final': 'Güz 2026–2027 Final · EncoristDers' };
   function route(){
     var h = location.hash === '#dersler' ? '#vize' : location.hash;
     if (!V[h]) h = '';
+    if (VIZE_GIZLI) h = '#final';
     for (var k in V) V[k].hidden = k !== h;
     document.title = T[h];
     document.querySelectorAll('a.card').forEach(function(c){ c.classList.remove('hov','flipped','settled','snap','p3d'); });
     scrollTo(0, 0);
   }
+  if (VIZE_GIZLI) document.querySelectorAll('[data-vize]').forEach(function(e){ e.hidden = true; });
   addEventListener('hashchange', route); route();
 })();
 </script>
@@ -889,14 +933,19 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     return t.m+' dk '+pad(t.s)+' sn'; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
-  var cd = document.getElementById('cd'), strip = document.getElementById('nextStrip');
+  // hazır dersler: kartı olan ve "soon" olmayanlar geri sayımdan ve takvimden de açılır
+  var LINK = {};
+  document.querySelectorAll('#final a.card[href]:not(.soon)').forEach(function(c){ LINK[c.querySelector('.tag').textContent] = c.getAttribute('href'); });
+
+  var cd = document.getElementById('cd'), all = document.getElementById('cdAll'), strip = document.getElementById('nextStrip');
   // liste bir kez kurulur, her saniye sadece metinler güncellenir
   // Matematik I'den (MMAT113) sonraki sınavlar başta gizli, "Daha fazla göster" ile açılır
   var CUT = EXAMS.map(function(x){ return x.code; }).indexOf('MMAT113'), MORE = CUT < 0 ? 0 : EXAMS.length - CUT - 1;
-  cd.innerHTML = '<div class="cd-hero" id="cdHero"></div><h2 class="sec" style="margin-top:28px">Bütün finaller</h2><ol class="cd-list" id="cdList">'+
+  cd.innerHTML = '<div class="cd-hero" id="cdHero"></div>';
+  all.innerHTML = '<ol class="cd-list" id="cdList" style="margin-top:0">'+
     EXAMS.map(function(x,i){ var p = trParts(x.s);
       return '<li style="--c:'+x.c+'" data-i="'+i+'"'+(MORE && i > CUT ? ' data-more' : '')+'><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m].slice(0,3)+'</span></div>'+
-        '<div class="cd-name"><b><em>'+esc(x.code)+'</em>'+esc(x.name)+'</b><span>'+GUN[p.w]+' · '+x.t1+'–'+x.t2+'</span></div>'+
+        '<div class="cd-name"><b><em>'+esc(x.code)+'</em>'+(LINK[x.code] ? '<a href="'+LINK[x.code]+'">'+esc(x.name)+'</a>' : esc(x.name))+'</b><span>'+GUN[p.w]+' · '+x.t1+'–'+x.t2+'</span></div>'+
         '<div class="cd-left"></div></li>'; }).join('')+'</ol>'+
     (MORE ? '<button type="button" class="cd-more" id="cdMore" aria-expanded="false" aria-controls="cdList">Daha fazla göster ('+MORE+' sınav)</button>' : '');
   var moreBtn = document.getElementById('cdMore');
@@ -905,7 +954,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     moreBtn.setAttribute('aria-expanded', open);
     moreBtn.textContent = open ? 'Daha az göster' : 'Daha fazla göster ('+MORE+' sınav)';
   });
-  var hero = document.getElementById('cdHero'), rows = cd.querySelectorAll('.cd-list li'), heroKey = '';
+  var hero = document.getElementById('cdHero'), rows = all.querySelectorAll('.cd-list li'), heroKey = '';
 
   function tick(){
     var now = Date.now(), cur = null;
@@ -926,9 +975,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     if (heroKey !== key){
       heroKey = key; hero.className = 'cd-hero'; hero.style.setProperty('--c', cur.c);
       hero.innerHTML = '<span class="lbl">'+(live ? 'Şu an sınavda · bitmesine' : 'Sıradaki final')+'</span>'+
-        '<h2><em>'+esc(cur.code)+'</em>'+esc(cur.name)+'</h2><div class="when">'+longDate(cur)+'</div>'+
+        '<div class="in"><div><h2><em>'+esc(cur.code)+'</em>'+esc(cur.name)+'</h2><div class="when">'+longDate(cur)+'</div>'+
+        (LINK[cur.code] ? '<a class="cd-go" href="'+LINK[cur.code]+'">Çalış →</a>' : '')+'</div>'+
         '<div class="cd-boxes"><div><b data-k="d"></b><span>gün</span></div><div><b data-k="h"></b><span>saat</span></div>'+
-        '<div><b data-k="m"></b><span>dakika</span></div><div><b data-k="s"></b><span>saniye</span></div></div>';
+        '<div><b data-k="m"></b><span>dakika</span></div><div><b data-k="s"></b><span>saniye</span></div></div></div>';
     }
     hero.querySelector('[data-k=d]').textContent = t.d;
     hero.querySelector('[data-k=h]').textContent = pad(t.h);
@@ -940,6 +990,28 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       '<span class="t">'+(live ? short(cur.e - now)+' kaldı' : t.d+'g '+pad(t.h)+':'+pad(t.m)+':'+pad(t.s))+'</span><span class="ar">→</span>';
   }
   tick(); setInterval(tick, 1000);
+})();
+</script>
+<script>
+/* Hazır kartlarda bu tarayıcıdaki ilerleme (sitelerin kendi kayıtlarından okunur, hiçbir yere gönderilmez) */
+(function(){
+  function get(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e){ return {}; } }
+  function tests(key, re, n){ var d = Object.keys(get(key)).filter(function(x){ return re.test(x); }).length; return d && [d+'/'+n+' test çözüldü', d/n]; }
+  var P = {
+    MBP207: function(){ return tests('pythonvize-best', /^(fin-.+-\d|k[1-6])$/, 15); },
+    MPAZ114: function(){ return tests('mpaz114-best', /^(deneme|konu-)/, 16); },
+    MTOI225: function(){ return tests('mtoi225-best', /^(deneme|konu-)/, 18); },
+    MISG101: function(){ return tests('misg101-best', /^(?!rastgele)/, 12); },
+    MBP251: function(){ var d = Object.keys(get('mbp251-cevaplar')).length; return d && [d+'/111 soru çözüldü', d/111]; }
+  };
+  function paint(){
+    document.querySelectorAll('[data-prog]').forEach(function(el){
+      var r = P[el.dataset.prog]();
+      el.hidden = !r;
+      if (r){ el.textContent = r[0]; el.style.setProperty('--p', Math.min(100, Math.round(r[1]*100))+'%'); }
+    });
+  }
+  paint(); addEventListener('pageshow', paint);
 })();
 </script>
 </body>

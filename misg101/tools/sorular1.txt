@@ -1,0 +1,731 @@
+== kavram | Kavramlar, amaçlar ve tarihçe
+? İşyerlerinde işin yürütülmesi nedeniyle oluşan tehlikelerden ve sağlığa zarar verebilecek koşullardan korunmak için yapılan sistemli çalışmalara ne denir?
++ İş güvenliği
+- İş kazası
+- Rehabilitasyon
+- Risk
+! Tanımdaki anahtar ifade “sistemli çalışmalar”dır: iş güvenliği.
+? “Çalışan tüm insanların fiziksel, ruhsal, moral ve sosyal yönden tam iyilik durumlarının sağlanması ve en yüksek düzeylerde sürdürülmesi” hangi kavramın tanımıdır?
++ İşçi sağlığı
+- Üretim güvenliği
+- Meslek hastalığı
+- İşletme güvenliği
+! ILO ve WHO işçi sağlığını böyle tanımlar.
+? “Çalışanların tam iyilik hâli” vurgusu yapan işçi sağlığı tanımı hangi iki kuruluşa aittir?
++ ILO ve WHO
+- ILO ve SGK
+- WHO ve ÇSGB
+- İSGÜM ve SGK
+! ILO: Uluslararası Çalışma Örgütü, WHO: Dünya Sağlık Örgütü.
+? 6331 sayılı Kanun’a göre “mesleki risklere maruziyet sonucu ortaya çıkan hastalık” nedir?
++ Meslek hastalığı
+- İş kazası
+- Kronik hastalık
+- Bulaşıcı hastalık
+! 6331 sayılı Kanun meslek hastalığını mesleki risklere maruziyetle tanımlar.
+? 6331 sayılı Kanun’daki iş kazası tanımında aşağıdakilerden hangisi yer alır?
++ Vücut bütünlüğünü ruhen ya da bedenen özre uğratma
+- Üretimin bir süre durması
+- Makine ve teçhizatın zarara uğraması
+- Uzun süreli mesleki maruziyet
+! Üretimin durması ve teçhizat zararı WHO tanımında geçer; uzun süreli maruziyet meslek hastalığıdır.
+? “Önceden planlanmamış, çoğu zaman yaralanmalara, makine ve teçhizatın zarara uğramasına veya üretimin bir süre durmasına yol açan olay” tanımı kime aittir?
++ WHO
+- ILO
+- 6331 sayılı Kanun
+- Umumi Hıfzıssıhha Kanunu
+! Makine/teçhizat zararı ve üretimin durması WHO tanımının ayırt edici kısmıdır.
+? “Belirli bir zarar veya yaralanmaya yol açan, önceden planlanmamış beklenmedik bir olay” iş kazası tanımı kime aittir?
++ ILO
+- WHO
+- SGK
+- 5510 sayılı Kanun
+! ILO tanımı kısadır: belirli bir zarar veya yaralanma + beklenmedik olay.
+? Aşağıdakilerden hangisi iş sağlığı ve güvenliğinin üç temel amacından biri **değildir**?
++ İşletmenin pazar payını artırmak
+- Çalışanları korumak
+- Üretim güvenliğini sağlamak
+- İşletme güvenliğini sağlamak
+! Üç amaç: çalışanları korumak, üretim güvenliği, işletme güvenliği.
+? İş sağlığı ve güvenliğinin **en önemli** amacı nedir?
++ İşçilerin hayatlarını ve vücut bütünlüklerini korumak
+- Makinelerin ömrünü uzatmak
+- Üretim miktarını en üst düzeye çıkarmak
+- İşyerinin maliyetlerini düşürmek
+! Öncelik her zaman insandır; üretim ve işletme güvenliği sonra gelir.
+? Araç, gereç, makine ve tesisatta işyerini tehlikeye düşürebilecek risklerin ortadan kaldırılması hangi amaçla ilgilidir?
++ İşletme (işyeri) güvenliğini sağlamak
+- Üretim güvenliğini sağlamak
+- Çalışanları rehabilite etmek
+- Mesleki rehabilitasyonu sağlamak
+! İşgücü/işgünü kayıplarının azalması üretim güvenliği, makine ve tesisat risklerinin kalkması işletme güvenliğidir.
+? Çalışanların verimli olması için yüksek enerjili besinlerle beslenmesi gerektiği üzerinde ilk kez duran düşünür kimdir?
++ Heredot
+- Hipokrat
+- Bernardino Ramazzini
+- Dilaver Paşa
+! İlk yazılı kaynaklar Heredot’a dayanır.
+? Çalışanların yaptıkları işten zarar görebileceklerini ileri süren kimdir?
++ Hipokrat
+- Heredot
+- Selye
+- Ramazzini
+! Heredot beslenmeyi, Hipokrat işin verdiği zararı gündeme getirdi.
+? Meslek hastalıkları üzerine yazdığı “De Morbis Artificum Diatriba” ile iş sağlığının kurucusu sayılan kişi kimdir?
++ Bernardino Ramazzini
+- Hans Selye
+- Hipokrat
+- Heredot
+! Ramazzini 17. yüzyılda konuyu bilimsel esaslara dayalı ele aldı.
+? İş sağlığı ve güvenliğinde bilimsel anlamdaki ilk gelişmeler hangi ülkede ortaya çıkmış, konu asıl hangi ülkede gelişmiştir?
++ İtalya’da ortaya çıkmış, İngiltere’de gelişmiştir
+- İngiltere’de ortaya çıkmış, İtalya’da gelişmiştir
+- Almanya’da ortaya çıkmış, Fransa’da gelişmiştir
+- Yunanistan’da ortaya çıkmış, ABD’de gelişmiştir
+! Ramazzini İtalyandır; gelişim Sanayi Devrimi’yle İngiltere’de olur.
+? 1802’de kabul edilen ilk Fabrikalar Kanunu’ndaki 12 saat sınırı neden uygulanamamıştır?
++ Fabrikaları denetleyecek kişiler atanmadığı için
+- İşçiler kanuna karşı çıktığı için
+- Kanun yalnızca madenleri kapsadığı için
+- Fabrikalarda çocuk işçi bulunmadığı için
+! Denetim için müfettişler ancak 1833 tarihli kanunla görevlendirildi.
+? İngiltere’de fabrikalarda işyeri hekimi bulundurma zorunluluğu hangi yıl getirilmiştir?
++ 1844
+- 1802
+- 1833
+- 1895
+! 1842 madenlerde yasak, 1844 işyeri hekimi, 1895 meslek hastalığı bildirimi.
+? Osmanlı’da Ereğli Kömür Havzası’nda çalışma süresini 10 saat olarak belirleyen düzenleme hangisidir?
++ 1865 Dilaver Paşa Nizamnamesi
+- 1869 Maadin Nizamnamesi
+- 1876 Mecelle
+- 1930 Umumi Hıfzıssıhha Kanunu
+! Dilaver Paşa: 10 saat ve dinlenme süresi. Maadin Nizamnamesi onun eksiklerini tamamlar.
+? Madenlerde doktor ve eczane bulundurulmasını getiren düzenleme hangisidir?
++ 1869 Maadin Nizamnamesi
+- 1865 Dilaver Paşa Nizamnamesi
+- 1926 Borçlar Kanunu
+- 1936 İş Kanunu
+! Maadin (madenler) Nizamnamesi 1869 tarihlidir.
+? Türkiye’nin **ilk** iş kanunu hangi yıl çıkarılmıştır?
++ 1936
+- 1926
+- 1945
+- 2003
+! 1926 Borçlar Kanunu, 1936 ilk İş Kanunu, 1945 Çalışma Bakanlığı, 2003 ise 4857 sayılı İş Kanunu.
+? 20.06.2012’de kabul edilen İş Sağlığı ve Güvenliği Kanunu’nun numarası kaçtır?
++ 6331
+- 4857
+- 5510
+- 6698
+! 4857 İş Kanunu (2003), 5510 Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu’dur.
+
+== kaza | İş kazası, meslek hastalığı ve önlemler
+? Önceden planlanmayan, bilinmeyen, kontrol dışına çıkan ve çevresine zarar verebilecek nitelikteki olaya ne denir?
++ Kaza
+- Risk
+- Tehlike
+- Maruziyet
+! Tehlike zarar verme potansiyelidir; kaza gerçekleşen olaydır.
+? İş kazasının yasal tanımı hangi kanunun 13. maddesinde yapılmıştır?
++ 5510 sayılı Kanun
+- 4857 sayılı Kanun
+- 6331 sayılı Kanun
+- 6098 sayılı Kanun
+! Hangi hâllerin iş kazası sayıldığı 5510 sayılı Kanun madde 13’te sıralanır.
+? Aşağıdakilerden hangisi yasal olarak iş kazası **sayılmaz**?
++ İşçinin tatil günü evinde merdivenden düşmesi
+- İşverenin sağladığı servisle işe giderken yaralanması
+- Görevli gönderildiği başka bir yerde yaralanması
+- Emziren işçinin süt izninde yaralanması
+! Diğer üç durum 5510 sayılı Kanun madde 13’te sayılır; evdeki tatil kazasının işle bağı yoktur.
+? Emziren kadın sigortalı, çocuğuna süt vermek için ayrılan zamanda kaza geçirirse bu olay nedir?
++ İş kazası
+- Meslek hastalığı
+- Ev kazası
+- İş kazası değildir, izinli sayılır
+! Süt izni süresi yasada açıkça iş kazası kapsamında sayılır.
+? “Bir gün ile yirmi gün arasında tedavi gerektiren kazalar” hangi sınıflandırmada yer alır?
++ Yaralanmanın ağırlığına göre
+- Yaralanmanın cinsine göre
+- Kaza cinsine göre
+- Kaza yerine göre
+! Ağırlığa göre sınıflama işten uzak kalma ve tedavi süresine bakar.
+? “Düşme, makine kazaları, elektrik kazaları, sıkışma-ezilme” hangi sınıflandırmanın örnekleridir?
++ Kaza cinsine göre
+- Yaralanmanın ağırlığına göre
+- Yaralanmanın cinsine göre
+- Kazanın maliyetine göre
+! Kazanın nasıl olduğu soruluyor: kaza cinsi.
+? “Baş, göz ve boyun yaralanmaları” ile “iç organ kazaları” hangi sınıflandırmada yer alır?
++ Yaralanmanın cinsine göre
+- Kaza cinsine göre
+- Yaralanmanın ağırlığına göre
+- Kaza nedenine göre
+! Vücudun hangi bölümünün etkilendiği yaralanmanın cinsidir.
+? İş kazası ile meslek hastalığını ayıran temel fark hangisidir?
++ İş kazası aniden olur, meslek hastalığı belirli ve uzun bir sürede oluşur
+- İş kazası yalnızca fabrikada, meslek hastalığı ofiste olur
+- İş kazası ruhsal, meslek hastalığı bedensel zarar verir
+- İş kazası ölümle, meslek hastalığı iyileşmeyle sonuçlanır
+! Kötü şartlardan aniden etkilenme iş kazası, uzun sürede sağlığın bozulması meslek hastalığıdır.
+? Bir hastalığın meslek hastalığı sayılması için hangisi **gereklidir**?
++ Hastalık ile yapılan iş arasında sebep-sonuç ilişkisi olması
+- Hastalığın bulaşıcı olması
+- Hastalığın bir kaza sonrası başlaması
+- Aynı işyerinde en az iki kişide görülmesi
+! İlliyet (sebep-sonuç) bağı şarttır.
+? Aşağıdakilerden hangisi meslek hastalıklarına neden olan **fiziksel** faktörlerdendir?
++ Titreşim
+- Pestisitler
+- Mantarlar
+- Çözücüler
+! Fiziksel: radyasyon, gürültü, titreşim. Pestisit ve çözücü kimyasal, mantar biyolojiktir.
+? “Bir şeyin zarar verme potansiyeli” hangi kavramın tanımıdır?
++ Tehlike
+- Risk
+- Kaza
+- Önlem
+! Risk ise o tehlikeye maruz kalmanın sonucunun ifadesidir.
+? İşyerinde sağlıklı bir İSG sistemi kurmak için birbirini tamamlayan dört yöntemden biri **olmayan** hangisidir?
++ Sigorta primlerini artırma
+- Risk değerlendirme
+- İnandırma ve özendirme
+- İşe uygun işçi seçme
+! Dördüncü yöntem iş güvenliği disiplininin sağlanmasıdır.
+? Risk değerlendirmesi birbirini takip eden kaç aşamadan oluşur?
++ 5
+- 3
+- 4
+- 7
+! Bilgi toplama → tehlikeleri belirleme → riskleri belirleme → önlemleri planlama → belgelendirme.
+? Risk değerlendirmesinin **birinci** aşamasında ne yapılır?
++ İşyeri ile ilgili bilgi toplanır
+- Tehlikeler belirlenir
+- Riskler düşük, orta, yüksek diye sınıflandırılır
+- Risk değerlendirme formu doldurulur
+! Önce bilgi toplanır, tehlikeler ikinci aşamada belirlenir.
+? Kontrol listesinde “evet / hayır” işaretlenerek tehlikenin var olup olmadığı hangi aşamada tespit edilir?
++ İkinci aşama
+- Birinci aşama
+- Dördüncü aşama
+- Beşinci aşama
+! İkinci aşama tehlikelerin belirlenmesidir.
+? Risk değerlendirmesinin son aşamasında ne yapılır?
++ Form kullanılarak değerlendirme belgelendirilir
+- İşçilerin özellikleri hakkında bilgi toplanır
+- Tehlikenin sonuçlarının şiddeti sınıflandırılır
+- Riski azaltacak faaliyetler planlanır
+! Beşinci aşama: Risk Değerlendirme Formu ile belgelendirme.
+? İşçilerin fizik yeteneklerine göre makine, donanım ve araç-gereç geliştirme çalışmaları yapan bilim dalı hangisidir?
++ Ergonomi
+- Sosyoloji
+- Toksikoloji
+- İstatistik
+! Ergonomi = iş bilim; işin insana uymasını sağlar.
+? İş güvenliğinde disiplin tedbirleri (ihtar, ücret kesintisi, işten çıkarma) nasıl düşünülmelidir?
++ Son çare olarak
+- İlk uygulanacak yöntem olarak
+- Risk değerlendirmesinin yerine
+- Yalnızca kaza olduktan sonra
+! Önce dikkat çekme, inandırma-özendirme, iş/yer değiştirme ve ergonomik inceleme denenir.
+? İşçilerin iş kazalarını önlemede üzerlerine düşen **en önemli** yükümlülük hangisidir?
++ İSG önlemlerine uymak
+- Mevzuat hazırlamak
+- İşyerini denetlemek
+- İSG bütçesini ayırmak
+! Mevzuat ve denetim devletin, bütçe işverenin görevidir.
+? Mevzuatı düzenlemek, denetim yapmak ve kurallara uymayanlara yaptırım uygulamak kimin görevidir?
++ Devletin
+- Sendikaların
+- İşverenin
+- İşyeri hekiminin
+! Sendikaların en önemli işi üyelerinin haklarını korumak ve onları eğitmektir.
+
+== saglik | Sağlık hizmetleri ve maliyetler
+? İşçilerin hastalıklara karşı korunmasında izlenen üç yol hangileridir?
++ Koruyucu hizmetler, tedavi edici hizmetler, rehabilitasyon
+- Aşılama, beslenme, sigorta
+- Eğitim, denetim, ceza
+- İlk yardım, ameliyat, emeklilik
+! Sırasıyla: koru, tedavi et, yeniden kazandır.
+? “Aktif bağışıklama” olarak da adlandırılan koruyucu sağlık hizmeti hangisidir?
++ Aşılama
+- Seroprofilaksi
+- Kemoprofilaksi
+- Portör taraması
+! Aşı hasta olmayan kişiye yapılır, vücut bağışıklığı kendisi kazanır: aktif.
+? “Pasif bağışıklama” hangisidir?
++ Seroprofilaksi
+- Aşılama
+- Kemoprofilaksi
+- Beslenme
+! Seroprofilakside serum verilir, bağışıklık hazır alınır: pasif.
+? Aşı ile serum arasındaki fark hangisidir?
++ Aşı hasta olmayan kişiye, serum hasta kişiye verilir
+- Aşı hasta kişiye, serum hasta olmayan kişiye verilir
+- Aşı pasif, serum aktif bağışıklamadır
+- İkisi arasında fark yoktur
+! Aşı = aktif bağışıklama, serum = pasif bağışıklama.
+? Sıtma riskinin yüksek olduğu bataklık bölgede çalışan **sağlıklı** işçilere koruyucu ilaç verilmesi neye örnektir?
++ Kemoprofilaksi
+- Seroprofilaksi
+- Tıbbi rehabilitasyon
+- Tedavi edici sağlık hizmeti
+! Sağlıklı bireye hastalığı önlemek için ilaç (kimyasal madde) verilir: kemoprofilaksi.
+? Hastalık veya kaza nedeniyle işini geçici bırakan işçinin yeniden başlamadan önce muayene edilmesi hangisidir?
++ İşe dönüş muayenesi
+- İşe giriş muayenesi
+- Portör muayenesi
+- Aralıklı muayene
+! İşe giriş muayenesi ilk işe alımda yapılır.
+? Aşağıdakilerden hangisi koruyucu sağlık hizmetlerinden biri **değildir**?
++ Protez uygulaması
+- Aşılama
+- Beslenme
+- Sağlık eğitimi
+! Protez, sakatlık oluştuktan sonraki rehabilitasyon uygulamasıdır.
+? Hastalıkların veya sakatlıkların iyileştirilmesine yönelik tıbbi işlemlerin tümüne ne denir?
++ Tedavi
+- Koruma
+- Teşhis
+- Profilaksi
+! Tedavi edici hizmet, işyerindeki acil müdahaleden sonra sağlık kuruluşunda sürer.
+? Koruyucu ve tedavi edici hizmetlere rağmen sakat kalanların başkalarına bağımlı olmadan yaşamasını sağlayan tıbbi ve sosyal çalışmalara ne denir?
++ Rehabilitasyon
+- Seroprofilaksi
+- Ergonomi
+- Erken tanı
+! Üç türü vardır: tıbbi, mesleki, sosyal.
+? Sakatlığı nedeniyle eski işini yapamayanlara yeni iş öğretme, iş bulma ve işe uyum sağlama hizmeti hangisidir?
++ Mesleki rehabilitasyon
+- Tıbbi rehabilitasyon
+- Sosyal rehabilitasyon
+- Birincil koruma
+! Konu iş/meslek olduğu için mesleki rehabilitasyon.
+? Eski hükümlülerin sosyal yaşama uyumunu kolaylaştıran çalışmalar hangi rehabilitasyon türüdür?
++ Sosyal rehabilitasyon
+- Mesleki rehabilitasyon
+- Tıbbi rehabilitasyon
+- Psikolojik rehabilitasyon
+! Bedensel düzeltme tıbbi, iş öğretme mesleki, topluma uyum sosyal rehabilitasyondur.
+? İş kazaları ve meslek hastalıklarının maliyeti hangi üç başlıkta toplanır?
++ İşçi, işveren ve ülke ekonomisi açısından
+- Doğrudan, dolaylı ve gizli
+- Tıbbi, mesleki ve sosyal
+- Hastane, mahkeme ve sigorta
+! Doğrudan ve dolaylı ayrımı işveren maliyetinin alt türleridir.
+? İş kazasından **ilk ve en çok** zarar gören taraf kimdir?
++ İşçiler
+- İşverenler
+- Devlet
+- Sendikalar
+! Sağlık, gelir ve ruhsal kayıp önce işçide ortaya çıkar.
+? Aşağıdakilerden hangisi işveren için **doğrudan** maliyettir?
++ Mahkeme masrafları
+- Üretim kaybı
+- Fazla mesai maliyeti
+- Yeni işçinin öğrenme süresi
+! Doğrudan maliyetler parasal olarak ölçülür: SGK primiyle karşılananlar, mahkeme, tazminat.
+? Aşağıdakilerden hangisi işveren için **dolaylı** maliyettir?
++ Siparişlerin zamanında karşılanmamasından doğan kayıplar
+- İşçiye ödenen tazminat
+- Mahkeme masrafları
+- SGK primiyle karşılanan hastane masrafları
+! Kapsamı ve miktarı tam belirlenemeyen kayıplar dolaylıdır.
+? Dolaylı maliyetler için hangisi doğrudur?
++ Doğrudan maliyetlerden çok daha fazladır
+- Doğrudan maliyetlerden her zaman azdır
+- Kuruşu kuruşuna hesaplanabilir
+- Yalnızca devlet tarafından karşılanır
+! Kapsam ve miktarları tam tespit edilemez ama doğrudan maliyetlerin çok üzerindedir.
+? Kazada hasara uğrayan makine ve araç-gerecin onarım ve yenilenme gideri hangi maliyettir?
++ Dolaylı maliyet
+- Doğrudan maliyet
+- İşçi açısından maliyet
+- Sigorta maliyeti
+! Makine onarımı dolaylı maliyetler arasında sayılır; doğrudan sanılması sık yapılan hatadır.
+? İşçinin geçirdiği kaza sonrası artık mesleğini yürütememesi neyi kaybettiği anlamına gelir?
++ Meslekte kazanma gücünü
+- Sigortalılık hakkını
+- İş güvencesi tazminatını
+- Sosyal rehabilitasyon hakkını
+! İşçi açısından üç kayıp: kazanma gücü, gelir, ruhsal sorunlar.
+? Aşağıdakilerden hangisi iş kazasının **işçi** açısından sonuçlarından biri değildir?
++ Sipariş gecikmesi nedeniyle müşteri kaybı
+- Gelir kaybı veya gelirde azalma
+- Çalışma gücünde kayıp
+- Psikolojik ve ruhsal sorunlar
+! Sipariş kaybı işverenin dolaylı maliyetidir.
+? İş kazalarının ülke ekonomisine zararı değerlendirilirken işgücü kaybının yanında ne de hesaba katılmalıdır?
++ İşçiye yapılan eğitim ve kültür harcamalarının kaybı
+- Yalnızca hastane yatak sayısı
+- İşyerinin reklam giderleri
+- Sendika aidatları
+! Nitelikli insan gücü kaybı, o insana yapılan yatırımın da kaybıdır.
+
+== org | İSG organizasyonu ve koruma politikaları
+? İş güvenliği çalışmalarına kimler katılmalıdır?
++ Tepeden en alttaki işçiye kadar tüm çalışanlar
+- Yalnızca iş güvenliği uzmanı
+- Yalnızca işveren ve fabrika müdürü
+- Yalnızca tehlikeli işte çalışanlar
+! İş güvenliği bütün çalışanların katıldığı bir bütündür.
+? İSG organizasyonunda gerekli bütçeyi sağlamak kimin görevidir?
++ İşverenin
+- Fabrika müdürünün
+- Bölüm amirinin
+- İşyeri hekiminin
+! İşveren bütçeyi sağlar, politika ve kararları alır.
+? Bölüm amirlerini seçmek, atamak ve iş güvenliğiyle ilgili çalışma düzenini kurmak kimin görevidir?
++ Fabrika müdürünün
+- İşverenin
+- İş güvenliği uzmanının
+- Sendikanın
+! Müdür, işverenin belirlediği organizasyonu gerçekleştirir.
+? Alınacak işçileri seçmek ve ani tehlikeleri önlemek kimin görevleri arasındadır?
++ Bölüm amirlerinin
+- İşverenin
+- Bakanlığın
+- İşyeri hekiminin
+! Amir sahaya en yakın yöneticidir: işçi seçimi, kontrol, üst kademeye iletme, ani tehlikeyi önleme.
+? İş güvenliği uzmanı kimdir?
++ ÇSGB’ce belgelendirilmiş mühendis, mimar veya teknik eleman
+- İşverenin seçtiği en kıdemli işçi
+- Bakanlıkça belgelendirilmiş hekim
+- Sendikanın görevlendirdiği temsilci
+! ÇSGB: Çalışma ve Sosyal Güvenlik Bakanlığı.
+? C sınıfı belgeye sahip iş güvenliği uzmanı hangi işyerlerinde çalışabilir?
++ Az tehlikeli
+- Az tehlikeli ve tehlikeli
+- Tehlikeli ve çok tehlikeli
+- Bütün tehlike sınıflarında
+! C: az tehlikeli, B: az tehlikeli + tehlikeli, A: hepsi.
+? Çok tehlikeli sınıftaki bir işyerinde hangi belgeye sahip uzman çalışabilir?
++ A sınıfı
+- B sınıfı
+- C sınıfı
+- B ve C sınıfı
+! Bütün tehlike sınıflarında yalnızca A sınıfı çalışabilir.
+? B sınıfı uzman hangi tehlike sınıflarında çalışabilir?
++ Az tehlikeli ve tehlikeli
+- Yalnızca tehlikeli
+- Tehlikeli ve çok tehlikeli
+- Yalnızca az tehlikeli
+! B sınıfı, C’nin alanına ek olarak tehlikeli sınıfı da kapsar.
+? Uzman, hayati tehlike oluşturan bir durum tespit edip işverene bildirdi ama işveren tedbir almadı. Uzman ne yapar?
++ Durumu Bakanlığa rapor eder
+- İşyerini kalıcı olarak kapatır
+- İşverene para cezası keser
+- İşçileri işten çıkarır
+! Uzmanın yetkisi bildirmek ve rapor etmektir; ceza ve kapatma yetkisi yoktur.
+? Acil müdahale gereken hayati tehlikede uzman işi hangi şartla geçici olarak durdurabilir?
++ İşveren veya vekilinin onayını alarak
+- Hiç kimseye sormadan
+- Yalnızca sendikanın kararıyla
+- Mahkeme kararıyla
+! Durdurma geçicidir ve onay kaydına bağlıdır.
+? Tam süreli uzmanın eğitim, seminer ve panellerde geçirdiği sürenin yılda ne kadarı çalışma süresinden sayılır?
++ Toplam 5 iş günü
+- Toplam 3 iş günü
+- Toplam 10 iş günü
+- Toplam 1 ay
+! Bu süre için ücretinden kesinti de yapılmaz.
+? İş güvenliği uzmanı tespit ve tavsiyelerini nereye yazmak zorundadır?
++ Onaylı deftere
+- İşçi özlük dosyasına
+- Malzeme güvenlik bilgi formuna
+- Sağlık raporuna
+! Suretlerini işyeri hekimiyle birlikte saklar.
+? Onaylı defterin imzalanmamasından veya düzenli tutulmamasından kim sorumludur?
++ İşveren veya işveren vekili
+- İş güvenliği uzmanı
+- İşyeri hekimi
+- Bölüm amiri
+! Uzman yazar, ama defterin imza ve düzeninden işveren (vekili) sorumludur.
+? Onaylı defter yükümlülüğünü yerine getirmediği için uyarılan uzman bunu tekrarlarsa ne olur?
++ Belgesi bir yıl süreyle askıya alınır
+- Belgesi ömür boyu iptal edilir
+- Bir ay ücretsiz izne çıkarılır
+- C sınıfına düşürülür
+! Önce Bakanlıkça yazılı uyarı, tekrarında bir yıl askı.
+? İşyeri hekimliği eğitimi toplam kaç saattir?
++ 220 saat (180 teorik + 40 uygulama)
+- 180 saat (140 teorik + 40 uygulama)
+- 220 saat (110 teorik + 110 uygulama)
+- 120 saat (80 teorik + 40 uygulama)
+! 180 + 40 = 220.
+? Aşağıdakilerden hangisi işyeri hekiminin görevlerinden biri **değildir**?
++ İSG bütçesini onaylamak
+- Portör muayenelerinin yapılmasını sağlamak
+- Gece vardiyası dâhil çalışanların sağlık gözetimini yapmak
+- Yemekhane ve tuvalet temizliğini kontrol edip tavsiyede bulunmak
+! Bütçe işverenin görevidir.
+? Hastalık veya yaralanma oluşmadan **önce** risk etmenlerinin kontrol edilmesi hangi koruma düzeyidir?
++ Birincil koruma
+- İkincil koruma
+- Üçüncül koruma
+- Tedavi edici koruma
+! Örnek: dengeli beslenme, bağışıklama, atık kontrolü.
+? Belirtiler ortaya çıktığında erken tanı ve en kısa sürede girişim uygulanması hangi koruma düzeyidir?
++ İkincil koruma
+- Birincil koruma
+- Üçüncül koruma
+- Toplu koruma
+! Anahtar kelime “erken tanı”: ikincil.
+? Protez uygulaması, iş değişikliği ve uygun işe yerleştirme hangi koruma düzeyine örnektir?
++ Üçüncül koruma
+- Birincil koruma
+- İkincil koruma
+- Kişisel koruma
+! Sakatlık oluştuktan sonra daha kötüye gidişi engellemek üçüncül korumadır.
+? Bir OSGB’de tam süreli olarak hangi personelin en az birer kişi bulunması zorunludur?
++ İşyeri hekimi, iş güvenliği uzmanı, diğer sağlık personeli
+- İşyeri hekimi, avukat, muhasebeci
+- İş güvenliği uzmanı, psikolog, mimar
+- İşyeri hekimi, müfettiş, sendika temsilcisi
+! OSGB = Ortak Sağlık ve Güvenlik Birimi; kurulduğu il ve sınır komşusu illerde hizmet verir.
+
+== yangin | Yangın ve elektrik
+? “Kontrolden çıkmış yanma olayı” hangisinin tanımıdır?
++ Yangın
+- Patlama
+- Tutuşma
+- Isınma
+! Yanma: yanıcı maddenin oksijenle hızlı kimyasal reaksiyonu; kontrolden çıkarsa yangın.
+? Havada yaklaşık %21 oranında bulunan yakıcı madde hangisidir?
++ Oksijen
+- Azot
+- Karbondioksit
+- Hidrojen
+! Yakıcı madde oksijendir; hava olmayan yerde yangın olmaz.
+? Yanma tepkimesinin başlaması için yanıcı maddenin ulaşması gereken sıcaklığa ne denir?
++ Tutuşma sıcaklığı
+- Kaynama sıcaklığı
+- Erime sıcaklığı
+- Ortam sıcaklığı
+! Soğutma yöntemi de sıcaklığı bu değerin altına indirmeye dayanır.
+? Yanmanın gerçekleşmesi için gerekli üç unsur hangileridir?
++ Yanıcı madde, oksijen, ısı
+- Yanıcı madde, su, ısı
+- Oksijen, azot, ısı
+- Yanıcı madde, karbondioksit, ışık
+! Söndürme yöntemleri bu üç unsurdan en az birini ortadan kaldırır.
+? Odun, kâğıt gibi katı madde yangınları hangi sınıftır?
++ A sınıfı
+- B sınıfı
+- C sınıfı
+- D sınıfı
+! A katı, B sıvı, C gaz, D hafif metal.
+? Benzin gibi yanabilen sıvıların yangınları hangi sınıftır?
++ B sınıfı
+- A sınıfı
+- C sınıfı
+- D sınıfı
+! Boğma (CO₂, köpük, kuru kimyevi toz) ile söndürülür.
+? Likit petrol gazı (LPG) yangını hangi sınıfa girer?
++ C sınıfı
+- A sınıfı
+- B sınıfı
+- D sınıfı
+! Adında “likit” geçse de gaz yangınıdır: C.
+? Magnezyum, lityum ve sodyum gibi hafif metallerin yangını hangi sınıftır?
++ D sınıfı
+- A sınıfı
+- B sınıfı
+- C sınıfı
+! Hafif metal yangınlarında kuru kimyevi tozlar kullanılır.
+? Yanıcı madde ile hava arasında tampon oluşturarak havanın ulaşmasını engellemek hangi söndürme yöntemidir?
++ Boğma
+- Soğutma
+- Dağıtma
+- Topraklama
+! Oksijen kesilir: boğma.
+? Henüz yanmaya başlamamış yanıcı maddelerin yangından uzaklaştırılması hangi yöntemdir?
++ Dağıtma
+- Boğma
+- Soğutma
+- Sıfırlama
+! Üç yöntem: soğutma, boğma, dağıtma.
+? Su hangi yangınlarda **kullanılmaz**?
++ Akaryakıt yangınlarında
+- Kâğıt yangınlarında
+- Odun yangınlarında
+- Kumaş yangınlarında
+! Akaryakıtta su kullanılmaz; elektriği ilettiği için elektrik olan yerde de dikkat gerekir.
+? Karbondioksitli söndürücünün etkisi hangi ortamda **azalır**?
++ Açık alanda ve hava akımı olan yerde
+- Kapalı ve havasız odada
+- Dolap içinde
+- Bodrum katta
+! Gaz rüzgârla dağılır, yanan maddenin üzerini kaplayamaz.
+? Sıvı yüzeyini kaplayarak oksijenle yakıtın ilişkisini kesen ve soğutma özelliği de olan söndürücü hangisidir?
++ Köpük
+- Kum
+- Karbondioksit
+- Su
+! Köpük özellikle akaryakıt yangınlarında kullanılır.
+? Elektrik yangınlarında özellikle hangi söndürücü kullanılabilir?
++ Kuru kimyasal toz
+- Su
+- Köpük
+- Islak bez
+! Su ve su içeren maddeler elektriği iletir.
+? Kaç volt üstündeki **doğru akım** (DC) kaynakları tehlikelidir?
++ 30 V
+- 5 V
+- 12 V
+- 220 V
+! Pil, batarya ve akümülatörler doğru akım üretir.
+? Alternatif akımla çarpılmak neden çok kolaydır?
++ Vücut devreyi yere basan ayaklarla tamamladığı için
+- Alternatif akım yalnızca metalden geçtiği için
+- Alternatif akım pilden geldiği için
+- Vücut elektriği hiç iletmediği için
+! Prizin aktif ucuna dokunmak yeterlidir; akım toprağa ayaklardan geçer.
+? Elektrikli araçların, çarpmanın etkili olmaması için 42 V altında çalışacak şekilde tasarlanması hangi yöntemdir?
++ Küçük gerilim kullanma
+- Koruyucu yalıtma
+- Sıfırlama
+- Topraklama
+! Bu tür araçlarda ayrıca topraklamaya gerek yoktur.
+? Üzerinde akım taşıyabilecek madeni kısımların yeryüzüyle elektriksel olarak bağlanmasına ne denir?
++ Topraklama
+- Sıfırlama
+- Yalıtma
+- İyonizasyon
+! Elektrik çarpmalarına karşı en etkili yöntem olarak kabul edilir.
+? Hatta giren ve çıkan akımların eşit olması prensibiyle çalışan, fark oluşunca devreyi kesen eleman hangisidir?
++ Kaçak akım rölesi
+- Transformatör
+- Akümülatör
+- Amortisör
+! İnsan vücudundan akım geçerse giren ve çıkan akım farklılaşır, röle devreyi keser.
+? Aşağıdakilerden hangisi statik elektrik yükünü önleme yöntemlerinden biri **değildir**?
++ Ortamı kurutma
+- Nemlendirme
+- Birbirine bağlama ve topraklama
+- İyonizasyon
+! Kuru ortam statik elektriği artırır; nemlendirme azaltır.
+
+== fizik | Fiziksel risk faktörleri
+? Aşağıdakilerden hangisi fiziksel risk faktörü **değildir**?
++ Zehirli gazlar
+- Gürültü
+- Titreşim
+- Radyasyon
+! Gazlar kimyasal risk faktörüdür.
+? “Hoşa gitmeyen, istenmeyen, rahatsız edici ses” neyin tanımıdır?
++ Gürültü
+- Titreşim
+- Frekans
+- Yankı
+! Gürültü istenmeyen sestir.
+? Aşağıdakilerden hangisi gürültünün **psikolojik** etkisidir?
++ Uykusuzluk
+- İşitme kaybı
+- Hormon dengesinin bozulması
+- Dolaşım sistemi bozukluğu
+! Yorgunluk, uyuyamama ve uykusuzluk psikolojik; diğerleri fizyolojiktir.
+? Çok yüksek ses düzeyinde oluşan, kulak zarıyla birlikte orta ve iç kulağın yapısını bozan durum hangisidir?
++ Akustik travma
+- Geçici işitme kaybı
+- Kalıcı işitme kaybı
+- Görsel yorgunluk
+! Akustik travma ani ve çok yoğun ses basıncıyla oluşur.
+? Gürültülü ortamda bir süre kalan kişinin duymasında oluşan ve belli bir süre sonra ortadan kalkan azalma hangisidir?
++ Geçici işitme kaybı
+- Kalıcı işitme kaybı
+- Akustik travma
+- Fizyolojik sağırlık
+! Uzun yıllar maruziyet ise kalıcı kayba yol açar.
+? Gürültüden korunmada başlıca üç yöntem hangileridir?
++ Kaynağında azaltmak, izolasyon yapmak, kişisel koruyucu kullanmak
+- Kaynağında azaltmak, nemlendirmek, topraklamak
+- İzolasyon yapmak, müzik açmak, dinlenmek
+- Kişisel koruyucu, aşılama, beslenme
+! İlk adım her zaman kaynağında azaltmak veya yok etmektir.
+? Genellikle katı ortamda yayılan ve dokunma duyusuyla algılanan enerji yayılımı hangisidir?
++ Titreşim
+- Gürültü
+- Işık
+- Radyasyon
+! Gürültü kulakla, titreşim dokunma duyusuyla algılanır.
+? Titreşim frekansı hangi birimle ölçülür?
++ Hertz
+- Lüks
+- Desibel
+- Volt
+! Hertz = saniyedeki titreşim sayısı.
+? Titreşimin etkisine en tipik örnek hangi işçilerde görülmüştür?
++ Soğukta motorlu testereyle odun kesenlerde
+- Sıcakta masa başında çalışanlarda
+- Fırında ekmek pişirenlerde
+- Laboratuvarda çalışanlarda
+! Uzun süreli titreşim el parmaklarına giden kılcal damarları daraltan sinirsel rahatsızlığa yol açar.
+? Kamyon, traktör ve yol makinelerinde görülen titreşim hangisidir?
++ Düşük frekanslı (2–20 Hz)
+- Orta frekanslı (8–1000 Hz)
+- Çok yüksek frekanslı (1000–30000 Hz)
+- Ultrasonik
+! Büyük makine ve taşıtlar düşük frekans üretir.
+? Elle kullanılan hava basınçlı gereçler daha çok hangi titreşimi oluşturur?
++ Orta frekanslı (8–1000 Hz)
+- Düşük frekanslı (2–20 Hz)
+- Çok yüksek frekanslı (1000–30000 Hz)
+- Titreşim oluşturmaz
+! Zarar en sık dirseklerde, sonra el bileği ve el eklemlerinde görülür.
+? Hafif fiziksel iş yapanların çalıştığı fabrikalarda en rahat ortam sıcaklığı kaç derece kabul edilir?
++ 15–20 °C
+- 12–16 °C
+- 22–28 °C
+- 5–10 °C
+! 12–16 °C ağır endüstriyel işler içindir.
+? Çalışanların fiziksel aktivitesi arttıkça ortam sıcaklığı nasıl ayarlanmalıdır?
++ Düşürülmelidir
+- Yükseltilmelidir
+- Değiştirilmemelidir
+- Önce yükseltilip sonra düşürülmelidir
+! Ağır işte vücut kendi ısısını üretir; rahat aralık 12–16 °C’ye iner.
+? İnsana soğuğu hissettiren iki temel etken hangisidir?
++ Sıcaklık derecesi ve hava akım hızı
+- Işık şiddeti ve gürültü
+- Nem ve titreşim
+- Basınç ve radyasyon
+! Rüzgâr aynı sıcaklıkta daha çok üşütür.
+? Aydınlatma şiddetinin ölçü birimi nedir?
++ Lüks (lx)
+- Hertz (Hz)
+- Watt (W)
+- Nanometre (nm)
+! Lüks, birim alana düşen ışık akısıdır.
+? İnsan algılamasının yaklaşık yüzde kaçı göz kanalıyla gerçekleşir?
++ %80–90
+- %40–50
+- %20–30
+- %55–60
+! En önemli algılayıcı gözdür; bu yüzden aydınlatma önemlidir.
+? Aşağıdakilerden hangisi iyi aydınlatmanın koşullarından biri **değildir**?
++ Işık kaynağı titreşmelidir
+- Aydınlatma tekdüze olmalıdır
+- Göz kamaştırmamalıdır
+- Çalışılan yüzeye gölge düşmemelidir
+! Aydınlatma durağan olmalıdır; titreyen ışık gözü yorar.
+? 60 yaşındaki bir işçi, 20 yaşındaki bir işçiye göre yaklaşık ne kadar daha güçlü aydınlığa ihtiyaç duyar?
++ 2–5 kat
+- 10–15 kat
+- Aynı aydınlık yeterlidir
+- Yarısı kadar
+! 40 yaşından sonra ışık ihtiyacı genellikle artar.
+? Morötesi (UV) ışınımın dalga boyu hangi aralıktadır?
++ 10–400 nm
+- 400–700 nm
+- 700–1000 nm
+- 1–10 m
+! 400–700 nm görünür ışıktır; UV, görünür ışık ile X-ışınları arasındadır.
+? UV’ye **akut** olarak maruz kalınması neye yol açar?
++ Güneş yanığına
+- Deri yaşlanmasının hızlanmasına
+- Cildin esnekliğini kaybetmesine
+- İşitme kaybına
+! Kronik maruziyet cildi yaşlandırır ve esnekliğini azaltır.

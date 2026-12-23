@@ -1,0 +1,751 @@
+== kimya | Kimyasal riskler ve MSDS
+? Çevrenin normal yaşama uygun kimyasal bileşimini az veya çok değiştiren etkenlere ne denir?
++ Kimyasal etken
+- Biyolojik etmen
+- Fiziksel etken
+- Psikososyal etken
+! Tanımın anahtarı “kimyasal bileşimi değiştirmek”tir.
+? Kimyasal maddeler insan vücuduna hangi üç yolla girer?
++ Solunum, deri, sindirim
+- Solunum, işitme, sindirim
+- Deri, dokunma, görme
+- Kan, kemik, kas
+! Üç yol: solunum, deri absorpsiyonu, sindirim.
+? Kimyasalların vücuda girişinde **en tehlikeli** yol hangisidir?
++ Solunum
+- Deri
+- Sindirim
+- Saç
+! Akciğerin havayla temas yüzeyi çok geniş olduğu için etki hızlıdır.
+? Yetişkin bir insanda akciğerin hava ile temas yüzeyi yaklaşık ne kadardır?
++ 55–75 m²
+- 5–7 m²
+- 1–2 m²
+- 200–250 m²
+! Bu geniş yüzey solunumla girişi en tehlikeli yol yapar.
+? Sindirim yoluyla özellikle hangi zehirlenme ortaya çıkar?
++ Kurşun
+- Karbonmonoksit
+- Metan
+- Ozon
+! Diğer seçenekler gazdır ve solunumla alınır.
+? Kimyasal maddelerin etkisi genellikle nasıldır?
++ Kroniktir, başlangıçta fark edilmez
+- Akuttur, hemen fark edilir
+- Yalnızca deride görülür
+- Bir gün içinde kendiliğinden geçer
+! Fark edilmediği için çoğu zaman zamanında tedbir alınamaz.
+? Aşağıdakilerden hangisi deride tahrişe neden olan aşındırıcı maddelerdendir?
++ Sülfürik asit (H₂SO₄)
+- Oksijen (O₂)
+- Azot (N₂)
+- Metan (CH₄)
+! NaOH, HCl ve H₂SO₄ aşındırıcıdır.
+? Bataklık gazı olarak bilinen, doğal gazın ana bileşeni olan ve havadan hafif gaz hangisidir?
++ Metan
+- Propan
+- Karbondioksit
+- Klor
+! Metan (CH₄) kömür ocaklarında da ortaya çıkar.
+? Propan ve bütan karışımı olan LPG için hangisi doğrudur?
++ Havadan ağırdır
+- Havadan hafiftir
+- Yanıcı değildir
+- Doğal gazın diğer adıdır
+! Ağır olduğu için zeminde birikir; metan ise havadan hafiftir.
+? Eksik yanma sonucu oluşan ve soba zehirlenmelerine neden olan gaz hangisidir?
++ Karbonmonoksit (CO)
+- Karbondioksit (CO₂)
+- Hidrojen (H₂)
+- Asetilen (C₂H₂)
+! CO kimyasal boğucu gazdır; egzoz dumanında da bulunur.
+? Akü şarj odalarında açığa çıkabilen basit boğucu gaz hangisidir?
++ Hidrojen
+- Amonyak
+- Fosgen
+- Hidrojen sülfür
+! Bu yüzden akü şarj odaları havalandırılır.
+? Şarap mahzenlerinde fermantasyon sonucu ve kuru buz üretiminde ortaya çıkan gaz hangisidir?
++ Karbondioksit
+- Karbonmonoksit
+- Metan
+- Klor
+! CO₂ basit boğucu gazdır.
+? Kaynak işlerinde kullanılan gaz hangisidir?
++ Asetilen
+- Hidrojen siyanür
+- Ozon
+- Formaldehit
+! Asetilen (C₂H₂) basit boğucu gazlar grubundadır.
+? Hayvansal ve bitkisel atıkların kokuşmasıyla oluşan, atık su arıtma tesislerinde karşılaşılan gaz hangisidir?
++ Hidrojen sülfür
+- Hidrojen siyanür
+- Asetilen
+- Propan
+! H₂S kimyasal boğucu gazdır.
+? Aşağıdakilerden hangisi **kimyasal** boğucu gazdır?
++ Hidrojen siyanür
+- Metan
+- Karbondioksit
+- Propan
+! Kimyasal boğucular: CO, HCN, H₂S. Diğerleri basit boğucudur.
+? Amonyak, klor ve kükürtdioksit hangi gaz grubundadır?
++ Tahriş edici gazlar
+- Basit boğucu gazlar
+- Kimyasal boğucu gazlar
+- Sistematik zehir etkisi gösterenler
+! Fosgen, azotoksitler, ozon ve formaldehit de bu gruptadır.
+? Arsin, stibin ve fosfin hangi gaz grubundadır?
++ Sistematik zehir etkisi gösterenler
+- Tahriş edici gazlar
+- Basit boğucu gazlar
+- Kimyasal boğucu gazlar
+! Nikel karbonil ve karbon sülfür de bu gruptadır.
+? MSDS nedir?
++ Malzeme Güvenlik Bilgi Formu
+- Makine Servis Denetim Sistemi
+- Meslek Sağlığı Değerlendirme Sınavı
+- Maruziyet Süresi Defteri
+! Material Safety Data Sheet: kimyasalın tehlikelerini ve güvenli çalışma yolunu gösterir.
+? MSDS’leri kim hazırlar?
++ Tedarikçi veya üretici firma
+- İşyeri hekimi
+- İş güvenliği uzmanı
+- Sendika
+! Kimyasalı üreten veya sağlayan firma hazırlar.
+? Aşağıdakilerden hangisi MSDS’de **yer almaz**?
++ Çalışanların maaş bilgileri
+- İlk yardım bilgileri
+- Bertaraf bilgileri
+- Yangınla mücadele bilgileri
+! Formda ayrıca bileşim, depolama, toksikolojik, ekolojik ve taşımacılık bilgileri bulunur.
+
+== psiko | Psikososyal riskler ve stres
+? İş kaynaklı psikososyal riskler kaç temel kategoride toplanır?
++ 10
+- 4
+- 6
+- 15
+! İşin mahiyetinden iş–iş dışı yaşam etkileşimine kadar 10 kategori vardır.
+? İşte çeşitliliğin az olması ve işin çok bölünmüş küçük bir parçasını yapmak hangi kategoridedir?
++ İşin mahiyeti
+- İş yükü ve iş temposu
+- Kontrol
+- Kariyer gelişimi
+! İşin mahiyeti işin kendi niteliğiyle ilgilidir.
+? Zaman baskısı ve iş bitim tarihlerinin baskısı hangi psikososyal risk kategorisidir?
++ İş yükü ve iş temposu
+- İş programları
+- Kurum kültürü
+- İşyerindeki görev
+! Fazla çalışma ve üretim hızının baskısı da bu kategoridedir.
+? Vardiyalı çalışma ve gece çalışması hangi kategoride yer alır?
++ İş programları
+- İş yükü ve iş temposu
+- Kontrol
+- Çevre ve ekipman
+! Çalışmanın ne zaman yapıldığı iş programlarıyla ilgilidir.
+? Çalışanların kararlara düşük katılımı hangi kategoriye girer?
++ Kontrol
+- Kurum kültürü
+- Kişilerarası ilişkiler
+- Kariyer gelişimi
+! Kontrol: kararlara katılım ve iş programı üzerinde söz sahibi olma.
+? Yetersiz mekân, aydınlatma ve gürültü gibi olumsuz fiziksel ortam hangi psikososyal kategoridedir?
++ Çevre ve ekipman
+- İşin mahiyeti
+- Kontrol
+- Kurum kültürü
+! Yeterli ekipmanın olmaması da bu kategoridedir.
+? Şirket hedeflerinin çalışanlarca bilinmemesi ve yetersiz iletişim hangi kategoridedir?
++ Kurum kültürü
+- Kişilerarası ilişkiler
+- İşyerindeki görev
+- İş programları
+! Sorun çözmede ve kişisel gelişimde desteğin olmaması da kurum kültürüdür.
+? Sosyal ya da fiziksel izolasyon ve sosyal desteğin azlığı hangi kategoridedir?
++ Kişilerarası ilişkiler
+- Kurum kültürü
+- İş ve iş dışı yaşam etkileşimi
+- Kontrol
+! Çalışanlarla ve yöneticilerle ilişkiler, çatışmalar da buradadır.
+? Rol belirsizliği ve rol çatışması hangi kategoride yer alır?
++ İşyerindeki görev
+- İşin mahiyeti
+- Kariyer gelişimi
+- Kontrol
+! İnsanlara ilişkin sorumluluklar da bu kategoridedir.
+? Düşük ücret, iş güvencesinin olmaması ve terfilerin belirsizliği hangi kategoridedir?
++ Kariyer gelişimi
+- İş yükü ve iş temposu
+- İşyerindeki görev
+- Kurum kültürü
+! İşin sosyal değerinin düşük olması da kariyer gelişimiyle ilgilidir.
+? Çift kariyer sorunları ve evdeki desteğin azlığı hangi kategoridedir?
++ İş ve iş dışı yaşam etkileşimi
+- Kişilerarası ilişkiler
+- Kariyer gelişimi
+- İş programları
+! “Çift kariyer” kelimesi yanıltır; konu iş ile ev yaşamının çelişmesidir.
+? İş ilişkilerinden doğan ve insanı normal fonksiyonlarından alıkoyan değişiklikler getiren durum hangisidir?
++ İş stresi
+- İş kazası
+- İş tatmini
+- Meslek hastalığı
+! İş stresi performans, devam ve sağlık sorunlarına yol açabilir.
+? “Genel Uyum Sendromu”nu tanımlayan bilim insanı kimdir?
++ Selye
+- Ramazzini
+- Hipokrat
+- Heredot
+! Selye bunu 1936’daki deneylerinden sonra ortaya koydu.
+? Genel Uyum Sendromu’nun aşamaları doğru sırayla hangisidir?
++ Alarm → Direnme → Tükenme
+- Direnme → Alarm → Tükenme
+- Alarm → Tükenme → Direnme
+- Tükenme → Direnme → Alarm
+! Önce tepki, sonra uyum çabası, başarılamazsa tükenme.
+? “Savaş ya da kaç” tepkisi hangi aşamada ortaya çıkar?
++ Alarm
+- Direnme
+- Tükenme
+- Uyum
+! Sempatik sinir sistemi etkinleşir; kalp atışı, tansiyon ve adrenalin artar.
+? Kalp atışı ve solunumun düzene girdiği, kaybedilen enerjinin yeniden kazanılmaya çalışıldığı aşama hangisidir?
++ Direnme
+- Alarm
+- Tükenme
+- Savaş ya da kaç
+! Kişi stres kaynağına uyum sağlarsa her şey normale döner.
+? Stresin belirtileri hangi dört grupta toplanır?
++ Fiziksel, duygusal, zihinsel, sosyal
+- Fiziksel, kimyasal, biyolojik, sosyal
+- Akut, kronik, geçici, kalıcı
+- Ailevi, mesleki, duygusal, ekonomik
+! Fiziksel, kimyasal, biyolojik ve psikososyal ise risk faktörü türleridir.
+? Aşağıdakilerden hangisi stresin **zihinsel** belirtisidir?
++ Unutkanlık
+- Öfke patlaması
+- Ülser
+- Randevulara gitmemek
+! Öfke duygusal, ülser fiziksel, randevulara gitmemek sosyal belirtidir.
+? Aşağıdakilerden hangisi stresin **sosyal** belirtisidir?
++ Başkalarını suçlamak
+- Depresyon
+- Hafızada zayıflık
+- Aşırı terleme
+! Sosyal belirtiler insanlarla ilişkide görülür: güvensizlik, küsmek, konuşmamak.
+? Çene kasılması veya diş gıcırdatma stresin hangi tür belirtisidir?
++ Fiziksel
+- Duygusal
+- Zihinsel
+- Sosyal
+! Baş ağrısı, hazımsızlık ve yüksek tansiyon da fizikseldir.
+
+== biyo | Biyolojik risk faktörleri
+? Enfeksiyona, alerjiye veya zehirlenmeye neden olabilen mikroorganizmalar, hücre kültürleri ve insan endoparazitleri nasıl adlandırılır?
++ Biyolojik etmenler
+- Kimyasal etkenler
+- Fiziksel etkenler
+- Psikososyal etmenler
+! Genetiği değiştirilmiş mikroorganizmalar da bu tanıma dâhildir.
+? Genetik materyali replikasyon veya aktarma yeteneğinde olan hücresel veya hücresel olmayan varlığa ne denir?
++ Mikroorganizma
+- Endoparazit
+- Hücre kültürü
+- Toksin
+! “Hücresel olmayan” ifadesi virüsleri de kapsar.
+? Mikroorganizma ve parazitlerin insan vücuduna geçmesiyle ortaya çıkan tabloya ne denir?
++ Enfeksiyon
+- Alerji
+- İntoksikasyon
+- Travma
+! Enfeksiyon = bulaşıcı hastalık.
+? Bulaşıcı hastalık etmenleri insanlara nerelerden geçebilir?
++ İnsanlardan, hayvanlardan veya çevreden
+- Yalnızca insanlardan
+- Yalnızca hayvanlardan
+- Yalnızca laboratuvarlardan
+! Üç kaynak da mümkündür.
+? Aşağıdakilerden hangisi biyolojik etmenlerin **faydalı** kullanım alanlarındandır?
++ Yoğurt ve ekmek mayalanması
+- Tetanoz
+- Lejyoner hastalığı
+- Rop oluşumu
+! Aşı ve ilaç üretimi, atık arıtımı da faydalı alanlardır.
+? Esas faaliyet alanı biyolojik etmenlerle çalışmak olan işyeri hangisidir?
++ Mikrobiyoloji laboratuvarı
+- Kanalizasyon işletmesi
+- Gıda işletmesi
+- Atık geri kazanım tesisi
+! Diğerlerinde doğrudan çalışılmaz ama maruziyet olabilir. İlaç ve aşı üretim tesisleri de esas faaliyet grubundadır.
+? Biyolojik etmenlerle doğrudan çalışılmadığı hâlde maruz kalınabilecek işyerine örnek hangisidir?
++ Atık su arıtma tesisi
+- Aşı üretim tesisi
+- İlaç üretim tesisi
+- Mikrobiyoloji laboratuvarı
+! Tarım, gıda, kanalizasyon ve sağlık hizmetleri de bu gruptadır.
+? Sağlık hizmeti sunulan işyerlerinde yüksek biyolojik risk taşıyan işlemlere örnek hangisidir?
++ Otopsi ve ameliyat
+- Hasta kayıt işlemleri
+- Randevu verme
+- Arşivleme
+! Girişimsel işlemler ve laboratuvar hizmetleri de yüksek risklidir.
+? Biyolojik etmenler kaç gruba ayrılır?
++ 4
+- 2
+- 3
+- 5
+! Grup numarası arttıkça tehlike artar.
+? İnsanda hastalığa yol açma ihtimali **olmayan** biyolojik etmenler hangi gruptadır?
++ Grup 1
+- Grup 2
+- Grup 3
+- Grup 4
+! Hijyen ve kişisel korunma yeterlidir. Örnek: Bacillus subtilis.
+? Hastalığa neden olabilen, çalışana zarar verebilen ancak **topluma yayılma olasılığı olmayan** etmenler hangi gruptadır?
++ Grup 2
+- Grup 1
+- Grup 3
+- Grup 4
+! Genellikle etkili korunma veya tedavi imkânı vardır.
+? Ağır hastalığa neden olan, topluma yayılma riski bulunabilen ama genellikle etkili tedavisi **olan** etmenler hangi gruptadır?
++ Grup 3
+- Grup 1
+- Grup 2
+- Grup 4
+! Grup 4’ten farkı korunma veya tedavi imkânının bulunmasıdır.
+? Topluma yayılma riski yüksek olan ve etkili korunma ve tedavi yöntemi **bulunmayan** etmenler hangi gruptadır?
++ Grup 4
+- Grup 1
+- Grup 2
+- Grup 3
+! En tehlikeli grup.
+? Ekmeklerde rop oluşumuna neden olan Bacillus subtilis hangi gruptadır?
++ Grup 1
+- Grup 2
+- Grup 3
+- Grup 4
+! İnsanda hastalık yapmaz.
+? Tetanoz etmeni Clostridium tetani hangi gruptadır?
++ Grup 2
+- Grup 1
+- Grup 3
+- Grup 4
+! Lyme, Hepatit A ve Lejyoner etmenleri de Grup 2’dedir.
+? HIV, Hepatit B ve Hepatit C hangi gruptadır?
++ Grup 3
+- Grup 1
+- Grup 2
+- Grup 4
+! Malta humması etmeni Brucella melitensis de Grup 3’tür. Dikkat: Hepatit A Grup 2’dir.
+? Ebola ve Kırım Kongo Kanamalı Ateşi virüsleri hangi gruptadır?
++ Grup 4
+- Grup 1
+- Grup 2
+- Grup 3
+! İkisi de etkili tedavisi bulunmayan, yayılma riski yüksek etmenlerdir.
+? Lejyoner hastalığının etmeni hangisidir?
++ Legionella pneumophila
+- Brucella melitensis
+- Borrelia burgdorferi
+- Clostridium tetani
+! Brucella Malta humması, Borrelia Lyme, Clostridium tetani tetanoz etmenidir.
+? Biyolojik etmenler için yapılan risk değerlendirmesinde aşağıdakilerden hangisi **dikkate alınmaz**?
++ İşyerinin yıllık cirosu
+- Etmenin grubu
+- Etmenin hastalık yapıcılık gücü
+- Konak duyarlılığı
+! Maruziyetin türü, yolu, düzeyi ve süresi de dikkate alınır.
+? Acil eylem planı oluşturulması ve kayıtların daha uzun süre saklanması hangi gruplardaki etmenler için gereklidir?
++ Grup 3 ve 4
+- Grup 1 ve 2
+- Yalnızca Grup 1
+- Yalnızca Grup 2
+! Grup 1’de hijyen yeter; 2, 3 ve 4’te toplu ve kişisel önlem gerekir.
+
+== isaret | Sağlık ve güvenlik işaretleri
+? Tehlikeye neden olacak veya tehlikeye maruz bırakacak bir davranışı engelleyen işaret hangisidir?
++ Yasak işareti
+- Emredici işaret
+- Uyarı işareti
+- İlk yardım işareti
+! Yasaklayıcı işaretler daire biçimli, kırmızı çerçeveli ve diyagonal çizgilidir.
+? **Uyulması zorunlu** bir davranışı belirleyen işaret hangisidir?
++ Emredici işaret
+- Yasak işareti
+- Uyarı işareti
+- Acil çıkış işareti
+! Emredici işaretler mavi dairedir.
+? Güvenlik renklerinden **sarı** neyi ifade eder?
++ Uyarı
+- Yasak
+- Zorunluluk
+- Acil çıkış
+! Sarı: dikkatli ol, önlem al, kontrol et.
+? Güvenlik renklerinden **yeşil** neyi ifade eder?
++ Acil çıkış ve ilk yardım
+- Yasak
+- Uyarı
+- Yangınla mücadele
+! Yeşil ayrıca “tehlike yok, normale dön” anlamına gelir.
+? Aşağıdakilerden hangisi **kırmızı** rengin anlamlarından biri değildir?
++ Kişisel koruyucu donanım kullan
+- Yasak
+- Tehlike alarmı
+- Yangınla mücadele ekipmanı
+! KKD kullanma zorunluluğu mavi renkle gösterilir.
+? Yasaklayıcı işaretlerin temel niteliği hangisidir?
++ Daire biçiminde, beyaz zeminde siyah piktogram, kırmızı çerçeve ve diyagonal çizgi
+- Üçgen biçiminde, sarı zeminde siyah piktogram
+- Daire biçiminde, mavi zeminde beyaz piktogram
+- Kare biçiminde, yeşil zeminde beyaz piktogram
+! Kırmızı kısımlar işaret alanının en az %35’ini kaplar.
+? Emredici işaretlerde mavi kısımlar işaret alanının en az yüzde kaçını kaplamalıdır?
++ %50
+- %25
+- %35
+- %75
+! %35 yalnızca yasaklayıcı işaretlerdeki kırmızı kısım içindir.
+? Yangınla mücadele işaretlerinin biçimi ve rengi nasıldır?
++ Dikdörtgen veya kare, kırmızı zemin, beyaz piktogram
+- Daire, kırmızı çerçeve, siyah piktogram
+- Üçgen, sarı zemin, siyah piktogram
+- Dikdörtgen veya kare, yeşil zemin, beyaz piktogram
+! Aynı biçimin yeşil zeminlisi acil çıkış ve ilk yardım işaretidir.
+? Aşağıdakilerden hangisi **geçici** işaretlerdendir?
++ Sesli sinyal
+- Yasaklama levhası
+- Yangın ekipmanının kırmızı işareti
+- Trafik yolu çizgisi
+! Işıklı işaret, sesli sinyal, sözlü iletişim ve el işaretleri geçicidir.
+? El-kol hareketleriyle işaretleri veren kişiye ne denir?
++ İşaretçi
+- Operatör
+- Nezaretçi
+- Bölüm amiri
+! Operatör, işaretçinin talimatlarıyla hareket eden kişidir.
+? Bu işaretin anlamı nedir? @biyolojik
++ Biyolojik risk
+- Radyoaktif madde
+- Zararlı veya tahriş edici madde
+- Kuvvetli manyetik alan
+! Üçgen + sarı zemin uyarı işaretidir; sembol biyolojik tehlikeyi gösterir.
+? Bu işaretin anlamı nedir? @dusme
++ Düşme tehlikesi
+- Engel
+- Yaya yolunu kullan
+- Acil çıkış
+! Kişi bir kenardan aşağı düşüyor. “Engel” işaretinde ise ayağı bir çıkıntıya takılır.
+? Bu işaretin anlamı nedir? @engel
++ Engel
+- Düşme tehlikesi
+- Koşmak yasaktır
+- Kaçış yolu
+! Ayağın takıldığı çıkıntı “engel”i gösterir.
+? Bu işaretin anlamı nedir? @zararli
++ Zararlı veya tahriş edici madde
+- Girilmez
+- Biyolojik risk
+- Yangın tehlikesi
+! Sarı üçgen içinde çarpı: zararlı veya tahriş edici.
+? Bu işaretin anlamı nedir? @siper
++ Yüz siperi kullan
+- Gözlük kullan
+- Baret tak
+- Maske kullan
+! Mavi daire zorunluluk bildirir; bütün yüzü örten siper görülüyor.
+? Bu işaret ne anlama gelir? @genel
++ Genel emredici işaret
+- Genel tehlike uyarısı
+- Yangın alarmı
+- İlk yardım noktası
+! Mavi daire emredicidir; gerektiğinde başka bir işaretle birlikte kullanılır.
+? Bu işaretin anlamı nedir? @gozdusu
++ Göz duşu
+- Güvenlik duşu
+- Yangın hortumu
+- Gözlük kullan
+! Yeşil kare: ilk yardım. Güvenlik duşunda insan figürü bulunur.
+? Bu işaretin anlamı nedir? @hortum
++ Yangın hortumu
+- Yangın merdiveni
+- Yangın söndürme cihazı
+- Güvenlik duşu
+! Kırmızı zemin yangınla mücadele ekipmanını gösterir.
+? İşaretçi bu hareketi yapıyor. Komut nedir? @dur
++ Dur
+- Başlat
+- Kes (acil dur)
+- Tamam
+! Tek (sağ) kol yukarıda, avuç içi önde: dur. İki kol yukarıda olursa acil dur.
+? İşaretçi bu hareketi yapıyor. Komut nedir? @baslat
++ Başlat
+- Dur
+- Tamam
+- İndir
+! Avuç içleri öne bakar, iki kol yere paralel: başlat / hazır ol.
+
+== deneme1 | Final denemesi 1
+#kavram
+? 50’den fazla işçi çalıştıran işyerlerinde işyeri hekimi bulundurulmasını, belirli büyüklükteki işyerlerinde revir ve hastane açılmasını düzenleyen 1930 tarihli kanun hangisidir?
++ Umumi Hıfzıssıhha Kanunu
+- Borçlar Kanunu
+- Maadin Nizamnamesi
+- Mecelle
+! Maadin Nizamnamesi (1869) yalnızca madenlerle ilgilidir; Borçlar Kanunu 1926 tarihlidir.
+? Loncalarda bulunan ve Türkiye’de sosyal güvenliğin başlangıcı kabul edilen yardımlaşma sandığı hangisidir?
++ Orta sandığı (teavün sandığı)
+- Emekli sandığı
+- Esnaf zaviyesi
+- Amele birliği
+! Esnaf zaviyeleri loncalardan önceki, dini esaslı meslek örgütleridir.
+#kaza
+? İş kazası ve meslek hastalıkları karşılaştırıldığında günümüzde işçi sağlığını **daha fazla** tehdit eden hangisidir ve neden?
++ Meslek hastalıkları; üretim teknolojileri ve kimyasallardaki gelişmeler nedeniyle
+- İş kazaları; işçi sayısı azaldığı için
+- İş kazaları; meslek hastalıkları ortadan kalktığı için
+- İkisi eşittir; nedenleri aynıdır
+! Yeni maddeler ve teknolojiler meslek hastalıklarını artırmıştır.
+? Bir riskin düşük-orta-yüksek olasılık ve hafif-orta-büyük şiddet olarak sınıflandırıldığı risk değerlendirme aşaması hangisidir?
++ Üçüncü aşama
+- Birinci aşama
+- Dördüncü aşama
+- Beşinci aşama
+! Üçüncü aşamada tehlikeden kaynaklanan riskler belirlenir; büyük riskler kabul edilemez.
+#saglik
+? Taşıyıcı olup hastalık belirtisi göstermeyen kişileri bulmaya yönelik koruyucu hizmet hangisidir?
++ Portör taraması
+- Seroprofilaksi
+- İşe dönüş muayenesi
+- Kemoprofilaksi
+! Portör = taşıyıcı. Erken tanı çalışmalarıyla birlikte yürütülür.
+#org
+? OSGB’ler fiziki olarak nerede hizmet sunabilir?
++ Kuruldukları il ve sınır komşusu illerde
+- Yalnızca kuruldukları ilçede
+- Türkiye’nin her yerinde
+- Yalnızca büyükşehirlerde
+! OSGB’yi ÇSGB yetkilendirir.
+? Bağışıklama ve atık kontrolü hangi koruma düzeyine örnektir?
++ Birincil koruma
+- İkincil koruma
+- Üçüncül koruma
+- Rehabilitasyon
+! Hastalık oluşmadan çevresel risk etmenleri kontrol edilir.
+#yangin
+? Akaryakıt deposunda çıkan yangın hangi sınıftır ve hangisiyle söndürülmesi uygundur?
++ B sınıfı – köpük
+- A sınıfı – su
+- C sınıfı – su
+- D sınıfı – karbondioksit
+! Yanabilen sıvı B sınıfıdır; köpük yüzeyi kaplayıp oksijeni keser.
+? Elektrikli makine gövdesinin nötr iletkenine bağlanmasına ne denir?
++ Sıfırlama
+- Topraklama
+- Koruyucu yalıtma
+- Küçük gerilim
+! Doğrudan bağlantı için 10 mm² bakır iletken gerekir; fişin takılma yönü sabit olmalıdır.
+#fizik
+? Ağır endüstriyel işlerde çalışanların kendini rahat hissettiği sıcaklık aralığı hangisidir?
++ 12–16 °C
+- 15–20 °C
+- 20–25 °C
+- 25–30 °C
+! 15–20 °C hafif işler içindir.
+? Radyasyonun kansere yol açabilmesinin nedeni nedir?
++ DNA’yı parçalayabilecek kadar enerji taşıması
+- Vücut sıcaklığını düşürmesi
+- Kemikleri uzatması
+- Kan basıncını dengelemesi
+! DNA parçalanınca hücreler ölür, dokular zarar görür.
+#kimya
+? Aşağıdaki eşleştirmelerden hangisi **yanlıştır**?
++ Karbonmonoksit – basit boğucu gaz
+- Metan – basit boğucu gaz
+- Klor – tahriş edici gaz
+- Fosfin – sistematik zehir etkisi gösteren gaz
+! Karbonmonoksit **kimyasal** boğucu gazdır.
+? MSDS hangi tehlikeleri belirtir?
++ Sağlık, yangın, reaktivite ve çevresel tehlikeleri
+- Yalnızca yangın tehlikesini
+- Yalnızca çevresel tehlikeleri
+- Yalnızca işçilerin geçmiş kazalarını
+! Ürünle nasıl güvenli çalışılacağını da gösterir ve etiketten daha çok bilgi verir.
+#psiko
+? Aşağıdakilerden hangisi **duygusal** stres belirtisidir?
++ Özgüven azalması
+- Yüksek tansiyon
+- Konsantrasyon güçlüğü
+- Birçok kişiye birden küs olmak
+! Yüksek tansiyon fiziksel, konsantrasyon güçlüğü zihinsel, küs olmak sosyal belirtidir.
+? Stres kaynağıyla başa çıkılamaz ve uyum sağlanamazsa hangi aşamaya geçilir?
++ Tükenme
+- Alarm
+- Direnme
+- Savaş ya da kaç
+! Bu aşamada kişi başka stres kaynaklarına da açık hâle gelir.
+#biyo
+? Aşağıdaki etmen – grup eşleştirmelerinden hangisi **doğrudur**?
++ Hepatit A – Grup 2
+- Hepatit B – Grup 2
+- Ebola – Grup 3
+- Tetanoz etmeni – Grup 4
+! Hepatit B ve C Grup 3, Ebola Grup 4, tetanoz etmeni Grup 2’dir.
+? Malta hummasının etmeni hangisidir?
++ Brucella melitensis
+- Borrelia burgdorferi
+- Legionella pneumophila
+- Bacillus subtilis
+! Borrelia burgdorferi Lyme hastalığının etmenidir.
+#isaret
+? Bu işaretin anlamı nedir? @kemer
++ Emniyet kemeri kullan
+- Düşme tehlikesi
+- Koruyucu elbise giy
+- Yaya yolunu kullan
+! Mavi daire emreder; düşme tehlikesi uyarısı ise sarı üçgendir.
+? Bu işaretin anlamı nedir? @ytelefon
++ Acil yangın telefonu
+- Acil yardım ve ilk yardım telefonu
+- Telefon kullanmak yasaktır
+- Danışma telefonu
+! Kırmızı zemin yangınla mücadele, yeşil zemin ilk yardım demektir.
+? İşaretçi bu hareketi yapıyor. Komut nedir? @kes
++ Kes (acil dur)
+- Dur
+- Kaldır
+- Başlat
+! İki kol yukarıda ve avuç içleri önde: kes, acil dur.
+
+== deneme2 | Final denemesi 2
+#kavram
+? 1833 tarihli Fabrikalar Kanunu’nun getirdiği yenilik hangisidir?
++ Fabrikaları denetlemek için müfettiş görevlendirilmesi
+- İşyeri hekimi zorunluluğu
+- Meslek hastalığı bildirimi zorunluluğu
+- İşe giriş muayenesi
+! Aynı kanun 9 yaş altı çocukların çalıştırılmasını da yasakladı.
+? İşverenin hukuki sorumluluğunu düzenleyen 1926 tarihli kanun hangisidir?
++ Borçlar Kanunu
+- Umumi Hıfzıssıhha Kanunu
+- İş Kanunu
+- Sosyal Sigortalar Kanunu
+! İlk İş Kanunu 1936, Sosyal Sigortalar Kanunu 1964 tarihlidir.
+#kaza
+? Bir işçi yıllarca tozlu ortamda çalıştıktan sonra akciğer hastalığına yakalanmıştır. Bu durum nedir?
++ Meslek hastalığı
+- İş kazası
+- Akut zehirlenme
+- Yaralanma ile sonuçlanmayan kaza
+! Uzun süreli maruziyet ve işle sebep-sonuç ilişkisi vardır.
+? İnandırma ve özendirme çalışmaları için hangisi doğrudur?
++ Tamamlayıcı bir tedbirdir, çalışanı tedbirli davranmaya teşvik eder
+- Tek başına bütün kazaları önler
+- Yalnızca ceza verilerek yapılır
+- Risk değerlendirmesinin son aşamasıdır
+! Risk değerlendirmesi de tek başına yetmez; yöntemler birbirini tamamlar.
+#saglik
+? Bedensel sakatlıkların mümkün olduğunca düzeltilmesine yönelik faaliyet hangisidir?
++ Tıbbi rehabilitasyon
+- Mesleki rehabilitasyon
+- Sosyal rehabilitasyon
+- Seroprofilaksi
+! Bedeni düzeltmek tıbbi, işe kazandırmak mesleki, topluma kazandırmak sosyaldir.
+#org
+? İşyeri hekimi olmak isteyen bir hekimin izlemesi gereken yol hangisidir?
++ Yetkili kurumda eğitim alıp Bakanlığın sınavını geçmek
+- İşverenden referans mektubu almak
+- 5 yıl fabrikada çalışmak
+- Sendika seçimini kazanmak
+! Eğitimi ÇSGB’nin yetkilendirdiği kurum verir, sınavı Bakanlık yapar.
+? Çalışma hayatında sağlığı tehdit eden dört faktör grubu hangisidir?
++ Fiziksel, kimyasal, biyolojik, psikososyal
+- Fiziksel, duygusal, zihinsel, sosyal
+- Basit, kimyasal, tahriş edici, sistematik
+- Birincil, ikincil, üçüncül, dördüncül
+! Diğer seçenekler stres belirtileri, gaz türleri ve koruma düzeyleriyle ilgilidir.
+#yangin
+? Yangını soğutarak söndürmenin amacı nedir?
++ Yanıcı maddenin sıcaklığını tutuşma sıcaklığının altına indirmek
+- Oksijen oranını artırmak
+- Yanıcı maddeyi gaza dönüştürmek
+- Yangını açık alana yaymak
+! Üç unsurdan ısı ortadan kaldırılır; genelde su kullanılır.
+? Kopmuş bir elektrik hattı görüldüğünde nasıl davranılmalıdır?
++ Yetkililer kestiğine emin olana kadar hatta elektrik var sayılmalıdır
+- Hat koptuğu için elektriksiz kabul edilmelidir
+- Tahta bir sopayla kenara çekilmelidir
+- Üzerine su dökülmelidir
+! Islanan tahta da iletken olabilir; en güvenlisi yaklaşmamaktır.
+#fizik
+? Uzun süre ince iş yapan çalışan, dinlenme arasında gözünü nasıl dinlendirmelidir?
++ Fazla parlamayan uzak cisimlere bakarak
+- Güneşin vurduğu parlak yüzeylere bakarak
+- Telefon ekranına bakarak
+- Lambaya bakarak
+! Çok parlak yüzeye uyum sağlamak gözü yorar, dinlenmeyi azaltır.
+? Dalga boyu en uzun olandan kısaya doğru sıralama hangisidir?
++ Radyo – mikrodalga – kızılötesi – görünür – morötesi – X – gama
+- Gama – X – morötesi – görünür – kızılötesi – mikrodalga – radyo
+- Radyo – görünür – mikrodalga – gama – X – morötesi – kızılötesi
+- Mikrodalga – radyo – morötesi – kızılötesi – X – görünür – gama
+! Radyo dalgaları en uzun, gama ışınları en kısa dalga boyludur.
+#kimya
+? Böcek ilacı ve metal kaplama işlemlerinde ortaya çıkan kimyasal boğucu gaz hangisidir?
++ Hidrojen siyanür
+- Hidrojen
+- Asetilen
+- Amonyak
+! HCN sentetik lif üretiminde de ortaya çıkar.
+? MSDS ile ürün etiketi karşılaştırıldığında hangisi doğrudur?
++ MSDS etiketten daha çok bilgi verir
+- Etiket MSDS’den daha ayrıntılıdır
+- İkisi aynı bilgiyi içerir
+- MSDS yalnızca fiyat bilgisi içerir
+! Amaç, kimyasalla ilgili bilgiye çabuk erişim sağlamaktır.
+#psiko
+? Son anda belli olan fazla mesai programları hangi psikososyal risk kategorisindedir?
++ İş programları
+- İş yükü ve iş temposu
+- Kontrol
+- İşin mahiyeti
+! “Fazla çalışma” iş yüküdür, ama mesai **programının** belirsizliği iş programlarına girer.
+? Alarm aşamasında vücutta hangisi görülür?
++ Tansiyonun yükselmesi ve adrenalin salgılanması
+- Kas geriliminin azalması
+- Solunumun düzene girmesi
+- Fiziksel kaynakların tamamen tükenmesi
+! Solunumun düzene girmesi ve kas geriliminin azalması direnme aşamasındadır.
+#biyo
+? Grup 3 ile Grup 4 biyolojik etmenleri ayıran temel fark hangisidir?
++ Grup 4 için etkili korunma ve tedavi yöntemi bulunmaması
+- Grup 3’ün hastalık yapmaması
+- Grup 4’ün topluma yayılmaması
+- Grup 3’ün yalnızca hayvanlarda görülmesi
+! İki grup da ağır hastalık yapar; Grup 4’te yayılma riski yüksektir ve etkili tedavi yoktur.
+? Yalnızca kişisel güvenlik ve hijyen önlemlerinin yeterli olduğu etmenler hangi gruptadır?
++ Grup 1
+- Grup 2
+- Grup 3
+- Grup 4
+! Grup 2’den itibaren toplu koruma önlemleri de gerekir.
+#isaret
+? Bu işaretin anlamı nedir? @manyetik
++ Kuvvetli manyetik alan
+- Yüksek gerilim
+- Radyoaktif madde
+- Metal eşya yasaktır
+! Sarı üçgen uyarı işaretidir; mıknatıs manyetik alanı gösterir.
+? Bu işaretin anlamı nedir? @sedye
++ Sedye
+- Güvenlik duşu
+- Dinlenme alanı
+- Acil çıkış
+! Yeşil zeminli kare ilk yardım işaretlerindendir.
+? İşaretçi bu hareketi yapıyor. Komut nedir? @tamam
++ Tamam (işlemin sonu)
+- Yatay mesafe
+- Dur
+- Başlat
+! İki kol göğüs hizasında, eller kenetli: işlem tamam.

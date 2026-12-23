@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İSG Final · MISG 101</title>
+  <meta name="description" content="MISG 101 İş Sağlığı ve Güvenliği final çalışma sitesi: 20 soruluk konu testleri ve final denemeleri.">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+  <script>
+    (function () {
+      var t = localStorage.getItem('phpvize-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+<style id="vt-slide">
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-out-l}
+::view-transition-new(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-in-r}
+html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-r}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-l}
+@keyframes vt-out-l{to{transform:translateX(-100%)}}
+@keyframes vt-in-r{from{transform:translateX(100%)}}
+@keyframes vt-out-r{to{transform:translateX(100%)}}
+@keyframes vt-in-l{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<script id="vt-dir">
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=navigation.activation;if(!a||!a.from)return;var d=function(u){return new URL(u).pathname.replace(/index\.html$/,'').split('/').filter(Boolean).length};e.viewTransition.types.add(d(a.entry.url)<d(a.from.url)?'back':'forward')}catch(_){}});
+</script>
+<script src="../phase.js?v=1" data-scroll="tekrar"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="#test" class="active">Test</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <script src="questions.js?v=1"></script>
+  <script src="../kit.js?v=20261113h"></script>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>
