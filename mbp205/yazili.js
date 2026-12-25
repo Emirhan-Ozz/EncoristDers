@@ -56,27 +56,27 @@
   function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); }
 
   var CSS = '' +
-    '.yz-info{background:var(--accent-soft);border-radius:var(--radius);padding:12px 16px;margin:0 0 18px;line-height:1.55}' +
-    '.yz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:22px}' +
-    '.yz-card{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}' +
-    '.yz-card:hover{border-color:var(--accent);transform:translateY(-2px)}.yz-card h3{margin:0 0 6px;font-size:1.02rem}.yz-card ol{margin:6px 0;padding-left:18px;color:var(--muted);font-size:.88rem}' +
-    '.yz-card .m{font-size:.85rem;color:var(--muted)}.yz-card .m b{color:var(--ok)}' +
-    '.yz-q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;line-height:1.6;box-shadow:var(--shadow)}' +
-    '.yz-q h3{margin:0 0 4px;font-size:1rem}.yz-q .tag{font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}' +
-    '.yz-q .soru{margin:6px 0 10px;font-size:1.02rem}.yz-q code,.yz-sum code{font:.86em var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:0 4px}' +
-    '.yz-q textarea{width:100%;min-height:11em;resize:vertical;font:17px/1.55 inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)}' +
-    '.yz-q textarea:focus{outline:2px solid var(--accent);outline-offset:1px}' +
-    '.yz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}' +
-    '.yz-bar button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 14px;border:1px solid var(--border);background:var(--surface);color:var(--text)}' +
-    '.yz-bar button.pri{background:var(--accent);border-color:var(--accent);color:#fff}.yz-bar .n{font-size:.85rem;color:var(--muted)}' +
-    '.yz-score{font-weight:800;padding:5px 12px;border-radius:8px}.yz-score.hi{background:var(--ok-soft);color:var(--ok)}.yz-score.mid{background:var(--warn-soft);color:var(--warn)}.yz-score.lo{background:var(--bad-soft);color:var(--bad)}' +
-    '.yz-res{margin-top:10px;display:grid;gap:4px}.yz-res div{font-size:.92rem;padding:4px 10px;border-radius:6px}.yz-res .h{background:var(--ok-soft)}.yz-res .x{background:var(--bad-soft)}' +
-    '.yz-res .h::before{content:"✓ ";color:var(--ok);font-weight:800}.yz-res .x::before{content:"✗ ";color:var(--bad);font-weight:800}.yz-res small{color:var(--muted)}' +
-    '.yz-model{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}.yz-model h4{margin:0 0 6px;font-size:.95rem;color:var(--accent)}.yz-model p{margin:.35rem 0}' +
-    '.yz-model ul{margin:.3rem 0;padding-left:1.2rem}.yz-model li{margin:.15rem 0}.yz-model pre{margin:8px 0 0;font:15px/1.5 var(--mono);background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:10px 12px;overflow:auto}' +
-    '.yz-model pre.out{background:var(--code-out, var(--surface-2));color:var(--code-text);margin-top:4px}.yz-model small{color:var(--muted)}' +
-    '.yz-sum{position:sticky;bottom:12px;z-index:4;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
-    '.yz-sum b{font-size:1.05rem}';
+    '.yz-info{background:var(--accent-soft);border-radius:14px;padding:14px 20px;margin:0 0 18px;max-width:none}' +
+    '.yz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-bottom:26px}' +
+    '.yz-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--surface);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:background .18s,transform .18s}' +
+    '.yz-card:hover{background:var(--accent-soft);transform:translateY(-2px);text-decoration:none}.yz-card h3{margin:0 0 8px;font-size:1.14rem}.yz-card ol{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:.92rem}' +
+    '.yz-card .m{margin-top:auto;font-size:.9rem;color:var(--muted)}.yz-card .m b{color:var(--ok)}' +
+    '.yz-q{background:var(--surface);border-radius:20px;padding:22px 26px 24px;margin:0 0 18px;box-shadow:var(--shadow)}' +
+    '.yz-q h3{margin:0 0 4px;font-size:1.08rem}.yz-q .tag{font-size:.9rem;font-weight:600;color:var(--accent)}' +
+    '.yz-q .soru{margin:6px 0 14px;font-size:1.08rem;font-weight:600}' +
+    '.yz-q textarea{width:100%;min-height:11em;resize:vertical;font:1rem/1.6 var(--font);padding:14px 16px;border-radius:13px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)}' +
+    '.yz-q textarea:focus{outline:none;border-color:var(--accent)}' +
+    '.yz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}' +
+    '.yz-bar button{font:600 .95rem/1.4 var(--font);cursor:pointer;border-radius:11px;padding:8px 16px;border:0;background:var(--surface-2);color:var(--text);transition:background .15s}' +
+    '.yz-bar button:hover{background:var(--accent-soft)}.yz-bar button.pri{background:var(--accent);color:var(--on-accent)}.yz-bar button.pri:hover{background:color-mix(in oklab,var(--accent) 86%,var(--text))}.yz-bar .n{font-size:.9rem;color:var(--muted)}' +
+    '.yz-score{font-weight:700;padding:5px 13px;border-radius:10px}.yz-score.hi{background:var(--ok-soft);color:var(--ok)}.yz-score.mid{background:var(--warn-soft);color:var(--warn)}.yz-score.lo{background:var(--bad-soft);color:var(--bad)}' +
+    '.yz-res{margin-top:14px;display:grid;gap:5px}.yz-res div{font-size:.95rem;padding:6px 13px;border-radius:10px}.yz-res .h{background:var(--ok-soft)}.yz-res .x{background:var(--bad-soft)}' +
+    '.yz-res .h::before{content:"✓ ";color:var(--ok);font-weight:700}.yz-res .x::before{content:"✗ ";color:var(--bad);font-weight:700}.yz-res small{color:var(--muted)}' +
+    '.yz-model{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}.yz-model h4{margin:0 0 6px;font:600 1.05rem/1.3 var(--display);color:var(--accent)}.yz-model p{margin:.4rem 0;max-width:76ch}' +
+    '.yz-model ul{margin:.3rem 0;padding-left:1.2rem}.yz-model li{margin:.2rem 0}.yz-model pre{margin:10px 0 0;font:.87rem/1.6 var(--mono);background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:14px 18px;overflow:auto}' +
+    '.yz-model pre.out{background:var(--code-out);margin-top:6px}.yz-model small{color:var(--muted)}' +
+    '.yz-sum{position:sticky;bottom:14px;z-index:4;background:var(--surface-2);border-radius:18px;padding:9px 9px 9px 20px;box-shadow:var(--golge-ust);display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
+    '.yz-sum b{font-size:1.05rem}@media (max-width:640px){.yz-q{padding:18px 16px;border-radius:18px}}';
 
   function css() { if (!document.getElementById('yz-css')) { var s = document.createElement('style'); s.id = 'yz-css'; s.textContent = CSS; document.head.appendChild(s); } }
   function byId(id) { return window.YAZILI.sorular.filter(function (q) { return q.id === id; })[0]; }
@@ -98,7 +98,7 @@
     if (d) return deneme(app, d);
     var st = load();
     document.title = 'Yazılı prova · MBP205';
-    app.innerHTML = '<h1>Yazılı prova</h1>' +
+    app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1></header>' +
       '<div class="yz-info"><b>Sınav böyle olacak:</b> hoca kod yazdırmayacak; tahtadaki başlıkları <b>açıklamanızı</b> ve <b>örnek vermenizi</b> isteyen 7 soru soracak. ' +
       'Her denemede tahtadaki 7 başlıktan birer soru var: kalıtım, kapsülleme, soyutlama, çok biçimlilik, soyut sınıf, arayüz ve karşılaştırma/UML. ' +
       'Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: cevabında geçen ve eksik kalan kavramları görürsün, sonra model cevapla karşılaştır.</div>' +
@@ -124,7 +124,7 @@
           '<div class="yz-res"></div><div class="yz-model" hidden></div></section>';
       }).join('') +
       '<div class="yz-sum"><span>Toplam: <b class="yz-tot">–</b> / 100</span>' +
-      '<span style="flex:1"></span><button type="button" class="yz-all" style="font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff">Hepsini puanla</button></div>';
+      '<span style="flex:1"></span><button type="button" class="yz-all" style="font:600 .95rem/1.4 var(--font);cursor:pointer;border-radius:11px;padding:9px 18px;border:0;background:var(--accent);color:var(--on-accent)">Hepsini puanla</button></div>';
     var scores = {};
     function total() {
       var t = 0, n = 0; Object.keys(scores).forEach(function (k) { t += scores[k]; n++; });

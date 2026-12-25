@@ -5,52 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EncoristDers · Çalışma siteleri</title>
 <meta name="description" content="Güz 2026–2027 final çalışma siteleri ve sınav geri sayımı: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka, Girişimcilik.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15191f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%2323334f'/%3E%3Cg fill='none' stroke='%23a8c8ff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Cpath d='M24 20h58a12 12 0 0 1 12 12v72H36a12 12 0 0 1-12-12zM24 92a12 12 0 0 1 12-12h58M44 40h30M44 56h18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="tema.css?v=20261226a">
 <style>
+  /* Renkler, yazı tipleri ve ders motifleri tema.css'te. Bir kart ya da satır data-ders="kod" alınca kendi tonuna geçer. */
+  body{min-height:100vh; display:flex; flex-direction:column; font-size:17px; line-height:1.55}
+  main{width:min(1160px,92vw); margin:0 auto; padding:clamp(28px,6vh,60px) 0 72px; flex:1}
+  a{color:inherit}
+  h1{font-size:clamp(2.3rem,5.6vw,3.7rem); font-weight:700; line-height:1.04; letter-spacing:-.018em; margin:0 0 14px}
+  .lead{color:var(--muted); max-width:52ch; margin:0 0 20px; font-size:1.08rem}
+  .eyebrow{font:600 1.05rem/1.3 var(--display); color:var(--accent); margin:0 0 6px}
+  .sec{font-size:1.5rem; font-weight:700; line-height:1.25; margin:0 0 16px}
+  .sec.gap{margin:58px 0 18px}
+  .back-link{display:inline-block; color:var(--muted); text-decoration:none; margin:0 0 18px}
+  .back-link:hover{color:var(--text)}
 
-  :root{
-    --c1:#7095ff; --c2:#b48a49;
-    --bg:#0e0f13; --panel:#16181f; --line:#262a35; --ink:#eceef3; --mute:#9aa1b2;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#f5f4f0; --panel:#ffffff; --line:#e2e0d8; --ink:#17181c; --mute:#5d6170; }
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    min-height:100vh; background:var(--bg); color:var(--ink);
-    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    display:flex; flex-direction:column;
-  }
-  main{width:min(1120px,92vw); margin:0 auto; padding:clamp(40px,9vh,96px) 0 56px; flex:1}
-  .eyebrow{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:0 0 10px}
-  h1{font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1.05; margin:0 0 14px; letter-spacing:-.02em}
-  .lead{color:var(--mute); max-width:46ch; margin:0 0 48px; font-size:1.05rem}
+  /* ---------- sıradaki final: kapak + geri sayım + sınav haftası ---------- */
+  #final h1{margin-bottom:26px}
+  .cd-hero{position:relative; overflow:hidden; padding:38px 42px 34px; border-radius:30px; background:var(--kapak)}
+  .cd-hero::after{content:""; position:absolute; right:-46px; top:-58px; width:400px; height:400px; pointer-events:none; opacity:.09;
+    background:var(--accent); -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
+  .cd-hero > *{position:relative; z-index:1}
+  .cd-hero .in{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:28px 44px}
+  .cd-hero .txt{flex:1 1 340px; min-width:0}
+  .cd-hero .lbl{font-weight:600; color:var(--accent)}
+  .cd-hero h2{margin:4px 0 8px; font-size:clamp(2rem,4.6vw,3.2rem); font-weight:700; line-height:1.05; letter-spacing:-.015em}
+  .cd-hero .when{color:color-mix(in oklab,var(--text) 76%,var(--muted)); font-size:1.05rem}
+  .cd-hero .when em{font:500 .95em var(--mono); color:var(--accent); margin-right:4px}
+  .cd-go{display:inline-block; margin-top:22px; padding:11px 24px; border-radius:13px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; transition:background .15s}
+  .cd-go:hover{background:color-mix(in oklab,var(--accent) 86%,var(--text))}
+  .cd-boxes{display:grid; grid-template-columns:repeat(4,minmax(74px,96px)); gap:0}
+  .cd-boxes div{display:flex; flex-direction:column; align-items:center; padding:2px 6px}
+  .cd-boxes div + div{border-left:1px solid color-mix(in oklab,var(--accent) 26%,transparent)}
+  .cd-boxes b{font:600 clamp(2.5rem,5.2vw,3.7rem)/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .cd-boxes span{margin-top:8px; font-size:.92rem; color:var(--muted)}
+  .cd-done{padding:34px 38px; border-radius:26px; background:var(--kapak); font:600 1.4rem/1.3 var(--display)}
 
-  /* ---------- kartlar ---------- */
-  .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  /* sınav haftası: her sütun bir gün, her çizgi bir sınav */
+  .week{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:8px; margin:34px 0 0; padding:0; list-style:none}
+  .week button, .week div{display:flex; flex-direction:column; width:100%; min-height:94px; padding:10px 12px; border:0; border-radius:14px; font:inherit; text-align:left; color:var(--text)}
+  .week button{background:color-mix(in oklab,var(--surface) 62%,transparent); cursor:pointer; transition:background .15s}
+  .week button:hover{background:var(--surface)}
+  .week div{color:var(--muted); opacity:.62}
+  .week small{font-size:.8rem; line-height:1.3; color:var(--muted)}
+  .week b{font:600 1.45rem/1.15 var(--display); font-variant-numeric:tabular-nums}
+  .week .bars{display:grid; gap:4px; margin-top:auto; padding-top:8px}
+  .week i{display:block; height:6px; border-radius:6px; background:var(--accent)}
+  .week .next button{background:var(--surface); box-shadow:inset 0 0 0 2px var(--accent)}
+  .week .past{opacity:.42}
+
+  /* ---------- ders kartları ---------- */
+  .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .grid.ready{grid-template-columns:repeat(3,minmax(0,1fr))}
   /* Kart dururken hiç dönüştürülmez (düz, tam çözünürlük). Büyüme ölçekle değil gerçek boyutla yapılır. */
-  a.card{
-    display:block; height:276px; text-decoration:none; color:inherit; border-radius:18px; outline:none;
-    position:relative; z-index:0; perspective:1200px;
-  }
-  .flip{
-    position:absolute; inset:0;
-    transition:transform .85s cubic-bezier(.45,.05,.2,1.12), inset .55s cubic-bezier(.34,1.45,.55,1);
-  }
+  a.card{display:block; height:300px; text-decoration:none; color:var(--text); border-radius:24px; outline:none; position:relative; z-index:0; perspective:1400px}
+  .flip{position:absolute; inset:0; transition:transform .7s cubic-bezier(.3,.05,.15,1), inset .35s cubic-bezier(.2,.7,.2,1)}
   a.card.p3d .flip{transform-style:preserve-3d}
-  .face{
-    position:absolute; inset:0; border-radius:18px; overflow:hidden;
-    backface-visibility:hidden; -webkit-backface-visibility:hidden;
-    display:flex; flex-direction:column; gap:10px; padding:24px;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  }
+  .face{position:absolute; inset:0; border-radius:24px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    display:flex; flex-direction:column; gap:8px; padding:24px 26px}
   .face > *{position:relative; z-index:1}
-  .front{background:var(--panel); border:1px solid var(--line)}
-  .front::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--accent)}
+  /* ön yüz: üstte kod + motif, altta başlık; en altta etiket ile ilerleme yan yana */
+  .front{background:var(--kapak); display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:1fr repeat(3,auto); gap:6px 16px}
+  .front > *{grid-column:1/-1}
+  .front > .hint{grid-column:1; grid-row:4; align-self:end}
+  .front > .prog{grid-column:2; grid-row:4; align-self:end}
+  a.card.big .front{display:flex}
+  .soon-grid .front{display:block}
+  .front::before{content:""; position:absolute; top:20px; right:22px; width:100px; height:100px; background:var(--accent); opacity:.62;
+    -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
   .back{transform:rotateY(180deg)}
-
   a.card.hov{z-index:2}
-  a.card.hov .flip{inset:-10px -9px}
+  a.card.hov .flip{inset:-6px}
   a.card.flipped .flip{transform:rotateY(180deg)}
   /* Dönüş bitince: 3B katman kalkar, arka yüz düz ve net çizilir */
   a.card.settled .flip{transform:none; transform-style:flat; transition:none}
@@ -59,267 +89,164 @@
   a.card.snap .flip{transition:none}
   a.card:focus-visible .face{box-shadow:0 0 0 3px var(--accent)}
 
-  .tag{
-    align-self:flex-start; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
-    padding:4px 10px; border-radius:999px; color:var(--accent);
-    background:color-mix(in srgb, var(--accent) 14%, transparent);
-  }
-  .front h2{margin:4px 0 0; font-size:1.35rem; letter-spacing:-.01em; line-height:1.2}
-  .front p{margin:0; color:var(--mute); font-size:.93rem}
-  .hint{margin-top:auto; font-size:.8rem; color:var(--mute)}
-  .go{margin-top:auto; font-weight:600; font-size:.9rem}
+  .tag{align-self:flex-start; font:500 .95rem/1.4 var(--mono); color:var(--accent)}
+  .front h2{margin:0; font-size:1.55rem; font-weight:700; line-height:1.14; letter-spacing:-.008em}
+  .front h2 small{display:block; margin-top:6px; font:400 .95rem/1.4 var(--font); letter-spacing:0; color:color-mix(in oklab,var(--text) 72%,var(--muted))}
+  .front p{margin:0; color:var(--muted); font-size:.95rem; line-height:1.45}
+  .hint{font-size:.9rem; color:var(--muted)}
+  .ready-pill{margin-top:6px; padding:4px 12px; border-radius:9px; font-weight:600; color:var(--ok); background:var(--ok-soft)}
+  .soon-pill{align-self:flex-start}
+  .prog{display:block; font-size:.86rem; line-height:1.2; font-weight:600; color:color-mix(in oklab,var(--text) 80%,var(--muted))}
+  .prog::after{content:""; display:block; height:7px; margin:5px 0 3px; border-radius:9px;
+    background:linear-gradient(90deg,var(--accent) var(--p,0%),color-mix(in oklab,var(--accent) 20%,transparent) 0)}
 
-  .front h2 small{display:block; font-size:.8rem; font-weight:500; color:var(--mute); margin-top:3px; letter-spacing:0}
-  .front p{margin-bottom:auto}
+  /* arka yüz: açılacak sitenin küçük bir önizlemesi */
+  .back{padding:0; gap:0; background:var(--surface); box-shadow:var(--golge-ust)}
+  .ui-bar{display:flex; gap:4px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border)}
+  .ui-bar i{padding:4px 11px; border-radius:8px; font-style:normal; font-size:.86rem; color:var(--muted); white-space:nowrap}
+  .ui-bar i.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+  .ui-body{padding:15px 20px 18px; display:flex; flex-direction:column; gap:10px; flex:1}
+  .b-title.sm{font:700 1.12rem/1.3 var(--display)}
+  .code2{font:.84rem/1.55 var(--mono); background:var(--code-bg); color:var(--code-text); border-radius:12px; padding:11px 14px; white-space:pre; overflow:hidden}
+  .code2 .k{color:oklch(.80 .095 var(--h))} .code2 .s{color:oklch(.84 .085 150)} .code2 .f, .code2 .n{color:oklch(.84 .08 70)} .code2 .t{color:oklch(.82 .08 240)} .code2 .a{color:oklch(.84 .08 90)}
+  .mini{background:var(--surface-2); border-radius:12px; padding:11px 14px; display:flex; flex-direction:column; gap:6px; font-size:.9rem; line-height:1.35}
+  .mini b{font-weight:600}
+  .mini span{display:flex; align-items:center; gap:9px}
+  .mini em{flex:none; min-width:30px; text-align:center; padding:1px 7px; border-radius:7px; font:600 .82rem/1.5 var(--mono)}
+  .mini em.x{color:var(--accent); background:var(--accent-soft)} .mini em.ok{color:var(--ok); background:var(--ok-soft)}
+  .mini em.der{color:oklch(var(--l-ac) .105 245); background:oklch(var(--l-as) .045 245)} .mini em.die{color:oklch(var(--l-ac) .105 350); background:oklch(var(--l-as) .045 350)} .mini em.das{color:oklch(var(--l-ac) .105 150); background:oklch(var(--l-as) .045 150)}
+  .go{margin-top:auto; font-weight:600; font-size:.98rem; color:var(--accent)}
+  .wm{position:absolute !important; z-index:0 !important; right:-.04em; bottom:-.2em; font:700 4.6rem/1 var(--display); letter-spacing:-.03em; color:var(--surface-2); pointer-events:none; white-space:nowrap; user-select:none}
 
-  /* ---------- arka yüz: Starter Python kart yapısı ---------- */
-  .back{padding:0; gap:0; background:#0f1218; color:#e5e8ee; border:1px solid #262c37; box-shadow:0 8px 26px rgba(0,0,0,.35);
-    background-image:radial-gradient(circle at 100% 100%, var(--g2), transparent 55%), radial-gradient(circle at 0% 0%, var(--g1), transparent 50%)}
-  .ui-bar{display:flex; gap:6px; align-items:center; padding:12px 16px; background:#161a22; border-bottom:1px solid #262c37; position:relative}
-  .ui-bar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--band)}
-  .ui-bar i{display:block; padding:4px 10px; border-radius:7px; font-style:normal; font-size:.78rem; color:#98a1b1; white-space:nowrap}
-  .ui-bar i.on{background:var(--soft); color:var(--hi); font-weight:600}
-  .ui-body{padding:10px 16px 12px; display:flex; flex-direction:column; gap:7px; flex:1}
-  .b-title.sm{display:block; font-weight:700; font-size:1rem; background:var(--band); -webkit-background-clip:text; background-clip:text; color:transparent; width:fit-content}
-  .code2{font-family:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace; font-size:.72rem; line-height:1.5; background:#0b0e13; color:#e5e8ee;
-    border:1px solid #262c37; border-radius:10px; padding:8px 11px; white-space:pre; overflow:hidden}
-  .code2 .k{color:var(--hi)} .code2 .s{color:#a5e3a1} .code2 .f{color:#f0c38e} .code2 .n{color:#f0c38e} .code2 .t{color:#7fc6ff} .code2 .a{color:#e5c07b}
-  .mini{background:#161a22; border:1px solid #262c37; border-radius:10px; padding:8px 11px; display:flex; flex-direction:column; gap:5px; font-size:.74rem; line-height:1.35}
-  .mini b{font-weight:600; color:#e5e8ee; font-size:.78rem}
-  .mini span{display:flex; align-items:center; gap:7px; color:#c9cfda}
-  .mini em{flex:none; min-width:30px; text-align:center; padding:1px 6px; border-radius:6px; font-style:normal; font-size:.66rem; font-weight:700}
-  .mini em.der{color:#3fa9ff; background:rgba(63,169,255,.14)} .mini em.die{color:#ff4fd8; background:rgba(255,79,216,.14)} .mini em.das{color:#39ff88; background:rgba(57,255,136,.12)}
-  .staffbox{background:#161a22; border:1px solid #262c37; border-radius:10px; padding:6px 10px; color:#e5e8ee}
-  .staffbox svg{display:block; width:100%; height:52px}
-  .go{color:var(--hi)}
-  .wm{position:absolute !important; z-index:0 !important; left:0; right:0; text-align:center; bottom:38px; line-height:1.35; padding:.12em 0; font-weight:800;
-      letter-spacing:-.03em; pointer-events:none; white-space:nowrap; user-select:none; font-size:2.6rem; color:transparent;
-      background:var(--band); -webkit-background-clip:text; background-clip:text; opacity:.3}
-  .front::before{background:var(--band)}
-
-  .ger{--accent:#ff2bd6; --band:linear-gradient(90deg,#00f0ff,#ff2bd6); --soft:#2a1430; --hi:#5ff6ff; --g1:rgba(0,240,255,.14); --g2:rgba(255,43,214,.18)}
-  .mbp{--accent:#2b59d1; --band:linear-gradient(90deg,#2b59d1,#7095ff); --soft:#1b2440; --hi:#8fb0ff; --g1:rgba(43,89,209,.16); --g2:rgba(112,149,255,.14)}
-  .py{--accent:#7095ff; --band:linear-gradient(90deg,#7095ff,#4fc3dc); --soft:#1b2440; --hi:#9ab4ff; --g1:rgba(112,149,255,.15); --g2:rgba(79,195,220,.14)}
-  .oop{--accent:#d9600b; --band:linear-gradient(90deg,#ffb45c,#ff8a2a 50%,#5fa8e0); --soft:#33261a; --hi:#ffad5e; --g1:rgba(255,138,42,.15); --g2:rgba(95,168,224,.14)}
-  .db{--accent:#00758f; --band:linear-gradient(90deg,#4cc3dc,#2aa3bd 45%,#f5a945); --soft:#14303a; --hi:#6fd6ec; --g1:rgba(76,195,220,.15); --g2:rgba(245,169,69,.14)}
-
-  .ing{--accent:#c99a2e; --band:linear-gradient(90deg,#f2c75c,#e08a3c); --soft:#33291a; --hi:#f5cf6e; --g1:rgba(242,199,92,.15); --g2:rgba(224,138,60,.14)}
-  .isg{--accent:#e5484d; --band:linear-gradient(90deg,#ff6b5e,#ffb020); --soft:#3a1a1c; --hi:#ff8a80; --g1:rgba(229,72,77,.17); --g2:rgba(255,176,32,.13)}
-  .web{--accent:#2aa3bd; --band:linear-gradient(90deg,#e34c26,#f0a030 45%,#2aa3bd); --soft:#14303a; --hi:#5fd0e6; --g1:rgba(227,76,38,.14); --g2:rgba(42,163,189,.16)}
-  .ai{--accent:#9b7bff; --band:linear-gradient(90deg,#9b7bff,#ff6fd8); --soft:#261d40; --hi:#b9a2ff; --g1:rgba(155,123,255,.18); --g2:rgba(255,111,216,.13)}
-  .srv{--accent:#3fae84; --band:linear-gradient(90deg,#4fc79a,#3f8cff); --soft:#14302a; --hi:#6fe0b4; --g1:rgba(79,199,154,.16); --g2:rgba(63,140,255,.13)}
-  .gir{--accent:#d4897a; --band:linear-gradient(90deg,#f0a58f,#c86bd6); --soft:#3a2420; --hi:#f4b3a1; --g1:rgba(240,165,143,.15); --g2:rgba(200,107,214,.13)}
-  .fin{--accent:#2f9e6a; --band:linear-gradient(90deg,#3ccf8e,#f2c94c); --soft:#15301f; --hi:#5fe0a5; --g1:rgba(60,207,142,.15); --g2:rgba(242,201,76,.13)}
-  .mat{--accent:#3aa69a; --band:linear-gradient(90deg,#6fd6c4,#4a9ad9); --soft:#143330; --hi:#7fe3d2; --g1:rgba(111,214,196,.15); --g2:rgba(74,154,217,.14)}
-  .spz{--accent:#8fa53a; --band:linear-gradient(90deg,#b8cc5a,#93ab45 45%,#6b8fb3); --soft:#262d14; --hi:#c4d66a; --g1:rgba(184,204,90,.15); --g2:rgba(107,143,179,.15)}
-  .prg{--accent:#8a7ad8; --band:linear-gradient(90deg,#c3a6ff,#7f8cff); --soft:#241f3d; --hi:#c9b4ff; --g1:rgba(195,166,255,.16); --g2:rgba(127,140,255,.13)}
-  .mini em.x{color:var(--hi); background:var(--soft)} .mini em.ok{color:#39d98a; background:rgba(57,217,138,.14)}
-  a.card.soon{cursor:default}
-  .ready-pill{align-self:flex-start; padding:3px 10px; border-radius:99px; color:#22c27a; font-weight:600; background:rgba(34,194,122,.12); border:1px solid rgba(34,194,122,.4)}
-  .soon-pill{align-self:flex-start; padding:3px 10px; border-radius:99px; border:1px dashed var(--line)}
-  /* dokunmatik: takla yok, kart düz kalır */
-  @media (prefers-reduced-motion: reduce){ .flip{transition:none} }
-
-
-  /* ---------- sayfa dolgusu: soluk doku + ek bölümler ---------- */
-  body{position:relative; isolation:isolate}
-  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(60vw 40vh at 8% -6%, color-mix(in srgb, var(--c1) 9%, transparent), transparent 70%),
-      radial-gradient(50vw 45vh at 100% 4%, color-mix(in srgb, var(--c2) 8%, transparent), transparent 70%),
-      radial-gradient(color-mix(in srgb, var(--mute) 16%, transparent) 1px, transparent 1.4px) 0 0/22px 22px;
-    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 85%); mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 85%)}
-  /* grain dokusu */
-  body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  @media (prefers-color-scheme: light){ body::after{opacity:.06} }
-  .lead{margin-bottom:22px}
-  .stats{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 40px}
-  .stats li{display:inline-flex; align-items:baseline; gap:6px; padding:6px 13px; border-radius:99px; font-size:.86rem; color:var(--mute);
-    background:color-mix(in srgb, var(--panel) 70%, transparent); border:1px solid var(--line)}
-  .stats b{color:var(--ink); font-weight:700}
-  @media (max-width:640px){
-    body::before{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,rgba(0,0,0,.35) 100%); mask-image:linear-gradient(180deg,#000 0,#000 55%,rgba(0,0,0,.35) 100%);
-      background:
-        radial-gradient(110vw 45vh at 0% -8%, rgba(112,149,255,.15), transparent 70%),
-        radial-gradient(100vw 50vh at 100% 12%, rgba(180,138,73,.13), transparent 70%),
-        radial-gradient(rgba(140,146,160,.2) 1px, transparent 1.5px) 0 0/20px 20px}
-  }
-  .more{margin-top:56px}
-  .sec{display:flex; align-items:center; gap:10px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:700; margin:0 0 14px}
-  .sec::after{content:""; flex:1; height:1px; background:var(--line)}
-  .ql-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .ql{--cm:color-mix(in srgb, var(--c) 55%, var(--mute)); background:color-mix(in srgb, var(--panel) 82%, transparent); border:1px solid var(--line);
-    border-radius:16px; padding:16px 16px 10px; position:relative; overflow:hidden}
-  .ql::before{content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--cm); opacity:.7}
-  .ql-h{display:flex; align-items:center; gap:8px; margin:0 0 8px; font-weight:700; font-size:.95rem}
-  .ql-h i{width:8px; height:8px; border-radius:50%; background:var(--cm)}
-  .ql-h small{margin-left:auto; color:var(--mute); font-weight:500; font-size:.78rem}
-  .ql a{display:flex; justify-content:space-between; gap:8px; padding:7px 8px; margin:0 -8px; border-radius:8px; color:var(--mute); text-decoration:none; font-size:.9rem;
-    transition:background .2s, color .2s}
-  .ql a span{opacity:0; transform:translateX(-4px); transition:.2s}
-  .ql a:hover, .ql a:focus-visible{color:var(--ink); background:color-mix(in srgb, var(--cm) 12%, transparent); outline:none}
-  .ql a:hover span, .ql a:focus-visible span{opacity:1; transform:none; color:var(--cm)}
-  .duo{display:grid; gap:14px; grid-template-columns:1.15fr 1fr; margin-top:34px}
-  @media (max-width:820px){ .duo{grid-template-columns:1fr} }
-  .panel{background:color-mix(in srgb, var(--panel) 82%, transparent); border:1px solid var(--line); border-radius:16px; padding:18px 18px 8px}
-  .tl{list-style:none; margin:0; padding:0}
-  .tl li{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; padding:0 0 14px 0; position:relative}
-  .tl li::before{content:""; grid-row:1/3; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--panel);
-    border:2px solid color-mix(in srgb, var(--c) 55%, var(--mute))}
-  .tl li:not(:last-child)::after{content:""; position:absolute; left:5px; top:19px; bottom:2px; width:1px; background:var(--line)}
-  .tl b{font-size:.93rem}
-  .tl span{grid-column:2; color:var(--mute); font-size:.86rem}
-  .steps{list-style:none; counter-reset:s; margin:0; padding:0}
-  .steps li{counter-increment:s; display:grid; grid-template-columns:30px 1fr; gap:10px; padding:0 0 14px}
-  .steps li::before{content:counter(s); width:26px; height:26px; display:grid; place-items:center; border-radius:8px; font-weight:700; font-size:.85rem;
-    color:var(--mute); background:color-mix(in srgb, var(--mute) 12%, transparent)}
-  .steps b{display:block; font-size:.93rem}
-  .steps span{color:var(--mute); font-size:.86rem}
-  footer{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-between}
-  footer a{color:var(--mute); text-decoration:none; border-bottom:1px dashed var(--line)}
-  footer a:hover{color:var(--ink)}
-  footer{width:min(1120px,92vw); margin:0 auto; padding:22px 0 30px; border-top:1px solid var(--line); color:var(--mute); font-size:.85rem}
-
-  /* ---------- ana ekran: "Ne çalışmak istiyorsun?" ---------- */
-  .home{min-height:calc(100vh - 200px); display:flex; flex-direction:column; justify-content:center}
-  .ask{font-size:clamp(2.6rem,7.2vw,5.4rem); line-height:1.02; letter-spacing:-.035em; margin:0 0 14px; font-weight:800;
-    background:linear-gradient(90deg,var(--ink) 0 55%,color-mix(in srgb,var(--c1) 70%,var(--ink)) 80%,color-mix(in srgb,var(--c2) 80%,var(--ink)));
-    -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.06em}
-  .home .ask{margin-bottom:44px;
-    background:linear-gradient(90deg,var(--ink),var(--c1) 22%,color-mix(in srgb,var(--c1) 55%,var(--ink)) 38%,var(--c2) 55%,color-mix(in srgb,var(--c2) 50%,var(--ink)) 72%,var(--c1) 86%,var(--ink)) 0 0/200% 100% repeat-x;
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:ask-wave 3.5s linear infinite}
-  @keyframes ask-wave{ from{background-position:0 0} to{background-position:-200% 0} }
-  @media (prefers-reduced-motion: reduce){ .home .ask{animation:none} }
-  .big-grid{display:grid; gap:28px; grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media (max-width:760px){ .big-grid{grid-template-columns:1fr; gap:18px} a.card.big{height:360px} a.card.big .face{padding:26px} }
-  @media (hover:none){ a.card.big .hint{display:none} }
-  a.card.big{height:460px}
-  a.card.big .face{padding:34px; border-radius:24px}
-  a.card.big .back{padding:0}
-  a.card.big .front::before{height:7px}
-  a.card.big.hov .flip{inset:-14px -12px}
-  a.card.big .front h2{font-size:clamp(2rem,3.6vw,2.9rem); letter-spacing:-.025em; margin-top:10px}
-  a.card.big .front p{font-size:1.05rem; max-width:34ch}
-  a.card.big .tag{font-size:.8rem; padding:5px 12px}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
-  .chips i{font-style:normal; font-size:.82rem; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid var(--line);
-    color:var(--ink); background:color-mix(in srgb,var(--c) 12%,transparent); border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
-  a.card.big .hint{margin-top:14px; font-size:.86rem}
-  a.card.big .wm{font-size:5.2rem; bottom:26px; opacity:.22}
-  a.card.big .ui-bar{padding:14px 20px} a.card.big .ui-bar i{font-size:.86rem}
-  a.card.big .ui-body{padding:16px 22px 18px; gap:9px}
-  a.card.big .b-title.sm{font-size:1.25rem; margin-bottom:4px}
-  .rows{display:flex; flex-direction:column; gap:8px}
-  .rows span{display:flex; align-items:center; gap:12px; background:#161a22; border:1px solid #262c37; border-radius:12px; padding:9px 14px;
-    font-size:.98rem; font-weight:600; color:#e5e8ee; position:relative; overflow:hidden}
-  .rows span::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--c)}
-  .rows em{flex:none; min-width:70px; font-style:normal; font-size:.74rem; font-weight:800; letter-spacing:.06em; color:var(--c);
-    padding:3px 8px; border-radius:7px; background:color-mix(in srgb,var(--c) 16%,transparent); text-align:center}
-  .rows small{margin-left:auto; font-size:.76rem; font-weight:500; color:#98a1b1; white-space:nowrap}
-  @media (max-width:520px){ .rows small{display:none} }
-  .all{--accent:#7095ff; --band:linear-gradient(90deg,#ff2bd6,#2b59d1 30%,#7095ff 50%,#ff8a2a 75%,#2aa3bd); --soft:#1b2440; --hi:#9ab4ff;
-    --g1:rgba(112,149,255,.16); --g2:rgba(255,138,42,.13)}
-  /* dokunmatikte arka yüz görünmediği için ön yüzde ders çipleri var */
-  .back-link{display:inline-flex; gap:8px; align-items:center; color:var(--mute); text-decoration:none; font-size:.92rem; margin:0 0 18px}
-  .back-link:hover{color:var(--ink)}
-  /* Vize artık arşiv: gri. Final: final derslerinin renkleri */
-  .all.old{--accent:#8a90a2; --band:linear-gradient(90deg,#6b7385,#aab1c2 50%,#6b7385); --soft:#22262f; --hi:#c6ccd9; --g1:rgba(170,177,194,.10); --g2:rgba(107,115,133,.12)}
-  .all.old .front{border-style:dashed}
-  .all.old .chips i, .all.old .rows span{filter:grayscale(1); opacity:.75}
-  .term-fin{--accent:#9b7bff; --band:linear-gradient(90deg,#7095ff,#9b7bff 22%,#ff8a2a 45%,#f0a58f 68%,#93ab45 88%,#6b8fb3); --soft:#261d40; --hi:#b9a2ff;
-    --g1:rgba(155,123,255,.17); --g2:rgba(240,165,143,.14)}
-  .empty{display:flex; flex-direction:column; gap:6px; background:#161a22; border:1px dashed #3a4150; border-radius:12px; padding:22px 18px; color:#98a1b1; font-size:.92rem; text-align:center}
-  .empty b{color:#e5e8ee; font-size:1.05rem}
-  .final-empty{display:flex; flex-direction:column; gap:8px; align-items:flex-start; margin-top:26px; padding:34px 30px; border:1.5px dashed var(--line); border-radius:22px;
-    background:color-mix(in srgb, var(--panel) 70%, transparent); color:var(--mute); max-width:640px}
-  .final-empty b{color:var(--ink); font-size:1.25rem}
-  .final-empty a{margin-top:8px; color:var(--c1); font-weight:600; text-decoration:none}
-  /* ---------- final geri sayımı ---------- */
-  .next-strip{align-self:flex-start; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 30px; padding:9px 16px 9px 14px;
-    border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 80%, transparent); color:var(--mute);
-    text-decoration:none; font-size:.9rem; max-width:100%; transition:border-color .2s, background .2s}
-  .next-strip:hover, .next-strip:focus-visible{border-color:color-mix(in srgb, var(--c) 60%, var(--line)); outline:none}
-  .next-strip .dot{width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 0 0 var(--c); animation:cd-pulse 2s infinite}
-  @keyframes cd-pulse{ 0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)} 70%{box-shadow:0 0 0 8px transparent} 100%{box-shadow:0 0 0 0 transparent} }
-  @media (prefers-reduced-motion: reduce){ .next-strip .dot{animation:none} }
-  .next-strip b{color:var(--ink); font-weight:700}
-  .next-strip .t{font-variant-numeric:tabular-nums; font-weight:700; color:var(--c)}
-  .next-strip .ar{color:var(--mute)}
-  .cd{margin:22px 0 0; max-width:860px}
-  .cd-hero{position:relative; overflow:hidden; padding:26px 28px; border-radius:22px; border:1px solid var(--line);
-    background:color-mix(in srgb, var(--panel) 85%, transparent)}
-  .cd-hero::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c)}
-  .cd-hero::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(70% 90% at 100% 0%, color-mix(in srgb,var(--c) 14%,transparent), transparent 70%)}
-  .cd-hero > *{position:relative; z-index:1}
-  .cd-hero .lbl{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:700}
-  .cd-hero h2{margin:8px 0 4px; font-size:clamp(1.5rem,3.6vw,2.2rem); letter-spacing:-.02em; line-height:1.15}
-  .cd-hero h2 em{font-style:normal; color:var(--c); margin-right:10px}
-  .cd-hero .when{color:var(--mute); font-size:.98rem}
-  .cd-boxes{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:20px; max-width:520px}
-  .cd-boxes div{display:flex; flex-direction:column; align-items:center; padding:12px 4px 10px; border-radius:14px; border:1px solid var(--line);
-    background:color-mix(in srgb, var(--bg) 60%, transparent)}
-  .cd-boxes b{font-size:clamp(1.6rem,5vw,2.4rem); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
-  .cd-boxes span{margin-top:6px; font-size:.75rem; color:var(--mute); text-transform:uppercase; letter-spacing:.08em}
-  .cd-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
-  .cd-list li{display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:14px; align-items:center; padding:11px 16px 11px 12px; border-radius:14px;
-    border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 78%, transparent); position:relative; overflow:hidden}
-  .cd-list li::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--c)}
-  .cd-day{display:flex; flex-direction:column; align-items:center; line-height:1.1}
-  .cd-day b{font-size:1.45rem; font-variant-numeric:tabular-nums}
-  .cd-day span{font-size:.72rem; color:var(--mute); text-transform:uppercase; letter-spacing:.06em}
-  .cd-name{min-width:0}
-  .cd-name b{display:block; font-size:.98rem; overflow-wrap:anywhere}
-  .cd-name b em{font-style:normal; font-size:.74rem; font-weight:800; letter-spacing:.05em; color:var(--c); margin-right:8px}
-  .cd-name span{font-size:.84rem; color:var(--mute)}
-  .cd-left{font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; text-align:right}
-  .cd-list li.next{border-color:color-mix(in srgb, var(--c) 55%, var(--line))}
-  .cd-list li.now .cd-left{color:var(--c)}
-  .cd-list li.past{opacity:.45}
-  .cd-list:not(.open) li[data-more]{display:none}
-  .cd-more{display:block; margin:10px auto 0; font:inherit; font-size:.9rem; font-weight:600; padding:8px 18px; border-radius:99px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 80%, transparent); color:var(--mute); cursor:pointer}
-  .cd-more:hover{color:var(--ink)}
-  .cd-list li.past .cd-left{color:var(--mute); font-weight:500}
-  .cd-done{padding:22px 24px; border-radius:18px; border:1px dashed var(--line); color:var(--mute)}
-  .cd + .final-empty{margin-top:34px}
-  @media (max-width:520px){
-    .next-strip{border-radius:16px; margin-bottom:22px}
-    .cd-hero{padding:22px 18px} .cd-boxes{gap:6px} .cd-boxes div{padding:10px 2px 8px}
-    .cd-list li{grid-template-columns:48px minmax(0,1fr); gap:10px} .cd-left{grid-column:2; text-align:left}
-  }
-  /* ---------- final sayfası ---------- */
-  #final h1{margin-bottom:0}
-  .sec.gap{margin:44px 0 14px}
-  #final .cd{max-width:none}
-  #cdAll{margin-top:0}
-  .cd-hero .in{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 32px}
-  .cd-hero .in .cd-boxes{flex:1 1 320px; margin-top:0}
-  .cd-go{display:inline-block; margin-top:16px; padding:9px 20px; border-radius:99px; border:1px solid color-mix(in srgb,var(--c) 55%,var(--line)); background:color-mix(in srgb,var(--c) 16%,transparent);
-    color:var(--ink); font-weight:700; text-decoration:none; transition:background .2s}
-  .cd-go:hover, .cd-go:focus-visible{background:color-mix(in srgb,var(--c) 32%,transparent)}
-  .cd-list a{color:inherit; text-decoration:none}
-  .cd-list a::after{content:""; position:absolute; inset:0; border-radius:14px}
-  .cd-list li:has(a):hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
-  .cd-list a:focus-visible{outline:none} .cd-list li:has(a:focus-visible){box-shadow:0 0 0 2px var(--c)}
-  .grid.ready{grid-template-columns:repeat(3,minmax(0,1fr))}
-  @media (max-width:900px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:560px){ .grid.ready{grid-template-columns:1fr} }
-  .grid.ready a.card{height:272px}
-  .prog{display:block; font-size:.82rem; font-weight:600; color:var(--ink)}
-  .prog::after{content:""; display:block; height:5px; margin-top:6px; border-radius:9px;
-    background:linear-gradient(90deg,var(--accent) var(--p,0%),color-mix(in srgb,var(--mute) 22%,transparent) 0)}
   /* hazırlanan dersler: küçük, dönmeyen kutular (kartın tamamı duruyor; "soon" kalkınca eski hâline döner) */
-  .soon-grid{gap:10px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  .soon-grid a.card{height:auto; perspective:none; border-radius:14px}
+  a.card.soon{cursor:default}
+  .soon-grid{gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+  .soon-grid a.card{height:auto; perspective:none; border-radius:18px}
   .soon-grid .flip, .soon-grid .face{position:relative; inset:auto}
-  .soon-grid .front{padding:13px 16px 13px 18px; gap:4px; border-radius:14px; height:100%}
   .soon-grid .flip{height:100%}
-  .soon-grid .front::before{inset:0 auto 0 0; width:4px; height:auto; background:var(--accent)}
-  .soon-grid .tag{padding:0; background:none}
-  .soon-grid h2{margin:0; font-size:1rem}
+  .soon-grid .front{height:100%; padding:16px 18px 16px 84px; gap:0; border-radius:18px; background:var(--surface)}
+  .soon-grid .front::before{top:50%; left:22px; right:auto; width:42px; height:42px; transform:translateY(-50%); opacity:.55}
+  .soon-grid .tag{font-size:.86rem}
+  .soon-grid h2{margin:0; font-size:1.12rem; font-weight:600}
+  .soon-grid h2 small{margin-top:1px; font-size:.9rem; color:var(--muted)}
   .soon-grid .back, .soon-grid .front p, .soon-grid .hint{display:none}
-  [hidden]{display:none !important}
+
+  /* ---------- sınav takvimi: aynı günün sınavları tek blokta ---------- */
+  .cd-list{--satir:var(--surface); --cizgi:var(--border); list-style:none; margin:0; padding:0} /* satır zemini nötr kalsın: dersin tonu sadece ikonda */
+  .cd-list li{position:relative; display:grid; grid-template-columns:84px 40px minmax(0,1fr) auto; gap:16px; align-items:center; padding:13px 24px 13px 14px; background:var(--satir)}
+  .cd-list li.first{margin-top:12px; border-radius:20px 20px 0 0}
+  .cd-list li.first:first-child{margin-top:0}
+  .cd-list li.last{border-radius:0 0 20px 20px}
+  .cd-list li.first.last{border-radius:20px}
+  .cd-list li:not(.first)::before{content:""; position:absolute; left:114px; right:24px; top:0; height:1px; background:var(--cizgi)}
+  .cd-day{text-align:center; line-height:1.15}
+  .cd-day b{display:block; font:700 1.85rem/1 var(--display); font-variant-numeric:tabular-nums}
+  .cd-day span{font-size:.86rem; color:var(--muted)}
+  .cd-list li:not(.first) .cd-day{visibility:hidden}
+  .cd-art{width:40px; height:40px; border-radius:12px; background:var(--kapak); display:grid; place-items:center}
+  .cd-art::before{content:""; width:25px; height:25px; background:var(--accent); -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
+  .cd-name{min-width:0}
+  .cd-name b{display:block; font:600 1.12rem/1.3 var(--display); overflow-wrap:anywhere}
+  .cd-name span{font-size:.93rem; color:var(--muted)}
+  .cd-name em{font:500 .95em var(--mono); color:var(--accent); margin-right:4px}
+  .cd-left{font-weight:600; font-size:.95rem; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+  .cd-list li.next{background:var(--kapak)}
+  .cd-list li.next + li::before{display:none}
+  .cd-list li.now .cd-left{color:var(--accent)}
+  .cd-list li.past > *{opacity:.5}
+  .cd-list a{color:inherit; text-decoration:none}
+  .cd-list a::after{content:""; position:absolute; inset:0; border-radius:inherit}
+  .cd-list li:has(a){transition:background .15s}
+  .cd-list li:has(a):hover{background:var(--accent-soft)}
+  .cd-list a:focus-visible{outline:none} .cd-list li:has(a:focus-visible){box-shadow:inset 0 0 0 2.5px var(--accent)}
+  .cd-list li.flash{animation:flash 1.4s ease-out}
+  @keyframes flash{0%,45%{background:var(--accent-soft)}}
+  .cd-list:not(.open) li[data-more]{display:none}
+  .cd-more{display:block; margin:18px auto 0; font:600 1rem/1.4 var(--font); padding:10px 22px; border:0; border-radius:12px; background:var(--surface-2); color:var(--text); cursor:pointer; transition:background .15s}
+  .cd-more:hover{background:var(--accent-soft)}
+
+  /* ---------- "Ne çalışmak istiyorsun?" ekranı ve vize arşivi (VIZE_GIZLI = false iken) ---------- */
+  .home{min-height:calc(100vh - 200px); display:flex; flex-direction:column; justify-content:center}
+  .ask{font-size:clamp(2.6rem,7vw,5rem); margin-bottom:38px}
+  .next-strip{align-self:flex-start; display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 12px; max-width:100%; margin:0 0 30px; padding:10px 18px; border-radius:14px; background:var(--kapak); text-decoration:none; font-size:.98rem; transition:background .15s}
+  .next-strip:hover{background:var(--accent-soft)}
+  .next-strip .dot{width:9px; height:9px; border-radius:50%; background:var(--accent)}
+  .next-strip b{font-weight:600}
+  .next-strip .t{font-variant-numeric:tabular-nums; font-weight:600; color:var(--accent)}
+  .next-strip span:not(.t){color:var(--muted)}
+  .big-grid{display:grid; gap:22px; grid-template-columns:repeat(2,minmax(0,1fr))}
+  a.card.big{height:460px; border-radius:30px}
+  a.card.big .face{padding:34px 36px; border-radius:30px}
+  a.card.big .back{padding:0}
+  a.card.big .front::before{top:32px; right:32px; width:130px; height:130px}
+  a.card.big .front h2{margin-top:auto; font-size:clamp(1.9rem,3.4vw,2.6rem)}
+  a.card.big .front p{font-size:1.05rem; max-width:44ch}
+  .all.old{--k:.2; --c-ac:.015; --c-as:.012}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px}
+  .chips i{display:inline-flex; align-items:center; gap:7px; font-style:normal; font-size:.92rem; font-weight:500; padding:4px 12px; border-radius:9px; background:color-mix(in oklab,var(--surface) 62%,transparent)}
+  .chips i::before{content:""; width:9px; height:9px; border-radius:3px; background:color-mix(in oklab,var(--c) 72%,var(--muted))}
+  .all.old .chips i::before{background:var(--muted)}
+  a.card.big .hint{margin-top:8px}
+  a.card.big .ui-bar{padding:15px 22px} a.card.big .ui-body{padding:20px 26px 22px}
+  a.card.big .b-title.sm{font-size:1.35rem}
+  .rows{display:flex; flex-direction:column; gap:6px}
+  .rows span{display:flex; align-items:center; gap:14px; background:var(--surface-2); border-radius:11px; padding:8px 14px; font-weight:500}
+  .rows em{flex:none; min-width:78px; font:500 .9rem var(--mono); color:color-mix(in oklab,var(--c) 62%,var(--text))}
+  .rows small{margin-left:auto; font-size:.88rem; color:var(--muted); white-space:nowrap}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 34px}
+  .stats li{padding:6px 14px; border-radius:10px; font-size:.95rem; color:var(--muted); background:var(--surface-2)}
+  .stats b{color:var(--text); margin-right:6px}
+  .more{margin-top:58px}
+  .ql-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .ql{background:var(--surface); border-radius:20px; padding:18px 20px 14px}
+  .ql-h{display:flex; align-items:center; gap:11px; margin:0 0 8px; font:500 1rem var(--mono); color:var(--accent)}
+  .ql-h i{width:34px; height:34px; border-radius:10px; background:var(--kapak); display:grid; place-items:center}
+  .ql-h i::before{content:""; width:21px; height:21px; background:var(--accent); -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
+  .ql a{display:flex; justify-content:space-between; gap:8px; padding:7px 10px; margin:0 -10px; border-radius:9px; color:var(--muted); text-decoration:none; font-size:.96rem; transition:background .15s, color .15s}
+  .ql a span{opacity:0}
+  .ql a:hover, .ql a:focus-visible{color:var(--text); background:var(--accent-soft)}
+  .ql a:hover span, .ql a:focus-visible span{opacity:1; color:var(--accent)}
+  .duo{display:grid; gap:14px; grid-template-columns:1.15fr 1fr; margin-top:16px}
+  .panel{background:var(--surface); border-radius:20px; padding:24px 26px 14px}
+  .panel .sec{font-size:1.25rem}
+  .tl, .steps{list-style:none; margin:0; padding:0}
+  .tl li{padding:0 0 16px}
+  .tl b{display:block; font-weight:600; color:var(--accent)}
+  .tl span, .steps span{color:var(--muted); font-size:.94rem}
+  .steps{counter-reset:s}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:36px 1fr; gap:14px; padding:0 0 16px}
+  .steps li::before{content:counter(s); width:36px; height:36px; border-radius:11px; background:var(--kapak); color:var(--accent); font:600 1rem/36px var(--mono); text-align:center}
+  .steps b{display:block; font-weight:600}
+
+  /* ---------- tablet ve telefon ---------- */
+  @media (max-width:980px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} .cd-boxes{flex:1 1 100%; grid-template-columns:repeat(4,minmax(0,1fr))} .cd-boxes div:first-child{align-items:flex-start; padding-left:0} }
+  @media (max-width:820px){ .duo{grid-template-columns:1fr} }
+  @media (max-width:760px){ .big-grid{grid-template-columns:1fr} a.card.big{height:420px} a.card.big .face{padding:26px} .rows small{display:none}
+    .week{grid-template-columns:repeat(5,minmax(0,1fr))} .week button, .week div{min-height:84px; padding:9px 10px} }
+  @media (hover:none){ a.card.big .hint{display:none} }
+  @media (max-width:600px){
+    body{font-size:16px}
+    #final h1{margin-bottom:18px}
+    .sec.gap{margin:44px 0 14px}
+    .cd-hero{padding:24px 20px 20px; border-radius:24px}
+    .cd-hero::after{width:230px; height:230px; right:-44px; top:-36px}
+    .cd-boxes div:first-child{align-items:center; padding-left:6px}
+    .week{gap:6px; margin-top:26px}
+    .grid.ready{grid-template-columns:1fr; gap:12px}
+    /* telefonda kart içeriğine göre uzar */
+    .face{padding:20px 22px}
+    .grid.ready a.card{height:auto}
+    .grid.ready .flip, .grid.ready .front{position:relative; inset:auto}
+    .grid.ready a.card.hov .flip{inset:auto}
+    .grid.ready .front .tag{min-height:80px}
+    .grid.ready .front::before{top:16px; right:18px; width:88px; height:88px}
+    .cd-list li{grid-template-columns:46px 36px minmax(0,1fr); gap:3px 12px; padding:13px 16px 13px 10px}
+    .cd-list li:not(.first)::before{left:68px; right:16px}
+    .cd-day b{font-size:1.5rem}
+    .cd-art{width:36px; height:36px}
+    .cd-left{grid-column:3; text-align:left; font-size:.9rem}
+  }
+  @media (prefers-reduced-motion:reduce){ .flip{transition:none} .cd-list li.flash{animation:none} }
 </style>
 <style id="vt-slide">
 @view-transition{navigation:auto}
@@ -369,7 +296,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
           </div>
         </div>
       </a>
-      <a class="card big term-fin" href="#final" aria-label="Güz 2026–2027 Final: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka ve Girişimcilik açık">
+      <a class="card big" href="#final" aria-label="Güz 2026–2027 Final: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka ve Girişimcilik açık">
         <div class="flip">
           <div class="face front">
             <span class="tag">Final</span>
@@ -407,7 +334,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   <ul class="stats"><li><b>5</b>ders</li><li>Almanca · Mobil · Python · Java · SQL</li></ul>
 
   <div class="grid">
-    <a class="card ger" href="ger101/" aria-label="GER101 Almanca I sitesini aç">
+    <a class="card" data-ders="ger101" href="ger101/" aria-label="GER101 Almanca I sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">GER101</span>
@@ -426,7 +353,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       </div>
     </a>
 
-    <a class="card mbp" href="mbp221/" aria-label="MBP221 Mobil Uygulamalar ve Teknolojiler sitesini aç">
+    <a class="card" data-ders="mbp221" href="mbp221/" aria-label="MBP221 Mobil Uygulamalar ve Teknolojiler sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP221</span>
@@ -447,7 +374,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       </div>
     </a>
 
-    <a class="card py" href="mbp207/" aria-label="MBP207 Görsel Programlama sitesini aç">
+    <a class="card" data-ders="mbp207" href="mbp207/" aria-label="MBP207 Görsel Programlama sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP207</span>
@@ -467,7 +394,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       </div>
     </a>
 
-    <a class="card oop" href="mbp205/" aria-label="MBP205 Nesne Tabanlı Programlama II sitesini aç">
+    <a class="card" data-ders="mbp205" href="mbp205/" aria-label="MBP205 Nesne Tabanlı Programlama II sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP205</span>
@@ -488,7 +415,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       </div>
     </a>
 
-    <a class="card db" href="mbp203/" aria-label="MBP203 Veri Tabanı ve Yönetimi sitesini aç">
+    <a class="card" data-ders="mbp203" href="mbp203/" aria-label="MBP203 Veri Tabanı ve Yönetimi sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP203</span>
@@ -514,18 +441,18 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   <section class="more" aria-label="Ek bölümler">
     <h2 class="sec">Hızlı erişim</h2>
     <div class="ql-grid">
-      <div class="ql" style="--c:#ff2bd6"><p class="ql-h"><i></i>GER101</p>
+      <div class="ql" data-ders="ger101"><p class="ql-h"><i></i>GER101</p>
         <a href="ger101/#tekrar">Konu tekrarı<span>→</span></a>
         <a href="ger101/#tekrar/tuzaklar">Tuzaklar<span>→</span></a>
         <a href="ger101/#test">Testler<span>→</span></a>
         <a href="ger101/#test/kelime-artikel">Artikel testi<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#2b59d1"><p class="ql-h"><i></i>MBP221</p>
+      <div class="ql" data-ders="mbp221"><p class="ql-h"><i></i>MBP221</p>
         <a href="mbp221/#tekrar">Konu tekrarı<span>→</span></a>
         <a href="mbp221/#tekrar/tuzaklar">Tuzaklar<span>→</span></a>
         <a href="mbp221/#test">Testler<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#7095ff"><p class="ql-h"><i></i>MBP207</p>
+      <div class="ql" data-ders="mbp207"><p class="ql-h"><i></i>MBP207</p>
         <a href="mbp207/#kod" hidden>Kod alıştırmaları (Python)<span>→</span></a>
         <a href="mbp207/#kopya" hidden>Kopya kağıdı fikirleri<span>→</span></a>
         <a href="mbp207/#test">Tüm testler<span>→</span></a>
@@ -533,25 +460,25 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         <a href="mbp207/#test/konu-dongu">Döngüler<span>→</span></a>
         <a href="mbp207/#test/konu-fonksiyon">Fonksiyonlar<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#d9600b"><p class="ql-h"><i></i>MBP205</p>
+      <div class="ql" data-ders="mbp205"><p class="ql-h"><i></i>MBP205</p>
         <a href="mbp205/#yazili">Yazılı prova (7 soru)<span>→</span></a>
         <a href="mbp205/#tekrar/arayuz">Soyut sınıf ve arayüz<span>→</span></a>
         <a href="mbp205/#tekrar/uml">UML diyagramları<span>→</span></a>
         <a href="mbp205/#test/tahta">Tahtadaki maddeler<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#00758f"><p class="ql-h"><i></i>MBP203</p>
+      <div class="ql" data-ders="mbp203"><p class="ql-h"><i></i>MBP203</p>
         <a href="mbp203/#test/deneme1">Deneme sınavı 1<span>→</span></a>
         <a href="mbp203/#test/uygulama">GROUP BY / HAVING uygulaması<span>→</span></a>
         <a href="mbp203/#tekrar/iliskisel">ER diyagramı ve anahtarlar<span>→</span></a>
         <a href="mbp203/#tekrar/ileri2">JOIN türleri<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#93ab45"><p class="ql-h"><i></i>MPAZ114</p>
+      <div class="ql" data-ders="mpaz114"><p class="ql-h"><i></i>MPAZ114</p>
         <a href="mpaz114/#test/deneme1">Final denemesi 1<span>→</span></a>
         <a href="mpaz114/#tekrar/davranis">Sosyal etki deneyleri<span>→</span></a>
         <a href="mpaz114/#tekrar/iliski">Bağlanma ve Sternberg<span>→</span></a>
         <a href="mpaz114/#tekrar/sizo">Psikanaliz ve şizoanaliz<span>→</span></a>
       </div>
-      <div class="ql" style="--c:#d4897a"><p class="ql-h"><i></i>MTOI225</p>
+      <div class="ql" data-ders="mtoi225"><p class="ql-h"><i></i>MTOI225</p>
         <a href="mtoi225/#test/deneme1">Final denemesi 1<span>→</span></a>
         <a href="mtoi225/#tekrar/kanvas">Yalın Kanvas<span>→</span></a>
         <a href="mtoi225/#tekrar/pazar">TAM, SAM, SOM<span>→</span></a>
@@ -560,11 +487,11 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     </div>
     <div class="duo">
       <div class="panel"><h2 class="sec">Son eklenenler</h2><ol class="tl">
-        <li style="--c:#93ab45"><b>MPAZ114 · Sosyal Psikoloji finali</b><span>Yeni site: hocanın 61 slaytlık notundan 10 bölüm özeti, 250 soruluk havuz, 6 final denemesi (40 soru, ortak soru yok), rastgele deneme.</span></li>
-        <li style="--c:#d4897a"><b>MTOI225 · Girişimcilik finali</b><span>Yeni site: 10 konu özeti, 200 soruluk havuz, 8 final denemesi (25 soru, ortak soru yok), rastgele deneme. Ana ekranda Vize kartı arşiv olarak grileşti, Final kartı renklendi.</span></li>
-        <li style="--c:#7095ff"><b>MBP207 · Kahoot 6</b><span>Hocanın “sınavda böyle çıkabilir” dediği yeni Kahoot (40 soru: liste, dilim, sözlük, döngü, sınıf) birebir eklendi; Python’la doğrulandı, Kahoot’taki 1 yanlış cevap düzeltildi.</span></li>
-        <li style="--c:#9b7bff"><b>MBP251 · Yapay Zeka finali</b><span>Hocanın 111 çalışma sorusu tek testte; şıkka basınca doğru cevap ve kısa açıklama hemen görünür. Final sayfası vize gibi renkli kartlarla yenilendi.</span></li>
-        <li style="--c:#7095ff"><b>MBP207 · Python finali</b><span>9 final denemesi (bütün dönem, vize sonrası, Kahoot + karma; 20 soru, ortak soru yok), hocanın 5 Kahoot’u birebir (77 soru), rastgele final; bütün cevaplar Python ile çalıştırılarak doğrulandı.</span></li>
+        <li data-ders="mpaz114"><b>MPAZ114 · Sosyal Psikoloji finali</b><span>Yeni site: hocanın 61 slaytlık notundan 10 bölüm özeti, 250 soruluk havuz, 6 final denemesi (40 soru, ortak soru yok), rastgele deneme.</span></li>
+        <li data-ders="mtoi225"><b>MTOI225 · Girişimcilik finali</b><span>Yeni site: 10 konu özeti, 200 soruluk havuz, 8 final denemesi (25 soru, ortak soru yok), rastgele deneme. Ana ekranda Vize kartı arşiv olarak grileşti, Final kartı renklendi.</span></li>
+        <li data-ders="mbp207"><b>MBP207 · Kahoot 6</b><span>Hocanın “sınavda böyle çıkabilir” dediği yeni Kahoot (40 soru: liste, dilim, sözlük, döngü, sınıf) birebir eklendi; Python’la doğrulandı, Kahoot’taki 1 yanlış cevap düzeltildi.</span></li>
+        <li data-ders="mbp251"><b>MBP251 · Yapay Zeka finali</b><span>Hocanın 111 çalışma sorusu tek testte; şıkka basınca doğru cevap ve kısa açıklama hemen görünür. Final sayfası vize gibi renkli kartlarla yenilendi.</span></li>
+        <li data-ders="mbp207"><b>MBP207 · Python finali</b><span>9 final denemesi (bütün dönem, vize sonrası, Kahoot + karma; 20 soru, ortak soru yok), hocanın 5 Kahoot’u birebir (77 soru), rastgele final; bütün cevaplar Python ile çalıştırılarak doğrulandı.</span></li>
               </ol></div>
       <div class="panel"><h2 class="sec">Nasıl çalışılır?</h2><ol class="steps">
         <li><div><b>Önce konu özetini oku</b><span>Tekrar bölümleri dersin ya da kitabın sırasını izler; tuzak notlarına özellikle bak.</span></div></li>
@@ -577,11 +504,12 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 
   <section id="final" hidden>
     <a class="back-link" href="#" data-vize>← Ne çalışmak istiyorsun?</a>
+    <p class="eyebrow">EncoristDers</p>
     <h1>Güz 2026–2027 Final</h1>
     <div class="cd" id="cd" aria-live="off"></div>
     <h2 class="sec gap">Çalışmaya başla</h2>
     <div class="grid ready">
-    <a class="card spz" href="mpaz114/" aria-label="MPAZ114 Sosyal Psikoloji final sitesini aç">
+    <a class="card" data-ders="mpaz114" href="mpaz114/" aria-label="MPAZ114 Sosyal Psikoloji final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MPAZ114</span>
@@ -601,7 +529,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card py" href="mbp207/" aria-label="MBP207 Görsel Programlama final sitesini aç">
+    <a class="card" data-ders="mbp207" href="mbp207/" aria-label="MBP207 Görsel Programlama final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP207</span>
@@ -623,7 +551,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card oop" href="mbp205/#onemli" aria-label="MBP205 Nesne Tabanlı Programlama II final konularını aç">
+    <a class="card" data-ders="mbp205" href="mbp205/#onemli" aria-label="MBP205 Nesne Tabanlı Programlama II final konularını aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP205</span>
@@ -644,7 +572,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card isg" href="misg101/" aria-label="MISG101 İş Sağlığı ve Güvenliği final sitesini aç">
+    <a class="card" data-ders="misg101" href="misg101/" aria-label="MISG101 İş Sağlığı ve Güvenliği final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MISG101</span>
@@ -664,7 +592,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card ai" href="mbp251/" aria-label="MBP251 Yapay Zeka final sitesini aç">
+    <a class="card" data-ders="mbp251" href="mbp251/" aria-label="MBP251 Yapay Zeka final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP251</span>
@@ -684,7 +612,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card gir" href="mtoi225/" aria-label="MTOI225 Girişimcilik final sitesini aç">
+    <a class="card" data-ders="mtoi225" href="mtoi225/" aria-label="MTOI225 Girişimcilik final sitesini aç">
       <div class="flip">
         <div class="face front">
           <span class="tag">MTOI225</span>
@@ -707,7 +635,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     </div>
     <h2 class="sec gap">Hazırlanıyor</h2>
     <div class="grid soon-grid">
-    <a class="card ing soon" hidden aria-disabled="true" aria-label="ING101 İngilizce I, yakında">
+    <a class="card soon" data-ders="ing101" hidden aria-disabled="true" aria-label="ING101 İngilizce I, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">ING101</span>
@@ -726,7 +654,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card ger soon" aria-disabled="true" aria-label="GER101 Almanca I, yakında">
+    <a class="card soon" data-ders="ger101" aria-disabled="true" aria-label="GER101 Almanca I, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">GER101</span>
@@ -745,7 +673,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card web soon" aria-disabled="true" aria-label="MBP281 İnternet Programcılığı II, yakında">
+    <a class="card soon" data-ders="mbp281" aria-disabled="true" aria-label="MBP281 İnternet Programcılığı II, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP281</span>
@@ -766,7 +694,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card mat soon" aria-disabled="true" aria-label="MMAT113 Matematik I, yakında">
+    <a class="card soon" data-ders="mmat113" aria-disabled="true" aria-label="MMAT113 Matematik I, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">MMAT113</span>
@@ -786,7 +714,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card fin soon" aria-disabled="true" aria-label="BNK297 Finansal Okuryazarlık, yakında">
+    <a class="card soon" data-ders="bnk297" aria-disabled="true" aria-label="BNK297 Finansal Okuryazarlık, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">BNK297</span>
@@ -805,7 +733,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card prg soon" aria-disabled="true" aria-label="MBP193 Programlama Temelleri, yakında">
+    <a class="card soon" data-ders="mbp193" aria-disabled="true" aria-label="MBP193 Programlama Temelleri, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP193</span>
@@ -826,7 +754,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
         </div>
       </div>
     </a>
-    <a class="card srv soon" aria-disabled="true" aria-label="MBP208 Sunucu İşletim Sistemi, yakında">
+    <a class="card soon" data-ders="mbp208" aria-disabled="true" aria-label="MBP208 Sunucu İşletim Sistemi, yakında">
       <div class="flip">
         <div class="face front">
           <span class="tag">MBP208</span>
@@ -900,30 +828,30 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 /* Final geri sayımı. Saatler Türkiye saati (UTC+3). */
 (function(){
   var EXAMS = [
-    ['2027-01-04','09:00','10:00','MPAZ114','Sosyal Psikoloji','#93ab45'],
-    ['2027-01-04','13:00','14:00','MBP207','Görsel Programlama II','#7095ff'],
-    ['2027-01-04','18:15','19:15','ING101','İngilizce I','#e0b04a'],
-    ['2027-01-05','14:45','16:15','MBP205','Nesne Tabanlı Programlama II','#ff8a2a'],
-    ['2027-01-06','14:45','15:45','MISG101','İşçi Sağlığı ve İş Güvenliği','#e5484d'],
-    ['2027-01-07','14:45','15:45','GER101','Almanca I','#ff2bd6'],
-    ['2027-01-07','18:15','19:45','MBP281','İnternet Programcılığı II','#2aa3bd'],
-    ['2027-01-08','11:15','12:15','MBP251','Yapay Zeka ve Blok Zincirleri','#9b7bff'],
-    ['2027-01-08','14:45','15:45','MMAT113','Matematik I','#3aa69a'],
-    ['2027-01-10','17:30','18:30','BNK297','Finansal Okuryazarlık','#2f9e6a'],
-    ['2027-01-13','09:00','10:30','MBP193','Programlama Temelleri','#8a7ad8'],
-    ['2027-01-13','13:00','14:00','MBP208','Sunucu İşletim Sistemi','#4fc79a'],
-    ['2027-01-13','18:15','19:15','MTOI225','Girişimcilik','#d4897a']
+    ['2027-01-04','09:00','10:00','MPAZ114','Sosyal Psikoloji'],
+    ['2027-01-04','13:00','14:00','MBP207','Görsel Programlama II'],
+    ['2027-01-04','18:15','19:15','ING101','İngilizce I'],
+    ['2027-01-05','14:45','16:15','MBP205','Nesne Tabanlı Programlama II'],
+    ['2027-01-06','14:45','15:45','MISG101','İşçi Sağlığı ve İş Güvenliği'],
+    ['2027-01-07','14:45','15:45','GER101','Almanca I'],
+    ['2027-01-07','18:15','19:45','MBP281','İnternet Programcılığı II'],
+    ['2027-01-08','11:15','12:15','MBP251','Yapay Zeka ve Blok Zincirleri'],
+    ['2027-01-08','14:45','15:45','MMAT113','Matematik I'],
+    ['2027-01-10','17:30','18:30','BNK297','Finansal Okuryazarlık'],
+    ['2027-01-13','09:00','10:30','MBP193','Programlama Temelleri'],
+    ['2027-01-13','13:00','14:00','MBP208','Sunucu İşletim Sistemi'],
+    ['2027-01-13','18:15','19:15','MTOI225','Girişimcilik']
   ].map(function(e){
     return { s:new Date(e[0]+'T'+e[1]+':00+03:00'), e:new Date(e[0]+'T'+e[2]+':00+03:00'),
-             t1:e[1], t2:e[2], code:e[3], name:e[4], c:e[5] };
+             day:e[0], t1:e[1], t2:e[2], code:e[3], name:e[4], ders:e[3].toLowerCase() };
   }).sort(function(a,b){ return a.s - b.s; });
   var AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  var GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  var GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'], GUN3 = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
   function trParts(d){ // tarih bileşenleri Türkiye saatine göre
     var x = new Date(d.getTime() + 3*3600e3);
     return { d:x.getUTCDate(), m:x.getUTCMonth(), w:x.getUTCDay() };
   }
-  function longDate(x){ var p = trParts(x.s); return p.d+' '+AY[p.m]+' '+GUN[p.w]+' · '+x.t1+'–'+x.t2; }
+  function longDate(x){ var p = trParts(x.s); return p.d+' '+AY[p.m]+' '+GUN[p.w]+' · '+x.t1+'\u2060–\u2060'+x.t2; }
   function split(ms){ var s = Math.max(0, Math.floor(ms/1000));
     return { d:Math.floor(s/86400), h:Math.floor(s%86400/3600), m:Math.floor(s%3600/60), s:s%60 }; }
   function pad(n){ return (n<10?'0':'')+n; }
@@ -942,10 +870,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   // Matematik I'den (MMAT113) sonraki sınavlar başta gizli, "Daha fazla göster" ile açılır
   var CUT = EXAMS.map(function(x){ return x.code; }).indexOf('MMAT113'), MORE = CUT < 0 ? 0 : EXAMS.length - CUT - 1;
   cd.innerHTML = '<div class="cd-hero" id="cdHero"></div>';
-  all.innerHTML = '<ol class="cd-list" id="cdList" style="margin-top:0">'+
+  all.innerHTML = '<ol class="cd-list" id="cdList">'+
     EXAMS.map(function(x,i){ var p = trParts(x.s);
-      return '<li style="--c:'+x.c+'" data-i="'+i+'"'+(MORE && i > CUT ? ' data-more' : '')+'><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m].slice(0,3)+'</span></div>'+
-        '<div class="cd-name"><b><em>'+esc(x.code)+'</em>'+(LINK[x.code] ? '<a href="'+LINK[x.code]+'">'+esc(x.name)+'</a>' : esc(x.name))+'</b><span>'+GUN[p.w]+' · '+x.t1+'–'+x.t2+'</span></div>'+
+      return '<li data-ders="'+x.ders+'" data-day="'+x.day+'"'+(MORE && i > CUT ? ' data-more' : '')+'><div class="cd-day"><b>'+p.d+'</b><span>'+AY[p.m]+'</span></div><i class="cd-art"></i>'+
+        '<div class="cd-name"><b>'+(LINK[x.code] ? '<a href="'+LINK[x.code]+'">'+esc(x.name)+'</a>' : esc(x.name))+'</b><span><em>'+esc(x.code)+'</em> '+GUN[p.w]+' · '+x.t1+'\u2060–\u2060'+x.t2+'</span></div>'+
         '<div class="cd-left"></div></li>'; }).join('')+'</ol>'+
     (MORE ? '<button type="button" class="cd-more" id="cdMore" aria-expanded="false" aria-controls="cdList">Daha fazla göster ('+MORE+' sınav)</button>' : '');
   var moreBtn = document.getElementById('cdMore');
@@ -955,6 +883,30 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     moreBtn.textContent = open ? 'Daha az göster' : 'Daha fazla göster ('+MORE+' sınav)';
   });
   var hero = document.getElementById('cdHero'), rows = all.querySelectorAll('.cd-list li'), heroKey = '';
+  // aynı günün sınavları takvimde tek blok: ilk ve son satır köşeleri yuvarlar
+  var EDGE = EXAMS.map(function(x,i){ return (i && EXAMS[i-1].day === x.day ? '' : 'first ')+(EXAMS[i+1] && EXAMS[i+1].day === x.day ? '' : 'last '); }), stOf = [];
+
+  /* Sınav haftası şeridi: ilk sınavdan son sınava her gün bir sütun, günün her sınavı kendi renginde bir çizgi */
+  function week(cur, now){
+    var out = '', n = 0, end = EXAMS[EXAMS.length-1].day;
+    for (var t = new Date(EXAMS[0].day+'T12:00:00+03:00'); ; t = new Date(t.getTime()+864e5)){
+      var p = trParts(t), day = t.toISOString().slice(0,10), ex = EXAMS.filter(function(x){ return x.day === day; }), inner = '<small>'+GUN3[p.w]+'</small><b>'+p.d+'</b>';
+      var past = ex.length ? ex.every(function(x){ return now >= x.e; }) : now > t.getTime()+432e5;
+      out += '<li class="'+(past ? 'past' : '')+(cur.day === day ? ' next' : '')+'">'+(ex.length ?
+        '<button type="button" data-day="'+day+'" aria-label="'+p.d+' '+AY[p.m]+' '+GUN[p.w]+': '+ex.length+' sınav. Takvimde göster">'+inner+
+          '<span class="bars">'+ex.map(function(x){ return '<i data-ders="'+x.ders+'" title="'+esc(x.name)+' · '+x.t1+'"></i>'; }).join('')+'</span></button>' :
+        '<div>'+inner+'</div>')+'</li>';
+      n++; if (day >= end) break;
+    }
+    return '<ol class="week" style="--n:'+n+'">'+out+'</ol>';
+  }
+  hero.addEventListener('click', function(e){
+    var b = e.target.closest('.week button'); if (!b) return;
+    var li = [].filter.call(rows, function(r){ return r.dataset.day === b.dataset.day; });
+    if (li[0].hasAttribute('data-more') && !document.getElementById('cdList').classList.contains('open')) moreBtn.click();
+    li[0].scrollIntoView({ block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    li.forEach(function(r){ r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); });
+  });
 
   function tick(){
     var now = Date.now(), cur = null;
@@ -964,7 +916,8 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
       else if (now >= x.s){ st = 'now'; left.textContent = 'Şu an sürüyor'; }
       else { st = 'up'; left.textContent = short(x.s - now); }
       if (!cur && st !== 'past') cur = x;
-      li.className = st + (cur === x ? ' next' : '');
+      st += cur === x ? ' next' : '';
+      if (stOf[i] !== st){ stOf[i] = st; li.className = EDGE[i] + st; }
     });
     if (!cur){
       if (heroKey !== 'done'){ heroKey = 'done'; hero.className = 'cd-done'; hero.textContent = 'Bütün finaller bitti. Geçmiş olsun!'; }
@@ -973,18 +926,18 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
     var live = now >= cur.s, t = split((live ? cur.e : cur.s) - now);
     var key = cur.code + (live ? '-now' : '');
     if (heroKey !== key){
-      heroKey = key; hero.className = 'cd-hero'; hero.style.setProperty('--c', cur.c);
-      hero.innerHTML = '<span class="lbl">'+(live ? 'Şu an sınavda · bitmesine' : 'Sıradaki final')+'</span>'+
-        '<div class="in"><div><h2><em>'+esc(cur.code)+'</em>'+esc(cur.name)+'</h2><div class="when">'+longDate(cur)+'</div>'+
+      heroKey = key; hero.className = 'cd-hero'; hero.dataset.ders = cur.ders;
+      hero.innerHTML = '<div class="lbl">'+(live ? 'Şu an sınavda · bitmesine' : 'Sıradaki final')+'</div>'+
+        '<div class="in"><div class="txt"><h2>'+esc(cur.name)+'</h2><div class="when"><em>'+esc(cur.code)+'</em> '+longDate(cur)+'</div>'+
         (LINK[cur.code] ? '<a class="cd-go" href="'+LINK[cur.code]+'">Çalış →</a>' : '')+'</div>'+
         '<div class="cd-boxes"><div><b data-k="d"></b><span>gün</span></div><div><b data-k="h"></b><span>saat</span></div>'+
-        '<div><b data-k="m"></b><span>dakika</span></div><div><b data-k="s"></b><span>saniye</span></div></div></div>';
+        '<div><b data-k="m"></b><span>dakika</span></div><div><b data-k="s"></b><span>saniye</span></div></div></div>'+week(cur, now);
     }
     hero.querySelector('[data-k=d]').textContent = t.d;
     hero.querySelector('[data-k=h]').textContent = pad(t.h);
     hero.querySelector('[data-k=m]').textContent = pad(t.m);
     hero.querySelector('[data-k=s]').textContent = pad(t.s);
-    strip.hidden = false; strip.style.setProperty('--c', cur.c);
+    strip.hidden = false; strip.dataset.ders = cur.ders;
     strip.setAttribute('aria-label', 'Sıradaki final: '+cur.code+' '+cur.name+', '+longDate(cur)+'. Finaller sayfasını aç');
     strip.innerHTML = '<i class="dot"></i><span>'+(live ? 'Şu an sınavda' : 'Sıradaki final')+'</span><b>'+esc(cur.code)+' · '+esc(cur.name)+'</b>'+
       '<span class="t">'+(live ? short(cur.e - now)+' kaldı' : t.d+'g '+pad(t.h)+':'+pad(t.m)+':'+pad(t.s))+'</span><span class="ar">→</span>';

@@ -303,9 +303,9 @@
     var lessons = [0].concat(WORDS.reduce(function (a, w) { if (a.indexOf(w.l) === -1) a.push(w.l); return a; }, []).sort());
     var LN = window.LESSON_NAMES || {};
     var kinds = [['all', 'Hepsi'], ['n', 'İsimler'], ['v', 'Fiiller'], ['a', 'Sıfat / zarf'], ['x', 'İfadeler / diğer']];
-    app.innerHTML = '<h1>Kelimeler</h1>' +
+    app.innerHTML = '<header class="kapak"><h1>Kelimeler</h1>' +
       '<p class="lead">Lernwortschatz (Lektion 1–4) listesindeki kelimeler. İsimler artikeli ve çoğuluyla. ' +
-      '<span class="art der">der</span> eril · <span class="art die">die</span> dişil · <span class="art das">das</span> nötr. Kelimeye tıkla, Almanca söylensin.</p>' +
+      '<span class="art der">der</span> eril · <span class="art die">die</span> dişil · <span class="art das">das</span> nötr. Kelimeye tıkla, Almanca söylensin.</p></header>' +
       '<div class="wfilters">' +
       '<div class="seg" id="wl">' + lessons.map(function (l) {
         return '<button type="button" data-l="' + l + '" class="' + (WF.l === l ? 'on' : '') + '">' + (l ? 'Lektion ' + l : 'Hepsi') + '</button>';
@@ -526,8 +526,8 @@
       return '<div class="group-title">' + title + '</div>' + (note ? '<p class="lead" style="margin:-4px 0 10px;font-size:.9rem">' + note + '</p>' : '') +
         '<div class="test-grid">' + list.map(card).join('') + '</div>';
     }
-    app.innerHTML = '<h1>Test</h1>' +
-      '<p class="lead">' + fmt(C.testLead || '') + '</p>' +
+    app.innerHTML = '<header class="kapak"><h1>Test</h1>' +
+      '<p class="lead">' + fmt(C.testLead || '') + '</p></header>' +
       group(C.hocaTitle || 'Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
       group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
       group('Vize formatında (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +

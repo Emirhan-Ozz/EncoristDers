@@ -221,7 +221,7 @@
   function save(k, v) { var d = load(); d[k] = v; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* yok say */ } }
   var CSS = '' +
     '.ds-top{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}.ds-top a{text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600}' +
-    '.ds-top a.on{background:var(--accent);border-color:var(--accent);color:#fff}.ds-top a .d{color:var(--ok);margin-left:4px}.ds-top a.on .d{color:#fff}' +
+    '.ds-top a.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.ds-top a .d{color:var(--ok);margin-left:4px}.ds-top a.on .d{color:#fff}' +
     '.ds-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:0 0 16px;line-height:1.6}' +
     '.ds-card h3{margin:16px 0 6px;font-size:1.05rem;color:var(--accent)}.ds-card h3:first-child{margin-top:0}.ds-card p{margin:.4rem 0}.ds-card ul{margin:.3rem 0;padding-left:20px}' +
     '.ds-card code{font:.86em var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:0 4px}' +

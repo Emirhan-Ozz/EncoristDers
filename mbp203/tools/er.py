@@ -1,5 +1,5 @@
 """ER diyagramı (Chen gösterimi): görsel sembol anlatımı ve görselli test.
-Tüm şekiller theme.css'teki figure.erd sınıflarıyla çizilir (.ent, .att, .rel, .card)."""
+Tüm şekiller kök dizindeki ders.css'in figure.erd sınıflarıyla çizilir (.ent, .att, .rel, .card)."""
 from html import escape as E
 
 EW, EH = 120, 40          # varlık kutusu
