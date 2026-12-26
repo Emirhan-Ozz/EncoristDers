@@ -384,7 +384,7 @@
                 <span style="--c:#93ab45"><em>MPAZ114</em>Sosyal Psikoloji<small>250 soru · 6 deneme</small></span>
                 <span style="--c:#7095ff"><em>MBP207</em>Görsel Programlama<small>9 deneme · 6 Kahoot</small></span>
                 <span style="--c:#ff8a2a"><em>MBP205</em>NTP II (Java)<small>Final konuları</small></span>
-                <span style="--c:#e5484d"><em>MISG101</em>İş Sağlığı ve Güvenliği<small>240 soru · 2 deneme</small></span>
+                <span style="--c:#e5484d"><em>MISG101</em>İş Sağlığı ve Güvenliği<small>320 soru · 3 deneme</small></span>
                 <span style="--c:#9b7bff"><em>MBP251</em>Yapay Zeka<small>111 soru</small></span>
                 <span style="--c:#35b3bd"><em>MMAT113</em>Matematik I<small>300 soru · 15 test</small></span>
                 <span style="--c:#4fb98a"><em>BNK297</em>Finansal Okuryazarlık<small>200 soru · 8 deneme</small></span>
@@ -682,7 +682,7 @@
         <div class="face front">
           <span class="tag">MISG101</span>
           <h2>İş Sağlığı ve Güvenliği<small>6 Ocak · 14:45</small></h2>
-          <p>240 soru: 10 konu testi, 2 deneme, rastgele final.</p>
+          <p>320 soru: 13 konu testi, 3 deneme, rastgele final.</p>
           <span class="prog" data-prog="MISG101" hidden></span>
           <span class="hint ready-pill">Hazır →</span>
         </div>
@@ -1239,7 +1239,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     var D = function(k, n, ad, on){ var o = []; for (var i = 1; i <= n; i++) o.push({ k:k, t:ad+' '+i, h:k.toLowerCase()+'/#test/'+on+i }); return o; };
     StudyKit.init({ accent:'var(--accent)', placeholder:'Ders, sınav ya da deneme ara', ustte:true, index:function(){
       return EXAMS.map(function(e){ return { k:e.code, t:e.name, s:longDate(e)+(LINK[e.code] ? '' : ' · site hazırlanıyor'), h:LINK[e.code] || '#final' }; })
-        .concat(D('MPAZ114',6,'Sosyal Psikoloji deneme','deneme'), D('MTOI225',8,'Girişimcilik deneme','deneme'), D('BNK297',8,'Finansal Okuryazarlık deneme','deneme'), D('MMAT113',15,'Matematik test','test'), D('MBP193',10,'Programlama uygulama sınavı','deneme'), D('MBP193',5,'Programlama slayt denemesi','slayt'), D('MISG101',2,'İş Güvenliği final denemesi','deneme'), D('GER101',6,'Almanca deneme final','final'), D('GER101',7,'Almanca Test Lektion','tl'),
+        .concat(D('MPAZ114',6,'Sosyal Psikoloji deneme','deneme'), D('MTOI225',8,'Girişimcilik deneme','deneme'), D('BNK297',8,'Finansal Okuryazarlık deneme','deneme'), D('MMAT113',15,'Matematik test','test'), D('MBP193',10,'Programlama uygulama sınavı','deneme'), D('MBP193',5,'Programlama slayt denemesi','slayt'), D('MISG101',3,'İş Güvenliği final denemesi','deneme'), D('GER101',6,'Almanca deneme final','final'), D('GER101',7,'Almanca Test Lektion','tl'),
           D('MBP207',3,'Python bütün dönem deneme','fin-genel-'), D('MBP207',3,'Python vize sonrası deneme','fin-sonra-'), D('MBP207',3,'Python Kahoot + karma deneme','fin-karma-'), D('MBP207',6,'Python Kahoot','k'),
           [{ k:'GER101', t:'Almanca fiil çekimleri ve Perfekt', h:'ger101/#cekimler' }, { k:'GER101', t:'Almanca kelimeler ve artikeller', h:'ger101/#kelimeler' }, { k:'GER101', t:'Almanca artikel oyunu', h:'ger101/#oyun/artikel' }, { k:'MMAT113', t:'Matematik: havuzdan yeni 20 soruluk test', h:'mmat113/#test/rastgele' }, { k:'MBP193', t:'C# kod editörü ve 63 uygulama', h:'mbp193/#test' }],
           ['mpaz114','mtoi225','bnk297','mmat113','misg101','mbp207','ger101'].map(function(d){ var k = d.toUpperCase(); return { k:k, t:EXAMS[sira(k)].name+' yanlışlarım', h:d+'/#test/yanlislar' }; }));
@@ -1259,7 +1259,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     MBP193: function(){ var d = Object.keys(get('mbp193-best')).filter(function(x){ return x.indexOf('g-') === 0; }).length; return d && [d+'/63 uygulama çözüldü', d/63]; },
     MMAT113: function(){ return tests('mmat113-best', /^(test|konu-)/, 25); },
     BNK297: function(){ return tests('bnk297-best', /^(deneme|konu-)/, 21); },
-    MISG101: function(){ return tests('misg101-best', /^(?!rastgele)/, 12); },
+    MISG101: function(){ return tests('misg101-best', /^(?!rastgele)/, 16); },
     GER101: function(){ return tests('ger101-best', /^(final\d|tl\d|m\d|konu-)/, 45); },
     MBP251: function(){ var d = Object.keys(get('mbp251-cevaplar')).length; return d && [d+'/111 soru çözüldü', d/111]; }
   };

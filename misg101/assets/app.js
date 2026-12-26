@@ -18,12 +18,13 @@
   });
 
   /* ---------- Testler ---------- */
-  // Her konudan eşit sayıda, az gördüklerin önce
+  // Her konudan en az bir soru, kalanı rastgele konulardan ikinci soru; az gördüklerin önce
   function randomExam() {
     var seen = load(SEEN), by = {}, out = [];
     shuffle(Object.keys(POOL)).sort(function (a, b) { return (seen[a] || 0) - (seen[b] || 0); })
       .forEach(function (id) { var q = POOL[id]; (by[q.topic] = by[q.topic] || []).push(q); });
-    ORDER.forEach(function (k) { out = out.concat(by[k].slice(0, 2)); });
+    var iki = shuffle(ORDER.slice()).slice(0, 20 - ORDER.length);
+    ORDER.forEach(function (k) { out = out.concat(by[k].slice(0, iki.indexOf(k) < 0 ? 1 : 2)); });
     out.forEach(function (q) { seen[q.id] = (seen[q.id] || 0) + 1; });
     store(SEEN, seen);
     return out;

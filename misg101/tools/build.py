@@ -1,4 +1,4 @@
-"""sorular1.txt + sorular2.txt -> ../questions.js   (py -3 misg101/tools/build.py)
+"""sorular1.txt + sorular2.txt + sorular3.txt -> ../questions.js   (py -3 misg101/tools/build.py)
 
 Biçim:  == id | Test başlığı      yeni test (20 soru)
         #konu                     (denemelerde) sonraki soruların konusu
@@ -14,7 +14,7 @@ ROOT = HERE.parent
 YASAK = re.compile(r'slayt|föy|\blab\b|derste|hocan|tahtada', re.I)
 
 tests, hata = [], []
-for ad in ('sorular1.txt', 'sorular2.txt'):
+for ad in ('sorular1.txt', 'sorular2.txt', 'sorular3.txt'):
     for no, satir in enumerate((HERE / ad).read_text(encoding='utf-8').splitlines(), 1):
         s = satir.strip()
         if not s:

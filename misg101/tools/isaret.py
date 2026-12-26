@@ -11,14 +11,16 @@ K = {
  'hortum':('3_aralik_3',6,111,150,196,234),'merdiven':('3_aralik_3',6,270,150,355,234),'ytelefon':('3_aralik_3',6,587,150,673,234),
  'baslat':('3_aralik_3',8,498,133,679,217),'dur':('3_aralik_3',8,546,219,630,344),'tamam':('3_aralik_3',8,544,346,633,434),
  'kaldir':('3_aralik_3',9,553,131,627,235),'indir':('3_aralik_3',9,538,238,627,322),'kes':('3_aralik_3',12,550,172,663,316),
+ 'toksik':('24_aralik_2',92,492,110,621,226),'asiliyuk':('24_aralik_2',92,492,266,621,380),'oksitleyici':('24_aralik_2',93,335,249,465,364),
 }
 src = sys.argv[1]; out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'isaret')
 for ad, (z, n, *b) in K.items():
-    zf = zipfile.ZipFile(os.path.join(src, 'isg__%s__%s.zip' % (z[:-2], z)))
-    im = Image.open(io.BytesIO(zf.read('isg__%s__%s__slayt_%03d.jpg' % (z[:-2], z, n)))).convert('RGB')
+    son = z == '24_aralik_2'  # 17 ve 24 Aralık tek zip'te
+    zf = zipfile.ZipFile(os.path.join(src, 'isg__aralik_son.zip' if son else 'isg__%s__%s.zip' % (z[:-2], z)))
+    im = Image.open(io.BytesIO(zf.read(('%s/slayt_%03d.jpg' % (z, n)) if son else 'isg__%s__%s__slayt_%03d.jpg' % (z[:-2], z, n)))).convert('RGB')
     im = im.crop([round(v * 2.4) for v in b]); im.thumbnail((260, 260), Image.LANCZOS)
     im.save(os.path.join(out, ad + '.webp'), quality=82)
 if '--kontrol' in sys.argv:
-    s = Image.new('RGB', (270 * 7, 270 * 4), 'gray')
+    s = Image.new('RGB', (270 * 7, 270 * 5), 'gray')
     for i, ad in enumerate(K): s.paste(Image.open(os.path.join(out, ad + '.webp')), (i % 7 * 270, i // 7 * 270))
     s.save(sys.argv[-1])

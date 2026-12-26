@@ -1,16 +1,17 @@
 # Devir notu
 
-## Şu anki durum (24 Aralık 2026)
-- **Bitti:** vize gizlendi, final sayfası sadeleşti, `misg101/` (İSG) açıldı: 10 konu testi + 2 deneme (240 soru) + rastgele final + Yanlışlarım.
-- **Sıradaki:** 24 Aralık'taki son İSG dersinin (genel tekrar) ekran görüntüleri gelecek; yeni/vurgulanan konulara göre soru eklenecek.
+## Şu anki durum (26 Aralık 2026)
+- **Bitti:** `misg101/` (İSG) tamamlandı: 13 konu testi + 3 deneme (320 soru). Yeni eklenenler: KKD, iki İş Hukuku testi, Deneme 3 (17 ve 24 Aralık derslerinin slaytlarından).
+- **Sıradaki:** sitesi olmayan iki ders: MBP281 İnternet Programcılığı II (7 Ocak) ve MBP208 Sunucu İşletim Sistemi (13 Ocak). İkisi için de materyal ve sınav biçimi gerekiyor.
 - **Bekleyen onay:** yok.
+- **Dikkat:** İSG'nin 10 Aralık kayıtlarında Panopto'da slayt yok (yalnız kamera görüntüsü); o dersten soru yazılmadı.
 
 ## Bilinmesi gerekenler
 - **Vizeyi geri getirmek:** kök `index.html` içinde `VIZE_GIZLI = true` → `false`. Hiçbir şey silinmedi.
 - **Repoda Emirhan da çalışıyor:** işe başlamadan `git pull`; kök `index.html` ortak dosya.
 - **İngilizce (ING101):** kartında `hidden` var; geri sayımda duruyor.
 - **Yeni ders hazır olunca:** kartı "Hazırlanıyor" grubundan `.grid.ready` içine taşı, `soon` ve `aria-disabled`'ı kaldır, `href` ver. Geri sayımdaki "Çalış" düğmesi ve takvim bağlantısı kendiliğinden gelir.
-- **İSG soruları:** `misg101/tools/sorular1.txt`, `sorular2.txt` → `py -3 misg101/tools/build.py` (20 soru, 4 farklı şık, tekrar, yasak kelime kontrolü yapar) → `misg101/index.html`'de `questions.js?v=` artır.
+- **İSG soruları:** `misg101/tools/sorular1.txt`, `sorular2.txt`, `sorular3.txt` → `py -3 misg101/tools/build.py` (20 soru, 4 farklı şık, tekrar, yasak kelime kontrolü yapar) → `misg101/index.html`'de `questions.js?v=` artır.
 - **İşaret görselleri:** `misg101/assets/isaret/`; `tools/isaret.py` ekran görüntülerinden kırpar.
 
 ## Tasarım (26 Aralık 2026)

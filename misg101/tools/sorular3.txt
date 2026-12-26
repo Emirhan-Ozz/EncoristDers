@@ -1,0 +1,497 @@
+== kkd | Kişisel koruyucu donanımlar
+? Bir veya birden fazla sağlık ve güvenlik tehlikesine karşı korunmak için kişilerce giyilmek veya taşınmak amacıyla tasarlanan cihaz, alet veya malzemeye ne denir?
++ Kişisel koruyucu donanım
+- Toplu koruma ekipmanı
+- İş ekipmanı
+- Acil durum ekipmanı
+! Kısaltması KKD’dir. Ayırt edici nokta kişinin giymesi veya taşımasıdır.
+? Şantiyede mimar, mühendis, yönetici ve ziyaretçiler hangi renk baret takar?
++ Beyaz
+- Sarı
+- Mavi
+- Kırmızı
+! Beyaz baret yöneticileri, teknik personeli ve ziyaretçileri gösterir.
+? İnşaat, maden ve sanayi işçileri hangi renk baret kullanır?
++ Sarı
+- Turuncu
+- Yeşil
+- Beyaz
+! Sarı baret işçilerindir; turuncu ustabaşı ve teknisyenlerindir.
+? Mavi bareti kimler kullanır?
++ Bakım ekipleri ve formenler
+- Doktor ve hemşireler
+- Kalite kontrol ekipleri
+- Mimar ve mühendisler
+! Mavi, en az kullanılan baret renklerindendir.
+? Ustabaşı ve teknisyenlerin baret rengi hangisidir?
++ Turuncu
+- Kırmızı
+- Mavi
+- Sarı
+! Turuncu: ustabaşı ve teknisyen. Mavi: bakım ekibi ve formen.
+? Kaza yerinde yaralıya müdahale eden acil sağlık ekibi hangi renk baret takar?
++ Yeşil
+- Kırmızı
+- Beyaz
+- Turuncu
+! Yeşil baret sağlık personelinindir.
+? Kırmızı baret kimleri gösterir?
++ İş güvenliği, savunma ve kalite kontrol personelini
+- Yönetici, ziyaretçi ve teknik personelin tamamını
+- İnşaat ve maden işçilerini
+- Doktor, hemşire ve acil müdahale ekiplerini
+! Kırmızı baret, bu personelin sayısı az olduğu için yaygın değildir.
+? Aşağıdakilerden hangisi KKD’lerde bulunması gereken genel özelliklerden biridir?
++ Dayanıklılığı azaltmayacak şekilde olabildiğince hafif olması
+- Korumayı artırmak için olabildiğince ağır ve sert olması
+- Bütün çalışanlar için tek bedende üretilmesi
+- Kullanıcının hareketini engelleyecek kadar sıkı olması
+! KKD hafif, ayarlanabilir veya farklı bedenlerde olmalı; temas eden parçaları tahriş edecek sertlikte olmamalıdır.
+? KKD ile birlikte verilen kullanım kılavuzunda hangisinin bulunması **gerekmez**?
++ KKD’yi kullanacak çalışanların listesi
+- İmalatçının adı ve adresi
+- Depolama, temizlik ve bakım bilgileri
+- Kullanma ömrü veya son kullanma tarihi
+! Kılavuzu imalatçı hazırlar; koruma sınıfları ve işaretlerin anlamı da yer alır.
+? Çalışanlara el ve kol koruyucusu hangi durumda kullandırılmalıdır?
++ Yaralanma riski mühendislik ve iş organizasyonu önlemleriyle engellenemiyorsa
+- Diğer önlemlere hiç bakılmadan, ilk çözüm olarak
+- Yalnızca çalışan kendisi isterse
+- Yalnızca kaza yaşandıktan sonra
+! KKD, riski başka önlemlerle gidermek mümkün olmadığında devreye girer.
+? En az 200 Joule darbeye ve 15 kN sıkıştırmaya karşı koruyan, burun koruyuculu ayakkabı hangisidir?
++ Emniyet ayakkabısı
+- Koruyucu ayakkabı
+- İş ayakkabısı
+- Termal ayakkabı
+! TS EN ISO 20345. 200 Joule, yaklaşık 20 kg’lık cismin 1 metreden düşmesine eşittir.
+? Koruyucu ayakkabı (TS EN ISO 20346) hangi değerlere göre test edilir?
++ 100 Joule darbe – 10 kN sıkıştırma
+- 200 Joule darbe – 15 kN sıkıştırma
+- 50 Joule darbe – 5 kN sıkıştırma
+- 300 Joule darbe – 20 kN sıkıştırma
+! 200 J – 15 kN emniyet ayakkabısının değerleridir.
+? Burun koruyucusu olmadığı için darbe ve sıkışmaya karşı koruma **sağlamayan** ayakkabı hangisidir?
++ İş ayakkabısı
+- Emniyet ayakkabısı
+- Koruyucu ayakkabı
+- Parmak koruyuculu ayakkabı
+! İş ayakkabısı TS EN ISO 20347’dir; darbe ve sıkışma dışındaki risklere karşı korur.
+? Virüs, bakteri ve tüm toksik tozlara karşı hangi maske kullanılır?
++ P3
+- P1
+- P2
+- P2 özel
+! Koruma P1’den P3’e doğru artar.
+? P1 sınıfı maske neye karşı kullanılır?
++ Toksik içermeyen tozlara
+- Virüs ve bakterilere
+- Kansere yol açabilecek tozlara
+- Asit gazlarına
+! Kansere yol açabilecek tozlar, demir ve talaş tozları için P2 gerekir.
+? Gaz maskesi filtrelerinde **yeşil** renk ve **K** harfi hangi maddeyi gösterir?
++ Amonyak
+- Cıva buharı
+- Karbonmonoksit
+- Kükürtdioksit
+! Kırmızı Hg cıva, siyah CO karbonmonoksit, sarı E kükürtdioksit içindir.
+? Deriden yapılmış koruyucu giyecekler genellikle neye karşı korur?
++ Kuru ısı ve aleve
+- Toksik gazlara
+- Biyolojik etmenlere
+- Radyasyona
+! Kaynakçıların deri ceket ve pantolonları buna örnektir.
+? Düşük seviyeli tehlikeli kimyasallardan toksik gazlara ve biyolojik tehlikelere kadar kapsamlı koruma sağlayan tulum hangisidir?
++ Tychem
+- Tyvek
+- Deri takım
+- Dak kumaş giysi
+! Tyvek kurşun, asbest, küf ve hafif kimyasal sıçramaları içindir; Tychem’in koruması daha kapsamlıdır.
+? Paraşütçü kemeri hangi tehlikeye karşı kullanılan donanımdır?
++ Düşme
+- Elektrik çarpması
+- Gürültü
+- Kimyasal sıçrama
+! Vücudu boşlukta tutar. Düşmeyi önleyici ekipman ve frenleme ekipmanı da bu gruptadır.
+? Aşağıdakilerden hangisi göz ve yüz koruyucusudur?
++ Ark kaynağı maskesi
+- Hava beslemeli solunum cihazı
+- Tam akustik baret
+- Saç filesi
+! Hava beslemeli cihaz solunumu, akustik baret kulağı, saç filesi başı korur.
+== hukuk | İş hukuku: sözleşme ve çalışma süreleri
+? Nitelikleri bakımından en çok 30 iş günü süren işlere ne denir?
++ Süreksiz iş
+- Sürekli iş
+- Kısmi süreli iş
+- Belirsiz süreli iş
+! 30 iş gününden fazla devam eden işler sürekli iştir.
+? Belirsiz süreli sözleşmeyle 4 aydır çalışan işçinin sözleşmesi, bildirimden kaç hafta sonra feshedilmiş sayılır?
++ 2 hafta
+- 4 hafta
+- 6 hafta
+- 8 hafta
+! 6 aydan az çalışmada bildirim süresi 2 haftadır.
+? İşyerinde 1 yıldır çalışan işçinin bildirim (ihbar) süresi ne kadardır?
++ 4 hafta
+- 2 hafta
+- 6 hafta
+- 8 hafta
+! 6 ay ile 1,5 yıl arası: 4 hafta.
+? İşyerinde 2 yıldır çalışan işçinin bildirim süresi ne kadardır?
++ 6 hafta
+- 2 hafta
+- 4 hafta
+- 8 hafta
+! 1,5 yıl ile 3 yıl arası: 6 hafta.
+? Bildirim süresinin 8 hafta olması için işçinin ne kadar çalışmış olması gerekir?
++ 3 yıldan fazla
+- 1 yıldan fazla
+- 1,5 yıldan fazla
+- 2 yıldan fazla
+! Sıralama: 2, 4, 6, 8 hafta; sınırlar 6 ay, 1,5 yıl, 3 yıl.
+? Kanundaki bildirim süreleri için hangisi doğrudur?
++ Asgaridir, sözleşmeyle artırılabilir
+- Azamidir, sözleşmeyle azaltılabilir
+- Hiçbir şekilde değiştirilemez
+- Yalnızca işçi için geçerlidir
+! Süreler alt sınırdır; taraflar sözleşmeyle uzatabilir.
+? Bildirim şartına uymadan sözleşmeyi fesheden taraf ne yapmak zorundadır?
++ Bildirim süresine ait ücret tutarında tazminat ödemek
+- Karşı tarafa dört aylık ücret ödemek
+- Bir ay içinde yeni sözleşme yapmak
+- Mahkemeden izin almak
+! Bu yükümlülük işçi için de işveren için de geçerlidir.
+? İşveren, bildirim süresini beklemeden sözleşmeyi nasıl feshedebilir?
++ Bildirim süresine ait ücreti peşin vererek
+- İşçiye sözlü haber vererek
+- İşçiyi yıllık izne çıkararak
+- Fazla çalışma ücretini iki katına çıkararak
+! Ücret peşin ödenirse sözleşme hemen sona erdirilebilir.
+? İşe iade davası, fesih bildiriminin tebliğinden itibaren ne kadar sürede açılabilir?
++ 1 ay
+- 10 iş günü
+- 4 ay
+- 1 yıl
+! Dava, fesihte sebep gösterilmediği veya sebebin geçerli olmadığı iddiasıyla açılır.
+? İşe iade davasını kazanan işçi, kesinleşen kararın tebliğinden itibaren ne kadar sürede işverene başvurmalıdır?
++ 10 iş günü
+- 30 iş günü
+- 1 ay
+- 3 ay
+! Dava açma süresi 1 ay, karar sonrası başvuru süresi 10 iş günüdür.
+? Feshin geçersizliğine karar verilirse işveren işçiyi ne kadar sürede işe başlatmak zorundadır?
++ 1 ay
+- 10 gün
+- 2 ay
+- 4 ay
+! 4 ay, çalıştırılmayan süre için ödenecek ücretin üst sınırıdır.
+? İşe iadede, işçiye çalıştırılmadığı süre için en çok kaç aylık ücret ve diğer hakları ödenir?
++ 4 ay
+- 1 ay
+- 6 ay
+- 12 ay
+! Kararın kesinleşmesine kadar geçen süre için en çok 4 aya kadar ödenir.
+? Haftalık normal çalışma süresi en fazla kaç saattir?
++ 45
+- 35
+- 40
+- 48
+! Bu sınırı aşan çalışmalar fazla çalışmadır.
+? Haftalık süre günlere farklı dağıtılsa bile günlük çalışma en fazla kaç saat olabilir?
++ 11
+- 7,5
+- 9
+- 12
+! Taraflar anlaşarak farklı dağıtabilir ama günde 11 saat aşılamaz.
+? Fazla çalışmanın saat ücreti nasıl hesaplanır?
++ Normal saat ücreti %50 artırılarak
+- Normal saat ücreti %25 artırılarak
+- Normal saat ücreti %100 artırılarak
+- Normal saat ücretiyle aynı
+! Bir saat fazla çalışma, bir buçuk saatlik ücret demektir.
+? Aşağıdakilerden hangisine fazla çalışma **yaptırılabilir**?
++ Tam süreli çalışan 30 yaşındaki gündüz işçisine
+- Kısmi süreli sözleşmeyle çalışan işçiye
+- Yer altında çalışan maden işçisine
+- Çocuğunu emziren kadın işçiye
+! 18 yaşından küçüklere, gece vardiyasındakilere ve hamilelere de yaptırılamaz.
+? Aşağıdakilerden hangisi günlük çalışma süresinden **sayılmaz**?
++ Sosyal yardım amacıyla konan serviste geçen süre
+- Maden işçisinin kuyuya inip çıkma süresi
+- İşçinin iş bekleyerek boş geçirdiği süre
+- Emziren işçinin süt izni süresi
+! Servis işin niteliğinden doğmuyorsa çalışma süresi değildir. İşverenin başka yere gönderdiği işçinin yolu ise sayılır.
+? Çalışma hayatında “gece” hangi saatler arasıdır?
++ 20.00 – 06.00
+- 18.00 – 06.00
+- 22.00 – 08.00
+- 00.00 – 08.00
+! Gece dönemi 20.00’de başlar, 06.00’ya kadar sürer.
+? Vardiyası değişecek işçi, diğer vardiyada çalıştırılmadan önce en az kaç saat dinlendirilmelidir?
++ 11
+- 8
+- 14
+- 24
+! 14 saat, çocuk ve genç işçilerin 24 saat içindeki kesintisiz dinlenme süresidir.
+? Gece çalışmasında günlük çalışma süresi en fazla kaç saattir?
++ 7,5
+- 6
+- 9
+- 11
+! Gece çalışmalarında fazla çalışma da yaptırılamaz.
+== hukuk2 | İş hukuku: izinler, özel gruplar, ILO ve WHO
+? 4 saat veya daha kısa süren işlerde ara dinlenmesi ne kadardır?
++ 15 dakika
+- 10 dakika
+- 30 dakika
+- 1 saat
+! 4 saate kadar 15 dakika, 7,5 saate kadar yarım saat, fazlasında 1 saat.
+? Günde 6 saat çalışan yetişkin bir işçiye ne kadar ara dinlenmesi verilir?
++ 30 dakika
+- 15 dakika
+- 45 dakika
+- 1 saat
+! 4 saatten fazla, 7,5 saate kadar (dahil) olan işlerde yarım saattir.
+? Günde 9 saat çalışan yetişkin bir işçiye ne kadar ara dinlenmesi verilir?
++ 1 saat
+- 15 dakika
+- 30 dakika
+- 1,5 saat
+! 7,5 saatten fazla süren işlerde 1 saattir.
+? Ara dinlenmesi çalışma süresinden sayılır mı?
++ Hayır, sayılmaz
+- Evet, tamamı sayılır
+- Yalnızca yarısı sayılır
+- Yalnızca gece vardiyasında sayılır
+! Ara dinlenmeleri çalışma süresine dahil edilmez.
+? İşyerinde tam 5 yılını doldurmuş yetişkin işçinin yıllık ücretli izni en az kaç gündür?
++ 14
+- 18
+- 20
+- 26
+! 1–5 yıl arasında 5 yıl **dahildir**; bu yüzden 14 gündür.
+? İşyerinde 10 yıldır çalışan işçinin yıllık ücretli izni en az kaç gündür?
++ 20
+- 14
+- 24
+- 26
+! 5 yıldan fazla, 15 yıldan az: 20 gün.
+? İşyerinde tam 15 yılını doldurmuş işçinin yıllık ücretli izni en az kaç gündür?
++ 26
+- 14
+- 20
+- 30
+! 15 yıl **dahil** ve fazlası: 26 gün.
+? 50 veya daha fazla işçi çalıştıran **özel sektör** işyeri yüzde kaç engelli çalıştırmak zorundadır?
++ %3
+- %2
+- %4
+- %5
+! Kamuda bu oran %4’tür.
+? 50 veya daha fazla işçi çalıştıran **kamu** işyerlerinde engelli ve eski hükümlü oranları nedir?
++ %4 engelli, %2 eski hükümlü
+- %3 engelli, %2 eski hükümlü
+- %2 engelli, %4 eski hükümlü
+- %3 engelli, %3 eski hükümlü
+! Eski hükümlü çalıştırma yükümlülüğü kamu işyerleri içindir.
+? Bir kişinin “engelli” kapsamına girmesi için çalışma gücünün en az yüzde kaçından yoksun olması gerekir?
++ %40
+- %20
+- %30
+- %60
+! Bu durum sağlık kurulu raporuyla belgelenmelidir.
+? “15 yaşını tamamlamış, 18 yaşını tamamlamamış kişi” kimdir?
++ Genç işçi
+- Çocuk işçi
+- Çırak
+- Yetişkin işçi
+! Çocuk işçi: 14 yaşını bitirmiş, 15’ini doldurmamış, ilköğretimini tamamlamış kişi.
+? Okula devam eden çocuklar eğitim döneminde en fazla ne kadar çalışabilir?
++ Günde 2, haftada 10 saat
+- Günde 4, haftada 20 saat
+- Günde 7, haftada 35 saat
+- Günde 8, haftada 40 saat
+! Okula gitmeyenlerde 7/35, 15 yaşını tamamlayanlarda 8/40 saate kadar çıkar.
+? Çocuk ve genç işçilerin yıllık ücretli izni en az kaç gündür?
++ 20
+- 14
+- 26
+- 30
+! Kıdeme bakılmaz; 20 günden az olamaz.
+? Çocuk ve genç işçilerin hafta tatili kesintisiz en az kaç saattir?
++ 40
+- 24
+- 35
+- 48
+! Ulusal bayram ve genel tatil günlerinde de çalıştırılamazlar.
+? Tekil gebelikte doğum izni nasıl dağılır?
++ Doğumdan önce 8, sonra 16 hafta
+- Doğumdan önce 16, sonra 8 hafta
+- Doğumdan önce 12, sonra 12 hafta
+- Doğumdan önce 8, sonra 8 hafta
+! Toplam 24 hafta. İşçi isterse ardından 6 aya kadar ücretsiz izin alabilir.
+? Çoğul gebelikte doğum öncesi ve sonrası toplam izin kaç haftadır?
++ 26
+- 16
+- 24
+- 32
+! Tekil gebelikte 24, çoğul gebelikte 26 hafta.
+? Bir yaşından küçük çocuğu olan kadın işçiye günde ne kadar süt izni verilir?
++ 1,5 saat
+- 30 dakika
+- 1 saat
+- 2 saat
+! Bu süre çalışma süresinden sayılır. Gebe veya emziren çalışan günde 7,5 saatten fazla çalıştırılamaz.
+? Uluslararası Çalışma Örgütü (ILO) hangi anlaşmayla, hangi yıl ortaya çıkmıştır?
++ Versay Anlaşması – 1919
+- Lozan Anlaşması – 1923
+- Sevr Anlaşması – 1920
+- Paris Anlaşması – 1948
+! Birinci Dünya Savaşı sonrasında, Milletler Cemiyeti ile birlikte doğmuştur.
+? Türkiye, ILO’ya hangi yıl üye olmuştur?
++ 1932
+- 1919
+- 1936
+- 1949
+! 1919 ILO’nun kuruluşu, 1936 ilk iş kanunu, 1949 Türkiye’nin WHO üyeliğidir.
+? Dünya Sağlık Örgütü’nün (WHO) kuruluşu 1948’de hangi tarihte netleşmiş ve bu tarih örgütün günü olmuştur?
++ 7 Nisan
+- 1 Mayıs
+- 28 Nisan
+- 9 Haziran
+! 26 üye ülkenin resmi kabulü 7 Nisan 1948’de netleşmiştir.
+== deneme3 | Final denemesi 3
+#kavram
+? İngiltere’de kadınların ve 10 yaşından küçük çocukların maden ocaklarında çalıştırılması hangi yıl yasaklanmıştır?
++ 1842
+- 1802
+- 1844
+- 1895
+! 1802 ilk Fabrikalar Kanunu, 1844 işyeri hekimi, 1895 meslek hastalığı bildirimidir.
+#kaza
+? Aşağıdakilerden hangisi meslek hastalığına yol açan **biyolojik** faktördür?
++ Mikroorganizmalar
+- Gürültü
+- Çözücüler
+- Titreşim
+! Virüs, bakteri, parazit ve mantarlar bu gruptadır.
+#saglik
+? İşveren açısından **parasal olarak ölçülebilen** maliyetler hangisidir?
++ Doğrudan maliyetler
+- Dolaylı maliyetler
+- Sosyal maliyetler
+- Manevi maliyetler
+! Dolaylı maliyetlerin kapsam ve miktarı tam tespit edilemez.
+#org
+? Hem az tehlikeli hem tehlikeli hem de çok tehlikeli işyerlerinde görev yapabilecek uzman hangisidir?
++ A sınıfı
+- B sınıfı
+- C sınıfı
+- Hepsi
+! C: az tehlikeli. B: az tehlikeli ve tehlikeli. A: bütün sınıflar.
+#yangin
+? Üzerine elektrik kablosu düşen bir arabanın içindeki kişi ne yapmalıdır?
++ Arabanın içinde kalmalıdır
+- Hemen inip uzaklaşmalıdır
+- Kabloyu eliyle itmelidir
+- Arabaya su döktürmelidir
+! Lastikler yalıtkan görevi görür; içeride kaldıkça devre toprağa tamamlanmaz.
+? Kum daha çok hangi yangınlarda kullanılır?
++ Orman yangınlarında
+- Elektrik yangınlarında
+- Baca yangınlarında
+- Gaz yangınlarında
+! Diğer yangınlarda da havayı kesen boğucu madde olarak kullanılabilir.
+#fizik
+? UV ışınlarına **kronik** olarak maruz kalmak neye yol açar?
++ Derinin hızla yaşlanmasına
+- Yalnızca güneş yanığına
+- Geçici işitme kaybına
+- Soğuk yanığına
+! Akut maruziyet güneş yanığı, kronik maruziyet esneklik kaybı ve deri yaşlanması yapar.
+#kimya
+? Boya pigmenti olarak beyaz kurşun yerine çinko kullanmak hangi kontrol yöntemidir?
++ Zararlı maddenin değiştirilmesi
+- İşlemin değiştirilmesi
+- Ayırma
+- Nemli çalışma
+! Püskürtme boya yerine fırın boya kullanmak ise işlemin değiştirilmesidir.
+? Akciğerdeki alveollere kadar ulaşabilen tozların boyutu nedir?
++ 5 mikrondan küçük
+- 10 mikrondan büyük
+- 25 mikrondan büyük
+- 100 mikron civarı
+! 10 mikrondan büyük tozlar burun, yutak veya nefes borusunda tutulur.
+#psiko
+? Ülser, kas ağrısı ve yüksek tansiyon stresin hangi tür belirtileridir?
++ Fiziksel
+- Duygusal
+- Zihinsel
+- Sosyal
+! Bedende görülen belirtiler fiziksel gruptadır.
+#biyo
+? Lyme hastalığı etmeni Borrelia hangi biyolojik etmen grubundadır?
++ Grup 2
+- Grup 1
+- Grup 3
+- Grup 4
+! Tetanoz etmeniyle aynı gruptadır: hastalık yapabilir ama topluma yayılma olasılığı yoktur.
+#isaret
+? Yasaklayıcı işaretlerde kırmızı kısımlar alanın en az yüzde kaçını kaplamalıdır?
++ %35
+- %25
+- %50
+- %60
+! Uyarı, emredici, acil çıkış ve yangın işaretlerinde ana renk en az %50’dir.
+? Bu işaretin anlamı nedir? @toksik
++ Toksik (zehirli) madde
+- Biyolojik risk
+- Radyoaktif madde
+- Aşındırıcı madde
+! Kuru kafa zehirli maddeyi gösterir.
+? Bu işaretin anlamı nedir? @asiliyuk
++ Asılı yük
+- Düşme tehlikesi
+- İş makinası
+- Engel
+! Kancaya asılı yük, altında durulmaması gerektiği konusunda uyarır.
+? Bu işaretin anlamı nedir? @oksitleyici
++ Oksitleyici madde
+- Parlayıcı madde
+- Patlayıcı madde
+- Lazer ışını
+! Alev bir **halkanın** üzerindedir. Parlayıcı madde işaretinde halka yoktur.
+#kkd
+? Gaz maskesi filtresinde **siyah** renk hangi gaza karşı korumayı gösterir?
++ Karbonmonoksit
+- Amonyak
+- Klor
+- Cıva buharı
+! Amonyak yeşil, klor gri, cıva buharı kırmızıdır.
+#hukuk
+? Saat ücreti 200 TL olan işçi, haftalık 45 saati 4 saat aşarsa bu 4 saat için ne kadar alır?
++ 1200 TL
+- 800 TL
+- 1000 TL
+- 1600 TL
+! Zamlı saat ücreti 200 × 1,5 = 300 TL; 4 × 300 = 1200 TL.
+? 17 yaşındaki bir işçinin gece çalıştırılması için hangisi doğrudur?
++ Yasaktır
+- Velisi izin verirse serbesttir
+- En çok 7,5 saat serbesttir
+- Ücreti %50 zamlıysa serbesttir
+! 18 yaşını doldurmamış çocuk ve genç işçiler gece çalıştırılamaz.
+#hukuk2
+? Aşağıdakilerden hangisi ILO Anayasası’ndaki hedeflerden biri **değildir**?
++ Şirket kârlarının artırılması
+- Eşit işe eşit ücret
+- Örgütlenme özgürlüğü
+- Uygun asgari ücret
+! Hedefler çalışanın korunmasıyla ilgilidir.
+? Türkiye, Dünya Sağlık Örgütü’ne hangi yıl resmen üye olmuştur?
++ 1949
+- 1932
+- 1945
+- 1952
+! 9 Haziran 1949, 5062 sayılı kanun. 1932 ise ILO üyeliğidir.
