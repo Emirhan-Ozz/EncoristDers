@@ -10,30 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="../tema.css?v=20261226b">
+  <link rel="stylesheet" href="../tema.css?v=20261227a">
+  <link rel="expect" href="#son" blocking="render">
+  <script src="../gecis.js?v=20261227a"></script>
   <link rel="stylesheet" href="../ders.css?v=20261226c">
+  <link rel="stylesheet" href="../canli.css?v=20261227a">
   <script>
     (function () {
       var t = localStorage.getItem('phpvize-theme');
       if (t) document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-<style id="vt-slide">
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-out-l}
-::view-transition-new(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-in-r}
-html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-r}
-html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-l}
-@keyframes vt-out-l{to{transform:translateX(-100%)}}
-@keyframes vt-in-r{from{transform:translateX(100%)}}
-@keyframes vt-out-r{to{transform:translateX(100%)}}
-@keyframes vt-in-l{from{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-</style>
-<script id="vt-dir">
-addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=navigation.activation;if(!a||!a.from)return;var d=function(u){return new URL(u).pathname.replace(/index\.html$/,'').split('/').filter(Boolean).length};e.viewTransition.types.add(d(a.entry.url)<d(a.from.url)?'back':'forward')}catch(_){}});
-</script>
-<script src="../phase.js?v=1" data-scroll="tekrar"></script>
+<script src="../phase.js?v=20261227a" data-scroll="tekrar"></script>
 </head>
 <body>
   <header class="topbar">
@@ -68,7 +56,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   -->
   <script src="assets/app.js?v=20261226a"></script>
 <script src="../gezin.js?v=20261226a"></script>
-<script src="../kit.js?v=20261226c"></script>
+<script src="../kit.js?v=20261227a"></script>
 <script src="kit-init.js?v=20261209b"></script>
+<script src="../pano.js?v=20261227a"></script>
+<script src="../canli.js?v=20261227a"></script>
+<i id="son" hidden></i>
 </body>
 </html>
