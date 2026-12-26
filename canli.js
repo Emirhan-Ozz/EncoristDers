@@ -19,17 +19,20 @@
   function kaydet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* gizli pencere */ } }
 
   /* ---------- Kapaklar ---------- */
-  function motifYeri(w, h) {
-    if (w < 560) { var k = Math.min(130, w * .36); return { x: w - k - 8, y: 10, s: k }; }
+  /* ders.css ve canli.css telefon düzenine 640px pencerede geçer; motif de aynı anda küçülmeli, yoksa yazının üstüne biner */
+  var telefon = matchMedia('(max-width: 640px)');
+  function dar(w) { return w < 560 || telefon.matches; }
+  function motifYeri(w, h, enb) { /* enb: telefonda en büyük boy; kısa kapakta alt yazı daha yukarıda başlar */
+    if (dar(w)) { var k = Math.min(enb, w * .27); /* en uzun başlık sözcüğüne (Programlama) yer kalsın */ return { x: w - k - 8, y: 10, s: k }; }
     var s = Math.min(h * .86, 230, w * .3); return { x: w - s - 34, y: Math.max(10, Math.min((h - s) / 2, 40)), s: s };
   }
-  function ara(w) { return w < 560 ? 5.5 : 8; }
-  function motifMaske(x, y, w, h) { return w < 560 ? Math.max(.05, Math.min(1, (x / w - .45) / .3)) * Math.max(0, 1 - y / 190) : Math.max(.04, Math.min(1, (x / w - .42) / .3)) * Math.max(.1, Math.min(1, 1.5 - y / 260)); }
+  function ara(w) { return dar(w) ? 5.5 : 8; }
+  function motifMaske(x, y, w, h) { return dar(w) ? Math.max(.05, Math.min(1, (x / w - .45) / .3)) * Math.max(0, 1 - y / 190) : Math.max(.04, Math.min(1, (x / w - .42) / .3)) * Math.max(.1, Math.min(1, 1.5 - y / 260)); }
   function kapaklar() {
     if (!window.Pano) return;
     hepsi('.kapak, #t-format').forEach(function (k) {
       if (k.dataset.pano) return; k.dataset.pano = 1;
-      var p = Pano(k, { aralik: ara, mercek: 58, yer: motifYeri, maske: motifMaske });
+      var p = Pano(k, { aralik: ara, mercek: 58, yer: function (w, h) { return motifYeri(w, h, k.classList.contains('kapak') ? 108 : 130); }, maske: motifMaske });
       if (p) k.classList.add('panolu');
     });
   }
@@ -193,7 +196,7 @@
     var s = r.querySelector('.score'), t = s && s.firstChild, puan = t ? parseInt(t.nodeValue, 10) : NaN;
     document.documentElement.classList.remove('odak');
     if (window.Pano) {
-      var p = Pano(r, { aralik: ara, mercek: 58, yer: function (w, h) { var k = w < 560 ? 130 : Math.min(230, h - 40); return { x: w - k - (w < 560 ? 12 : 40), y: w < 560 ? 12 : 24, s: k }; }, maske: motifMaske });
+      var p = Pano(r, { aralik: ara, mercek: 58, yer: function (w, h) { var k = dar(w) ? 130 : Math.min(230, h - 40); return { x: w - k - (dar(w) ? 12 : 40), y: dar(w) ? 12 : 24, s: k }; }, maske: motifMaske });
       if (p) { r.classList.add('panolu'); if (!isNaN(puan)) p.doluluk(puan / 100); }
     }
     if (T) { T.durum = T.sorular.map(durumu); if (T.prog && !T.prog.isConnected) { T.prog = null; altaAl(T.serit.parentNode); } simdiYap(0); boya(); }
