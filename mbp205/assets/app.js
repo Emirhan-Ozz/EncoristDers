@@ -353,80 +353,50 @@
     }
   }
 
+  // Konular kapalı başlıklar halinde gelir; #tekrar/<id> ilgili konuyu açıp oraya kaydırır.
   function renderReview() {
-    var toc = '<aside class="toc"><div class="toc-title">İçindekiler</div>' +
-      '<a href="#tekrar/format" data-sec="format"><span class="num">·</span>' + (window.EXAM_FORMAT.length ? 'Vize formatı' : 'Giriş') + '</a>' +
-      '<a href="#tekrar/tuzaklar" data-sec="tuzaklar"><span class="num">!</span>Kritik tuzaklar</a>' +
-      '<div class="toc-sep"></div>' +
-      TOPICS.map(function (t, i) {
-        return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '"><span class="num">' + (i + 1) + '</span>' + esc(t.title) + '</a>';
-      }).join('') + '</aside>';
-
-    var chips = '<nav class="chips">' +
-      '<a href="#tekrar/tuzaklar" data-sec="tuzaklar">Tuzaklar</a>' +
-      TOPICS.map(function (t, i) { return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') +
-      '</nav>';
-
-    var format = '<section class="card" id="t-format"><h1>' + esc(C.reviewTitle || 'Genel tekrar') + '</h1>' +
-      '<p class="lead">' + fmt(C.reviewLead || '') + '</p>' +
-      (window.EXAM_FORMAT.length ? '<h2>' + esc(C.formatTitle || 'Vize formatı') + '</h2><div class="format-grid">' +
+    document.title = 'Konular · MBP205';
+    var fmtBoxes = window.EXAM_FORMAT.length ? '<h2>' + esc(C.formatTitle || 'Sınav biçimi') + '</h2><div class="format-grid">' +
       window.EXAM_FORMAT.map(function (f) {
         return '<div class="format-box"><div class="range">' + esc(f.range) + '</div><div class="what">' + esc(f.what) +
           '</div><div class="pts">' + esc(f.big) + ' <small>' + esc(f.small) + '</small></div></div>';
-      }).join('') + '</div>' : '') +
-      (C.formatNote ? '<p class="hint" style="margin:12px 0 0">' + fmt(C.formatNote) + '</p>' : '') +
-      (C.hocaLink ? '<p style="margin:14px 0 0"><a class="btn-link" href="' + C.hocaLink.href + '">' + esc(C.hocaLink.text) + '</a></p>' : '') +
-      '</section>';
+      }).join('') + '</div>' : '';
+    var format = '<section class="card" id="t-format"><h1>' + esc(C.reviewTitle || 'Konular') + '</h1>' +
+      '<p class="lead">' + fmt(C.reviewLead || '') + '</p>' + fmtBoxes +
+      (window.Ozet ? window.Ozet.gorunum('tekrar') : '') + '</section>';
 
-    var traps = '<section class="card" id="t-tuzaklar"><h2>Kritik tuzaklar</h2>' +
-      '<p class="topic-src" style="margin-top:4px">' + esc(C.trapsLead || 'Çalışma sorularındaki yanlış şıkların neredeyse hepsi bunlardan biri.') + '</p>' +
-      '<ol class="traps-list">' + window.TRAPS.map(function (x) {
-        return '<li>' + fmt(x.t) + ' <a class="go" href="#tekrar/' + x.topic + '">konu →</a></li>';
-      }).join('') + '</ol></section>';
-
+    function acilir(id, no, title, note, body, cls) {
+      return '<section class="card konu ' + cls + '" id="t-' + id + '"><details><summary class="topic-head"><span class="n">' + no + '</span>' +
+        '<span class="kb"><h2>' + esc(title) + '</h2><small>' + esc(note) + '</small></span></summary><div class="konu-ic">' + body + '</div></details></section>';
+    }
     var topics = TOPICS.map(function (t, i) {
-      return '<section class="card topic" id="t-' + t.id + '">' +
-        '<div class="topic-head"><span class="n">' + (i + 1) + '</span><h2>' + esc(t.title) + '</h2><span class="spacer"></span>' +
-        (C.topicParts > 1 ? '<span class="topic-tests"><a class="btn-link" href="#test/konu-' + t.id + '-1">Test 1 →</a> <a class="btn-link" href="#test/konu-' + t.id + '-2">Test 2 →</a></span></div>' : '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru) →</a></div>') +
-        '<p class="topic-src">' + esc(t.src) + '</p>' +
-        t.blocks.map(renderBlock).join('') + '</section>';
+      var next = TOPICS[i + 1];
+      return acilir(t.id, i + 1, t.title, t.src, t.blocks.map(renderBlock).join('') +
+        '<div class="konu-son"><a class="btn" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru)</a>' +
+        (next ? '<a class="btn ghost" href="#tekrar/' + next.id + '">Sıradaki: ' + esc(next.title) + ' →</a>' : '') + '</div>', 'topic');
     }).join('');
+    var traps = acilir('tuzaklar', '!', 'Kritik tuzaklar', C.trapsLead || '', '<ol class="traps-list">' + window.TRAPS.map(function (x) {
+      return '<li>' + fmt(x.t) + ' <a class="go" href="#tekrar/' + x.topic + '">konu →</a></li>';
+    }).join('') + '</ol>', 'tuzak');
 
-    app.innerHTML = '<div class="review">' + toc + '<div class="review-main">' + chips + format + traps + topics + '</div></div>';
-    observeSections();
-  }
-
-  var observer = null;
-  function observeSections() {
-    if (observer) observer.disconnect();
-    if (!('IntersectionObserver' in window)) return;
-    observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var id = en.target.id.replace(/^t-/, '');
-        document.querySelectorAll('[data-sec]').forEach(function (a) { a.classList.toggle('active', a.dataset.sec === id); });
-        var chip = document.querySelector('.chips [data-sec="' + id + '"]');
-        if (chip && chip.parentNode.scrollWidth > chip.parentNode.clientWidth) {
-          chip.parentNode.scrollLeft = chip.offsetLeft - 20;
-        }
-      });
-    }, { rootMargin: '-90px 0px -70% 0px' });
-    document.querySelectorAll('.review-main > section').forEach(function (s) { observer.observe(s); });
+    app.innerHTML = '<div class="review-main">' + format + topics + traps + '</div>';
   }
 
   function scrollToSection(id) {
-    var el = document.getElementById('t-' + id);
+    var el = document.getElementById('t-' + id), d = el && el.querySelector('details');
+    if (d) d.open = true;
     if (el) el.scrollIntoView();
   }
 
   /* ---------- Test listesi ---------- */
   function renderTestList() {
+    document.title = 'Test · MBP205';
     var best = getBest();
     function card(t) {
       var b = best[t.id];
       var bestTxt = b == null ? '' : '<span class="badge best">En iyi: ' + (t.mode === 'exam' ? b + '/100' : '%' + b) + '</span>';
       var meta = t.mode === 'exam'
-        ? '<span class="badge exam">Vize modu</span><span>' + t.count + ' soru · 100 puan</span>'
+        ? '<span class="badge exam">Deneme</span><span>' + t.count + ' soru · 100 puan</span>'
         : '<span>' + t.count + ' soru · anında kontrol</span>';
       return '<a class="test-card' + (t.featured ? ' featured' : '') + '" href="#test/' + t.id + '">' +
         '<div class="t">' + esc(t.title) + '</div>' + (t.desc ? '<div class="d">' + esc(t.desc) + '</div>' : '') +
@@ -440,10 +410,10 @@
     }
     app.innerHTML = '<header class="kapak"><h1>Test</h1>' +
       '<p class="lead">' + fmt(C.testLead || '') + '</p></header>' +
-      group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
+      (Object.keys(getWrong()).length ? group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') : '') +
       group(C.hocaTitle || 'Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
-      group('Vize formatında (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +
       group('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.') +
+      group('Karma denemeler', 'vize', 'Bütün konulardan, 100 puan üzerinden. Cevaplar sonda topluca puanlanır.') +
       group('Ek pratik', 'ek');
   }
 
@@ -527,7 +497,7 @@
 
     var exam = t.mode === 'exam';
     var head = '<div class="test-head"><a class="back" href="#test">← Testler</a><h1>' + esc(t.title) + '</h1><div class="info">' +
-      (exam ? '<span class="badge exam">Vize modu</span><span>' + qs.length + ' soru · 100 puan · cevaplar sonda puanlanır</span>'
+      (exam ? '<span class="badge exam">Deneme</span><span>' + qs.length + ' soru · 100 puan · cevaplar sonda puanlanır</span>'
             : '<span>' + qs.length + ' soru · her soru anında kontrol edilir</span>') +
       '</div></div><div id="result"></div>';
 
@@ -757,7 +727,7 @@
 
     document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + total + ' <small>/ 100</small></div>' +
       '<div class="rows">' + rows + '</div>' + wl +
-      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? 'Yeni rastgele vize' : 'Tekrar çöz') + '</button>' +
+      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? 'Yeni rastgele test' : 'Tekrar çöz') + '</button>' +
       '<a class="btn ghost" href="#test">Testlere dön</a></div></div>';
 
     var prog = document.getElementById('prog');
@@ -767,6 +737,8 @@
 
   /* ---------- Olaylar ---------- */
   app.addEventListener('click', function (e) {
+    // "Kendini sına" açılınca gizlenen sözcükler görünsün: ilk konuyu aç (düğme canli.js'ten gelir)
+    if (e.target.closest('.sina button') && app.querySelector('.perde') && !app.querySelector('.topic details[open]')) app.querySelector('.topic details').open = true;
     var opt = e.target.closest('.opt');
     if (opt && S) {
       var i = +opt.dataset.q, k = +opt.dataset.o;
@@ -865,13 +837,19 @@
       return;
     }
     if (page === 'final') { location.replace('#onemli'); return; }
-    if (page === 'onemli' && window.Ozet) {
-      setTab('onemli'); current = 'onemli'; S = null;
+    if ((page === 'onemli' || page === '') && window.Ozet) {   // açılış sayfası: final konuları
+      setTab('onemli');
+      var kart = current === 'onemli' && arg && document.getElementById('fn-' + arg);
+      if (kart) { kart.scrollIntoView(); return; }
+      current = 'onemli'; S = null;
       window.Ozet.render(app, 'onemli');
       return;
     }
     if (page === 'ozet' && window.Ozet) {
-      setTab('ozet'); current = 'ozet'; S = null;
+      setTab('tekrar');
+      var bolum = current === 'ozet' && arg && document.getElementById('oz-' + arg);
+      if (bolum) { bolum.scrollIntoView(); return; }
+      current = 'ozet'; S = null;
       window.Ozet.render(app, arg);
       return;
     }

@@ -33,28 +33,15 @@ window.COURSE = {
  ],
  "randomTitle": "Rastgele test (20 soru)",
  "randomDesc": "Bütün konulardan 15 test, 4 boşluk, 1 kod tamamlama. Az gördüğün sorular önce gelir.",
- "reviewTitle": "Nesne Tabanlı Programlama II",
- "reviewLead": "Vize **7 açık uçlu soru**: hoca tahtadaki başlıkları **açıklamanızı ve örnek vermenizi** isteyecek, kod yazdırmayacak. Konular tahtadaki sırayla; örnekler derste yazdığımız kodlardan (Yarış, Banka, Çalışan/Müşteri, Karakter oyunu, Kedi). Bütün Java örnekleri derlenip çalıştırılarak kontrol edildi. Çalıştıktan sonra **Yazılı prova** sekmesinde cevap yazmayı dene.",
- "testLead": "Sınav açık uçlu; bu testler kavramları pekiştirmek için. Önce **Temel kurallar** testini çöz (121 soru toplam). Çıktı soran soruların cevabı gerçek Java ile çalıştırılarak doğrulandı.",
- "formatTitle": "Vize formatı",
- "formatNote": "Hocanın söylediği: kod fazla sorulmayacak; tahtadaki başlıkları açıklayıp örnek vermenizi isteyen **7 soru**. Puan dağılımı belirtilmedi; Yazılı prova 7 soruyu toplam 100 puan sayar (soru başı ≈14,3).",
- "hocaLink": {
-  "href": "#yazili",
-  "text": "Yazılı provaya geç →"
- },
- "hocaTitle": "Hocanın tahtası",
- "hocaNote": "Tahtadaki her madde birebir soruya çevrildi.",
+ "reviewTitle": "Konular",
+ "reviewLead": "Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.",
+ "testLead": "121 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
+ "hocaTitle": "Buradan başla",
+ "hocaNote": "Bütün konuların en temel kuralları, her soru anında kontrol edilir.",
  "codeDesc": "extends, implements, super, abstract ve @Override kalıplarını boşluk doldurarak tekrar et.",
- "trapsLead": "Açık uçlu cevaplarda en çok karıştırılan noktalar."
+ "trapsLead": "Sınavda en çok karıştırılan noktalar."
 };
-window.EXAM_FORMAT = [
- {
-  "range": "7 soru",
-  "what": "Açık uçlu: kavramı açıkla + örnek ver",
-  "big": "7",
-  "small": "soru"
- }
-];
+window.EXAM_FORMAT = [];
 window.TRAPS = [
  {
   "t": "Overloading = **aynı sınıfta** aynı ad, farklı parametre. Overriding = **alt sınıfta** aynı imza, `@Override`.",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f3ee">
-  <title>MBP205 · Nesne Tabanlı Programlama II vize çalışma</title>
+  <title>MBP205 · Nesne Tabanlı Programlama II final çalışma</title>
   <meta name="description" content="MBP205 Nesne Tabanlı Programlama II (Java): kalıtım, kapsülleme, soyutlama, çok biçimlilik, soyut sınıf, arayüz, UML. Konu özetleri, açık uçlu yazılı prova ve testler.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%23482b14'/%3E%3Cg fill='none' stroke='%23f4b98d' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Crect x='38' y='10' width='44' height='28' rx='5'/%3E%3Cpath d='M60 40 50 54h20zM60 55v13M29 80V68h62v12'/%3E%3Crect x='10' y='80' width='38' height='28' rx='5' fill='%23f4b98d' stroke='none' fill-opacity='.4'/%3E%3Crect x='10' y='80' width='38' height='28' rx='5'/%3E%3Crect x='72' y='80' width='38' height='28' rx='5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,13 +23,32 @@
       document.documentElement.setAttribute('data-theme', t || 'light');
     })();
   </script>
-<script src="../phase.js?v=20261227a" data-scroll="tekrar"></script>
+<script src="../phase.js?v=20261227a" data-scroll="tekrar,ozet,onemli"></script>
 <style>
-  .tabs a.tab-onemli { color: var(--accent); font-weight: 700; }
-  .brand span { display: none; } /* beş sekme ve Geri / Ana sayfa düğmeleri yan yana sığsın */
-  @media (max-width: 520px), (min-width: 720.02px) and (max-width: 860px) { .tabs .tl { display: none; } .tabs a { padding: 6px 10px; } }
-  @media (min-width: 720.02px) and (max-width: 780px) { .topbar-inner { gap: 14px; } }
-  @media (max-width: 380px) { .tabs { gap: 2px; } .tabs a { padding: 6px 7px; font-size: .86rem; } }
+  html { scroll-padding-top: calc(var(--ust) + 12px); } /* bu sitede üstte yapışan konu şeridi yok */
+  .tabs a.tab-onemli:not(.active) { color: var(--accent); font-weight: 700; }
+  .brand span { display: none; } /* sekmeler ve Geri / Ana sayfa düğmeleri yan yana sığsın */
+  @media (max-width: 380px) { .tabs { gap: 2px; } .tabs a { padding: 6px 8px; } }
+  @media (min-width: 641px) { .kapak { min-height: 210px; padding: 34px 44px; } }
+  /* Konular: açılır başlıklar */
+  .review-main > section.konu { padding: 0; margin-bottom: 10px; }
+  .konu summary { list-style: none; cursor: pointer; flex-wrap: nowrap; margin: 0; padding: 16px 24px; border-radius: 20px; }
+  .konu summary::-webkit-details-marker { display: none; }
+  .konu summary:hover h2 { color: var(--accent); }
+  .konu summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 4px auto; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .18s; }
+  .konu details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .konu .kb { min-width: 0; }
+  .konu h2 { font-size: 1.25rem; }
+  .konu small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.4; margin-top: 2px; }
+  .konu-ic { padding: 0 32px 28px; }
+  .konu.tuzak .n { background: var(--bad-soft); color: var(--bad); }
+  .konu-son { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  /* Ayrıntılı anlatım / Kısa özet */
+  .gorunum { display: inline-flex; align-self: flex-start; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 13px; background: color-mix(in oklab, var(--surface) 62%, transparent); }
+  .gorunum a { padding: 6px 14px; border-radius: 10px; color: var(--text); font-size: .93rem; font-weight: 600; line-height: 1.4; }
+  .gorunum a.on { background: var(--accent); color: var(--on-accent); }
+  .gorunum a:hover { text-decoration: none; }
+  @media (max-width: 640px) { .konu summary { padding: 13px 16px; border-radius: 18px; } .konu h2 { font-size: 1.1rem; } .konu-ic { padding: 0 18px 20px; } }
 </style>
 </head>
 <body>
@@ -44,12 +63,11 @@
         <a class="geri" href="../" aria-label="Önceki sayfaya dön" title="Önceki sayfa"><i></i><span>Geri</span></a>
         <a class="ana" href="../" aria-label="Ana sayfaya dön" title="Ana sayfa"><i></i><span>Ana sayfa</span></a>
       </nav>
-      <a class="brand" href="#tekrar" aria-label="MBP205 Nesne Tabanlı Programlama II"><i></i>MBP205<span>Nesne Tabanlı Programlama II</span></a>
+      <a class="brand" href="#onemli" aria-label="MBP205 Nesne Tabanlı Programlama II"><i></i>MBP205<span>Nesne Tabanlı Programlama II</span></a>
       <nav class="tabs" aria-label="Bölümler">
-        <a href="#tekrar" data-tab="tekrar"><span class="tl">Genel </span>Tekrar</a>
-        <a href="#onemli" data-tab="onemli" class="tab-onemli"><span class="tl">! </span>ÖNEMLİ<span class="tl"> !</span></a>
-        <a href="#ozet" data-tab="ozet">Özet</a>
-        <a href="#yazili" data-tab="yazili">Yazılı<span class="tl"> prova</span></a>
+        <a href="#onemli" data-tab="onemli" class="tab-onemli">ÖNEMLİ</a>
+        <a href="#tekrar" data-tab="tekrar">Konular</a>
+        <a href="#yazili" data-tab="yazili">Yazılı prova</a>
         <a href="#test" data-tab="test">Test</a>
       </nav>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema değiştir" title="Açık / koyu tema">◐</button>
@@ -59,12 +77,12 @@
   <main id="app" class="container"></main>
 <footer class="imza">Deniz ve Emirhan tarafından yapıldı</footer>
 
-  <script src="content.js?v=20261115b"></script>
-  <script src="questions.js?v=20261115a"></script>
-  <script src="yazili-data.js?v=20261115a"></script>
-  <script src="yazili.js?v=20261226a"></script>
-  <script src="ozet.js?v=20261230b"></script>
-  <script src="assets/app.js?v=20261226a"></script>
+  <script src="content.js?v=20261231a"></script>
+  <script src="questions.js?v=20261231a"></script>
+  <script src="yazili-data.js?v=20261231a"></script>
+  <script src="yazili.js?v=20261231a"></script>
+  <script src="ozet.js?v=20261231a"></script>
+  <script src="assets/app.js?v=20261231a"></script>
 <script src="../gezin.js?v=20261226a"></script>
 <script src="../kit.js?v=20261227a"></script>
 <script src="kit-init.js?v=20261215b"></script>

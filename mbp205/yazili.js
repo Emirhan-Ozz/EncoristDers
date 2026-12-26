@@ -56,8 +56,8 @@
   function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); }
 
   var CSS = '' +
-    '.yz-info{background:var(--accent-soft);border-radius:14px;padding:14px 20px;margin:0 0 18px;max-width:none}' +
-    '.yz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-bottom:26px}' +
+    '.yz-not{color:var(--muted);margin:0 0 18px;max-width:80ch}.yz-card p{margin:0 0 10px;color:var(--muted);font-size:.92rem}' +
+    '.yz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px;margin-bottom:22px}' +
     '.yz-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--surface);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:background .18s,transform .18s}' +
     '.yz-card:hover{background:var(--accent-soft);transform:translateY(-2px);text-decoration:none}.yz-card h3{margin:0 0 8px;font-size:1.14rem}.yz-card ol{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:.92rem}' +
     '.yz-card .m{margin-top:auto;font-size:.9rem;color:var(--muted)}.yz-card .m b{color:var(--ok)}' +
@@ -98,17 +98,15 @@
     if (d) return deneme(app, d);
     var st = load();
     document.title = 'Yazılı prova · MBP205';
-    app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1></header>' +
-      '<div class="yz-info"><b>Sınav böyle olacak:</b> hoca kod yazdırmayacak; tahtadaki başlıkları <b>açıklamanızı</b> ve <b>örnek vermenizi</b> isteyen 7 soru soracak. ' +
-      'Her denemede tahtadaki 7 başlıktan birer soru var: kalıtım, kapsülleme, soyutlama, çok biçimlilik, soyut sınıf, arayüz ve karşılaştırma/UML. ' +
-      'Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: cevabında geçen ve eksik kalan kavramları görürsün, sonra model cevapla karşılaştır.</div>' +
+    app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1><p class="lead">Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: unuttuğun kavramları gör, sonra model cevapla karşılaştır.</p></header>' +
+      '<p class="yz-not">Her denemede 7 açık uçlu soru var: ' + Object.keys(Y.slots).map(function (k) { return esc(Y.slots[k]); }).filter(Boolean).join(', ') + '. Finalin yeni başlıklarından henüz soru yok.</p>' +
       '<div class="yz-list">' + Y.denemeler.concat([{ id: 'rastgele', title: 'Rastgele yazılı', ids: null }]).map(function (x) {
         var sc = st['best100:' + x.id];
         return '<a class="yz-card" href="#yazili/' + x.id + '"><h3>' + esc(x.title) + '</h3>' +
-          (x.ids ? '<ol>' + x.ids.map(function (i) { return '<li>' + esc(Y.slots[byId(i).slot]) + '</li>'; }).join('') + '</ol>' : '<ol><li>Her başlıktan bir soru</li><li>Az çalıştığın sorular önce gelir</li></ol>') +
+          (x.ids ? '' : '<p>Az çalıştığın sorular önce gelir.</p>') +
           '<div class="m">7 soru · 100 puan' + (sc != null ? ' · En iyi: <b>' + fmt(sc) + '/100</b>' : '') + '</div></a>';
       }).join('') + '</div>' +
-      '<p class="yz-info" style="background:var(--surface-2)">Otomatik puan bir tahmindir: cevabında anahtar kavramların geçip geçmediğine bakar, anlamını değerlendiremez. Asıl amaç <b>hangi noktayı unuttuğunu</b> görmek. Hoca örnek istediği için her soruda bir puan örneğe ayrıldı.</p>';
+      '<p class="yz-not">Otomatik puan bir tahmindir: yalnız anahtar kavramların geçip geçmediğine bakar, anlamı değerlendiremez.</p>';
     window.scrollTo(0, 0);
   }
 

@@ -140,7 +140,7 @@
     '.oz-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}' +
     '.oz-nav a{text-decoration:none;font-weight:600;font-size:.92rem;line-height:1.4;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:6px 13px;transition:background .15s}' +
     '.oz-nav a:hover{background:color-mix(in oklab,var(--accent) 24%,var(--surface))}' +
-    '.oz-card{background:var(--surface);border-radius:20px;padding:26px 30px 28px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--ust) + 16px)}' +
+    '.oz-card{background:var(--surface);border-radius:20px;padding:26px 30px 28px;margin:0 0 18px;box-shadow:var(--shadow)}' +
     '.oz-card h2{margin:0 0 12px;display:flex;gap:14px;align-items:center}.oz-card h2 span{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--kapak);color:var(--accent);font:600 1.05rem/38px var(--mono);text-align:center}' +
     '.oz-tanim{margin:0 0 8px;font-size:1.04rem;max-width:76ch}.oz-card ul{margin:0 0 10px;padding-left:1.3rem;max-width:80ch}.oz-card li{margin:.3rem 0}.oz-card li::marker{color:var(--accent)}' +
     '.oz-ex{margin-top:14px;min-width:0}.oz-ex small{display:block;font-weight:600;color:var(--muted);font-size:.88rem;margin-bottom:6px}' +
@@ -157,6 +157,8 @@
     '.oz-not{border-top:1px solid var(--border);padding:18px 0 6px}.oz-not:first-of-type{border-top:0}.oz-not h3{margin:0 0 8px;font-size:1.12rem;color:var(--accent)}' +
     '.oz-fix{font-size:.92rem;color:var(--muted);margin:8px 0 0}.oz-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:16px}' +
     '.oz-tab{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 14px;font-size:.95rem;border:1px solid var(--border);border-radius:14px;overflow:hidden}.oz-tab th,.oz-tab td{border-bottom:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}.oz-tab th{background:var(--surface-2)}.oz-tab tr:last-child td{border-bottom:0}' +
+    '.fn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;margin-bottom:18px}.fn-grid .fn{display:flex;flex-direction:column;margin:0;padding:22px 24px}.fn h2{font-size:1.2rem}.fn p{margin:0 0 6px}' +
+    '.fn-alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}.fn-alt small{color:var(--muted);font-size:.88rem}' +
     '@media (max-width:640px){.oz-head{min-height:0;padding:26px 116px 26px 20px;border-radius:20px}.oz-head::after{right:16px;width:84px;height:84px}.oz-card{padding:20px 18px 22px;border-radius:18px}}' +
     '@media (max-width:560px){.oz-tab.stack,.oz-tab.stack tbody,.oz-tab.stack tr,.oz-tab.stack td{display:block;width:auto}.oz-tab.stack{border:0;border-radius:0}' +
     '.oz-tab.stack tr:first-child{display:none}.oz-tab.stack tr{border:1px solid var(--border);border-radius:14px;margin:0 0 10px;overflow:hidden}' +
@@ -200,32 +202,37 @@
         }).join('') + '</tr>';
       }).join('') + '</table>';
   }
-  /* Final: hocanın bu günkü tahtası (fotoğraf + başlıklar). Sadece tahtada yazanlar; tahtada olmayan açıklama eklenmedi. */
+  /* Final: hocanın tahtaya yazdığı başlıklar. m: tahtada yazanlar, k: sitede bu başlığı anlatan yerler.
+     Yeni konu anlatımı eklenince ilgili satıra k yaz; k boşsa kartta "Konu anlatımı henüz eklenmedi" yazar. */
   var FINAL_MODE = true;
   var FINAL = [
-    { t: 'Tasarım desenleri (GoF)', m: ['**GoF = Gang of Four** (dörtlü çete)', 'Tahtada sadece başlık olarak yazılı: Tasarım Desenleri'] },
-    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım', 'Çok biçimlilik', 'Soyutlama', 'Kapsülleme'], link: ['#ozet', 'Özet: dört prensip, kısa örneklerle'] },
-    { t: 'Soyut sınıf ve Arayüz', tab: true },
-    { t: 'Generic sınıflar (Jenerik sınıflar)', m: ['Örnek: `Kitap<T>`'] },
-    { t: 'Exception handling (Hata ayıklama)', m: ['`try` – `catch` – `finally`'] },
+    { t: 'Tasarım desenleri (GoF)', m: ['**GoF = Gang of Four** (dörtlü çete)'] },
+    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
+    { t: 'Soyut sınıf ve arayüz', m: ['Abstract class ve interface'], k: [['#tekrar/soyut', 'Soyut sınıf'], ['#tekrar/arayuz', 'Arayüz'], ['#tekrar/karsilastirma', 'Farkları (tablo)']] },
+    { t: 'Generic (jenerik) sınıflar', m: ['Örnek: `Kitap<T>`'] },
+    { t: 'Exception handling (hata ayıklama)', m: ['`try` – `catch` – `finally`'] },
     { t: 'List, HashSet, HashMap', m: ['Üç koleksiyon başlığı'] },
-    { t: 'UML', m: ['Sınıf diyagramı'], link: ['#ozet', 'Özet: UML çizimleri'] },
-    { t: 'Spring Boot', m: ['**MVC:** Controller ↔ Model (data) ve View', 'Tahtada "Spring başka bir şey" notu ve sağda bir örnek yazısı var (el yazısı okunaklı değil)'] }
+    { t: 'UML', m: ['Sınıf diyagramı'], k: [['#tekrar/uml', 'UML diyagramları'], ['#test/konu-uml', 'UML testi']] },
+    { t: 'Spring Boot', m: ['**MVC:** Controller ↔ Model (data) ve View', 'Tahtada "Spring başka bir şey" notu ve okunmayan bir örnek yazısı da var.'] }
   ];
   function renderFinal(app) {
-    document.title = '! ÖNEMLİ ! · MBP205';
-    app.innerHTML = head('onemli') +
-      '<div class="oz-lead"><b>Final konuları:</b> hoca bu günkü derste tahtaya yazdı, sınav bu başlıklardan gelecek. Fotoğraf aşağıda, başlıkları listeye çevirdim.</div>' +
-      '<nav class="oz-nav">' + FINAL.map(function (f, i) { return '<a href="#onemli/' + (i + 1) + '">' + (i + 1) + '. ' + esc(f.t) + '</a>'; }).join('') + '</nav>' +
-      FINAL.map(function (f, i) {
-        return '<section class="oz-card" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
-          (f.tab ? table(['', 'Soyut sınıf (Abstract Class)', 'Arayüz (Interface)'], ONEMLI.cesit, true) : '<ul>' + f.m.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>') +
-          (f.link ? '<p style="margin:6px 0 0"><a href="' + f.link[0] + '">' + esc(f.link[1]) + ' →</a></p>' : '') + '</section>';
-      }).join('') +
-      '<section class="oz-card"><h2><span>📷</span>Tahtanın fotoğrafı</h2><a href="assets/tahta-final.webp" target="_blank" rel="noopener"><img class="oz-img" src="assets/tahta-final.webp" alt="Hocanın final tahtası: tasarım desenleri, NTP prensipleri, soyut sınıf ve arayüz, generic, exception handling, List/HashSet/HashMap, UML, Spring Boot MVC"></a>' +
-      '<p style="color:var(--muted);font-size:.88rem;margin:6px 0 0">Büyütmek için fotoğrafa tıkla.</p></section>';
+    document.title = 'Final konuları · MBP205';
+    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">Hocanın tahtaya yazdığı 8 başlık. Sınav: 5 Ocak, 14:45.</p></header>' +
+      '<div class="fn-grid">' + FINAL.map(function (f, i) {
+        return '<section class="oz-card fn" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
+          f.m.map(function (x) { return '<p>' + md(x) + '</p>'; }).join('') +
+          '<div class="fn-alt">' + (f.k ? f.k.map(function (l) { return '<a class="btn-link" href="' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('') : '<small>Konu anlatımı henüz eklenmedi</small>') + '</div></section>';
+      }).join('') + '</div>' +
+      '<section class="oz-card"><h2>Tahtanın fotoğrafı</h2><a href="assets/tahta-final.webp" target="_blank" rel="noopener"><img class="oz-img" loading="lazy" src="assets/tahta-final.webp" alt="Hocanın final tahtası: tasarım desenleri, NTP prensipleri, soyut sınıf ve arayüz, generic, exception handling, List/HashSet/HashMap, UML, Spring Boot MVC"></a>' +
+      '<p class="oz-fix">Büyütmek için fotoğrafa tıkla.</p></section>';
     var m = /^#onemli\/(\d+)/.exec(location.hash), el = m && document.getElementById('fn-' + m[1]);
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  /* Konular sayfasının iki görünümü: ayrıntılı anlatım (#tekrar) ve kısa özet (#ozet) */
+  function gorunum(simdi) {
+    return '<nav class="gorunum" aria-label="Görünüm">' + [['tekrar', 'Ayrıntılı anlatım'], ['ozet', 'Kısa özet']].map(function (x) {
+      return '<a href="#' + x[0] + '"' + (x[0] === simdi ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>';
+    }).join('') + '</nav>';
   }
   function head(active) {
     if (active === 'onemli') return '<div class="oz-head"><h1>! ÖNEMLİ !</h1><a class="oz-imp" href="#ozet">Özet →</a></div>';
@@ -286,11 +293,8 @@
     if (!document.getElementById('oz-css')) { var st = document.createElement('style'); st.id = 'oz-css'; st.textContent = CSS; document.head.appendChild(st); }
     /* Final modu: ÖNEMLİ sayfası artık yeni tahta. Eski (vize) tahtası ve el yazısı notlar silinmedi, gizli: FINAL_MODE = false yapınca geri gelir. */
     if (arg === 'onemli') return FINAL_MODE ? renderFinal(app) : (location.hash !== '#onemli' ? location.replace('#onemli') : renderOnemli(app));
-    document.title = 'Özet · MBP205';
-    app.innerHTML = head('ozet') +
-      '<div class="oz-lead">Tahtadaki 7 başlık: <b>kısa tanım + maddeler + sınavda yazılacak boyutta örnek</b>. ' +
-      'Hoca tam Java dosyası değil, kavramı gösteren <b>kısa kod</b> istiyor; buradaki örnekler o kadar (main yok, sadece gereken satırlar). ' +
-      'Kâğıda: önce tanımı yaz, 2-3 madde ekle, altına bir örnek kod koy.</div>' +
+    document.title = 'Kısa özet · MBP205';
+    app.innerHTML = '<header class="kapak"><h1>Konular</h1><p class="lead">Her konu için kısa tanım, birkaç madde ve kâğıda yazılacak boyda örnek kod.</p>' + gorunum('ozet') + '</header>' +
       '<nav class="oz-nav">' + OZET.map(function (t, i) { return '<a href="#ozet/' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') + '</nav>' +
       OZET.map(function (t, i) {
         return '<section class="oz-card" id="oz-' + t.id + '"><h2><span>' + (i + 1) + '</span>' + esc(t.title) + '</h2>' +
@@ -311,5 +315,5 @@
   window.OZET_ONEMLI = ONEMLI;
   window.OZET_NOTLAR = NOTLAR;
   window.OZET_FINAL = FINAL;
-  window.Ozet = { render: render };
+  window.Ozet = { render: render, gorunum: gorunum };
 })();

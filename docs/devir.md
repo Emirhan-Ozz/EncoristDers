@@ -32,6 +32,12 @@
 - **Ana sayfadaki "Şansına soru":** soruları derslerin kendi dosyalarından okur; kök `index.html`'deki `KAYNAK` listesine yeni dersin soru dosyasını ekle. Aramadaki deneme listesi de aynı betiğin sonunda.
 - **Tarayıcı kayıtları:** `encorist-tema` (ana sayfa teması), `encorist-odak` (Tek tek modu), `encorist-seri` (en iyi seri). Test sonuçları ve yanlışlar eskisi gibi her sitenin kendi kaydında.
 
+## MBP205 sadeleştirme (26 Aralık 2026)
+- Dört sekme var: **ÖNEMLİ** (`#onemli`, açılış sayfası: tahtadaki 8 final başlığı), **Konular** (`#tekrar` ayrıntılı, `#ozet` kısa özet), **Yazılı prova**, **Test**. Konular açılır başlıklardır.
+- Vize biçimi metinleri kaldırıldı. Finalin biçimi belli olunca `mbp205/tools/build.py` içindeki `EXAM_FORMAT` doldurulur.
+- Tahtadaki şu başlıkların anlatımı ve sorusu yok: tasarım desenleri, generic, exception handling, List/HashSet/HashMap, Spring Boot. Anlatım eklenince `mbp205/ozet.js`'teki `FINAL` satırına `k` bağlantısı yaz.
+- Vize tahtası ve el yazısı notlar `ozet.js` içinde gizli duruyor (`FINAL_MODE = false` ile görünür).
+
 ## GER101 finali (26 Aralık 2026)
 - `ger101/` artık final sitesi: Lektion 1–7, ağırlık 5–7. Yapı ve soru biçimi `ger101/BRIEF.md` 9. bölümde.
 - İçerik değişince `node ger101/tools/verify.js ger101` çalıştır; `ger101/index.html`'deki `?v=` değerlerini artır.
