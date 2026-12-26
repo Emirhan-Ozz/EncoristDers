@@ -33,3 +33,19 @@
 - `ger101/` artık final sitesi: Lektion 1–7, ağırlık 5–7. Yapı ve soru biçimi `ger101/BRIEF.md` 9. bölümde.
 - İçerik değişince `node ger101/tools/verify.js ger101` çalıştır; `ger101/index.html`'deki `?v=` değerlerini artır.
 - Deneme biçimi (2 dinleme, 10 test, 10 fiil, 10 boşluklu metin) ve puanlar varsayım; hoca sayı verirse `content.js`'teki `COURSE.sections` ve denemeler güncellenir.
+
+## Ortak ders motoru (26 Aralık 2026)
+- **`motor.js` + `motor.css`** BNK297, MMAT113 ve MBP193'ün ortak motorudur: Genel Tekrar, test, rastgele deneme, Yanlışlarım, formül yazımı (`$\frac{a}{b}$`). Yeni ders için en kısa yol: `mmat113/`'ü kopyala, `tools/` içindeki içerik ve soruları değiştir.
+- **`tools/ders_build.py`** üç dersin `tools/build.py`'sinin kullandığı ortak yazıcıdır. `content.js`, `questions.js`, `gorevler.js` elle düzenlenmez; `python <ders>/tools/build.py` üretir. Sonra o dersin `index.html`'inde `?v=` artır; `motor.js` ya da `motor.css` değişirse üçünde birden artır.
+- Ders kendi sayfasını eklemek isterse `window.EKLENTI` tanımlar (örnek: `mbp193/uygulama.js`).
+
+## BNK297 ve MMAT113 (26 Aralık 2026)
+- **BNK297:** 12 PDF'ten 13 konu, 200 soru, 8×25 deneme. 8 numaralı not elimizde yoktu. Soru sayısı ve şık sayısı varsayım.
+- **MMAT113:** haftalık plandan 10 konu, 300 soru, 15 hazır test + havuzdan rastgele 20 soru. `tools/denetle.py` her sorunun cevabını hesapla karşılaştırır; build bunu kendisi çalıştırır.
+
+## MBP193 (26 Aralık 2026)
+- Sınav uygulamalı: 20 + 40 + 40 puanlık küçük C# programları. Konular `mbp193/tools/content.py`, görevler ve sınavlar `mbp193/tools/gorevler.py` içinde.
+- **`mbp193/cs.js`** tarayıcıda çalışan küçük bir C# yorumlayıcısıdır; yalnız derste geçenleri bilir (metot, `List`, iki boyutlu dizi yok). Sayılar Türkçe Windows'taki gibi yazılır ve okunur (7,5).
+- **Denetim (.NET SDK ister):** `python mbp193/tools/build.py` bütün örnekleri ve çözümleri gerçek .NET'te ve `cs.js`'te çalıştırıp karşılaştırır. `cs.js` değişirse ayrıca `python mbp193/tools/yorumlayici_denetle.py`; "fark: 0" olmalı.
+- **Kontrol et** yalnız çıktıya bakar: `v` bulunması, `s` sırayla bulunması, `y` bulunmaması gereken değerler; `g` klavyeden girilenler, `r` üretilecek rastgele sayılar.
+- Kayıtlar: `mbp193-best` (sınav puanları, `g-…` çözülen uygulamalar), `mbp193-kod` (yazılan kodlar).

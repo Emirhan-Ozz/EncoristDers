@@ -1,0 +1,102 @@
+/* motor.js bileşenleri: durum kutusu, öncül listesi, matematik, örnek, araç. Renkler tema.css'ten. */
+
+/* Durum: soruya bağlı kısa olay. Üst kenarı fiş gibi tırtıklı. */
+.durum {
+  margin: 6px 0 14px;
+  padding: 20px 20px 14px;
+  background: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  border-radius: 0 0 14px 14px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 50% 0 / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 7px no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 50% 0 / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 7px no-repeat;
+}
+.durum p { margin: 0 0 6px; }
+
+.oncul { list-style: none; counter-reset: on; margin: 10px 0 4px; padding: 0; display: grid; gap: 6px; }
+.oncul li { counter-increment: on; display: grid; grid-template-columns: 34px 1fr; line-height: 1.55; }
+.oncul li::before { content: counter(on, upper-roman) "."; font: 600 .98rem/1.65 var(--mono); color: var(--accent); }
+
+.q .tbl-wrap { margin: 6px 0 14px; width: fit-content; max-width: 100%; }
+.q td { font-variant-numeric: tabular-nums; }
+caption { caption-side: top; text-align: left; padding: 10px 14px 8px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.exp > div + div { margin-top: 3px; }
+.opts.kisa { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.opts.kisa.genis { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.opts.kisa .opt { align-items: center; height: 100%; }
+
+.result .ozet { margin: 8px 0 0; color: color-mix(in oklab, var(--text) 74%, var(--muted)); }
+.result .rows > b { font-weight: 600; }
+.result .row a { line-height: 1.35; }
+
+/* Matematik */
+.mt { white-space: nowrap; font-variant-numeric: lining-nums; }
+.mt i { font-family: Cambria, Georgia, "Times New Roman", serif; font-size: 1.08em; padding: 0 .045em 0 .02em; }
+.mt .op { padding: 0 .24em; }
+.mt sup .op, .mt sub .op { padding: 0 .05em; }
+.mt sup, .mt sub { font-size: .72em; line-height: 0; }
+.mt .fn { padding: 0 .12em 0 .08em; }
+.mt .ince { display: inline-block; width: .18em; }
+.mt .yz { padding: 0 .16em; white-space: normal; }
+.mt .fr { display: inline-flex; flex-direction: column; vertical-align: .64em; text-align: center; font-size: .9em; line-height: 1.3; margin: 0 .14em; }
+.mt .fr > span { padding: 0 .28em; }
+.mt sup .fr { vertical-align: .3em; }
+.mt i.f { padding-right: .14em; }
+.mt .fr > span + span { border-top: .085em solid currentColor; }
+.mt .kok { position: relative; }
+.mt .kok .der { font-size: .58em; position: relative; top: -.35em; margin-right: -.5em; line-height: 0; }
+.mt .kok-ic { position: relative; display: inline-block; padding: .06em .12em 0 .72em; border-top: 0; background: linear-gradient(currentColor, currentColor) right .02em top 0 / calc(100% - .66em) .075em no-repeat; line-height: 1.35; }
+.mt .kok-ic > svg { position: absolute; left: 0; top: 0; width: .7em; height: 100%; overflow: visible; fill: none; stroke: currentColor; }
+.mt .kok-ic > svg path { vector-effect: non-scaling-stroke; stroke-width: .075em; }
+.mt .ust-c { border-top: .075em solid currentColor; }
+
+.formul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 14px 0; }
+.formul > div { padding: 12px 16px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 9%, var(--surface)); overflow-x: auto; }
+
+.ornek { margin: 12px 0; border-radius: 14px; background: var(--surface-2); }
+.ornek summary { display: flex; gap: 12px; align-items: baseline; padding: 13px 18px; cursor: pointer; list-style: none; border-radius: 14px; font-weight: 500; }
+.ornek summary::-webkit-details-marker { display: none; }
+.ornek summary::after { content: "Çözümü aç"; flex: none; margin-left: auto; font-size: .88rem; font-weight: 500; color: var(--accent); }
+.ornek[open] summary::after { content: "Kapat"; }
+.ornek summary:hover { background: var(--accent-soft); }
+.ornek .label { flex: none; font-weight: 700; color: var(--accent); }
+.ornek ol { margin: 0; padding: 0 20px 14px 40px; }
+.ornek li { margin: 7px 0; }
+
+.sekil { margin: 14px 0; }
+.sekil svg { display: block; width: 100%; max-width: 420px; height: auto; font-family: var(--font); }
+.sekil figcaption { margin-top: 6px; font-size: .92rem; color: var(--muted); max-width: 70ch; }
+.q .sekil svg { max-width: 330px; }
+
+/* Araç: konu içindeki küçük hesaplayıcı */
+.arac { margin: 18px 0; padding: 20px 22px 22px; border-radius: 16px; background: color-mix(in oklab, var(--accent-soft) 45%, var(--surface-2)); }
+.arac h3 { margin: 0 0 4px; }
+.arac > p { margin: 0 0 14px; color: color-mix(in oklab, var(--text) 78%, var(--muted)); }
+.arac .ayar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 26px; }
+.arac label { display: grid; gap: 4px; font-size: .95rem; }
+.arac label span { display: flex; justify-content: space-between; gap: 10px; }
+.arac label b { font: 600 .98rem/1.5 var(--mono); }
+.arac input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.arac .sonuc { margin: 16px 0 0; line-height: 1.6; }
+.arac .sonuc b { font-family: var(--mono); font-weight: 600; }
+.arac .cubuk { display: flex; height: 44px; margin-top: 16px; border-radius: 12px; overflow: hidden; gap: 3px; }
+.arac .cubuk span { display: grid; place-items: center; min-width: 0; overflow: hidden; white-space: nowrap; font: 600 .86rem/1 var(--mono); transition: flex-grow .25s; }
+.arac .cubuk .c1 { background: var(--accent); color: var(--on-accent); }
+.arac .cubuk .c2 { background: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+.arac .cubuk .c3 { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); }
+.arac svg { display: block; width: 100%; height: auto; margin-top: 14px; font-family: var(--font); }
+
+@media (max-width: 640px) {
+  .durum { padding: 18px 15px 11px; }
+  .arac { padding: 16px 16px 18px; }
+  .ornek summary { flex-wrap: wrap; padding: 12px 14px; }
+  .ornek ol { padding: 0 14px 12px 32px; }
+  .mt { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .arac .cubuk span { transition: none; } }
+
+/* Araçta denetimler solda, çizim sağda */
+.arac .ikili { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 10px 34px; align-items: center; }
+.arac .ikili svg { margin: 0; }
+.arac .ayar.tek { grid-template-columns: 1fr; }
+@media (max-width: 760px) { .arac .ikili { grid-template-columns: 1fr; } .arac .ikili svg { max-width: 320px; margin: 6px auto 0; } }
