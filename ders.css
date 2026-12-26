@@ -82,6 +82,8 @@ code {
   transition: background .15s, color .15s;
 }
 .theme-btn:hover { color: var(--text); background: var(--surface-2); }
+/* kit.js tema düğmesini buraya alır; dar ekranda ev ve arama düğmeleri de gelir */
+.topbar-tools { flex: none; display: flex; gap: 2px; margin-left: auto; }
 
 .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 110px; }
 
@@ -543,7 +545,7 @@ table.words td.hid * { visibility: hidden; }
 .q-img { display: block; height: 160px; width: auto; max-width: 100%; margin: 14px 0 6px; border-radius: 14px; background: #fff; }
 
 /* ---------- Tablet ve telefon ---------- */
-@media (max-width: 1000px) { .brand span { display: none; } }
+@media (max-width: 1100px) { .brand span { display: none; } }
 @media (max-width: 900px) {
   html { scroll-padding-top: calc(var(--bar) + 66px); }
   .review { grid-template-columns: minmax(0, 1fr); }
@@ -601,10 +603,10 @@ table.words td.hid * { visibility: hidden; }
   figure.erd svg { min-width: 540px; }
   figure.er figcaption { position: sticky; left: 0; }
 }
-@media (max-width: 560px) {
-  .match-row { grid-template-columns: 1fr; gap: 6px; }
+@media (max-width: 560px) { .match-row { grid-template-columns: 1fr; gap: 6px; } }
+@media (max-width: 720px) {
   .topbar-inner { flex-wrap: wrap; gap: 0 8px; padding: 0 14px; align-content: flex-start; }
-  .brand, .theme-btn { margin-top: 9px; }
+  .brand, .topbar-tools { margin-top: 9px; }
   .tabs { order: 3; flex: 1 0 100%; margin: 4px -14px 0; padding: 0 14px 7px; }
   .tabs a { padding: 6px 11px; }
   /* tek sekmeli sitelerde (Python, İSG) sekme satırı gereksiz: marka zaten listeye götürür */

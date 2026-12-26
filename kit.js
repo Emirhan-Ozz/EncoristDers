@@ -54,6 +54,10 @@
     '.sk-home.sk-hide{transform:translateY(150px);opacity:0;pointer-events:none}' +
     'body:has(#prog.progress) .sk-home{bottom:138px}' +
     '@media (max-width:640px){.sk-home{width:40px;height:40px;left:12px;bottom:60px;opacity:.9}.sk-home::after{display:none}}' +
+    /* üst menüdeyken (dar ekran) sabit değil, tema düğmesiyle aynı satırda */
+    '.topbar-tools .sk-home,.topbar-tools .sk-fab{position:static;width:40px;height:40px;border-radius:11px;background:none;box-shadow:none;color:var(--muted);opacity:1;transform:none;pointer-events:auto;transition:background .15s,color .15s}' +
+    '.topbar-tools .sk-home:hover,.topbar-tools .sk-fab:hover{color:var(--text);background:var(--surface-2)}' +
+    '.topbar-tools .sk-home::after{display:none}' +
     '@media print{.sk-fab,.sk-say,.sk-home{display:none}}';
 
   function build() {
@@ -75,6 +79,7 @@
     var home = root.querySelector('.sk-home');
     if (CFG.fabSide === 'right') { fab.style.left = 'auto'; fab.style.right = '16px'; home.style.left = 'auto'; home.style.right = '16px'; home.classList.add('sk-r'); home.style.bottom = 'calc(' + (CFG.fabBottom || '16px') + ' + 52px)'; }
     else if (CFG.fabBottom) home.style.bottom = 'calc(' + CFG.fabBottom + ' + 52px)';
+    dock(root, home, fab);
     ui = { root: root, ov: root.querySelector('.sk-ov'), inp: root.querySelector('input'), res: root.querySelector('.sk-res'), sel: 0, items: [] };
     fab.addEventListener('click', open);
     root.querySelector('.sk-x').addEventListener('click', close);
@@ -102,6 +107,20 @@
         if (Math.abs(d) > 6) { var hide = d > 0 && y > 120; fab.classList.toggle('sk-hide', hide); home.classList.toggle('sk-hide', hide); lastY = y; }
       });
     }, { passive: true });
+  }
+  /* Kenar boşluğu düğmelere yetmeyince (1280px altı) ev ve arama üst menüye geçer, metnin üstüne binmez */
+  function dock(root, home, fab) {
+    var theme = document.querySelector('.topbar-inner .theme-btn');
+    if (!theme || !window.matchMedia) return;
+    var bar = document.createElement('div'); bar.className = 'topbar-tools';
+    theme.parentNode.insertBefore(bar, theme); bar.appendChild(theme);
+    var mq = window.matchMedia('(max-width:1279px)');
+    var place = function () {
+      if (mq.matches) { bar.insertBefore(home, theme); bar.insertBefore(fab, theme); home.title = 'Ana menü'; }
+      else { root.insertBefore(fab, root.firstChild); root.insertBefore(home, fab); home.removeAttribute('title'); }
+    };
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
   }
   function open() {
     if (!IDX) {
