@@ -154,9 +154,9 @@
     W_email, W_einkauf
   ];
   window.EXAMS.push(
-    { id: 'd1', group: 'vize', title: 'Deneme ara sınavı 1', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d1 },
-    { id: 'd2', group: 'vize', title: 'Deneme ara sınavı 2', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d2 },
-    { id: 'd3', group: 'vize', title: 'Deneme ara sınavı 3', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d3 }
+    { id: 'd1', group: 'eski', secs: 'vize', title: 'Vize denemesi 1', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d1 },
+    { id: 'd2', group: 'eski', secs: 'vize', title: 'Vize denemesi 2', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d2 },
+    { id: 'd3', group: 'eski', secs: 'vize', title: 'Vize denemesi 3', desc: '5 dinleme · 10 gramer · 5 okuma · 2 yazma', questions: d3 }
   );
 
   /* ================= Konu testleri için ek sorular ================= */

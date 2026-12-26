@@ -28,3 +28,8 @@
 - **Yeni ders sitesi:** `<head>`'e `../tema.css`, `../gecis.js`, `../ders.css`, `../canli.css`; `</body>` öncesine `../pano.js`, `../canli.js` ve `<i id="son" hidden></i>`. Hazır bir siteden kopyalamak en kolayı.
 - **Ana sayfadaki "Şansına soru":** soruları derslerin kendi dosyalarından okur; kök `index.html`'deki `KAYNAK` listesine yeni dersin soru dosyasını ekle. Aramadaki deneme listesi de aynı betiğin sonunda.
 - **Tarayıcı kayıtları:** `encorist-tema` (ana sayfa teması), `encorist-odak` (Tek tek modu), `encorist-seri` (en iyi seri). Test sonuçları ve yanlışlar eskisi gibi her sitenin kendi kaydında.
+
+## GER101 finali (26 Aralık 2026)
+- `ger101/` artık final sitesi: Lektion 1–7, ağırlık 5–7. Yapı ve soru biçimi `ger101/BRIEF.md` 9. bölümde.
+- İçerik değişince `node ger101/tools/verify.js ger101` çalıştır; `ger101/index.html`'deki `?v=` değerlerini artır.
+- Deneme biçimi (2 dinleme, 10 test, 10 fiil, 10 boşluklu metin) ve puanlar varsayım; hoca sayı verirse `content.js`'teki `COURSE.sections` ve denemeler güncellenir.

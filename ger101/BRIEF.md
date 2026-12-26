@@ -166,3 +166,12 @@ Soru tipleri (her soruda `topic` alanı olmalı; isteğe bağlı `src` rozeti, �
 - Cevap eşleştirme umlaut’a toleranslı: ä=ae, ö=oe, ü=ue, ß=ss; sondaki noktalama yok sayılır.
 - `COURSE.lang: 'none'`: kod renklendirme kapalı (düz metin).
 - Doğrulama: `node tools/verify.js .` (yapı, deneme formatı = 100 puan, Test Lektion cevaplarının kitabın “Lösungen zu den Tests” sayfasıyla eşleşmesi).
+
+## 9. Final sürümü (26 Aralık 2026)
+
+- **Dosyalar:** `content-final.js` (Lektion 5–7 konuları, tuzaklar), `words-final.js` (L5–7 kelimeleri), `verbs.js` (`VERBS` çekim tablosu + `URET` soru üreticileri), `questions-final.js` (Test Lektion 5–7, 6 deneme final, 6 ek metin, konu soruları), `pratik.js` (Çekimler sekmesi, oyunlar, kartlar), `ger.css`. Yükleme sırası `index.html`'deki gibi kalmalı.
+- **Sınav bölümleri** soruda `sec` ile yazılır: `hoeren`, `test`, `fiil`, `metin`. Eski vize denemeleri `secs:'vize'` ile `COURSE.vizeSections`'ı kullanır.
+- **Metin doldurma:** `type:'cloze'`, `text` içinde `{{1}}`…`{{10}}`, `gaps:[{o:[3 şık], a, exp}]`. Puan boşluk sayısına bölünür.
+- **Yeni fiil:** `verbs.js`'e bir satır; çekim kuraldan üretilir, düzensizler elle yazılır. Kartlar, oyunlar ve testler kendiliğinden güncellenir.
+- **Metinler özgündür:** kitaptan kelime, kural ve test cevapları alındı; cümleler, diyaloglar ve okuma metinleri site için yazıldı.
+- `node tools/verify.js .` çekimleri elle yazılmış ayrı bir listeyle, denemeleri biçim ve 100 puanla, Test Lektion 1–7'yi kitabın cevap anahtarıyla karşılaştırır.

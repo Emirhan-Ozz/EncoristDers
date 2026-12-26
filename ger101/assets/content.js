@@ -1,38 +1,47 @@
-/* GER101 Almanca I · Ara sınav (11 Kasım 2026, 09.00–10.00)
-   Kaynak: Schritte international Neu A1.1, Kursbuch + Arbeitsbuch, Lektion 1–4
-   (Lernwortschatz, Grammatikübersicht, AB "Test Lektion" sayfaları ve "Lösungen zu den Tests"). */
+/* GER101 Almanca I · Final (7 Ocak 2027, 14.45–15.45)
+   Kaynak: Schritte international Neu A1.1, Kursbuch + Arbeitsbuch, Lektion 1–7
+   (Lernwortschatz, Grammatikübersicht, AB "Test Lektion" sayfaları ve "Lösungen zu den Tests").
+   Bu dosya ders ayarını ve Lektion 1–4 konularını tutar; Lektion 5–7 content-final.js'te. */
 
 window.COURSE = {
   id: 'ger101', lang: 'none',
   storeKey: 'ger101-best', themeKey: 'ger101-theme', defaultTheme: 'dark',
-  reviewTitle: 'GER101 · Genel tekrar (Lektion 1–4)',
-  reviewLead: 'Ara sınav **11 Kasım Çarşamba 09.00–10.00**. Sorumlu olduğumuz kısım: Schritte international Neu 1, **Lektion 1–4** (Guten Tag · Meine Familie · Essen und Trinken · Meine Wohnung). Her konunun sonunda konu testi var; kelimeler için üstteki **Kelimeler** sekmesine bak.',
-  testLead: 'Sınav 4 bölüm: **Dinleme · Gramer · Okuduğunu anlama · 2 yazma konusu**. Puan dağılımını hoca söylemedi; deneme vizelerinde 20 + 30 + 20 + 30 = 100 varsayıldı. Dinleme soruları tarayıcının Almanca sesiyle okunur (Chrome/Edge önerilir).',
-  formatTitle: 'Ara sınav formatı (hocanın duyurusu)',
-  formatNote: 'Bölümler hocanın duyurusundan. **Puanlar ve soru sayıları varsayım**; gerçek sınavda farklı olabilir. Hocanın önerisi: KB sonundaki ünite tekrarları → AB sonundaki **Test Lektion** → Lernwortschatz kelimeleri. Test Lektion’ların hepsi, kitabın kendi cevap anahtarıyla Test sekmesinde.',
-  hocaLink: { href: '#test/tl1', text: 'Test Lektion 1–4’ü çöz →' },
-  hocaTitle: 'Kitaptaki Test Lektion 1–4 (hocanın önerdiği)',
-  hocaNote: 'Arbeitsbuch’taki testler birebir; cevaplar kitabın “Lösungen zu den Tests” sayfasından. Her soru anında kontrol edilir.',
+  reviewTitle: 'GER101 · Final tekrarı',
+  reviewLead: 'Final **7 Ocak Perşembe 14.45–15.45**. Kaynak: Schritte international Neu 1, **Lektion 1–7**. Ağırlık vize sonrası konularda (**Lektion 5–7**: Perfekt, ayrılan fiiller, çekimler, Akkusativ, können / wollen); o yüzden onlar en üstte. Bütün fiiller **Çekimler**, bütün kelimeler artikel ve çoğullarıyla **Kelimeler** sekmesinde.',
+  testLead: 'Final biçimi: **2 dinleme · test soruları · fiil çekimi (boşluk doldurma) · metin doldurma (şıklı)**. Puan dağılımı ve soru sayıları bilinmiyor; denemelerde 20 + 30 + 20 + 30 = 100 varsayıldı. Dinlemeler tarayıcının Almanca sesiyle okunur (Edge / Chrome önerilir).',
+  formatTitle: 'Final formatı',
+  formatNote: 'Bölümler sınavın bilinen biçimine göre; **puanlar ve soru sayıları varsayım**. Çalışma sırası: konu özeti → Çekimler ve oyunlar → kitabın **Test Lektion 5–7** testleri → deneme finalleri.',
+  hocaLink: { href: '#test/tl5', text: 'Kitabın Test Lektion 5–7 testleri →' },
+  hocaTitle: 'Kitaptaki Test Lektion 1–7',
+  hocaNote: 'Arbeitsbuch’taki testler; cevaplar kitabın “Lösungen zu den Tests” sayfasından. Finalde ağırlık 5–7’de.',
   noCodeTest: true,
-  trapsNote: 'Test Lektion’larda ve gramer sorularında en çok hata yapılan noktalar.',
+  trapsNote: 'İlk 14 madde vize sonrası konulardan; kalanlar Lektion 1–4’ün temel tuzakları.',
   tocFormat: 'Sınav formatı',
+  examName: 'final',
   sections: [
+    { id: 'hoeren', name: '1. Dinleme (Hören)', n: 2, each: 10 },
+    { id: 'test', name: '2. Test soruları', n: 10, each: 3 },
+    { id: 'fiil', name: '3. Fiil çekimi (boşluk doldurma)', n: 10, each: 2 },
+    { id: 'metin', name: '4. Metin doldurma (şıklı)', n: 1, each: 30 }
+  ],
+  /* vize denemeleri kendi dört bölümünü korur */
+  vizeSections: [
     { id: 'hoeren', name: '1. Dinleme (Hören)', n: 5, each: 4 },
     { id: 'grammatik', name: '2. Gramer (Grammatik)', n: 10, each: 3 },
     { id: 'lesen', name: '3. Okuduğunu anlama (Lesen)', n: 5, each: 4 },
     { id: 'yazma', name: '4. Yazma (Schreiben)', n: 2, each: 15 }
   ],
-  randomTitle: 'Rastgele ara sınav',
-  randomDesc: 'Her açılışta farklı: 5 dinleme, 10 gramer, 5 okuma, 2 yazma. Az gördüğün sorular önce.'
+  randomTitle: 'Rastgele final',
+  randomDesc: 'Her açılışta farklı: 2 dinleme, 10 test, 10 fiil çekimi, 1 metin. Az gördüğün sorular önce.'
 };
 
-window.LESSON_NAMES = { 1: 'Guten Tag. Mein Name ist …', 2: 'Meine Familie', 3: 'Essen und Trinken', 4: 'Meine Wohnung' };
+window.LESSON_NAMES = { 1: 'Guten Tag. Mein Name ist …', 2: 'Meine Familie', 3: 'Essen und Trinken', 4: 'Meine Wohnung', 5: 'Mein Tag', 6: 'Freizeit', 7: 'Lernen – ein Leben lang' };
 
 window.EXAM_FORMAT = [
-  { range: 'Bölüm 1', what: 'Dinleme (Hören)', big: '~20', small: 'puan (varsayım)' },
-  { range: 'Bölüm 2', what: 'Gramer (Grammatik)', big: '~30', small: 'puan (varsayım)' },
-  { range: 'Bölüm 3', what: 'Okuduğunu anlama', big: '~20', small: 'puan (varsayım)' },
-  { range: 'Bölüm 4', what: '2 yazma konusu', big: '~30', small: 'puan (varsayım)' }
+  { range: 'Bölüm 1', what: '2 dinleme sorusu', big: '~20', small: 'puan (varsayım)' },
+  { range: 'Bölüm 2', what: 'Test soruları', big: '~30', small: 'puan (varsayım)' },
+  { range: 'Bölüm 3', what: 'Fiil çekimi: boşluk doldurma', big: '~20', small: 'puan (varsayım)' },
+  { range: 'Bölüm 4', what: 'Metin: boşluklara şık seçme', big: '~30', small: 'puan (varsayım)' }
 ];
 
 window.TRAPS = [
@@ -306,8 +315,9 @@ window.TOPICS = [
     ]
   },
   {
-    id: 'yazma', title: 'Yazma: şablonlar', src: 'Hocanın notu: konular ve kelimeler oturmuşsa yazma sorularında ne çıkarsa cevaplanır.',
+    id: 'yazma', title: 'Yazma: şablonlar', src: 'Vizeden kalan bölüm · Lektion 1–4',
     blocks: [
+      { t: 'low', text: 'Final biçiminde ayrı bir yazma bölümü yok; bu şablonlar cümle kurma tekrarı için duruyor.' },
       { t: 'p', text: 'A1 yazmada beklenen: **kısa, doğru cümleler**, her cümlede fiil 2. sırada, doğru çekim. 6–8 cümle yeterli. Konu Lektion 1–4’ten olacağı için muhtemel konular:' },
       { t: 'ul', items: [
         '**Kendini tanıt** (Sich vorstellen): ad, ülke, şehir, yaş, diller, okul/bölüm.',
@@ -321,27 +331,27 @@ window.TOPICS = [
       { t: 'trap', text: 'İsimleri **büyük harfle** yaz (die Küche, das Zimmer, der Kaffee). `Sie` (resmi) büyük S. Cümle sonuna nokta.' },
       { t: 'p', text: '**Testlerdeki yazma sorularının örnek cevapları.** Ezberle, sonra kendi bilgilerinle değiştir. Bir konu çıkınca diğer şablonlardan da cümle ödünç alabilirsin (ör. “Ich wohne in Izmir.” her konuya uyar).' },
 
-      { t: 'p', text: '**1) Schreiben Sie über sich.** (Kendini tanıt: ad, ülke, şehir, yaş, medeni hal, diller) · (Deneme 1)' },
+      { t: 'p', text: '**1) Schreiben Sie über sich.** (Kendini tanıt: ad, ülke, şehir, yaş, medeni hal, diller) · (Vize denemesi 1)' },
       { t: 'code', code: 'Hallo! Ich heiße Emirhan Öz.\nIch komme aus der Türkei und wohne in Izmir.\nIch bin 20 Jahre alt und ledig.\nIch bin Student und lerne Deutsch.\nIch spreche Türkisch, Englisch und ein bisschen Deutsch.\nMeine Familie wohnt auch in Izmir.\nIch finde Deutsch schön.' },
       { t: 'ul', items: ['Hallo! Ben Emirhan Öz. · Türkiye’denim, İzmir’de oturuyorum. · 20 yaşındayım, bekarım. · Öğrenciyim, Almanca öğreniyorum. · Türkçe, İngilizce ve biraz Almanca konuşuyorum. · Ailem de İzmir’de oturuyor. · Almancayı güzel buluyorum.'] },
 
-      { t: 'p', text: '**2) Beschreiben Sie Ihre Wohnung oder Ihr Zimmer.** (Kaç oda, nasıl, hangi eşyalar, beğeni) · (Deneme 1)' },
+      { t: 'p', text: '**2) Beschreiben Sie Ihre Wohnung oder Ihr Zimmer.** (Kaç oda, nasıl, hangi eşyalar, beğeni) · (Vize denemesi 1)' },
       { t: 'code', code: 'Ich wohne in Izmir. Meine Wohnung ist nicht groß, aber hell.\nSie hat drei Zimmer, eine Küche und ein Bad.\nDie Küche ist neu und modern.\nMein Zimmer ist klein. Da sind ein Bett, ein Schreibtisch, ein Stuhl und ein Regal.\nDer Schreibtisch ist braun und die Lampe ist weiß.\nDie Miete ist nicht teuer.\nDie Wohnung gefällt mir sehr gut.' },
       { t: 'ul', items: ['İzmir’de oturuyorum. Evim büyük değil ama aydınlık. · 3 oda, mutfak, banyo. · Mutfak yeni ve modern. · Odam küçük: yatak, çalışma masası, sandalye, raf var. · Masa kahverengi, lamba beyaz. · Kira pahalı değil. · Ev çok hoşuma gidiyor.'] },
 
-      { t: 'p', text: '**3) Schreiben Sie über Ihre Familie.** (Kimler var, adları, yaşları, nerede oturuyorlar) · (Deneme 2)' },
+      { t: 'p', text: '**3) Schreiben Sie über Ihre Familie.** (Kimler var, adları, yaşları, nerede oturuyorlar) · (Vize denemesi 2)' },
       { t: 'code', code: 'Das ist meine Familie.\nMein Vater heißt Ahmet. Er ist 50 Jahre alt.\nMeine Mutter heißt Ayşe. Sie ist 46.\nIch habe zwei Geschwister.\nMein Bruder heißt Can. Er ist sechzehn.\nMeine Schwester heißt Elif. Sie ist verheiratet und hat ein Kind.\nMeine Eltern wohnen in Izmir.' },
       { t: 'ul', items: ['der/das kişi → **mein** (mein Vater, mein Bruder), die kişi ve çoğul → **meine** (meine Mutter, meine Eltern).', 'Kişiden sonra zamir: Vater → **er**, Mutter → **sie**. İsimleri kendi ailenle değiştir.'] },
 
-      { t: 'p', text: '**4) Was essen und trinken Sie gern?** (Sevdiğin yemek, sevmediğin, içecekler) · (Deneme 2)' },
+      { t: 'p', text: '**4) Was essen und trinken Sie gern?** (Sevdiğin yemek, sevmediğin, içecekler) · (Vize denemesi 2)' },
       { t: 'code', code: 'Ich esse gern Fisch und Salat.\nMein Lieblingsessen ist Pizza.\nIch esse nicht gern Fleisch.\nAm Morgen esse ich Brot, Käse und Tomaten.\nIch trinke gern Tee und Kaffee.\nIch trinke nicht gern Milch.\nWir kochen zusammen. Das schmeckt sehr gut!' },
       { t: 'ul', items: ['Kalıp: **Ich esse / trinke (nicht) gern …** · **Mein Lieblingsessen ist …** · **Das schmeckt gut!**'] },
 
-      { t: 'p', text: '**5) E-Mail an Ihre Freundin Lena: Sie haben eine neue Wohnung.** (Nasıl, kaç oda, ne hoşuna gidiyor) · (Deneme 3)' },
+      { t: 'p', text: '**5) E-Mail an Ihre Freundin Lena: Sie haben eine neue Wohnung.** (Nasıl, kaç oda, ne hoşuna gidiyor) · (Vize denemesi 3)' },
       { t: 'code', code: 'Liebe Lena,\nich habe jetzt eine neue Wohnung!\nSie hat zwei Zimmer, eine Küche und ein Bad.\nDas Wohnzimmer ist groß und hell.\nDie Küche ist klein, aber modern.\nDie Miete ist nicht so teuer: 450 Euro im Monat.\nDie Wohnung gefällt mir sehr gut.\nViele Grüße\nEmirhan' },
-      { t: 'ul', items: ['Hitap: **Liebe** + kadın adı, **Lieber** + erkek adı, ya da **Hallo …,**. Virgülden sonra küçük harfle devam: *ich habe …*', 'Kapanış: **Viele Grüße** / **Liebe Grüße** + adın.'] },
+      { t: 'ul', items: ['Hitap: **Liebe** + kadın adı, **Lieber** + erkek adı, ya da **Hallo …,**. Virgülden sonra küçük harfle devam: ich habe …', 'Kapanış: **Viele Grüße** / **Liebe Grüße** + adın.'] },
 
-      { t: 'p', text: '**6) Sie machen eine Party. Was brauchen Sie?** (Alışveriş listesi + 4–5 cümle) · (Deneme 3)' },
+      { t: 'p', text: '**6) Sie machen eine Party. Was brauchen Sie?** (Alışveriş listesi + 4–5 cümle) · (Vize denemesi 3)' },
       { t: 'code', code: 'Einkaufszettel:\n2 Kilo Kartoffeln, 1 Kilo Tomaten, 6 Eier,\n500 Gramm Käse, 4 Flaschen Wasser, 2 Flaschen Saft\n\nIch mache eine Party.\nIch brauche zwei Kilo Kartoffeln und ein Kilo Tomaten.\nIch kaufe auch Käse, Brot und Obst.\nWir trinken Wasser, Saft und Cola.\nWir haben keine Milch und keine Butter. Ich kaufe sie auch.' },
       { t: 'ul', items: ['Miktar + isim, artikelsiz: **zwei Kilo Äpfel**, **vier Flaschen Wasser** (Kilo/Gramm çoğul olmaz, Flasche olur: Flaschen).', 'Olumsuz: **keine Milch**, **keine Eier**.'] },
 

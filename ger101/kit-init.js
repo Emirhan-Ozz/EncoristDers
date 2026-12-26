@@ -8,14 +8,17 @@
     speak: speak.length ? speak : null,
     index: function () {
       var out = [], seen = {};
+      (window.VERBS || []).forEach(function (v) {
+        out.push({ k: 'Çekim', t: v.inf + (v.p ? ' → ' + (v.aux === 'sein' ? 'ist ' : 'hat ') + v.p : '') + ' = ' + v.t, s: v.f.join(', '), h: '#cekimler/' + encodeURIComponent(v.inf), w: -2 });
+      });
       T.forEach(function (t, i) {
         out.push({ k: 'Konu', t: (i + 1) + '. ' + t.title, s: (t.src ? t.src + ' · ' : '') + B(t.blocks), h: rev ? '#tekrar/' + t.id : '#test/konu-' + t.id + (parts > 1 ? '-1' : ''), w: -2 });
       });
       if (rev) TR.forEach(function (x) { out.push({ k: 'Tuzak', t: x.t, h: '#tekrar/tuzaklar', w: -1 }); });
       function addQ(q, h) {
-        var key = (q.q || q.title || '') + '|' + (q.code || '');
+        var key = q.k || (q.q || q.title || '') + '|' + (q.code || '');
         if (seen[key]) return; seen[key] = 1;
-        out.push({ k: 'Soru', t: q.q || q.title || '', s: [q.code, (q.opts || []).join(' · '), q.exp].filter(Boolean).join(' '), h: h });
+        out.push({ k: 'Soru', t: q.type === 'cloze' ? 'Metin: ' + q.title : q.q || q.title || '', s: [q.code || (q.type === 'cloze' ? q.title + ' ' + q.text : ''), (q.opts || []).join(' · '), q.exp].filter(Boolean).join(' '), h: h });
       }
       Object.keys(TQ).forEach(function (tid) {
         var all = TQ[tid], size = Math.ceil(all.length / parts);
