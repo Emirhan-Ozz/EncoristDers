@@ -4,8 +4,6 @@
   'use strict';
   if (window.StudyKit) return;
   var CFG = null, IDX = null, ui = null;
-  /* repo kökü (ana menü): kit.js her zaman kökte durur */
-  var HOME = (function () { try { return new URL('./', document.currentScript.src).href; } catch (e) { return '../'; } })();
 
   var FM = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'ş': 's', 'ğ': 'g', 'ç': 'c', 'ö': 'o', 'ü': 'u', 'ä': 'a', 'ß': 'ss', 'â': 'a', 'à': 'a', 'á': 'a', 'î': 'i', 'í': 'i', 'û': 'u', 'ú': 'u', 'é': 'e', 'è': 'e' };
   function fc(ch) { var lo = FM[ch]; if (lo != null) return lo; lo = ch.toLowerCase(); return FM[lo] != null ? FM[lo] : lo.length === 1 ? lo : ch; }
@@ -45,28 +43,16 @@
     '.sk-fab.sk-hide{transform:translateY(90px);opacity:0;pointer-events:none}' +
     'body:has(#prog.progress) .sk-fab{bottom:86px}' +
     '@media (max-width:640px){.sk-fab{width:40px;height:40px;left:12px;bottom:12px;opacity:.9;transition:transform .25s,opacity .25s}}' +
-    '.sk-home{position:fixed;left:16px;bottom:68px;z-index:60;width:44px;height:44px;border-radius:14px;border:0;background:var(--sk-soft);color:var(--sk-fg);' +
-    'display:grid;place-items:center;text-decoration:none;box-shadow:var(--golge-ust);transition:transform .25s,opacity .25s,border-color .15s}' +
-    '.sk-home:hover{color:var(--sk-acc)}' +
-    '.sk-home::after{content:attr(data-tip);position:absolute;left:52px;white-space:nowrap;font:600 12.5px/1 system-ui,sans-serif;padding:6px 9px;border-radius:7px;background:var(--sk-fg);color:var(--sk-bg);opacity:0;pointer-events:none;transform:translateX(-4px);transition:opacity .15s,transform .15s}' +
-    '.sk-home.sk-r::after{left:auto;right:52px;transform:translateX(4px)}' +
-    '.sk-home:hover::after,.sk-home:focus-visible::after{opacity:1;transform:none}' +
-    '.sk-home.sk-hide{transform:translateY(150px);opacity:0;pointer-events:none}' +
-    'body:has(#prog.progress) .sk-home{bottom:138px}' +
-    '@media (max-width:640px){.sk-home{width:40px;height:40px;left:12px;bottom:60px;opacity:.9}.sk-home::after{display:none}}' +
     /* üst menüdeyken (dar ekran) sabit değil, tema düğmesiyle aynı satırda */
-    '.topbar-tools .sk-home,.topbar-tools .sk-fab{position:static;width:40px;height:40px;border-radius:11px;background:none;box-shadow:none;color:var(--muted);opacity:1;transform:none;pointer-events:auto;transition:background .15s,color .15s}' +
-    '.topbar-tools .sk-home:hover,.topbar-tools .sk-fab:hover{color:var(--text);background:var(--surface-2)}' +
-    '.topbar-tools .sk-home::after{display:none}' +
-    '@media print{.sk-fab,.sk-say,.sk-home{display:none}}';
+    '.topbar-tools .sk-fab{position:static;width:40px;height:40px;border-radius:11px;background:none;box-shadow:none;color:var(--muted);opacity:1;transform:none;pointer-events:auto;transition:background .15s,color .15s}' +
+    '.topbar-tools .sk-fab:hover{color:var(--text);background:var(--surface-2)}' +
+    '@media print{.sk-fab,.sk-say{display:none}}';
 
   function build() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.className = 'sk';
     root.style.setProperty('--sk-acc', CFG.accent || 'var(--accent, #5b7cfa)');
     root.innerHTML =
-      '<a class="sk-home" href="' + esc(CFG.home || HOME) + '" aria-label="Ana menüye dön" data-tip="Ana menü">' +
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></a>' +
       '<button type="button" class="sk-fab" aria-label="Sitede ara" title="Ara ( / )">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>' +
       '<div class="sk-ov" role="dialog" aria-modal="true" aria-label="Arama"><div class="sk-box">' +
@@ -76,10 +62,8 @@
     (CFG.mount || document.body).appendChild(root);
     var fab = root.querySelector('.sk-fab');
     if (CFG.fabBottom) fab.style.bottom = CFG.fabBottom;
-    var home = root.querySelector('.sk-home');
-    if (CFG.fabSide === 'right') { fab.style.left = 'auto'; fab.style.right = '16px'; home.style.left = 'auto'; home.style.right = '16px'; home.classList.add('sk-r'); home.style.bottom = 'calc(' + (CFG.fabBottom || '16px') + ' + 52px)'; }
-    else if (CFG.fabBottom) home.style.bottom = 'calc(' + CFG.fabBottom + ' + 52px)';
-    dock(root, home, fab);
+    if (CFG.fabSide === 'right') { fab.style.left = 'auto'; fab.style.right = '16px'; }
+    dock(root, fab);
     ui = { root: root, ov: root.querySelector('.sk-ov'), inp: root.querySelector('input'), res: root.querySelector('.sk-res'), sel: 0, items: [] };
     fab.addEventListener('click', open);
     root.querySelector('.sk-x').addEventListener('click', close);
@@ -104,20 +88,20 @@
       ticking = requestAnimationFrame(function () {
         ticking = 0;
         var y = window.scrollY, d = y - lastY;
-        if (Math.abs(d) > 6) { var hide = d > 0 && y > 120; fab.classList.toggle('sk-hide', hide); home.classList.toggle('sk-hide', hide); lastY = y; }
+        if (Math.abs(d) > 6) { var hide = d > 0 && y > 120; fab.classList.toggle('sk-hide', hide); lastY = y; }
       });
     }, { passive: true });
   }
-  /* Kenar boşluğu düğmelere yetmeyince (1280px altı) ev ve arama üst menüye geçer, metnin üstüne binmez */
-  function dock(root, home, fab) {
+  /* Kenar boşluğu düğmeye yetmeyince (1280px altı) arama üst menüye geçer, metnin üstüne binmez */
+  function dock(root, fab) {
     var theme = document.querySelector('.topbar-inner .theme-btn');
     if (!theme || !window.matchMedia) return;
     var bar = document.createElement('div'); bar.className = 'topbar-tools';
     theme.parentNode.insertBefore(bar, theme); bar.appendChild(theme);
     var mq = window.matchMedia('(max-width:1279px)');
     var place = function () {
-      if (mq.matches) { bar.insertBefore(home, theme); bar.insertBefore(fab, theme); home.title = 'Ana menü'; }
-      else { root.insertBefore(fab, root.firstChild); root.insertBefore(home, fab); home.removeAttribute('title'); }
+      if (mq.matches) { bar.insertBefore(fab, theme); }
+      else { root.insertBefore(fab, root.firstChild); }
     };
     place();
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);

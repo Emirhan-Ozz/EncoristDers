@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="../tema.css?v=20261226a">
-  <link rel="stylesheet" href="../ders.css?v=20261226b">
+  <link rel="stylesheet" href="../tema.css?v=20261226b">
+  <link rel="stylesheet" href="../ders.css?v=20261226c">
   <script>
     (function () {
       var t = null;
@@ -37,13 +37,19 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 <script src="../phase.js?v=1" data-scroll="tekrar"></script>
 <style>
   .tabs a.tab-onemli { color: var(--accent); font-weight: 700; }
+  .brand span { display: none; } /* beş sekme ve Geri / Ana sayfa düğmeleri yan yana sığsın */
   @media (max-width: 520px), (min-width: 720.02px) and (max-width: 860px) { .tabs .tl { display: none; } .tabs a { padding: 6px 10px; } }
+  @media (min-width: 720.02px) and (max-width: 780px) { .topbar-inner { gap: 14px; } }
   @media (max-width: 380px) { .tabs { gap: 2px; } .tabs a { padding: 6px 7px; font-size: .86rem; } }
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
+      <nav class="gezin" aria-label="Sayfalar arası">
+        <a class="geri" href="../" aria-label="Önceki sayfaya dön" title="Önceki sayfa"><i></i><span>Geri</span></a>
+        <a class="ana" href="../" aria-label="Ana sayfaya dön" title="Ana sayfa"><i></i><span>Ana sayfa</span></a>
+      </nav>
       <a class="brand" href="#tekrar" aria-label="MBP205 Nesne Tabanlı Programlama II"><i></i>MBP205<span>Nesne Tabanlı Programlama II</span></a>
       <nav class="tabs" aria-label="Bölümler">
         <a href="#tekrar" data-tab="tekrar"><span class="tl">Genel </span>Tekrar</a>
@@ -64,7 +70,8 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   <script src="yazili.js?v=20261226a"></script>
   <script src="ozet.js?v=20261226a"></script>
   <script src="assets/app.js?v=20261226a"></script>
-<script src="../kit.js?v=20261226b"></script>
+<script src="../gezin.js?v=20261226a"></script>
+<script src="../kit.js?v=20261226c"></script>
 <script src="kit-init.js?v=20261215b"></script>
 </body>
 </html>
