@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from content import T as TOPICS, TRAPS, TOPIC_RULES
 import yazili, qs
+import final_konular, final_sorular, final_yazili   # final konuları: yukarıdaki listelere ekler
 
 bad = 0
 def err(*a):
@@ -14,7 +15,11 @@ def err(*a):
     bad += 1
     print('✗', *a)
 
-_cache = {}
+# Derlenen kodlar geçici klasörde saklanır: değişmeyen kod sonraki build'de yeniden derlenmez (silmek güvenli)
+CACHE = os.path.join(tempfile.gettempdir(), 'mbp205-java-onbellek.json')
+SURUM = subprocess.run(['javac', '-version'], capture_output=True, text=True).stdout.strip()
+try: _cache = {k: tuple(v) for k, v in json.load(open(CACHE, encoding='utf8')).get(SURUM, {}).items()}
+except (OSError, ValueError): _cache = {}
 def run_java(src):
     if src in _cache: return _cache[src]
     d = tempfile.mkdtemp(prefix='j205')
@@ -55,24 +60,30 @@ def wmatch(t, p, multi):
 def phrase_in(toks, ph):
     return bool(ph) and any(all(wmatch(toks[i + j], ph[j], len(ph) > 1) for j in range(len(ph))) for i in range(len(toks) - len(ph) + 1))
 def grade(q, text):
+    if q['tur'] == 'kod':
+        t = re.sub(r'//.*|/\*[\s\S]*?\*/', '', text)
+        ok = [any(re.search(x, t) for x in k['re']) for k in q['keys']]
+        return sum(k['w'] for k, o in zip(q['keys'], ok) if o), [k['k'] for k, o in zip(q['keys'], ok) if not o]
     toks = tokens(text)
     return sum(k['w'] for k in q['keys'] if any(phrase_in(toks, tokens(a)) for a in k['any'])), [k['k'] for k in q['keys'] if not any(phrase_in(toks, tokens(a)) for a in k['any'])]
 
 for q in yazili.S:
-    st, out = run_java(q['kod'])
+    st, out = ('OK', q['out']) if q['slot'] == 11 else run_java(q['kod'])   # Spring kodu javac ile tek başına derlenmez
     if st != 'OK': err('yazılı kod', q['id'], st, out)
     elif q['out'] is not None and out != q['out']: err('yazılı çıktı', q['id'], repr(out), '≠', repr(q['out']))
     for k in q['keys']:
-        for a in k['any']:
+        for a in k.get('any', []):
             if not tokens(a): err('boş anahtar ifadesi', q['id'], repr(a))
-    sc, miss = grade(q, ' '.join(q['cevap']) + '\n' + q['kod'])
-    if sc < 8: err('model cevap düşük puan', q['id'], sc, miss)
+    tam = sum(k['w'] for k in q['keys'])
+    sc, miss = grade(q, q['kod'] if q['tur'] == 'kod' else ' '.join(q['cevap']) + '\n' + q['kod'])
+    if sc < tam * (1 if q['tur'] == 'kod' else .8): err('model cevap düşük puan', q['id'], sc, miss)
     # alakasız cevap düşük almalı
     sc2, _ = grade(q, 'Bu konu çok önemlidir ve sınavda sorulabilir. Ben bu konuyu çalıştım ve iyi biliyorum diye düşünüyorum.')
     if sc2 > 2: err('alakasız cevap yüksek puan', q['id'], sc2)
-ids = {q['id'] for q in yazili.S}
-for d in yazili.DENEMELER:
-    assert all(i in ids for i in d['ids']) and [next(q for q in yazili.S if q['id'] == i)['slot'] for i in d['ids']] == list(range(1, 8)), d
+ids = {q['id']: q for q in yazili.S}
+assert len(ids) == len(yazili.S)
+for d in final_yazili.DENEMELER:
+    assert sum(ids[i]['puan'] for i in d['ids']) == 100 and len(set(d['ids'])) == 7, d['id']
 
 # ---------------- test soruları
 tids = [t['id'] for t in TOPICS]
@@ -92,7 +103,7 @@ TAHTA = [{k: v for k, v in d.items() if k != 'chk'} for d in TAHTA]
 
 def deneme(seed, used):
     r = random.Random(seed); sel = []
-    ana = ['kalitim', 'kapsulleme', 'soyutlama', 'polimorfizm', 'soyut', 'arayuz', 'karsilastirma', 'uml', 'sinif', 'oyun']
+    ana = ['exception', 'generic', 'koleksiyon', 'spring', 'desen', 'polimorfizm', 'arayuz', 'soyut', 'uml', 'kargo', 'kalitim', 'kapsulleme', 'soyutlama', 'karsilastirma']
     pools = {t: [q for q in TQ.get(t, []) if q['type'] == 'mc' and id(q) not in used] for t in ana}
     k = 0
     while len(sel) < 16:
@@ -105,9 +116,10 @@ def deneme(seed, used):
 used = set()
 EXAMS = [
     {'id': 'tahta', 'title': 'Temel kurallar', 'group': 'hoca', 'mode': 'practice', 'featured': True,
-     'desc': 'Soyut sınıf ve arayüz kuralları, dört temel kavram, UML okları. Anında kontrol.', 'questions': TAHTA},
-    {'id': 'deneme1', 'title': 'Karma test 1', 'desc': '16 test + 4 boşluk; bütün konulardan.', 'questions': deneme(1, used)},
-    {'id': 'deneme2', 'title': 'Karma test 2', 'desc': '16 test + 4 boşluk; bütün konulardan.', 'questions': deneme(2, used)},
+     'desc': 'Final tahtasındaki 8 başlığın temel kuralları.', 'questions': TAHTA},
+    {'id': 'deneme1', 'title': 'Karma test 1', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(1, used)},
+    {'id': 'deneme2', 'title': 'Karma test 2', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(2, used)},
+    {'id': 'deneme3', 'title': 'Karma test 3', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(3, used)},
 ]
 total = sum(len(v) for v in TQ.values()) + len(TAHTA)
 course = {
@@ -135,7 +147,8 @@ open(os.path.join(dest, 'questions.js'), 'w', encoding='utf8').write(
     '/* MBP205 test soruları. tools/build.py ile üretildi. */\nwindow.EXAMS = ' + J(EXAMS) + ';\nwindow.TOPIC_QUESTIONS = ' + J(TQ) + ';\nwindow.EXTRA_CODE = [];\n')
 open(os.path.join(dest, 'yazili-data.js'), 'w', encoding='utf8').write(
     '/* MBP205 yazılı prova: açık uçlu sorular, anahtar kavramlar, model cevaplar. tools/build.py ile üretildi. */\nwindow.YAZILI = ' +
-    J({'slots': yazili.SLOTS, 'sorular': yazili.S, 'denemeler': yazili.DENEMELER}) + ';\n')
+    J({'slots': yazili.SLOTS, 'sorular': yazili.S, 'denemeler': final_yazili.DENEMELER, 'kalip': final_yazili.KALIP, 'konu': final_yazili.KONU}) + ';\n')
 print('hata', bad, '| konu soruları', {t: len(TQ[t]) for t in tids}, '| tahta', len(TAHTA), '| yazılı', len(yazili.S),
       '| tür', Counter(q['type'] for v in TQ.values() for q in v), '| doğru şık', Counter(q['a'] for v in TQ.values() for q in v if q['type'] == 'mc'))
+json.dump({SURUM: _cache}, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False)
 sys.exit(1 if bad else 0)

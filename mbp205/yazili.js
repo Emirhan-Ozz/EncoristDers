@@ -1,11 +1,12 @@
-/* MBP205 · Yazılı prova: hocanın sınavı gibi 7 açık uçlu soru (kavramı açıkla + örnek ver).
-   #yazili · #yazili/<denemeId> · #yazili/rastgele
-   Puanlama: cevaptaki anahtar kavramlara bakan otomatik tahmin; 7 soru toplam 100 (soru başına ≈14,3). Anahtar ağırlıkları 10 üzerinden yazılı, gösterimde PT/10 ile ölçeklenir. Gerçek notu hoca verir; amaç eksik noktayı görmek. */
+/* MBP205 · Yazılı prova: final biçiminde 5 anlatma (14 puan) + 2 kod yazma (15 puan) = 100.
+   #yazili · #yazili/<denemeId> · #yazili/rastgele · #yazili/konu-<slot>
+   Anlatmada cevaptaki anahtar kavramlara (any), kodda anahtar kelimelere (re: düzenli ifade) bakan otomatik tahmin.
+   Sorular tools/yazili.py ve tools/final_yazili.py içinde; anahtar ağırlıkları sorunun puanına ölçeklenir. Gerçek notu hoca verir. */
 (function () {
   'use strict';
   var KEY = 'mbp205-yazili';
-  var PT = 100 / 7;   // soru başına puan (7 soru = 100)
-  function sc100(raw) { return raw * PT / 10; }
+  function toplam(q) { return q.keys.reduce(function (t, k) { return t + k.w; }, 0); }
+  function olcek(q, w) { return w * q.puan / toplam(q); }   // anahtar ağırlığı → soru puanı
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(k, v) { var d = load(); d[k] = v; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* yok say */ } }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -44,6 +45,15 @@
   }
   function grade(q, text) {
     var toks = tokens(text), res = { score: 0, hits: [], miss: [] };
+    if (q.tur === 'kod') {   // yorum satırları sayılmaz; kelimeler Java'daki gibi küçük/büyük harfe duyarlı
+      var t = String(text || '').replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '');
+      q.keys.forEach(function (k) {
+        var bulundu = k.re.some(function (r) { return new RegExp(r).test(t); });
+        (bulundu ? res.hits : res.miss).push(k);
+        if (bulundu) res.score += k.w;
+      });
+      return res;
+    }
     if (toks.length < 8) { res.miss = q.keys.slice(); res.short = true; return res; }
     q.keys.forEach(function (k) {
       var hit = k.any.some(function (ph) { return phraseIn(toks, tokens(ph)); });
@@ -56,6 +66,7 @@
   function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); }
 
   var CSS = '' +
+    '.yz-h{margin:8px 0 12px}.oz-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.yz-q textarea.kod{font:.92rem/1.6 var(--mono);white-space:pre;overflow-x:auto;tab-size:4}' +
     '.yz-not{color:var(--muted);margin:0 0 18px;max-width:80ch}.yz-card p{margin:0 0 10px;color:var(--muted);font-size:.92rem}' +
     '.yz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px;margin-bottom:22px}' +
     '.yz-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--surface);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:background .18s,transform .18s}' +
@@ -80,69 +91,77 @@
 
   function css() { if (!document.getElementById('yz-css')) { var s = document.createElement('style'); s.id = 'yz-css'; s.textContent = CSS; document.head.appendChild(s); } }
   function byId(id) { return window.YAZILI.sorular.filter(function (q) { return q.id === id; })[0]; }
-  function pick() {   // her başlıktan bir soru, en az çalışılan öne
+  function pick() {   // kalıptaki her yer için bir soru, en az çalışılan öne
     var st = load(), out = [];
-    for (var s = 1; s <= 7; s++) {
-      var c = window.YAZILI.sorular.filter(function (q) { return q.slot === s; });
-      c.sort(function (a, b) { return ((st['n:' + a.id] || 0) - (st['n:' + b.id] || 0)) || (Math.random() - .5); });
-      out.push(c[0].id);
-    }
+    window.YAZILI.kalip.forEach(function (y) {
+      var c = window.YAZILI.sorular.filter(function (q) { return q.tur === y.tur && y.slot.indexOf(q.slot) !== -1; });
+      c = c.map(function (q) { return [st['n:' + q.id] || 0, Math.random(), q.id]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      out.push(c[0][2]);
+    });
     return out;
+  }
+  function kart(href, title, alt, sc) {
+    return '<a class="yz-card" href="' + href + '"><h3>' + esc(title) + '</h3><div class="m">' + alt + (sc != null ? ' · En iyi: <b>' + fmt(sc) + '/100</b>' : '') + '</div></a>';
   }
 
   function render(app, arg) {
     css();
-    var Y = window.YAZILI;
-    if (arg === 'rastgele') { var ids = pick(); try { sessionStorage.setItem('mbp205-rastgele', JSON.stringify(ids)); } catch (e) { /* yok */ } return deneme(app, { id: 'rastgele', title: 'Rastgele yazılı (her başlıktan 1 soru)', ids: ids }); }
+    var Y = window.YAZILI, m = /^konu-(\d+)$/.exec(arg || '');
+    if (arg === 'rastgele') return deneme(app, { id: 'rastgele', title: 'Rastgele yazılı', ids: pick() });
+    if (m && Y.slots[m[1]]) return deneme(app, { id: null, title: Y.slots[m[1]] + ' · yazılı sorular', ids: Y.sorular.filter(function (q) { return q.slot === +m[1]; }).map(function (q) { return q.id; }) });
     var d = Y.denemeler.filter(function (x) { return x.id === arg; })[0];
     if (d) return deneme(app, d);
-    var st = load();
+    var st = load(), bicim = '5 anlatma + 2 kod yazma';
     document.title = 'Yazılı prova · MBP205';
     app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1><p class="lead">Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: unuttuğun kavramları gör, sonra model cevapla karşılaştır.</p></header>' +
-      '<p class="yz-not">Her denemede 7 açık uçlu soru var: ' + Object.keys(Y.slots).map(function (k) { return esc(Y.slots[k]); }).filter(Boolean).join(', ') + '. Finalin yeni başlıklarından henüz soru yok.</p>' +
-      '<div class="yz-list">' + Y.denemeler.concat([{ id: 'rastgele', title: 'Rastgele yazılı', ids: null }]).map(function (x) {
-        var sc = st['best100:' + x.id];
-        return '<a class="yz-card" href="#yazili/' + x.id + '"><h3>' + esc(x.title) + '</h3>' +
-          (x.ids ? '' : '<p>Az çalıştığın sorular önce gelir.</p>') +
-          '<div class="m">7 soru · 100 puan' + (sc != null ? ' · En iyi: <b>' + fmt(sc) + '/100</b>' : '') + '</div></a>';
-      }).join('') + '</div>' +
-      '<p class="yz-not">Otomatik puan bir tahmindir: yalnız anahtar kavramların geçip geçmediğine bakar, anlamı değerlendiremez.</p>';
+      '<div class="yz-list">' + Y.denemeler.map(function (x) { return kart('#yazili/' + x.id, x.title, bicim, st['best100:' + x.id]); }).join('') +
+      kart('#yazili/rastgele', 'Rastgele yazılı', 'Az çalıştığın sorular önce gelir', st['best100:rastgele']) + '</div>' +
+      '<h2 class="yz-h">Konuya göre çalış</h2><nav class="oz-nav">' + Object.keys(Y.slots).map(function (k) {
+        var n = Y.sorular.filter(function (q) { return q.slot === +k; }).length;
+        return '<a class="btn-link" href="#yazili/konu-' + k + '">' + esc(Y.slots[k]) + ' (' + n + ')</a>';
+      }).join('') + '</nav>' +
+      '<p class="yz-not">Soru sayısı ve puan dağılımı tahmindir. Kod sorularında puanın çoğu <code>extends</code> gibi anahtar kelimelerden gelir. Otomatik puan yalnız bunların geçip geçmediğine bakar; kodun çalışıp çalışmadığını denetlemez.</p>';
     window.scrollTo(0, 0);
   }
 
   function deneme(app, d) {
-    var Y = window.YAZILI, st = load(), qs = d.ids.map(byId);
+    var Y = window.YAZILI, st = load(), qs = d.ids.map(byId), enCok = qs.reduce(function (t, q) { return t + q.puan; }, 0);
     document.title = d.title + ' · MBP205';
     app.innerHTML = '<p><a href="#yazili">← Yazılı prova</a></p><h1>' + esc(d.title) + '</h1>' +
       qs.map(function (q, i) {
-        return '<section class="yz-q" data-i="' + i + '"><span class="tag">' + (i + 1) + '. soru · ' + esc(Y.slots[q.slot]) + ' · ' + fmt(PT) + ' puan</span>' +
+        return '<section class="yz-q" data-i="' + i + '"><span class="tag">' + (i + 1) + '. soru · ' + esc(Y.slots[q.slot]) + ' · ' + (q.tur === 'kod' ? 'kod yazma · ' : '') + q.puan + ' puan</span>' +
           '<div class="soru">' + md(q.q) + '</div>' +
-          '<textarea placeholder="Cevabını buraya yaz: tanım, maddeler ve kısa bir Java örneği">' + esc(st['c:' + q.id] || '') + '</textarea>' +
+          (q.tur === 'kod' ? '<textarea class="kod" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Java kodunu buraya yaz (main gerekmez)">' : '<textarea placeholder="Cevabını buraya yaz: tanım, maddeler ve kısa bir örnek">') + esc(st['c:' + q.id] || '') + '</textarea>' +
           '<div class="yz-bar"><button type="button" class="pri yz-grade">Puanla</button><button type="button" class="yz-show">Model cevabı göster</button><span class="n"></span><span class="yz-score" hidden></span></div>' +
           '<div class="yz-res"></div><div class="yz-model" hidden></div></section>';
       }).join('') +
-      '<div class="yz-sum"><span>Toplam: <b class="yz-tot">–</b> / 100</span>' +
+      '<div class="yz-sum"><span>Toplam: <b class="yz-tot">–</b> / ' + enCok + '</span>' +
       '<span style="flex:1"></span><button type="button" class="yz-all" style="font:600 .95rem/1.4 var(--font);cursor:pointer;border-radius:11px;padding:9px 18px;border:0;background:var(--accent);color:var(--on-accent)">Hepsini puanla</button></div>';
     var scores = {};
     function total() {
       var t = 0, n = 0; Object.keys(scores).forEach(function (k) { t += scores[k]; n++; });
       app.querySelector('.yz-tot').textContent = n ? fmt(t) : '–';
-      if (n === 7) { var b = load()['best100:' + d.id]; if (b == null || t > b) save('best100:' + d.id, t); }
+      if (d.id && n === qs.length) { var b = load()['best100:' + d.id]; if (b == null || t > b) save('best100:' + d.id, t); }
     }
     app.querySelectorAll('.yz-q').forEach(function (box) {
       var q = qs[+box.dataset.i], ta = box.querySelector('textarea'), cnt = box.querySelector('.n'),
         res = box.querySelector('.yz-res'), sc = box.querySelector('.yz-score'), mod = box.querySelector('.yz-model');
-      function words() { cnt.textContent = tokens(ta.value).length + ' kelime'; }
+      function words() { cnt.textContent = q.tur === 'kod' ? '' : tokens(ta.value).length + ' kelime'; }
       ta.addEventListener('input', function () { save('c:' + q.id, ta.value); words(); });
       words();
+      if (q.tur === 'kod') ta.addEventListener('keydown', function (e) {   // Enter: bir üst satırın girintisini sürdür
+        if (e.key !== 'Enter') return;
+        var b = ta.value.slice(0, ta.selectionStart), g = /[ \t]*/.exec(b.slice(b.lastIndexOf('\n') + 1))[0] + (/\{\s*$/.test(b) ? '    ' : '');
+        if (g) { e.preventDefault(); ta.setRangeText('\n' + g, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
+      });
       function doGrade() {
         var r = grade(q, ta.value);
-        scores[q.id] = sc100(r.score);
-        sc.hidden = false; sc.textContent = fmt(sc100(r.score)) + ' / ' + fmt(PT);
-        sc.className = 'yz-score ' + (r.score >= 7 ? 'hi' : r.score >= 4 ? 'mid' : 'lo');
+        var p = olcek(q, r.score); scores[q.id] = p;
+        sc.hidden = false; sc.textContent = fmt(p) + ' / ' + q.puan;
+        sc.className = 'yz-score ' + (p >= q.puan * .7 ? 'hi' : p >= q.puan * .4 ? 'mid' : 'lo');
         res.innerHTML = (r.short ? '<div class="x">Cevap çok kısa: en az birkaç cümle ve bir örnek yaz.</div>' : '') +
-          r.hits.map(function (k) { return '<div class="h">' + md(k.k) + ' <small>(' + fmt(sc100(k.w)) + ')</small></div>'; }).join('') +
-          r.miss.map(function (k) { return '<div class="x">' + md(k.k) + ' <small>(' + fmt(sc100(k.w)) + ')</small></div>'; }).join('');
+          r.hits.map(function (k) { return '<div class="h">' + md(k.k) + ' <small>(' + fmt(olcek(q, k.w)) + ')</small></div>'; }).join('') +
+          r.miss.map(function (k) { return '<div class="x">' + md(k.k) + ' <small>(' + fmt(olcek(q, k.w)) + ')</small></div>'; }).join('');
         save('n:' + q.id, (load()['n:' + q.id] || 0) + 1);
         total();
       }

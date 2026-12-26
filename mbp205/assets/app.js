@@ -369,10 +369,12 @@
       return '<section class="card konu ' + cls + '" id="t-' + id + '"><details><summary class="topic-head"><span class="n">' + no + '</span>' +
         '<span class="kb"><h2>' + esc(title) + '</h2><small>' + esc(note) + '</small></span></summary><div class="konu-ic">' + body + '</div></details></section>';
     }
+    var yz = (window.YAZILI || {}).konu || {};
     var topics = TOPICS.map(function (t, i) {
       var next = TOPICS[i + 1];
       return acilir(t.id, i + 1, t.title, t.src, t.blocks.map(renderBlock).join('') +
         '<div class="konu-son"><a class="btn" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru)</a>' +
+        (yz[t.id] ? '<a class="btn ghost" href="#yazili/konu-' + yz[t.id] + '">Yazılı sorular</a>' : '') +
         (next ? '<a class="btn ghost" href="#tekrar/' + next.id + '">Sıradaki: ' + esc(next.title) + ' →</a>' : '') + '</div>', 'topic');
     }).join('');
     var traps = acilir('tuzaklar', '!', 'Kritik tuzaklar', C.trapsLead || '', '<ol class="traps-list">' + window.TRAPS.map(function (x) {

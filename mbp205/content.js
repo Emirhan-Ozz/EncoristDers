@@ -35,7 +35,7 @@ window.COURSE = {
  "randomDesc": "Bütün konulardan 15 test, 4 boşluk, 1 kod tamamlama. Az gördüğün sorular önce gelir.",
  "reviewTitle": "Konular",
  "reviewLead": "Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.",
- "testLead": "121 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
+ "testLead": "188 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
  "hocaTitle": "Buradan başla",
  "hocaNote": "Bütün konuların en temel kuralları, her soru anında kontrol edilir.",
  "codeDesc": "extends, implements, super, abstract ve @Override kalıplarını boşluk doldurarak tekrar et.",
@@ -102,6 +102,34 @@ window.TRAPS = [
  {
   "t": "Aggregation boş elmas (araba–tekerlek), composition dolu elmas (insan–kalp).",
   "topic": "uml"
+ },
+ {
+  "t": "`throw` hatayı fırlatır (metodun içinde), `throws` haber verir (metodun başlığında).",
+  "topic": "exception"
+ },
+ {
+  "t": "`finally` hata olsa da olmasa da çalışır. `catch (Exception e)` en sona yazılır.",
+  "topic": "exception"
+ },
+ {
+  "t": "Generic'te ilkel tip olmaz: `Kutu<int>` değil `Kutu<Integer>`.",
+  "topic": "generic"
+ },
+ {
+  "t": "List tekrar kabul eder, Set etmez. Map'te aynı anahtara `put` eski değeri **günceller**.",
+  "topic": "koleksiyon"
+ },
+ {
+  "t": "List'e ve Set'e `add`, Map'e `put` ile eklenir.",
+  "topic": "koleksiyon"
+ },
+ {
+  "t": "Spring framework'tür; Spring Boot onu **hazır ayarlarla** ve gömülü Tomcat ile getirir.",
+  "topic": "spring"
+ },
+ {
+  "t": "MVC'de Model veri, View ekran, Controller ikisinin arasındaki aracıdır.",
+  "topic": "spring"
  }
 ];
 window.TOPICS = [
@@ -885,6 +913,640 @@ window.TOPICS = [
     "text": "`Collections.shuffle`, `System.exit`, `Scanner` ve hile kodu gibi ayrıntılar kavram sorusu değil; sadece oyunun nasıl çalıştığını anlamak için."
    }
   ]
+ },
+ {
+  "id": "kargo",
+  "title": "Kargo Projesi: soyut sınıf ve arayüz birlikte",
+  "src": "Kargo Projesi.pdf",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Hocanın verdiği proje, kendi cümlesiyle **\"soyut sınıf ve arayüzleri daha iyi kavramak\"** için. Bir şirketin **Standart** ve **Hızlı** kargoları var; ortak bilgileri aynı, **ücret hesaplama** ve **teslimat** türe göre değişiyor."
+   },
+   {
+    "t": "table",
+    "head": [
+     "Parça",
+     "Türü",
+     "Neden?"
+    ],
+    "rows": [
+     [
+      "`Gonderi`",
+      "soyut sınıf",
+      "Ortak alanlar (`takipNo`, `agirlik`, `ucret`...) ve ortak kod burada; \"gönderi\" diye tek başına bir nesne olmaz"
+     ],
+     [
+      "`Sigortalanabilir`",
+      "arayüz",
+      "Yetenek: sigorta yapılabilir. Ücretler **sabit**: standart 100, hızlı 500"
+     ],
+     [
+      "`TeslimEdilebilir`",
+      "arayüz",
+      "Yetenek: teslim edilebilir"
+     ],
+     [
+      "`StandartKargo`, `HizliKargo`",
+      "normal sınıf",
+      "`extends Gonderi`; soyut metotları yazar"
+     ],
+     [
+      "`Sistem`",
+      "normal sınıf",
+      "`ArrayList<Gonderi>` tutar, menüyü çalıştırır; `Main` yalnız `baslat()` çağırır"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "code": "interface Sigortalanabilir {\n    double standartSigortaUcreti = 100;    // sabit (public static final)\n    double hizliSigortaUcreti = 500;\n    void sigortaIslemiYap();\n}\ninterface TeslimEdilebilir {\n    void teslimEt();\n}\nabstract class Gonderi implements Sigortalanabilir, TeslimEdilebilir {\n    protected String takipNo;\n    protected double agirlik, ucret;\n    protected boolean teslimDurumu = false;\n    public Gonderi(String takipNo, double agirlik) {\n        this.takipNo = takipNo;\n        this.agirlik = agirlik;\n        this.ucret = ucretHesapla();       // hangi sürüm? nesnenin türüne göre\n    }\n    public abstract double ucretHesapla(); // her tür kendi hesabını yazar\n}\nclass StandartKargo extends Gonderi {\n    public StandartKargo(String takipNo, double agirlik) { super(takipNo, agirlik); }\n    @Override public double ucretHesapla() { return agirlik * 25; }\n    @Override public void sigortaIslemiYap() { ucret += standartSigortaUcreti; }\n    @Override public void teslimEt() { teslimDurumu = true; }\n}\nclass HizliKargo extends Gonderi {\n    public HizliKargo(String takipNo, double agirlik) { super(takipNo, agirlik); }\n    @Override public double ucretHesapla() { return agirlik * 40; }\n    @Override public void sigortaIslemiYap() { ucret += hizliSigortaUcreti; }\n    @Override public void teslimEt() { teslimDurumu = true; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Gonderi[] kargolar = { new StandartKargo(\"S3452\", 2), new HizliKargo(\"H7659\", 2) };\n        for (Gonderi g : kargolar) {\n            g.sigortaIslemiYap();\n            System.out.println(g.takipNo + \" : \" + g.ucret);\n        }\n    }\n}",
+    "out": "S3452 : 150.0\nH7659 : 580.0"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Kalıtım:** `StandartKargo extends Gonderi`",
+     "**Kapsülleme:** alanlar `protected`, `Sistem` içindeki liste `private`",
+     "**Soyutlama:** `ucretHesapla()` ne yapılacağını söyler, nasılını alt sınıf yazar",
+     "**Çok biçimlilik:** `ArrayList<Gonderi>` iki kargo türünü birlikte tutar"
+    ]
+   },
+   {
+    "t": "tip",
+    "text": "Bu proje dört prensibi ve iki sınıf çeşidini birden içeriyor. \"Örnek vererek açıklayınız\" sorularında hazır örnek olarak kullan."
+   },
+   {
+    "t": "trap",
+    "text": "Soyut sınıf arayüzü uygularken metotları yazmak **zorunda değildir**: `Gonderi` içinde `teslimEt()` yok. Zorunluluk ilk **normal** alt sınıfa geçer."
+   }
+  ]
+ },
+ {
+  "id": "generic",
+  "title": "Generic (jenerik) sınıflar",
+  "src": "H9 · IntKutu, StringKutu, Kutu<T>",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "**Generic sınıf:** içinde kullanacağı **tipi sonradan**, nesne oluşturulurken alan sınıftır. Tip yerine `<T>` yazılır; `T` bir **tip parametresidir** (Type)."
+   },
+   {
+    "t": "p",
+    "text": "**Neden gerekli?** Derste önce sayılar için `IntKutu`, sonra kelimeler için `StringKutu` yazıldı. İki sınıfın kodu aynıydı, yalnız tip farklıydı. `Kutu<T>` ikisinin yerini tek sınıfla alır."
+   },
+   {
+    "t": "code",
+    "code": "import java.util.ArrayList;\n\nclass Kutu<T> {\n    ArrayList<T> liste = new ArrayList<>();\n\n    public void kutuyaKoy(T eleman) {\n        liste.add(eleman);\n    }\n    public T ilkiniAl() {\n        return liste.get(0);\n    }\n    public void kutuyuGor() {\n        liste.forEach(System.out::println);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kutu<Integer> sayilar = new Kutu<>();\n        sayilar.kutuyaKoy(5);\n        sayilar.kutuyaKoy(7);\n        Kutu<String> gunler = new Kutu<>();\n        gunler.kutuyaKoy(\"Pazartesi\");\n\n        sayilar.kutuyuGor();\n        String gun = gunler.ilkiniAl();   // tip dönüşümü gerekmez\n        System.out.println(gun);\n    }\n}",
+    "out": "5\n7\nPazartesi"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Kod tekrarı azalır:** tek sınıf her tiple çalışır.",
+     "**Tip güvenliği:** `Kutu<Integer>` içine `\"Ali\"` koyarsan hata **derleme anında** çıkar.",
+     "**Dönüşüm (cast) gerekmez:** `ilkiniAl()` doğrudan `String` verir."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "`ArrayList<String>`, `HashMap<Integer,String>` de generic sınıflardır; yani generic'i zaten kullanıyordun."
+   },
+   {
+    "t": "p",
+    "text": "**Tipi sınırlamak:** `class Kutu<T extends Number>` yazılırsa `T` yalnız sayı tipleri olabilir (`Integer`, `Double`). Hocanın kodunda bu kısım yorum satırı olarak duruyor."
+   },
+   {
+    "t": "trap",
+    "text": "`T` yerine **ilkel tip yazılamaz**: `Kutu<int>` hatalı, `Kutu<Integer>` doğru. (`int` → `Integer`, `double` → `Double`)"
+   },
+   {
+    "t": "tip",
+    "text": "Kod sorusunda anahtar kısım sınıf adından sonraki **`<T>`** ve kullanırken yazılan **`<Integer>`** gibi tiptir. Tahtadaki örnek: `Kitap<T>`."
+   }
+  ]
+ },
+ {
+  "id": "exception",
+  "title": "Exception handling (hata yakalama)",
+  "src": "H10_1 · try, catch, finally, throw, throws",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "**Exception (istisna):** program **çalışırken** oluşan hatadır (sıfıra bölme, dizi sınırını aşma gibi). Yakalanmazsa program o satırda **durur**. **Exception handling**, hatayı yakalayıp programın devam etmesini sağlamaktır."
+   },
+   {
+    "t": "table",
+    "head": [
+     "Anahtar kelime",
+     "Görevi"
+    ],
+    "rows": [
+     [
+      "`try`",
+      "Hata çıkabilecek kod buraya yazılır"
+     ],
+     [
+      "`catch`",
+      "Hata olursa çalışır; hangi hatayı yakaladığı parantezde yazar"
+     ],
+     [
+      "`finally`",
+      "Hata olsa da olmasa da **her durumda** çalışır"
+     ],
+     [
+      "`throw`",
+      "Hatayı **fırlatır**: `throw new Exception(\"Bir hata!\");`"
+     ],
+     [
+      "`throws`",
+      "Metodun hata fırlatabileceğini **bildirir**: `void dene() throws Exception`"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 5, y = 0;\n        try {\n            System.out.println(x / y);\n            System.out.println(\"TRY devam ediyor!\");   // buraya gelinmez\n        } catch (ArithmeticException a) {\n            System.out.println(a.getMessage());\n            System.out.println(\"Islem hatasi olustu\");\n        } catch (Exception e) {\n            System.out.println(\"Bir hata meydana geldi\");\n        } finally {\n            System.out.println(\"FINALLY Blogu!\");\n        }\n        System.out.println(\"Merhaba!\");                // program devam eder\n    }\n}",
+    "out": "/ by zero\nIslem hatasi olustu\nFINALLY Blogu!\nMerhaba!"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Hata çıkınca `try` içinde **kalan satırlar atlanır**, uygun `catch` çalışır.",
+     "Birden çok `catch` varsa yalnız **ilk uyan** çalışır.",
+     "`Exception` bütün hataların üst sınıfıdır, bu yüzden **en sona** yazılır."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**Kendi hatanı yazmak:** `Exception` sınıfından kalıtım alman yeter. Derste `MyException` boş bir sınıf olarak yazıldı."
+   },
+   {
+    "t": "code",
+    "code": "class YetersizBakiyeException extends Exception {\n    public YetersizBakiyeException(String mesaj) {\n        super(mesaj);\n    }\n}\npublic class Main {\n    static void paraCek(int bakiye, int miktar) throws YetersizBakiyeException {\n        if (miktar > bakiye) {\n            throw new YetersizBakiyeException(\"Yetersiz Bakiye!\");\n        }\n        System.out.println(\"Para cekildi\");\n    }\n    public static void main(String[] args) {\n        try {\n            paraCek(100, 50);\n            paraCek(100, 500);\n        } catch (YetersizBakiyeException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}",
+    "out": "Para cekildi\nYetersiz Bakiye!"
+   },
+   {
+    "t": "table",
+    "head": [
+     "Hata",
+     "Ne zaman?"
+    ],
+    "rows": [
+     [
+      "`ArithmeticException`",
+      "Tam sayıyı sıfıra bölme: `5 / 0`"
+     ],
+     [
+      "`ArrayIndexOutOfBoundsException`",
+      "10 elemanlı dizide `dizi[15]`"
+     ],
+     [
+      "`NullPointerException`",
+      "`null` olan değişkenin metodunu çağırma"
+     ],
+     [
+      "`NumberFormatException`",
+      "Sayı olmayan metni çevirme: `Integer.parseInt(\"abc\")`"
+     ]
+    ]
+   },
+   {
+    "t": "trap",
+    "text": "**`throw`** hatayı fırlatır (metodun **içinde**), **`throws`** haber verir (metodun **başlığında**). En çok karıştırılan yer."
+   },
+   {
+    "t": "trap",
+    "text": "`catch (Exception e)` en üste yazılırsa altındaki `catch (ArithmeticException a)` hiç çalışamayacağı için **derleme hatası** olur."
+   },
+   {
+    "t": "tip",
+    "text": "Kod sorusunda önce iskeleti yaz: `try { } catch (Exception e) { } finally { }`. Puanın çoğu bu kelimelerden gelir."
+   }
+  ]
+ },
+ {
+  "id": "koleksiyon",
+  "title": "List, HashSet, HashMap",
+  "src": "H10_2 · Java koleksiyonları",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "**Koleksiyonlar**, birden çok elemanı tutan hazır sınıflardır. Diziden farkları: **boyutları kendiliğinden büyür** ve `add`, `remove`, `contains` gibi hazır metotları vardır. Hepsi `java.util` paketindedir."
+   },
+   {
+    "t": "table",
+    "head": [
+     "",
+     "List",
+     "Set",
+     "Map"
+    ],
+    "rows": [
+     [
+      "Sık kullanılan sınıf",
+      "`ArrayList`, `LinkedList`",
+      "`HashSet`",
+      "`HashMap`"
+     ],
+     [
+      "Ne tutar?",
+      "Sıralı eleman listesi",
+      "Benzersiz elemanlar (küme)",
+      "**Anahtar → değer** ikilileri"
+     ],
+     [
+      "Aynı eleman tekrar eklenir mi?",
+      "**Evet**",
+      "**Hayır**, `add` `false` döner",
+      "Anahtar tekrar edemez, değer edebilir"
+     ],
+     [
+      "Sıra",
+      "Ekleme sırası korunur",
+      "Garanti edilmez",
+      "Garanti edilmez"
+     ],
+     [
+      "Ekleme",
+      "`add(eleman)`",
+      "`add(eleman)`",
+      "`put(anahtar, değer)`"
+     ],
+     [
+      "Okuma",
+      "`get(index)`",
+      "Döngüyle, `contains`",
+      "`get(anahtar)`"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> liste = new ArrayList<>();\n        liste.add(\"Sali\");\n        liste.add(\"Sali\");                       // tekrar eklenebilir\n        System.out.println(\"Liste : \" + liste.size());\n\n        Set<String> kume = new HashSet<>();\n        kume.add(\"2022\");\n        boolean kontrol = kume.add(\"2022\");      // zaten var\n        System.out.println(\"Eklendi : \" + (kontrol ? \"Evet\" : \"Hayir\"));\n\n        Map<Integer, String> map = new HashMap<>();\n        map.put(35, \"Izmir\");\n        map.put(6, \"Ankara\");\n        map.put(35, \"Izmir (Yeni Giris)\");       // aynı anahtar: günceller\n        System.out.println(\"35 plaka : \" + map.get(35));\n        System.out.println(\"Kayit : \" + map.size());\n    }\n}",
+    "out": "Liste : 2\nEklendi : Hayir\n35 plaka : Izmir (Yeni Giris)\nKayit : 2"
+   },
+   {
+    "t": "p",
+    "text": "**Map üzerinde döngü:** `entrySet()` her kaydı anahtar ve değeriyle verir."
+   },
+   {
+    "t": "code",
+    "code": "for (Map.Entry<Integer, String> kayit : map.entrySet()) {\n    System.out.println(kayit.getKey() + \" nolu plaka : \" + kayit.getValue());\n}"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "`List` ve `Set` ve `Map` **arayüzdür**; `ArrayList`, `HashSet`, `HashMap` onları uygulayan **sınıflardır**. Bu yüzden `List<String> l = new ArrayList<>();` yazılır (çok biçimlilik).",
+     "`ArrayList` ve `LinkedList` aynı şekilde kullanılır, iç yapıları farklıdır (dizi / bağlı liste)."
+    ]
+   },
+   {
+    "t": "trap",
+    "text": "`map.get(99)` gibi olmayan anahtar `null` döndürür. Sonucun metodunu çağırırsan `NullPointerException` alırsın."
+   },
+   {
+    "t": "trap",
+    "text": "Kendi sınıfını `HashSet`'e koyacaksan `equals()` ve `hashCode()` metotlarını **override etmelisin**; yoksa aynı içerikli iki nesne farklı sayılır."
+   },
+   {
+    "t": "tip",
+    "text": "Hangisini seçeyim? Sıra ve tekrar önemliyse **List**, tekrar istemiyorsan **HashSet**, bir bilgiyle başka bilgiye ulaşacaksan (plaka → şehir) **HashMap**."
+   }
+  ]
+ },
+ {
+  "id": "spring",
+  "title": "Spring Boot ve MVC",
+  "src": "H12 · H12Database, H12DBCRUD · final tahtası",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "**Spring**, Java ile büyük uygulamalar (özellikle web) geliştirmek için kullanılan bir **framework**'tür. **Spring Boot** ise Spring'in üzerine kurulu, **ayarları kendisi yapan** hâlidir: proje hemen çalışır."
+   },
+   {
+    "t": "p",
+    "text": "Tahtadaki not: **\"Spring başka bir şey\"** ve **\"Örneğin Tomcat kullandık ama biz seçmedik\"**. Yani web sunucusu olan Tomcat'i biz kurup ayarlamadık, Spring Boot **hazır getirdi**."
+   },
+   {
+    "t": "table",
+    "head": [
+     "",
+     "Spring",
+     "Spring Boot"
+    ],
+    "rows": [
+     [
+      "Nedir?",
+      "Framework'ün kendisi",
+      "Spring'i kolay kullanmayı sağlayan katman"
+     ],
+     [
+      "Ayarlar",
+      "Çoğunu sen yaparsın",
+      "Otomatik yapılandırma (auto-configuration)"
+     ],
+     [
+      "Sunucu",
+      "Ayrıca kurulur",
+      "**Gömülü Tomcat** ile gelir"
+     ],
+     [
+      "Bağımlılıklar",
+      "Tek tek seçilir",
+      "`starter` paketleriyle toplu gelir"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**MVC (Model – View – Controller)**, uygulamayı üç göreve ayıran yapıdır:"
+   },
+   {
+    "t": "table",
+    "head": [
+     "Parça",
+     "Görevi",
+     "H12 projesinde"
+    ],
+    "rows": [
+     [
+      "**Model**",
+      "Veri",
+      "`Book` sınıfı (`id`, `title`, `author`)"
+     ],
+     [
+      "**View**",
+      "Kullanıcının gördüğü ekran",
+      "Ayrı bir ekran yok; sonuç JSON olarak döner"
+     ],
+     [
+      "**Controller**",
+      "İsteği alır, model ile view arasında bağ kurar",
+      "`BookController`"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Tahtadaki çizimde Controller **ortadadır**: Model ve View birbiriyle doğrudan konuşmaz, ikisi de Controller ile haberleşir."
+   },
+   {
+    "t": "code",
+    "code": "@Entity                                  // MODEL: veritabanında tablo olur\npublic class Book {\n    @Id\n    @GeneratedValue(strategy = GenerationType.AUTO)\n    private Long id;\n    private String title;\n    private String author;\n}\n\n@Repository                              // veritabanı işlemleri hazır gelir\npublic interface BookRepo extends JpaRepository<Book, Long> { }\n\n@RestController                          // CONTROLLER: istekleri karşılar\npublic class BookController {\n    @Autowired\n    private BookRepo bookRepo;\n\n    @GetMapping(\"/getBookById/{id}\")\n    public ResponseEntity<Book> getBookById(@PathVariable Long id) {\n        Optional<Book> bookData = bookRepo.findById(id);\n        if (bookData.isPresent()) {\n            return new ResponseEntity<>(bookData.get(), HttpStatus.OK);\n        }\n        return new ResponseEntity<>(HttpStatus.NOT_FOUND);\n    }\n\n    @PostMapping(\"/addBook\")\n    public ResponseEntity<Book> addBook(@RequestBody Book book) {\n        return new ResponseEntity<>(bookRepo.save(book), HttpStatus.CREATED);\n    }\n}"
+   },
+   {
+    "t": "table",
+    "head": [
+     "İşaret (annotation)",
+     "Anlamı"
+    ],
+    "rows": [
+     [
+      "`@SpringBootApplication`",
+      "Uygulamanın başladığı sınıf"
+     ],
+     [
+      "`@RestController`",
+      "Web isteklerini karşılayan sınıf"
+     ],
+     [
+      "`@GetMapping` / `@PostMapping` / `@DeleteMapping`",
+      "Hangi adrese, hangi tür istekle çalışacağı"
+     ],
+     [
+      "`@Entity`, `@Id`",
+      "Veritabanı tablosu olan sınıf ve anahtarı"
+     ],
+     [
+      "`@Repository`",
+      "Veritabanına erişen katman"
+     ],
+     [
+      "`@Autowired`",
+      "Nesneyi biz `new` ile üretmeyiz, Spring verir"
+     ],
+     [
+      "`@PathVariable` / `@RequestBody`",
+      "Adresteki değer / isteğin gövdesindeki veri"
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "CRUD",
+     "Anlamı",
+     "Derste kullanılan istek"
+    ],
+    "rows": [
+     [
+      "**C**reate",
+      "Ekleme",
+      "`POST /addBook`"
+     ],
+     [
+      "**R**ead",
+      "Okuma",
+      "`GET /getAllBooks`, `GET /getBookById/1`"
+     ],
+     [
+      "**U**pdate",
+      "Güncelleme",
+      "`POST /updateBookById/1`"
+     ],
+     [
+      "**D**elete",
+      "Silme",
+      "`DELETE /deleteBookById/2`"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Projede veritabanı olarak **H2** kullanıldı: bellekte çalışır, uygulama kapanınca veriler silinir."
+   },
+   {
+    "t": "trap",
+    "text": "`BookRepo` bir **arayüzdür** ve içi boştur. `findAll`, `findById`, `save`, `deleteById` metotları `JpaRepository`'den kalıtımla gelir."
+   },
+   {
+    "t": "low",
+    "text": "Hocanın komut dosyasında güncelleme adresi `/updateBook/1` yazıyor; koddaki doğru adres `/updateBookById/1`. Komutu öyle denersen 404 alırsın."
+   }
+  ]
+ },
+ {
+  "id": "desen",
+  "title": "Tasarım desenleri (GoF)",
+  "src": "Final tahtası · genel bilgi (hocanın dosyası yok)",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "**Tasarım deseni (design pattern):** yazılımda sık karşılaşılan tasarım problemlerine verilmiş, **denenmiş ve tekrar kullanılabilir çözümdür**. Hazır kod değil, bir **çözüm kalıbıdır**."
+   },
+   {
+    "t": "p",
+    "text": "**GoF = Gang of Four (dörtlü çete):** 1994'te 23 deseni anlatan *Design Patterns* kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides."
+   },
+   {
+    "t": "tip",
+    "text": "Hoca sunumlardan **5 deseni** seçti, sunumlar bitince açıklayacak ve finalde **bunlardan 1 tanesini** soracak. Açıklanınca o 5 desen burada ayrıntılı anlatılacak. Şimdilik üç grubu ve desenlerin ne işe yaradığını bil."
+   },
+   {
+    "t": "table",
+    "head": [
+     "Grup",
+     "Neyle ilgilenir?",
+     "Kaç desen?"
+    ],
+    "rows": [
+     [
+      "**Yaratımsal** (Creational)",
+      "Nesnenin nasıl **oluşturulacağı**",
+      "5"
+     ],
+     [
+      "**Yapısal** (Structural)",
+      "Sınıf ve nesnelerin nasıl **birleştirileceği**",
+      "7"
+     ],
+     [
+      "**Davranışsal** (Behavioral)",
+      "Nesnelerin nasıl **haberleşeceği**",
+      "11"
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "Yaratımsal",
+     "Bir cümlede"
+    ],
+    "rows": [
+     [
+      "Singleton",
+      "Sınıftan yalnız **bir** nesne olur, herkes onu kullanır"
+     ],
+     [
+      "Factory Method",
+      "Hangi nesnenin üretileceğine alt sınıf karar verir"
+     ],
+     [
+      "Abstract Factory",
+      "Birbiriyle uyumlu nesne **ailelerini** üretir"
+     ],
+     [
+      "Builder",
+      "Karmaşık nesneyi **adım adım** kurar"
+     ],
+     [
+      "Prototype",
+      "Var olan nesneyi **kopyalayarak** yenisini üretir"
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "Yapısal",
+     "Bir cümlede"
+    ],
+    "rows": [
+     [
+      "Adapter",
+      "Uyumsuz iki arayüzü birlikte çalıştırır (priz dönüştürücü)"
+     ],
+     [
+      "Bridge",
+      "Soyutlama ile uygulamayı ayırır, ikisi bağımsız değişir"
+     ],
+     [
+      "Composite",
+      "Tek nesne ile grubu aynı şekilde kullandırır (dosya–klasör)"
+     ],
+     [
+      "Decorator",
+      "Nesneye çalışırken **yeni özellik** ekler (kahveye süt eklemek)"
+     ],
+     [
+      "Facade",
+      "Karmaşık sistemin önüne **basit bir kapı** koyar"
+     ],
+     [
+      "Flyweight",
+      "Ortak veriyi paylaştırıp bellek kazandırır"
+     ],
+     [
+      "Proxy",
+      "Asıl nesnenin yerine geçen **vekil**; erişimi denetler"
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "Davranışsal",
+     "Bir cümlede"
+    ],
+    "rows": [
+     [
+      "Observer",
+      "Bir nesne değişince **abonelerine haber** verir"
+     ],
+     [
+      "Strategy",
+      "Algoritmayı çalışırken **değiştirmeyi** sağlar (ödeme yöntemi)"
+     ],
+     [
+      "State",
+      "Nesnenin durumu değişince davranışı da değişir"
+     ],
+     [
+      "Command",
+      "İsteği nesneye çevirir (geri al / yinele)"
+     ],
+     [
+      "Iterator",
+      "Koleksiyonu iç yapısını göstermeden gezer"
+     ],
+     [
+      "Template Method",
+      "Adımların sırası üst sınıfta, ayrıntısı alt sınıfta"
+     ],
+     [
+      "Chain of Responsibility",
+      "İstek, işleyecek olanı bulana kadar zincirde ilerler"
+     ],
+     [
+      "Mediator",
+      "Nesneler birbiriyle değil **aracıyla** konuşur"
+     ],
+     [
+      "Memento",
+      "Eski durumu saklayıp geri yükler"
+     ],
+     [
+      "Visitor",
+      "Sınıfı değiştirmeden yeni işlem ekler"
+     ],
+     [
+      "Interpreter",
+      "Basit bir dilin kurallarını yorumlar"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "En kısa örnek olan **Singleton** kalıbı, desenlerin nasıl koda döküldüğünü gösterir:"
+   },
+   {
+    "t": "code",
+    "code": "class Ayarlar {\n    private static Ayarlar nesne;          // tek nesne burada tutulur\n    private Ayarlar() { }                  // dışarıdan new yapılamaz\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Ayarlar a = Ayarlar.getInstance();\n        Ayarlar b = Ayarlar.getInstance();\n        System.out.println(a == b);\n    }\n}",
+    "out": "true"
+   }
+  ]
  }
 ];
 window.TOPIC_RULES = {
@@ -897,5 +1559,11 @@ window.TOPIC_RULES = {
  "arayuz": "Arayüz: interface, implements ile, nesne ve constructor yok, sınıf birden çok arayüz uygulayabilir. Metotlar soyut (default/private hariç), her şey public, alanlar sabit (final).",
  "karsilastirma": "Soyut sınıf: tek extends, constructor var, her türlü alan. Arayüz: çok implements, constructor yok, sadece sabit. İkisinden de nesne üretilmez, ikisi de referans olur.",
  "uml": "UML sınıf kutusu: ad / özellikler / metotlar, + - # erişim. Kalıtım düz çizgi + boş üçgen, gerçekleşme kesikli + boş üçgen, bağlantı düz ok (has-a), aggregation boş elmas, composition dolu elmas.",
- "oyun": "Oyunda kalıtım (Vampir extends Karakter), kapsülleme (private can + getCan), override (bilgiGoster), çok biçimlilik (ArrayList<Karakter>), soyutlama (new Oyun().baslat()) birlikte kullanılır."
+ "oyun": "Oyunda kalıtım (Vampir extends Karakter), kapsülleme (private can + getCan), override (bilgiGoster), çok biçimlilik (ArrayList<Karakter>), soyutlama (new Oyun().baslat()) birlikte kullanılır.",
+ "kargo": "Kargo: ortak alan ve kod soyut sınıf Gonderi'de, yetenekler Sigortalanabilir ve TeslimEdilebilir arayüzlerinde. StandartKargo ve HizliKargo extends Gonderi ile türer, soyut metotları yazar.",
+ "generic": "Generic sınıf tipi parametre olarak alır: class Kutu<T>. Kullanırken Kutu<Integer> gibi tip yazılır, ilkel tip olmaz. Kod tekrarını azaltır, tip hatasını derlemede yakalar.",
+ "exception": "try hatalı olabilecek kod, catch hata olunca, finally her durumda çalışır. throw fırlatır, throws bildirir. Kendi hatan: extends Exception. Genel Exception en son catch.",
+ "koleksiyon": "List sıralı ve tekrarlı, Set benzersiz, Map anahtar–değer. List ve Set add, Map put/get kullanır. Aynı anahtara put günceller.",
+ "spring": "Spring framework, Spring Boot onun hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.",
+ "desen": "Tasarım deseni: sık problemlere tekrar kullanılabilir çözüm kalıbı. GoF 23 desen: yaratımsal 5, yapısal 7, davranışsal 11."
 };

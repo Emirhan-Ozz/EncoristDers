@@ -36,8 +36,7 @@
       (window.OZET_FINAL ? [] : (window.OZET_NOTLAR || [])).forEach(function (n) { out.push({ k: 'Not', t: 'Ders notu: ' + n.t, s: n.m.join(' ') + ' ' + (n.k || ''), h: '#onemli', w: -1 }); });
       var Y = window.YAZILI;
       if (Y) Y.sorular.forEach(function (q) {
-        var d = Y.denemeler.filter(function (x) { return x.ids.indexOf(q.id) !== -1; })[0];
-        out.push({ k: 'Yazılı', t: q.q, s: q.cevap.join(' '), h: '#yazili/' + (d ? d.id : ''), w: -1 });
+        out.push({ k: 'Yazılı', t: q.q, s: q.cevap.join(' '), h: '#yazili/konu-' + q.slot, w: -1 });
       });
       return out;
     }

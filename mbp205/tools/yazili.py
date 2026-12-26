@@ -602,9 +602,3 @@ public class Main {
         s.sesCikar();
     }
 }''', 'Kedi mama yiyor\nMiyav')
-
-DENEMELER = [
-    {'id': 'y1', 'title': 'Yazılı deneme 1', 'ids': ['kal1', 'kap1', 'soy1', 'pol1', 'abs1', 'ara1', 'kar1']},
-    {'id': 'y2', 'title': 'Yazılı deneme 2', 'ids': ['kal2', 'kap2', 'soy2', 'pol2', 'abs2', 'ara2', 'uml1']},
-    {'id': 'y3', 'title': 'Yazılı deneme 3', 'ids': ['kal3', 'kap3', 'soy3', 'pol3', 'abs3', 'ara3', 'kedi1']},
-]

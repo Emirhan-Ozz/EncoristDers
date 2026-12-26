@@ -1,4 +1,4 @@
-/* MBP205 · Özet: tahtadaki 7 başlık için kısa özet + sınavda yazılacak boyutta kısa Java örnekleri.
+/* MBP205 · Özet: final konuları için kısa özet + sınavda yazılacak boyutta kısa Java örnekleri.
    #ozet · #ozet/<id>
    Örnekler bilerek kısa: tam dosya değil, sadece kavramı gösteren satırlar (main yok). Hepsi stub eklenerek javac ile derlendi. */
 (function () {
@@ -128,6 +128,40 @@
 '+----------------------+\n|        Hesap         |\n+----------------------+\n| - bakiye : int       |\n+----------------------+\n| + getBakiye() : int  |\n| + paraCek(m : int)   |\n+----------------------+\n\n  Kedi ────▷ Hayvan        kalıtım (extends)\n  Kedi - - -▷ Kosabilir     gerçekleşme (implements)\n  Musteri ───> Hesap        bağlantı (has-a)',
           k: 'class Musteri {\n    private Hesap hesap;   // has-a\n}', pre: 'class Hesap {}' }
       ]
+    },
+    {
+      id: 'generic', title: 'Generic sınıflar',
+      tanim: 'Kullanacağı **tipi parametre olarak** alan sınıftır. Tip yerine `<T>` yazılır, gerçek tip nesne oluşturulurken verilir.',
+      maddeler: ['**Kod tekrarını** azaltır: `IntKutu` ve `StringKutu` yerine tek `Kutu<T>`.', '**Tip güvenliği:** yanlış tip konursa derleme hatası olur.', 'İlkel tip olmaz: `Kutu<int>` değil `Kutu<Integer>`.'],
+      kodlar: [{ b: 'tanım', pre: 'import java.util.ArrayList;', k: 'class Kutu<T> {\n    private T eleman;\n    public void koy(T e) { eleman = e; }\n    public T al() { return eleman; }\n}' },
+        { b: 'kullanım', k: 'Kutu<Integer> k = new Kutu<>();\nk.koy(5);\nKutu<String> s = new Kutu<>();\ns.koy("Pazar");' }]
+    },
+    {
+      id: 'exception', title: 'Exception handling',
+      tanim: 'Program **çalışırken** oluşan hatayı yakalayıp programın **durmadan devam etmesini** sağlamaktır.',
+      maddeler: ['`try`: hata çıkabilecek kod. `catch`: hata olunca çalışır. `finally`: **her durumda** çalışır.', '`throw` hatayı fırlatır, `throws` metodun hata fırlatabileceğini bildirir.', 'Kendi hatan: `class MyException extends Exception`.', 'Genel `Exception` en son `catch`\'e yazılır.'],
+      kodlar: [{ b: 'try – catch – finally', k: 'try {\n    System.out.println(5 / 0);\n} catch (ArithmeticException e) {\n    System.out.println("Hata");\n} finally {\n    System.out.println("Bitti");\n}' },
+        { b: 'kendi hatan', k: 'class MyException extends Exception { }\n\nvoid dene() throws MyException {\n    throw new MyException();\n}' }]
+    },
+    {
+      id: 'koleksiyon', title: 'List, HashSet, HashMap',
+      tanim: 'Birden çok elemanı tutan, **boyutu kendiliğinden büyüyen** hazır sınıflardır.',
+      tablo: [['', 'ArrayList', 'HashSet', 'HashMap'], ['Tutar', 'Sıralı liste', 'Benzersiz eleman', 'Anahtar → değer'], ['Tekrar', 'Olur', '**Olmaz**', 'Anahtar tekrar etmez'], ['Ekleme', '`add`', '`add`', '`put`']],
+      maddeler: ['Aynı anahtara yeniden `put` yapılırsa değer **güncellenir**.', 'Olmayan anahtar için `get` `null` döndürür.'],
+      kodlar: [{ b: 'List ve Set', k: 'List<String> l = new ArrayList<>();\nl.add("Sali"); l.add("Sali");   // 2 eleman\nSet<String> s = new HashSet<>();\ns.add("Sali"); s.add("Sali");   // 1 eleman' },
+        { b: 'Map', k: 'Map<Integer, String> m = new HashMap<>();\nm.put(35, "Izmir");\nSystem.out.println(m.get(35));' }]
+    },
+    {
+      id: 'spring', title: 'Spring Boot ve MVC',
+      tanim: '**Spring** bir Java framework\'üdür. **Spring Boot** onu hazır ayarlarla ve **gömülü Tomcat** sunucusuyla getirir.',
+      maddeler: ['**Model:** veri (`Book`).', '**View:** kullanıcının gördüğü ekran.', '**Controller:** isteği alır, ikisi arasında aracıdır (`BookController`).', '**CRUD:** ekleme, okuma, güncelleme, silme.'],
+      kodlar: [{ b: 'controller', k: '@RestController\npublic class BookController {\n    @Autowired\n    private BookRepo bookRepo;\n\n    @GetMapping("/getAllBooks")\n    public List<Book> getAllBooks() {\n        return bookRepo.findAll();\n    }\n}' }]
+    },
+    {
+      id: 'desen', title: 'Tasarım desenleri (GoF)',
+      tanim: 'Yazılımda sık karşılaşılan tasarım problemlerine verilmiş **tekrar kullanılabilir çözüm kalıplarıdır**. GoF (Gang of Four), 23 deseni anlatan kitabın dört yazarıdır.',
+      maddeler: ['**Yaratımsal:** nesne nasıl oluşturulur (Singleton, Factory Method, Builder).', '**Yapısal:** sınıflar nasıl birleştirilir (Adapter, Decorator, Facade).', '**Davranışsal:** nesneler nasıl haberleşir (Observer, Strategy, State).', 'Finalde sorulacak 5 desen açıklanınca buraya ayrıntısı eklenecek.'],
+      kodlar: []
     }
   ];
 
@@ -206,23 +240,48 @@
      Yeni konu anlatımı eklenince ilgili satıra k yaz; k boşsa kartta "Konu anlatımı henüz eklenmedi" yazar. */
   var FINAL_MODE = true;
   var FINAL = [
-    { t: 'Tasarım desenleri (GoF)', m: ['**GoF = Gang of Four** (dörtlü çete)'] },
+    { t: 'Tasarım desenleri (GoF)', m: ['Hoca 5 desen seçti, sunumlar bitince açıklayacak. Finalde bunlardan **1 tanesi** sorulacak.'], k: [['#tekrar/desen', 'Genel bakış'], ['#test/konu-desen', 'Test']] },
     { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
-    { t: 'Soyut sınıf ve arayüz', m: ['Abstract class ve interface'], k: [['#tekrar/soyut', 'Soyut sınıf'], ['#tekrar/arayuz', 'Arayüz'], ['#tekrar/karsilastirma', 'Farkları (tablo)']] },
-    { t: 'Generic (jenerik) sınıflar', m: ['Örnek: `Kitap<T>`'] },
-    { t: 'Exception handling (hata ayıklama)', m: ['`try` – `catch` – `finally`'] },
-    { t: 'List, HashSet, HashMap', m: ['Üç koleksiyon başlığı'] },
-    { t: 'UML', m: ['Sınıf diyagramı'], k: [['#tekrar/uml', 'UML diyagramları'], ['#test/konu-uml', 'UML testi']] },
-    { t: 'Spring Boot', m: ['**MVC:** Controller ↔ Model (data) ve View', 'Tahtada "Spring başka bir şey" notu ve okunmayan bir örnek yazısı da var.'] }
+    { t: 'Soyut sınıf ve arayüz', m: ['Tahtadaki karşılaştırma tablosu aşağıda.'], k: [['#tekrar/soyut', 'Soyut sınıf'], ['#tekrar/arayuz', 'Arayüz'], ['#tekrar/karsilastirma', 'Farkları'], ['#tekrar/kargo', 'Kargo Projesi']] },
+    { t: 'Generic (jenerik) sınıflar', m: ['Örnek: `Kitap<T>`'], k: [['#tekrar/generic', 'Konu'], ['#test/konu-generic', 'Test'], ['#yazili/konu-8', 'Yazılı']] },
+    { t: 'Exception handling (hata yakalama)', m: ['`try` – `catch` – `finally`'], k: [['#tekrar/exception', 'Konu'], ['#test/konu-exception', 'Test'], ['#yazili/konu-9', 'Yazılı']] },
+    { t: 'List, HashSet, HashMap', m: ['Farkları ve hangisinin ne zaman kullanılacağı'], k: [['#tekrar/koleksiyon', 'Konu'], ['#test/konu-koleksiyon', 'Test'], ['#yazili/konu-10', 'Yazılı']] },
+    { t: 'UML', m: ['Sınıf diyagramı'], k: [['#tekrar/uml', 'Konu'], ['#test/konu-uml', 'Test'], ['#yazili/konu-7', 'Yazılı']] },
+    { t: 'Spring Boot', m: ['**MVC:** Model (data), View, Controller', '"Spring başka bir şey" · "Tomcat kullandık ama biz seçmedik"'], k: [['#tekrar/spring', 'Konu'], ['#test/konu-spring', 'Test'], ['#yazili/konu-11', 'Yazılı']] }
+  ];
+  /* Final tahtasındaki tablo, satır satır */
+  var TAHTA_TABLO = [
+    ['Soyut metot', 'Olabilir', 'Her metot soyut'],
+    ['Nesne', 'Üretilmez', 'Üretilmez'],
+    ['Referans', 'Olur', 'Olur'],
+    ['Ekleme', '`extends`', '`implements`'],
+    ['Sayı', '**1 adet**', '**Sınırsız**'],
+    ['Kapsülleme', 'Var', 'Yok, her şey `public`'],
+    ['Değişken', 'Olur', '**SABİT**']
+  ];
+  /* Kod sorularında puanın çoğunu getiren kelimeler (tools/final_yazili.py'deki ağırlıklarla aynı mantık) */
+  var ANAHTAR = [
+    ['Kalıtım', '`class Kedi extends Hayvan`', '`@Override`, `super`'],
+    ['Kapsülleme', '`private int bakiye;`', '`getBakiye()`, `setBakiye()`'],
+    ['Çok biçimlilik', '`Hayvan h = new Kedi();`', '`ArrayList<Hayvan>`'],
+    ['Soyut sınıf', '`abstract class Sekil`', '`abstract double alan();`'],
+    ['Arayüz', '`interface Ucabilir`', '`class Kus implements Ucabilir`'],
+    ['Generic', '`class Kutu<T>`', '`Kutu<Integer>`'],
+    ['Hata yakalama', '`try { } catch (Exception e) { } finally { }`', '`throw new`, `throws`, `extends Exception`'],
+    ['Koleksiyonlar', '`HashMap<Integer, String>`', '`put`, `get` · List ve Set için `add`'],
+    ['Spring Boot', '`@RestController`', '`@GetMapping("/adres")`, `@Autowired`']
   ];
   function renderFinal(app) {
     document.title = 'Final konuları · MBP205';
-    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">Hocanın tahtaya yazdığı 8 başlık. Sınav: 5 Ocak, 14:45.</p></header>' +
+    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">5 Ocak, 14:45. Vizedeki gibi: birkaç anlatma, birkaç kod yazma sorusu (yaklaşık 7 soru). Aşağıda hocanın tahtaya yazdığı 8 başlık var.</p></header>' +
       '<div class="fn-grid">' + FINAL.map(function (f, i) {
         return '<section class="oz-card fn" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
           f.m.map(function (x) { return '<p>' + md(x) + '</p>'; }).join('') +
           '<div class="fn-alt">' + (f.k ? f.k.map(function (l) { return '<a class="btn-link" href="' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('') : '<small>Konu anlatımı henüz eklenmedi</small>') + '</div></section>';
       }).join('') + '</div>' +
+      '<section class="oz-card"><h2>Kod sorusunda önce bunları yaz</h2><p class="oz-tanim">Kod sorularında önemli olan içerik değil <b>anahtar kelimeler</b>. Vizede 15 puanlık kalıtım sorusunda <code>extends</code> yazmak 10, içerik 5 puandı.</p>' +
+      table(['Konu', 'En önemli kısım', 'Bunları da ekle'], ANAHTAR) + '<p style="margin:0"><a class="btn-link" href="#yazili">Yazılı provada dene</a></p></section>' +
+      '<section class="oz-card"><h2>Tahtadaki tablo: soyut sınıf ve arayüz</h2>' + table(['', 'Soyut sınıf', 'Arayüz'], TAHTA_TABLO) + '</section>' +
       '<section class="oz-card"><h2>Tahtanın fotoğrafı</h2><a href="assets/tahta-final.webp" target="_blank" rel="noopener"><img class="oz-img" loading="lazy" src="assets/tahta-final.webp" alt="Hocanın final tahtası: tasarım desenleri, NTP prensipleri, soyut sınıf ve arayüz, generic, exception handling, List/HashSet/HashMap, UML, Spring Boot MVC"></a>' +
       '<p class="oz-fix">Büyütmek için fotoğrafa tıkla.</p></section>';
     var m = /^#onemli\/(\d+)/.exec(location.hash), el = m && document.getElementById('fn-' + m[1]);
