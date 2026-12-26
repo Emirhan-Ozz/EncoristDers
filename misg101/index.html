@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="../tema.css?v=20261226a">
-  <link rel="stylesheet" href="../ders.css?v=20261226b">
+  <link rel="stylesheet" href="../tema.css?v=20261226b">
+  <link rel="stylesheet" href="../ders.css?v=20261226c">
   <script>
     (function () {
       var t = localStorage.getItem('phpvize-theme');
@@ -38,6 +38,10 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 <body>
   <header class="topbar">
     <div class="topbar-inner">
+      <nav class="gezin" aria-label="Sayfalar arası">
+        <a class="geri" href="../" aria-label="Önceki sayfaya dön" title="Önceki sayfa"><i></i><span>Geri</span></a>
+        <a class="ana" href="../" aria-label="Ana sayfaya dön" title="Ana sayfa"><i></i><span>Ana sayfa</span></a>
+      </nav>
       <a class="brand" href="#test" aria-label="MISG101 İş Sağlığı ve Güvenliği"><i></i>MISG101<span>İş Sağlığı ve Güvenliği</span></a>
       <nav class="tabs" aria-label="Bölümler">
         <a href="#test" class="active">Test</a>
@@ -49,7 +53,8 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
   <main id="app" class="container"></main>
 
   <script src="questions.js?v=1"></script>
-  <script src="../kit.js?v=20261226b"></script>
+  <script src="../gezin.js?v=20261226a"></script>
+  <script src="../kit.js?v=20261226c"></script>
   <script src="assets/app.js?v=20261226a"></script>
 </body>
 </html>

@@ -82,7 +82,9 @@ code {
   transition: background .15s, color .15s;
 }
 .theme-btn:hover { color: var(--text); background: var(--surface-2); }
-/* kit.js tema düğmesini buraya alır; dar ekranda ev ve arama düğmeleri de gelir */
+/* Geri / Ana sayfa: tema.css + gezin.js. Yer daralınca yalnız simgeler kalır. */
+.topbar-inner .gezin { margin-right: -10px; }
+/* kit.js tema düğmesini buraya alır; dar ekranda arama düğmesi de gelir */
 .topbar-tools { flex: none; display: flex; gap: 2px; margin-left: auto; }
 
 .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 110px; }
@@ -545,6 +547,7 @@ table.words td.hid * { visibility: hidden; }
 .q-img { display: block; height: 160px; width: auto; max-width: 100%; margin: 14px 0 6px; border-radius: 14px; background: #fff; }
 
 /* ---------- Tablet ve telefon ---------- */
+@media (max-width: 1279px) { .gezin span { display: none; } .gezin a { padding: 0; } }
 @media (max-width: 1100px) { .brand span { display: none; } }
 @media (max-width: 900px) {
   html { scroll-padding-top: calc(var(--bar) + 66px); }
@@ -606,7 +609,8 @@ table.words td.hid * { visibility: hidden; }
 @media (max-width: 560px) { .match-row { grid-template-columns: 1fr; gap: 6px; } }
 @media (max-width: 720px) {
   .topbar-inner { flex-wrap: wrap; gap: 0 8px; padding: 0 14px; align-content: flex-start; }
-  .brand, .topbar-tools { margin-top: 9px; }
+  .gezin, .brand, .topbar-tools { margin-top: 9px; }
+  .topbar-inner .gezin { margin-right: 0; }
   .tabs { order: 3; flex: 1 0 100%; margin: 4px -14px 0; padding: 0 14px 7px; }
   .tabs a { padding: 6px 11px; }
   /* tek sekmeli sitelerde (Python, İSG) sekme satırı gereksiz: marka zaten listeye götürür */

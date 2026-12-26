@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="../tema.css?v=20261226a">
+<link rel="stylesheet" href="../tema.css?v=20261226b">
 <style id="vt-slide">
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-out-l}
@@ -35,8 +35,6 @@ body{font-size:1rem; line-height:1.6}
 header{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border)}
 header .wrap{padding-top:13px; padding-bottom:13px}
 .top{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap}
-.back{color:var(--muted); text-decoration:none; font-size:.95rem}
-.back:hover{color:var(--text)}
 .brand{position:relative; display:flex; align-items:center; gap:10px; font:700 1rem/1 var(--display)}
 .brand::before{content:""; width:36px; height:36px; border-radius:11px; background:var(--kapak)}
 .brand::after{content:""; position:absolute; left:6px; top:6px; width:24px; height:24px; background:var(--accent); -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
@@ -82,6 +80,8 @@ dialog::backdrop{background:oklch(.15 .01 298 / .6)}
 dialog p{margin:0 0 20px}
 dialog .row{display:flex; gap:10px; justify-content:flex-end}
 dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--surface)}
+@media (max-width:860px){ .gezin span{display:none} .gezin a{padding:0} }
+@media (max-width:359px){ .brand::before, .brand::after{display:none} }
 @media (max-width:640px){
   html{font-size:17px; scroll-padding-top:190px}
   .wrap{padding:0 14px 80px}
@@ -98,7 +98,10 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="../#final">← Final</a>
+      <nav class="gezin" aria-label="Sayfalar arası">
+        <a class="geri" href="../" aria-label="Önceki sayfaya dön" title="Önceki sayfa"><i></i><span>Geri</span></a>
+        <a class="ana" href="../" aria-label="Ana sayfaya dön" title="Ana sayfa"><i></i><span>Ana sayfa</span></a>
+      </nav>
       <span class="brand">MBP251 · Yapay Zeka</span>
       <div class="score"><span><b id="sDone">0</b>/108 çözüldü</span><span class="o"><b id="sOk">0</b> doğru</span><span class="x"><b id="sNo">0</b> yanlış</span></div>
     </div>
@@ -120,6 +123,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
   <div class="end" id="end"></div>
 </main>
 <dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="dlgNo">Vazgeç</button><button class="del" id="dlgYes">Sil</button></div></dialog>
+<script src="../gezin.js?v=20261226a"></script>
 <script src="sorular.js?v=20261210a"></script>
 <script>
 (function(){
@@ -236,7 +240,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
       render(); scrollTo(0, 0);
     });
   });
-  document.querySelector('.back').addEventListener('click', function(){ touched = false; });
+  document.querySelector('.gezin').addEventListener('click', function(){ touched = false; });
   addEventListener('beforeunload', function(e){ if (touched){ e.preventDefault(); e.returnValue = ''; } });
   render();
 })();
