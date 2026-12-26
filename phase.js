@@ -23,8 +23,10 @@
     'html:active-view-transition-type(phase)::view-transition-new(phase-top){animation:none}' +
     'html:active-view-transition-type(phase)::view-transition-old(phase-top){display:none}' +
     'html:active-view-transition-type(phase)::view-transition{pointer-events:none}' +
-    '@keyframes phase-out{to{opacity:0;filter:blur(3px);transform:translateY(-8px)}}' +
-    '@keyframes phase-in{from{opacity:0;filter:blur(3px);transform:translateY(10px)}}';
+    '@keyframes phase-out{to{opacity:0;transform:translateY(-8px)}}' +
+    '@keyframes phase-in{from{opacity:0;transform:translateY(12px)}}' +
+    '::view-transition-group(bolum){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.3,1);overflow:clip;border-radius:24px}' +
+    '::view-transition-old(bolum),::view-transition-new(bolum){height:100%;width:100%;object-fit:cover;object-position:left top;animation-duration:.26s}';
   (document.head || document.documentElement).appendChild(css);
 
   function first(h) { return (h || '').replace(/^#\/?/, '').split('/')[0]; }
@@ -39,6 +41,16 @@
     return true;
   }
 
+  /* Tıklanan test kartı test başlığına dönüşür (geri dönünce tersi); kapaklar birbirine */
+  var kart = null;
+  document.addEventListener('click', function (e) { kart = e.target.closest ? e.target.closest('a.test-card') : null; }, true);
+  function ekranda(el) { if (!el) return null; var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width ? el : null; }
+  function bolum(h, eski) {
+    if (first(h) === 'test' && rest(h)) return ekranda(document.querySelector('.test-head'));
+    var id = first(eski) === 'test' && rest(eski);
+    return ekranda(id ? document.querySelector('a.test-card[href="#test/' + id + '"]') : document.querySelector('.kapak, #t-format'));
+  }
+
   var add = window.addEventListener;
   window.addEventListener = function (type, fn, opts) {
     if (type !== 'hashchange' || typeof fn !== 'function') return add.call(this, type, fn, opts);
@@ -47,7 +59,15 @@
       if (!wanted(from, to)) return fn.call(this, e);
       var self = this;
       try {
-        document.startViewTransition({ update: function () { fn.call(self, e); }, types: ['phase'] });
+        var teste = first(to) === 'test' && rest(to), a = teste ? ekranda(kart && kart.isConnected ? kart : null) : bolum(from, to), b = null;
+        if (a) a.style.viewTransitionName = 'bolum';
+        var vt = document.startViewTransition({ update: function () {
+          fn.call(self, e);
+          if (a) a.style.viewTransitionName = '';
+          b = a && bolum(to, from); if (b) b.style.viewTransitionName = 'bolum';
+        }, types: ['phase'] });
+        vt.ready.catch(function () { /* yenisi başladı, bu atlandı */ });
+        vt.finished.then(function () { if (b) b.style.viewTransitionName = ''; }, function () { if (b) b.style.viewTransitionName = ''; });
       } catch (err) {
         fn.call(self, e);
       }

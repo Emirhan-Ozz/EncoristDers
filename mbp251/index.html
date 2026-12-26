@@ -11,27 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="../tema.css?v=20261226b">
-<style id="vt-slide">
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-out-l}
-::view-transition-new(root){animation:.5s cubic-bezier(.65,0,.25,1) both vt-in-r}
-html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-r}
-html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-l}
-@keyframes vt-out-l{to{transform:translateX(-100%)}}
-@keyframes vt-in-r{from{transform:translateX(100%)}}
-@keyframes vt-out-r{to{transform:translateX(100%)}}
-@keyframes vt-in-l{from{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-</style>
-<script id="vt-dir">
-addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=navigation.activation;if(!a||!a.from)return;var d=function(u){return new URL(u).pathname.replace(/index\.html$/,'').split('/').filter(Boolean).length};e.viewTransition.types.add(d(a.entry.url)<d(a.from.url)?'back':'forward')}catch(_){}});
-</script>
+<link rel="stylesheet" href="../tema.css?v=20261227a">
+<link rel="expect" href="#son" blocking="render">
+<script src="../gecis.js?v=20261227a"></script>
+<link rel="stylesheet" href="../canli.css?v=20261227a">
 <style>
 /* Renkler, yazı tipleri ve motif ../tema.css'ten gelir (data-ders="mbp251") */
 html{font-size:18px; scroll-padding-top:170px}
 body{font-size:1rem; line-height:1.6}
-.wrap{max-width:900px; margin:0 auto; padding:0 20px 90px}
+.wrap{max-width:900px; margin:0 auto; padding:0 20px 130px}
 header{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border)}
 header .wrap{padding-top:13px; padding-bottom:13px}
 .top{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap}
@@ -49,9 +37,11 @@ header .wrap{padding-top:13px; padding-bottom:13px}
 .tools button:hover{color:var(--text); background:var(--surface-2)}
 .tools button.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
 .tools .sp{flex:1}
-.kapak{position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; min-height:172px; margin:28px 0 22px; padding:32px 220px 32px 44px; border-radius:24px; background:var(--kapak)}
+.kapak{position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; min-height:172px; margin:28px 0 22px; padding:32px 262px 32px 44px; border-radius:28px; background:radial-gradient(110% 150% at 100% 0%, var(--kapak-2), transparent 62%), var(--kapak)}
+.panolu.kapak h1, .panolu.kapak .lead{max-width:none}
+.kapak h1{font-size:clamp(2rem,4.6vw,2.75rem); letter-spacing:-.02em}
 .kapak::after{content:""; position:absolute; right:44px; top:50%; width:140px; height:140px; transform:translateY(-50%); background:var(--accent); opacity:.42; -webkit-mask:var(--art) center/contain no-repeat; mask:var(--art) center/contain no-repeat}
-h1{font-size:clamp(1.9rem,4.4vw,2.6rem); font-weight:700; letter-spacing:-.012em; line-height:1.08; margin:0 0 10px}
+h1{font-size:clamp(2rem,5vw,3rem); font-weight:700; letter-spacing:-.012em; line-height:1.08; margin:0 0 10px}
 .lead{color:color-mix(in oklab,var(--text) 78%,var(--muted)); margin:0}
 .q{background:var(--surface); border-radius:20px; box-shadow:var(--shadow); padding:22px 26px 26px; margin:0 0 16px; transition:box-shadow .2s}
 .q.ok{box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ok) 55%,transparent)} .q.no{box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--bad) 55%,transparent)} .q.nil{box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--accent) 55%,transparent)}
@@ -69,10 +59,11 @@ h1{font-size:clamp(1.9rem,4.4vw,2.6rem); font-weight:700; letter-spacing:-.012em
 .done .opt.wrong{background:var(--bad-soft); border-color:color-mix(in oklab,var(--bad) 60%,transparent)} .opt.wrong i{background:var(--bad); color:var(--surface)}
 .done .opt:not(.right):not(.wrong){opacity:.62}
 .exp{display:none; margin-top:16px; padding:14px 18px; border-radius:14px; background:var(--accent-soft); font-size:.97rem}
+.sonraki{background:var(--surface); display:block; margin-top:12px}
 .exp b{color:var(--accent)}
 .done .exp{display:block}
-.reveal, .end button, dialog button{font:600 .96rem/1.4 var(--font); padding:9px 18px; border:0; border-radius:11px; background:var(--accent-soft); color:var(--accent); cursor:pointer; transition:background .15s}
-.reveal:hover, .end button:hover, dialog button:hover{background:color-mix(in oklab,var(--accent) 24%,var(--surface))}
+.reveal, .sonraki, .end button, dialog button{font:600 .96rem/1.4 var(--font); padding:9px 18px; border:0; border-radius:11px; background:var(--accent-soft); color:var(--accent); cursor:pointer; transition:background .15s}
+.reveal:hover, .sonraki:hover, .end button:hover, dialog button:hover{background:color-mix(in oklab,var(--accent) 24%,var(--surface))}
 .empty{text-align:center; color:var(--muted); padding:56px 20px; border-radius:20px; background:var(--surface)}
 .end{display:flex; gap:10px; justify-content:center; margin-top:24px}
 dialog{border:0; border-radius:22px; background:var(--surface); color:var(--text); box-shadow:var(--golge-ust); padding:26px 28px 24px; max-width:420px; width:calc(100% - 40px)}
@@ -84,12 +75,12 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
 @media (max-width:359px){ .brand::before, .brand::after{display:none} }
 @media (max-width:640px){
   html{font-size:17px; scroll-padding-top:190px}
-  .wrap{padding:0 14px 80px}
+  .wrap{padding:0 14px 120px}
   .score{margin-left:0; width:100%}
   .tools{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px; scrollbar-width:none} .tools::-webkit-scrollbar{display:none} .tools button{flex:none}
   .kapak{min-height:0; margin:16px 0 14px; padding:24px 20px; border-radius:20px}
   .kapak::after{right:16px; top:18px; width:84px; height:84px; transform:none}
-  .kapak h1{padding-right:100px; min-height:78px}
+  .panolu.kapak h1{padding-right:112px; min-height:100px}
   .q{padding:18px 16px; border-radius:18px} .qh{gap:11px} .opt{padding:10px 11px; gap:11px}
 }
 </style>
@@ -245,5 +236,8 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
   render();
 })();
 </script>
+<script src="../pano.js?v=20261227a"></script>
+<script src="../canli.js?v=20261227a"></script>
+<i id="son" hidden></i>
 </body>
 </html>
