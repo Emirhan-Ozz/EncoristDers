@@ -10,22 +10,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%2323334f'/%3E%3Cg fill='none' stroke='%23a8c8ff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Cpath d='M24 20h58a12 12 0 0 1 12 12v72H36a12 12 0 0 1-12-12zM24 92a12 12 0 0 1 12-12h58M44 40h30M44 56h18'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="tema.css?v=20261229a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=HouseNrd&display=swap">
+<link rel="stylesheet" href="tema.css?v=20261230a">
 <script src="gecis.js?v=20261227a"></script>
 <style>
   /* Renkler, yazı tipleri ve ders motifleri tema.css'te. Bir kart ya da satır data-ders="kod" alınca kendi tonuna geçer. */
   @property --pk{syntax:'<color>'; inherits:true; initial-value:#1c2434}
   @property --pk2{syntax:'<color>'; inherits:true; initial-value:#1c2434}
+  @property --pk3{syntax:'<color>'; inherits:true; initial-value:#1c2434}
   body{min-height:100vh; display:flex; flex-direction:column; font-size:17px; line-height:1.55; overflow-x:clip}
   main{width:100%; padding:0 0 80px; flex:1}
-  main > section{width:min(1180px,92vw); margin-inline:auto}
+  main > section{width:min(1320px,92vw); margin-inline:auto}
   a{color:inherit}
   h1{font-size:clamp(2.3rem,5.6vw,3.7rem); font-weight:700; line-height:1.04; letter-spacing:-.018em; margin:0 0 14px}
   .lead{color:var(--muted); max-width:52ch; margin:0 0 20px; font-size:1.08rem}
   .eyebrow{font:600 1.05rem/1.3 var(--display); color:var(--accent); margin:0 0 6px}
-  .sec{font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:700; line-height:1.2; letter-spacing:-.012em; margin:0 0 20px}
-  .sec.gap{margin:76px 0 22px}
+  .sec{font-size:clamp(2.1rem,4.4vw,3.5rem); font-weight:800; line-height:1; letter-spacing:-.035em; margin:0 0 26px}
+  .sec.gap{margin:96px 0 28px}
   .gizli-yazi{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 
   /* ---------- üst satır ---------- */
@@ -39,22 +41,22 @@
   .theme-btn:hover{color:var(--text); background:var(--surface-2); rotate:180deg}
 
   /* ---------- pano: seçili sınav, geri sayım, sınav haftası ---------- */
-  #final{width:auto; display:grid; grid-template-columns:minmax(16px,1fr) minmax(0,1180px) minmax(16px,1fr)}
+  #final{width:auto; display:grid; grid-template-columns:minmax(16px,1fr) minmax(0,1320px) minmax(16px,1fr)}
   #final > *{grid-column:2; min-width:0}
-  #final > #cd{grid-column:1/-1; justify-self:center; width:min(1532px,100% - 28px)}
-  .cd-hero{--pk:var(--kapak); --pk2:var(--kapak-2); position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; min-height:clamp(560px,calc(100svh - 96px),760px);
-    padding:34px clamp(22px,4vw,60px) 26px; border-radius:36px; color:var(--text); touch-action:pan-y;
-    background:radial-gradient(120% 130% at 100% 0%,var(--pk2),transparent 62%),var(--pk); transition:--pk .7s, --pk2 .7s, color .5s}
+  #final > #cd{grid-column:1/-1; width:100%}
+  .cd-hero{--pk:var(--kapak); --pk2:var(--kapak-2); --pk3:var(--kapak-3); --kx:calc(100% - max(25vw,(100vw - 1320px)/2 + 270px)); position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; min-height:clamp(600px,calc(100svh - 146px),860px);
+    padding:30px max(4vw,(100% - 1320px)/2) 34px; color:var(--text); touch-action:pan-y;
+    background:radial-gradient(circle min(24vw,380px) at 100% 100%,var(--pk3) calc(100% - 1px),transparent),radial-gradient(circle min(28vw,420px) at var(--kx) 42%,var(--pk2) calc(100% - 1px),transparent),var(--pk); transition:--pk .7s, --pk2 .7s, --pk3 .7s, color .5s}
   .cd-hero > *:not(.pano-tuval){position:relative; z-index:1}
   .cd-hero h1{margin:0; font-size:1.15rem; font-weight:600; letter-spacing:0; line-height:1.3; color:color-mix(in oklab,var(--text) 82%,var(--accent))}
   .p-ana{flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:26px 0 30px}
   .cd-hero .lbl{font-weight:600; font-size:1.05rem; color:var(--accent)}
-  .cd-hero h2{margin:6px 0 12px; max-width:min(11.5em, 56%); font-size:clamp(2.7rem,6.3vw,5.6rem); font-weight:700; line-height:.98; letter-spacing:-.028em; text-wrap:balance}
+  .cd-hero h2{margin:6px 0 12px; max-width:min(11.5em, 60%); font-size:clamp(2.9rem,7.6vw,7.4rem); font-weight:800; line-height:.9; letter-spacing:-.045em; text-wrap:balance}
   .cd-hero .when{color:color-mix(in oklab,var(--text) 84%,var(--muted)); font-size:1.12rem}
   .cd-hero .when em{font:600 .95em var(--mono); color:var(--accent); margin-right:6px}
   .cd-boxes{display:flex; gap:clamp(14px,2vw,30px); margin:26px 0 0}
   .cd-boxes div{display:flex; flex-direction:column; min-width:2.2em}
-  .cd-boxes b{display:flex; font:600 clamp(2.4rem,4.2vw,3.7rem)/1.08 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  .cd-boxes b{display:flex; font:800 clamp(2.4rem,4.6vw,4.2rem)/1.08 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
   .cd-boxes div > span{margin-top:2px; font-size:.95rem; color:color-mix(in oklab,var(--text) 72%,var(--muted))}
   .hane{position:relative; display:inline-block; overflow:hidden; overflow:clip; min-width:.58em; text-align:center}
   .hane i{display:block; font-style:normal}
@@ -83,10 +85,10 @@
   .week .gun b{font:700 1.3rem/1.1 var(--display); color:var(--text); font-variant-numeric:tabular-nums}
   .week li.bos{opacity:.55}
   @media (max-width:1240px){ .week li.bos .gun{font-size:0; gap:0; padding-inline:0; justify-content:center} }
-  .week button{position:relative; display:flex; align-items:center; gap:9px; width:100%; min-height:36px; padding:5px 10px 5px 9px; border:0; border-radius:11px; background:color-mix(in oklab,var(--surface) 70%,transparent); color:var(--text);
+  .week button{position:relative; display:flex; align-items:center; gap:9px; width:100%; min-height:36px; padding:5px 10px 5px 9px; border:0; border-radius:11px; background:var(--surface); color:var(--text);
     font:500 .84rem/1.2 var(--mono); text-align:left; white-space:nowrap; cursor:pointer; transition:background .2s, color .2s, transform .22s cubic-bezier(.3,1.6,.5,1)}
   .week button::before{content:""; flex:none; width:9px; height:9px; border-radius:50%; background:var(--accent); transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-  .week button:hover{background:var(--surface); transform:translateY(-2px)}
+  .week button:hover{background:var(--accent-soft); transform:translateY(-2px)}
   .week button:hover::before{transform:scale(1.35)}
   .week button[aria-pressed="true"]{background:var(--accent); color:var(--on-accent); font-weight:600}
   .week button[aria-pressed="true"]::before{background:currentColor}
@@ -118,7 +120,7 @@
 
   /* ---------- ders kartları ---------- */
   .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .grid.ready{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.ready{grid-template-columns:repeat(4,minmax(0,1fr))} .grid.ready a.card:nth-child(-n+2){grid-column:span 2}
   /* Kart dururken hiç dönüştürülmez (düz, tam çözünürlük). Büyüme ölçekle değil gerçek boyutla yapılır. */
   a.card{display:block; height:300px; text-decoration:none; color:var(--text); border-radius:24px; outline:none; position:relative; z-index:0; perspective:1400px}
   .flip{position:absolute; inset:0; transition:transform .7s cubic-bezier(.3,.05,.15,1), inset .35s cubic-bezier(.2,.7,.2,1)}
@@ -176,12 +178,18 @@
   .wm{position:absolute !important; z-index:0 !important; right:-.04em; bottom:-.2em; font:700 4.6rem/1 var(--display); letter-spacing:-.03em; color:var(--surface-2); pointer-events:none; white-space:nowrap; user-select:none}
 
   /* Nokta motifli ön yüz (pano.js): düz motif yerine tuval; pano yüklenmezse düz motif kalır */
-  .front{background:radial-gradient(130% 120% at 100% 0%,var(--kapak-2),transparent 65%),var(--kapak)}
+  .front{background:radial-gradient(circle 150px at calc(100% - 84px) 78px,var(--kapak-2) calc(100% - 1px),transparent),var(--kapak)}
+  .grid.ready a.card:nth-child(-n+2) .front{background:radial-gradient(circle 130px at 100% 100%,var(--kapak-3) calc(100% - 1px),transparent),radial-gradient(circle 180px at calc(100% - 134px) 104px,var(--kapak-2) calc(100% - 1px),transparent),var(--kapak)}
+  .grid.ready a.card:nth-child(-n+2) h2{font-size:clamp(2rem,3.3vw,3rem)}
+  .grid.ready .ready-pill{background:var(--accent); color:var(--on-accent)}
+  .grid.ready .tag{color:var(--text); font-weight:600}
   .panolu.front::before{display:none}
-  .grid.ready a.card{height:330px}
+  .grid.ready a.card{height:350px}
   .grid.ready .front{border-radius:28px; padding:24px 26px}
   .grid.ready .back{border-radius:28px}
-  .grid.ready .front h2{font-size:1.7rem}
+  .grid.ready .front h2{font-size:1.65rem; font-weight:800; line-height:1.02; letter-spacing:-.025em}
+  .soon-grid .front::before{opacity:1}
+  .cd-list li.next .cd-art{background:var(--accent)} .cd-list li.next .cd-art::before{background:var(--on-accent)}
   .front .pano-tuval{position:absolute; z-index:0}
   @media (hover:hover){ .grid.ready a.card .front{transition:box-shadow .25s} .grid.ready a.card:hover .front{box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--accent) 55%,transparent)} }
   .hint.ready-pill{transition:padding .25s cubic-bezier(.3,1.5,.5,1)} a.card:hover .ready-pill{padding-right:18px}
@@ -193,7 +201,7 @@
 
   /* hazırlanan dersler: küçük, dönmeyen kutular (kartın tamamı duruyor; "soon" kalkınca eski hâline döner) */
   a.card.soon{cursor:default}
-  .soon-grid{gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+  .soon-grid{gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
   .soon-grid a.card{height:auto; perspective:none; border-radius:18px}
   .soon-grid .flip, .soon-grid .face{position:relative; inset:auto}
   .soon-grid .flip{height:100%}
@@ -292,7 +300,8 @@
   .steps b{display:block; font-weight:600}
 
   /* ---------- tablet ve telefon ---------- */
-  @media (max-width:980px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:1180px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} .grid.ready a.card:nth-child(-n+2){grid-column:auto} }
+  @media (max-width:980px){
     .week{display:flex; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:22px; margin-inline:calc(clamp(22px,4vw,60px) * -1); padding:4px clamp(22px,4vw,60px) 6px; scrollbar-width:none} .week::-webkit-scrollbar{display:none}
     .week li{flex:none; min-width:112px; scroll-snap-align:start} .week li.bos{display:none} }
   @media (max-width:820px){ .duo{grid-template-columns:1fr} }
@@ -302,19 +311,20 @@
     body{font-size:16px}
     .topbar-inner{padding:10px 4px 10px 8px; gap:8px} .gezin span{display:none} .gezin a{padding:0}
     .sec.gap{margin:52px 0 16px}
-    .cd-hero{min-height:calc(100svh - 84px); padding:22px 20px 18px; border-radius:28px}
+    .cd-hero{min-height:calc(100svh - 134px); padding:22px 20px 18px; background:radial-gradient(circle 172px at calc(100% - 118px) 158px,var(--pk2) calc(100% - 1px),transparent),var(--pk)}
     .p-ana{justify-content:flex-end; padding:206px 0 24px} .when em{display:block}
     .cd-hero h2{max-width:none; font-size:clamp(2.5rem,12.4vw,3.6rem)}
     .cd-boxes{gap:0; width:100%; justify-content:space-between; margin-top:20px} .cd-boxes b{font-size:clamp(2.3rem,11.5vw,3.1rem)}
     .p-dugme{margin-top:22px} .p-dugme > *{padding:13px 19px}
     .week{margin-inline:-20px; padding-inline:20px; scroll-padding-inline:20px} .week button{min-height:42px}
     .p-soru{padding:18px 16px 20px; border-radius:22px; margin-top:14px} .s-metin{font-size:1.06rem}
-    .grid.ready{grid-template-columns:1fr; gap:12px}
+    .grid.ready{grid-template-columns:minmax(0,1fr); gap:12px}
     /* telefonda kart içeriğine göre uzar */
     .grid.ready .face{padding:20px 22px}
     .grid.ready a.card{height:auto}
     .grid.ready .flip, .grid.ready .front{position:relative; inset:auto}
     .grid.ready a.card.hov .flip{inset:auto}
+    .grid.ready a.card:nth-child(-n+2) .front{background:radial-gradient(circle 150px at calc(100% - 84px) 78px,var(--kapak-2) calc(100% - 1px),transparent),var(--kapak)}
     .grid.ready .front .tag{min-height:118px}
     .grid.ready .front::before{top:16px; right:18px; width:88px; height:88px}
     .cd-list li{grid-template-columns:46px 36px minmax(0,1fr); gap:3px 12px; padding:13px 16px 13px 10px}
@@ -328,6 +338,11 @@
 <script>try{var t=localStorage.getItem('encorist-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
+<a class="hn" href="https://emirhan-ozz.github.io/HouseNerd/" target="_blank" rel="noopener">
+  <img src="housenerd.svg" alt="" width="157" height="68">
+  <span><b>Canınız sıkılırsa buyrun: <em>HouseNerd</em></b><small>Deniz ve Emirhan’ın elinden</small></span>
+  <i>Oyna</i>
+</a>
 <header class="topbar-inner">
   <a class="marka" href="./" aria-label="EncoristDers, ana sayfa"><i></i>EncoristDers</a>
   <nav class="gezin" aria-label="Sayfalar arası">
@@ -888,6 +903,7 @@
     <div class="cd" id="cdAll"></div>
   </section>
 </main>
+<footer class="imza">Deniz ve Emirhan tarafından yapıldı</footer>
 <script>
 (function(){
   if (matchMedia('(hover: none)').matches) return;
@@ -949,8 +965,8 @@ document.getElementById('themeBtn').addEventListener('click', function(){
 document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
   if (!f.closest('#final')) return;
   var p = window.Pano && Pano(f, { aralik:7, mercek:46, tikla:false,
-    yer:function(w,h){ var b = f.querySelector('h2').offsetTop, s = Math.min(180, w*.5, b-14); return { x:w-s-14, y:Math.max(6, (b-s)/2-2), s:s }; },
-    maske:function(x,y,w,h){ return Math.max(0, Math.min(1, (x/w-.3)/.4))*Math.max(0, 1-(y/h)/.68); } });
+    yer:function(w,h){ var b = f.querySelector('h2').offsetTop, s = Math.min(180, w*.5, b-14); if (w > 520) return { x:w-216, y:20, s:164 }; return { x:w-s-14, y:Math.max(12, (b-s)/2-2), s:s }; },
+    maske:function(x,y,w,h){ if (w > 520) return Math.max(0, Math.min(1, (x/w-.5)/.25)); return Math.max(0, Math.min(1, (x/w-.3)/.4))*Math.max(0, 1-(y/h)/.68); } });
   if (!p) return;
   f.classList.add('panolu');
   var k = f.closest('a.card'); k.addEventListener('pointerenter', function(){ p.parla(); });

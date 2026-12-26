@@ -20,25 +20,29 @@
 .kayanli { position: relative; }
 .toc.kayanli { position: sticky; }
 .kayan { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 10px; background: var(--accent-soft); pointer-events: none; transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .3s cubic-bezier(.2, .9, .3, 1), height .3s, opacity .2s; }
+.tabs .kayan { background: var(--accent); }
 .kayanli a { position: relative; z-index: 1; }
 .kayanli a.active { background: none; }
 
 /* ---------- Kapaklar ---------- */
 .kapak, .review-main > #t-format, .result {
-  background: radial-gradient(110% 150% at 100% 0%, var(--kapak-2), transparent 62%), var(--kapak);
+  background:
+    radial-gradient(circle 190px at 100% 100%, var(--kapak-3) calc(100% - 1px), transparent),
+    radial-gradient(circle 250px at calc(100% - 150px) 40%, var(--kapak-2) calc(100% - 1px), transparent),
+    var(--kapak);
   border-radius: 30px;
 }
-.kapak { min-height: 236px; padding: 40px 48px; }
+.kapak { min-height: 290px; padding: 44px 52px; }
 .review-main > #t-format { padding: 46px 44px 40px; }
-.kapak h1, #t-format h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); letter-spacing: -.024em; line-height: 1; margin-bottom: 14px; }
+.kapak h1, #t-format h1 { font-size: clamp(2.4rem, 5.8vw, 4.2rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; margin-bottom: 14px; }
 .kapak .lead, #t-format > .lead { font-size: 1.06rem; }
 @media (min-width: 641px) { .panolu#t-format > h1, .panolu#t-format > .lead { max-width: calc(100% - 222px); } .panolu.kapak h1, .panolu.kapak .lead { max-width: min(66ch, calc(100% - 270px)); } }
 .panolu.kapak::after, .panolu#t-format::after { display: none; }
 #t-format > .pano-tuval, .kapak > .pano-tuval, .result > .pano-tuval { position: absolute; z-index: 0; }
 
 /* ---------- Test kartları ---------- */
-a.test-card { position: relative; overflow: hidden; border-radius: 22px; transition: background .2s, transform .3s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s; }
-a.test-card:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 45%, transparent), var(--golge-ust); }
+a.test-card { position: relative; overflow: hidden; border-radius: 22px; transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s; }
+a.test-card:hover { transform: translateY(-5px); box-shadow: var(--golge-ust); }
 a.test-card:active { transform: translateY(-1px) scale(.985); transition-duration: .08s; }
 .noktalar { display: grid; grid-template-columns: repeat(auto-fill, 9px); gap: 5px 5px; margin: 16px 0 0; }
 .noktalar + .meta { margin-top: 0; }
@@ -159,3 +163,11 @@ tbody tr { transition: background .12s; }
   .topbar::after, .noktalar i, .opt.right, .q.salla *, .exp, .seri, .h-serit i, .result, .result .bar > span, .perde strong { animation: none !important; }
 }
 @media print { .harita, .kip, .tus, .sina, .kopya, .canli-alt { display: none; } }
+
+/* uzun afişlerde daire kutuların arkasına inmez, motifin arkasında kalır */
+@media (min-width: 641px) { .review-main > #t-format, .result { background: radial-gradient(circle 200px at calc(100% - 128px) 122px, var(--kapak-2) calc(100% - 1px), transparent), var(--kapak); } }
+/* telefonda afişin daireleri motifle birlikte küçülür */
+@media (max-width: 640px) {
+  .kapak, .review-main > #t-format, .result { background:
+    radial-gradient(circle 96px at calc(100% - 48px) 58px, var(--kapak-2) calc(100% - 1px), transparent), var(--kapak); }
+}

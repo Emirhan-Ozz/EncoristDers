@@ -64,7 +64,7 @@ code {
   transition: background .15s, color .15s;
 }
 .tabs a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
-.tabs a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.tabs a.active { color: var(--on-accent); background: var(--accent); font-weight: 600; }
 .tabs a:focus-visible { outline-offset: -2px; }
 
 .theme-btn {
@@ -90,8 +90,8 @@ code {
 .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 110px; }
 
 h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: 1.95rem; font-weight: 700; letter-spacing: -.012em; margin: 0 0 8px; }
-h2 { font-size: 1.36rem; font-weight: 700; letter-spacing: -.005em; margin: 0; }
+h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.012em; margin: 0 0 8px; }
+h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -.005em; margin: 0; }
 h3 { font-size: 1.08rem; font-weight: 600; margin: 26px 0 8px; }
 .lead { color: var(--muted); margin: 0 0 20px; max-width: 68ch; }
 
@@ -252,22 +252,22 @@ pre.code .t, pre.code .ty { color: oklch(.82 .080 240); }
 pre.code .an { color: oklch(.84 .080 90); }
 
 /* ---------- Test listesi ---------- */
-.group-title { margin: 40px 0 6px; font: 700 1.28rem/1.3 var(--display); }
+.group-title { margin: 52px 0 6px; font: 800 1.75rem/1.2 var(--display); letter-spacing: -.015em; }
 .group-title + .lead { font-size: .95rem !important; margin: 0 0 14px !important; }
 .group-title + .test-grid { margin-top: 14px; }
 .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 a.test-card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
+  background: color-mix(in oklab, var(--accent) 9%, var(--surface));
   color: var(--text);
   border-radius: 18px;
   box-shadow: var(--shadow);
   padding: 18px 20px 16px;
   transition: background .18s, transform .18s;
 }
-a.test-card:hover { background: var(--accent-soft); text-decoration: none; transform: translateY(-2px); }
-.test-card .t { font: 600 1.12rem/1.3 var(--display); }
+a.test-card:hover { background: var(--kapak); text-decoration: none; transform: translateY(-2px); }
+.test-card .t { font: 700 1.24rem/1.25 var(--display); }
 .test-card .d { color: var(--muted); font-size: .92rem; line-height: 1.5; margin-top: 5px; }
 .test-card .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: auto; padding-top: 14px; font-size: .86rem; color: var(--muted); }
 /* Yanlışlarım: tek kart, satır boyunca */
