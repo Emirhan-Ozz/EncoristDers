@@ -12,3 +12,10 @@
 - **Yeni ders hazır olunca:** kartı "Hazırlanıyor" grubundan `.grid.ready` içine taşı, `soon` ve `aria-disabled`'ı kaldır, `href` ver. Geri sayımdaki "Çalış" düğmesi ve takvim bağlantısı kendiliğinden gelir.
 - **İSG soruları:** `misg101/tools/sorular1.txt`, `sorular2.txt` → `py -3 misg101/tools/build.py` (20 soru, 4 farklı şık, tekrar, yasak kelime kontrolü yapar) → `misg101/index.html`'de `questions.js?v=` artır.
 - **İşaret görselleri:** `misg101/assets/isaret/`; `tools/isaret.py` ekran görüntülerinden kırpar.
+
+## Tasarım (26 Aralık 2026)
+- **Tek kaynak:** renkler, yazı tipleri ve ders motifleri `tema.css`'te; ders sitelerinin bileşenleri (sekme, soru, tablo, kod, sonuç…) `ders.css`'te. Ders klasörlerindeki eski `style.css`, `theme.css`, `neon.css` kaldırıldı.
+- **Ders rengi:** `<html data-ders="mbp207">` gibi bir kod yeter; `tema.css`'teki `[data-ders="…"]` satırı rengi (`--h`), ikinci rengi (`--h2`) ve motifi (`--art`) verir. Açık ve koyu tonların hepsi bu renkten türetilir, elle renk yazma.
+- **Yeni ders:** `tema.css`'e bir `[data-ders]` satırı ekle; sitenin `index.html`'inde `data-ders`, yazı tipi bağlantısı, `../tema.css` ve `../ders.css` olsun; ana sayfadaki karta ve `EXAMS` satırına aynı kodu yaz.
+- **Önbellek:** `tema.css`, `ders.css` veya `kit.js` değişince bütün `index.html`'lerde `?v=` artır.
+- **İstisnalar:** `mbp251/` ve kök `index.html` bileşen stillerini kendi içinde tutar, renkleri yine `tema.css`'ten alır. `mbp205/ozet.js` ve `yazili.js` kendi stilini sayfaya ekler.

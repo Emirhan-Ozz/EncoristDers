@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-ders="mbp221">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15191f">
   <title>Mobil Vize Çalışma · MBP221 Mobil Uygulamalar ve Teknolojiler</title>
   <meta name="description" content="MBP221 Mobil Uygulamalar ve Teknolojiler (React Native) vize tekrarı ve testleri.">
-  <link rel="stylesheet" href="assets/style.css?v=20261113j">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%231f344e'/%3E%3Cg fill='none' stroke='%23a0cbff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Crect x='34' y='9' width='52' height='102' rx='12'/%3E%3Cpath d='M54 98h12M46 62h28M46 75h17'/%3E%3Crect x='46' y='25' width='28' height='23' rx='4' fill='%23a0cbff' stroke='none' fill-opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..700&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="../tema.css?v=20261226a">
+  <link rel="stylesheet" href="../ders.css?v=20261226a">
   <script>
     (function () {
       try { var t = localStorage.getItem('vize-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -31,9 +37,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <nav class="courses" aria-label="Dersler">
-        <a href="./" class="active" aria-current="page">Mobil</a>
-      </nav>
+      <a class="brand" href="#tekrar" aria-label="MBP221 Mobil Uygulamalar ve Teknolojiler"><i></i>MBP221<span>Mobil Uygulamalar ve Teknolojiler</span></a>
       <nav class="tabs" aria-label="Bölümler">
         <a href="#tekrar" data-tab="tekrar">Genel Tekrar</a>
         <a href="#test" data-tab="test">Test</a>
@@ -46,8 +50,8 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{var a=
 
   <script src="assets/content.js"></script>
   <script src="assets/questions.js"></script>
-  <script src="assets/app.js?v=20261111k"></script>
-<script src="../kit.js?v=20261113h"></script>
+  <script src="assets/app.js?v=20261226a"></script>
+<script src="../kit.js?v=20261226a"></script>
 <script src="kit-init.js?v=20261111k"></script>
 </body>
 </html>

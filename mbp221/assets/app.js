@@ -350,8 +350,8 @@
       return '<div class="group-title">' + title + '</div>' + (note ? '<p class="lead" style="margin:-4px 0 10px;font-size:.9rem">' + note + '</p>' : '') +
         '<div class="test-grid">' + list.map(card).join('') + '</div>';
     }
-    app.innerHTML = '<h1>Test</h1>' +
-      '<p class="lead">' + fmt(C.testLead || '') + '</p>' +
+    app.innerHTML = '<header class="kapak"><h1>Test</h1>' +
+      '<p class="lead">' + fmt(C.testLead || '') + '</p></header>' +
       group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
       group('Hocanın çalışma soruları', 'hoca', 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
       group('Vize formatında (100 puan)', 'vize', 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +

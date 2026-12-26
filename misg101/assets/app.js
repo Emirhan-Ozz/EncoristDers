@@ -50,7 +50,7 @@
       return '<div class="group-title">' + title + '</div><p class="lead note">' + note + '</p><div class="test-grid">' +
         TESTS.filter(function (t) { return t.group === key; }).map(card).join('') + '</div>';
     }
-    app.innerHTML = '<h1>İş Sağlığı ve Güvenliği</h1>' +
+    app.innerHTML = '<header class="kapak"><h1>İş Sağlığı ve Güvenliği</h1></header>' +
       group('Konu testleri', 'konu', 'Şıkka basınca cevap ve açıklama hemen görünür.') +
       group('Final denemeleri', 'final', 'Bütün konulardan karışık. Puan, sınavı bitirince çıkar.') +
       (wrongQs().length ? group('Tekrar', 'yanlis', 'Doğru cevapladığın soru listeden düşer.') : '');
