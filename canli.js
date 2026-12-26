@@ -149,7 +149,7 @@
     simdiYap(i); kilit = Date.now() + 700;
     if (odak) {
       if (i !== eski && !az.matches && q.animate) q.animate([{ opacity: 0, transform: 'translateX(' + (i > eski ? 46 : -46) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.16,1,.3,1)' });
-      var r = q.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) q.scrollIntoView({ block: 'start' });
+      var r = q.getBoundingClientRect(); if (r.top < 124 || r.top > innerHeight * .6) q.scrollIntoView({ block: 'start' });
     } else q.scrollIntoView({ block: 'start', behavior: hizli || az.matches ? 'auto' : 'smooth' });
   }
   function odakla(ac, kaydir) {

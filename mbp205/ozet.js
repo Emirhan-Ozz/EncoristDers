@@ -140,7 +140,7 @@
     '.oz-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}' +
     '.oz-nav a{text-decoration:none;font-weight:600;font-size:.92rem;line-height:1.4;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:6px 13px;transition:background .15s}' +
     '.oz-nav a:hover{background:color-mix(in oklab,var(--accent) 24%,var(--surface))}' +
-    '.oz-card{background:var(--surface);border-radius:20px;padding:26px 30px 28px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--bar) + 16px)}' +
+    '.oz-card{background:var(--surface);border-radius:20px;padding:26px 30px 28px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:calc(var(--ust) + 16px)}' +
     '.oz-card h2{margin:0 0 12px;display:flex;gap:14px;align-items:center}.oz-card h2 span{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--kapak);color:var(--accent);font:600 1.05rem/38px var(--mono);text-align:center}' +
     '.oz-tanim{margin:0 0 8px;font-size:1.04rem;max-width:76ch}.oz-card ul{margin:0 0 10px;padding-left:1.3rem;max-width:80ch}.oz-card li{margin:.3rem 0}.oz-card li::marker{color:var(--accent)}' +
     '.oz-ex{margin-top:14px;min-width:0}.oz-ex small{display:block;font-weight:600;color:var(--muted);font-size:.88rem;margin-bottom:6px}' +

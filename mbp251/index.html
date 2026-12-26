@@ -12,16 +12,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=HouseNrd&display=swap">
-<link rel="stylesheet" href="../tema.css?v=20261230a">
+<link rel="stylesheet" href="../tema.css?v=20261230b">
 <link rel="expect" href="#son" blocking="render">
 <script src="../gecis.js?v=20261227a"></script>
-<link rel="stylesheet" href="../canli.css?v=20261230a">
+<link rel="stylesheet" href="../canli.css?v=20261230b">
 <style>
 /* Renkler, yazı tipleri ve motif ../tema.css'ten gelir (data-ders="mbp251") */
-html{font-size:18px; scroll-padding-top:170px}
+html{font-size:18px; scroll-padding-top:calc(var(--hn) + 170px)}
 body{font-size:1rem; line-height:1.6}
 .wrap{max-width:900px; margin:0 auto; padding:0 20px 130px}
-header{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border)}
+header{position:sticky; top:var(--hn); z-index:5; background:var(--bg); border-bottom:1px solid var(--border)}
 header .wrap{padding-top:13px; padding-bottom:13px}
 .top{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap}
 .brand{position:relative; display:flex; align-items:center; gap:10px; font:700 1rem/1 var(--display)}
@@ -75,7 +75,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
 @media (max-width:860px){ .gezin span{display:none} .gezin a{padding:0} }
 @media (max-width:359px){ .brand::before, .brand::after{display:none} }
 @media (max-width:640px){
-  html{font-size:17px; scroll-padding-top:190px}
+  html{font-size:17px; scroll-padding-top:calc(var(--hn) + 190px)}
   .wrap{padding:0 14px 120px}
   .score{margin-left:0; width:100%}
   .tools{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px; scrollbar-width:none} .tools::-webkit-scrollbar{display:none} .tools button{flex:none}
@@ -244,7 +244,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
 })();
 </script>
 <script src="../pano.js?v=20261227a"></script>
-<script src="../canli.js?v=20261228a"></script>
+<script src="../canli.js?v=20261230b"></script>
 <i id="son" hidden></i>
 </body>
 </html>

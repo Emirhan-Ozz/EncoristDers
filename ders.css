@@ -1,8 +1,8 @@
 /* EncoristDers · ders sitelerinin ortak görünümü (tema.css'ten sonra yüklenir).
    Üst bar, konu özeti, test listesi, sorular, sonuç. Derse özel parçalar en altta. */
 
-:root { --bar: 62px; }
-html { font-size: 18px; scroll-padding-top: calc(var(--bar) + 16px); }
+:root { --bar: 62px; --ust: calc(var(--hn) + var(--bar)); } /* --ust: HouseNerd şeridi + üst bar */
+html { font-size: 18px; scroll-padding-top: calc(var(--ust) + 16px); }
 body { font-size: 1rem; line-height: 1.6; }
 
 a { color: var(--accent); text-decoration: none; }
@@ -21,7 +21,7 @@ code {
 /* ---------- Üst bar ---------- */
 .topbar {
   position: sticky;
-  top: 0;
+  top: var(--hn);
   z-index: 20;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -133,8 +133,8 @@ h3 { font-size: 1.08rem; font-weight: 600; margin: 26px 0 8px; }
 .review { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start; }
 .toc {
   position: sticky;
-  top: calc(var(--bar) + 20px);
-  max-height: calc(100vh - var(--bar) - 40px);
+  top: calc(var(--ust) + 20px);
+  max-height: calc(100vh - var(--ust) - 40px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
@@ -292,7 +292,7 @@ a.test-card[href="#test/yanlislar"] .meta { margin: 0 0 0 auto; padding-top: 0; 
 .section-title h2 { font-size: 1.28rem; }
 .section-title .sp { color: var(--muted); font-size: .92rem; }
 
-.q { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 22px 26px 26px; margin-bottom: 16px; scroll-margin-top: calc(var(--bar) + 16px); transition: box-shadow .2s; }
+.q { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 22px 26px 26px; margin-bottom: 16px; scroll-margin-top: calc(var(--ust) + 16px); transition: box-shadow .2s; }
 .q.is-ok { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ok) 55%, transparent); }
 .q.is-bad { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--bad) 55%, transparent); }
 .q-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: .88rem; color: var(--muted); }
@@ -526,7 +526,7 @@ figure.erd line.sep { stroke: var(--border); stroke-dasharray: 3 4; }
 .transcript p { margin: 2px 0; }
 .reading { margin: 12px 0; padding: 16px 20px; border-radius: 14px; background: var(--surface-2); }
 .reading p { margin: 4px 0; max-width: 72ch; }
-.wfilters { position: sticky; top: var(--bar); z-index: 5; background: var(--bg); padding: 12px 0 8px; margin-bottom: 10px; }
+.wfilters { position: sticky; top: var(--ust); z-index: 5; background: var(--bg); padding: 12px 0 8px; margin-bottom: 10px; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .seg button { border: 0; border-radius: 10px; padding: 6px 14px; background: var(--surface-2); color: var(--muted); font: inherit; font-size: .92rem; cursor: pointer; transition: background .15s, color .15s; }
 .seg button:hover { color: var(--text); }
@@ -550,14 +550,14 @@ table.words td.hid * { visibility: hidden; }
 @media (max-width: 1279px) { .gezin span { display: none; } .gezin a { padding: 0; } }
 @media (max-width: 1100px) { .brand span { display: none; } }
 @media (max-width: 900px) {
-  html { scroll-padding-top: calc(var(--bar) + 66px); }
+  html { scroll-padding-top: calc(var(--ust) + 66px); }
   .review { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
   .chips {
     display: flex;
     gap: 6px;
     position: sticky;
-    top: var(--bar);
+    top: var(--ust);
     z-index: 5;
     margin: -10px -20px 12px;
     padding: 10px 20px;

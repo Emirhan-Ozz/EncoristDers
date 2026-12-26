@@ -1,7 +1,7 @@
 # Devir notu
 
 ## Şu anki durum (26 Aralık 2026)
-- **Bitti:** Bütün sitenin görünümü yenilendi ("afiş": canlı zemin, koyu mürekkep, noktalı motif). En üste HouseNerd şeridi, en alta "Deniz ve Emirhan tarafından yapıldı" yazısı eklendi (bütün sayfalar). Ondan önce İSG 320 soruyla tamamlandı.
+- **Bitti:** Bütün sitenin görünümü yenilendi ("afiş": canlı zemin, koyu mürekkep, noktalı motif). En üste HouseNerd şeridi, en alta "Deniz ve Emirhan tarafından yapıldı" yazısı eklendi (bütün sayfalar). Deniz'in isteğiyle afiş renkleri bir ton koyulaştırıldı ve şerit sabitlendi. Ondan önce İSG 320 soruyla tamamlandı.
 - **Sıradaki:** sitesi olmayan iki ders: MBP281 İnternet Programcılığı II (7 Ocak) ve MBP208 Sunucu İşletim Sistemi (13 Ocak). İkisi için de materyal ve sınav biçimi gerekiyor; hocalardan bekleniyor.
 - **Bekleyen onay:** yok.
 - **Dikkat:** İSG'nin 10 Aralık kayıtlarında Panopto'da slayt yok (yalnız kamera görüntüsü); o dersten soru yazılmadı.
@@ -18,7 +18,7 @@
 - **Tek kaynak:** renkler, yazı tipleri ve ders motifleri `tema.css`'te; ders sitelerinin bileşenleri (sekme, soru, tablo, kod, sonuç…) `ders.css`'te. Ders klasörlerindeki eski `style.css`, `theme.css`, `neon.css` kaldırıldı.
 - **Ders rengi:** `<html data-ders="mbp207">` gibi bir kod yeter; `tema.css`'teki `[data-ders="…"]` satırı rengi (`--h`), ikinci rengi (`--h2`) ve motifi (`--art`) verir. Açık ve koyu tonların hepsi bu renkten türetilir, elle renk yazma.
 - **Afiş:** ana sayfanın panosu, hazır ders kartları, ders kapakları, sonuç ekranı ve üstüne gelinen test kartı iki temada da aynı canlı renktedir. `tema.css`'teki "Afiş" bölümü renkleri açık tema değerleriyle yeniden hesaplar; seçici listesi iki yerdedir, ikisini birlikte güncelle. `--l-af` / `--c-af` dersin afiş parlaklığı ve canlılığı, `--kay` büyük dairenin renk kayması.
-- **HouseNerd şeridi ve imza:** her `index.html`'de `<a class="hn">` (gövdenin ilk öğesi) ve `<footer class="imza">` (`</main>` sonrası); görünümü `tema.css`'te. `housenerd.svg`, HouseNerd'ün `web/assets/img/bina/maskot.svg` dosyasının hareketsiz kopyasıdır. Yeni ders sitesine ikisini de ekle.
+- **HouseNerd şeridi ve imza:** her `index.html`'de `<a class="hn">` (gövdenin ilk öğesi) ve `<footer class="imza">` (`</main>` sonrası); görünümü `tema.css`'te. `housenerd.svg`, HouseNerd'ün `web/assets/img/bina/maskot.svg` dosyasının hareketsiz kopyasıdır. Şerit sayfa kayınca da üstte sabit kalır; boyu `--hn`. Ekranın üstüne yapışan yeni bir öğe `top: var(--ust)` (şerit + üst bar) kullanmalı, yoksa şeridin altında kalır. Yeni ders sitesine ikisini de ekle.
 - **Yeni ders:** `tema.css`'e bir `[data-ders]` satırı ekle; sitenin `index.html`'inde `data-ders`, yazı tipi bağlantısı, `../tema.css` ve `../ders.css` olsun; ana sayfadaki karta ve `EXAMS` satırına aynı kodu yaz.
 - **Geri / Ana sayfa düğmeleri:** her sayfada `<nav class="gezin">`; görünümü `tema.css`'te, davranışı kökteki `gezin.js`'te. Yeni ders sitesinin üst menüsüne aynı `nav`'ı ve `../gezin.js`'i ekle. Geri, sitede önceki sayfa yoksa bir üst sayfaya çıkar (test → test listesi → ana sayfa).
 - **Önbellek:** kökteki bir `.css` ya da `.js` (`tema`, `ders`, `canli`, `pano`, `gecis`, `phase`, `kit`, `gezin`) değişince bütün `index.html`'lerde o dosyanın `?v=` değerini artır.

@@ -436,7 +436,7 @@
     var box = document.getElementById('endless');
     box.innerHTML = notice + qHtml(q, i);
     updateProgress();
-    var top = box.getBoundingClientRect().top + window.pageYOffset - 80;
+    var top = box.getBoundingClientRect().top + window.pageYOffset - 142;
     if (window.pageYOffset > top) window.scrollTo(0, top);
     var inp = box.querySelector('input.blank');
     if (inp) inp.focus();
