@@ -1,0 +1,17 @@
+{
+  "name": "encorist-takip",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "encorist-takip", "database_id": "ffc14f23-0b2c-4442-841e-94f53f7d6a6a", "migrations_dir": "migrations" }
+  ],
+  // Kaba kuvvet ve taşma sınırı (IP başına; IP kaydedilmez)
+  "ratelimits": [
+    { "name": "GIRIS", "namespace_id": "7301", "simple": { "limit": 8, "period": 60 } },
+    { "name": "OLAY", "namespace_id": "7302", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "vars": { "IZINLI": "https://emirhan-ozz.github.io" },
+  // İstek günlükleri bağlantı bilgisi tutar; kapalı. Hatalar yine yazılır.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+  // Gizli anahtarlar (repoya yazılmaz): PANEL_AD, PANEL_SIFRE, IMZA. Yerelde .dev.vars
+}

@@ -1,0 +1,47 @@
+/* Panel: renkler tema.css'ten. Grafikler tek renk (--accent); açık → koyu = az → çok. */
+main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; font-size: .95rem; }
+button, input, select { font: inherit; color: inherit; }
+.d, select { min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.d:hover { border-color: var(--accent); }
+.d.ana { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+.d.tehlike { color: var(--bad); }
+.giris { max-width: 340px; margin: 16vh auto 0; display: grid; gap: 12px; }
+.giris h1 { margin: 0 0 6px; font-size: 1.9rem; }
+.giris label { display: grid; gap: 5px; color: var(--muted); }
+.giris input { height: 46px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 16px; }
+.hata { min-height: 1.4em; margin: 0; color: var(--bad); }
+.ust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.ust h1 { margin: 0 auto 0 0; font-size: 1.6rem; }
+.sekme { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.sekme button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.sekme [aria-selected="true"] { color: var(--text); border-color: var(--accent); font-weight: 600; }
+.sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.sayilar div, .kutu { padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.sayilar b { display: block; font: 700 1.6rem/1.2 var(--display); }
+.sayilar span, .sus { color: var(--muted); font-size: .86rem; }
+.iki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 14px; }
+.kutu { margin-bottom: 14px; min-width: 0; }
+.kutu h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.tablo { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-weight: 500; font-size: .84rem; white-space: nowrap; }
+.s { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.z { white-space: nowrap; }
+tr[data-kisi] { cursor: pointer; } tr[data-kisi]:hover td { background: var(--surface-2); }
+.bag { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; cursor: pointer; } .bag:hover { text-decoration: underline; }
+.canli { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--ok); }
+.ok { color: var(--ok); } .bad { color: var(--bad); }
+.gunler { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--border); }
+.gunler > i { flex: 1; min-width: 3px; max-width: 48px; height: 100%; display: flex; align-items: flex-end; }
+.gunler > i::after { content: ""; width: 100%; height: var(--b); min-height: 1px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.gunler > i:hover::after, .gunler > i:focus-visible::after { opacity: .75; }
+.uc { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: .82rem; }
+.isi { display: grid; grid-template-columns: 34px repeat(24, 1fr); gap: 2px; font-size: .74rem; color: var(--muted); }
+.isi i { aspect-ratio: 1; min-height: 12px; width: 100%; border-radius: 3px; background: color-mix(in oklab, var(--accent) calc(var(--o) * 100%), var(--surface-2)); }
+.isi span { align-self: center; white-space: nowrap; }
+#ipucu { position: fixed; z-index: 90; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .85rem; pointer-events: none; white-space: nowrap; }
+dialog { max-width: 400px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); } dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog p { margin: 0 0 16px; } dialog div { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 640px) { main { padding-inline: 12px; } .ust h1 { width: 100%; } th, td { padding: 7px; } }

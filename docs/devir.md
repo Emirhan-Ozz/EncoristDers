@@ -2,9 +2,16 @@
 
 ## Şu anki durum (26 Aralık 2026)
 - **Bitti:** Bütün sitenin görünümü yenilendi ("afiş": canlı zemin, koyu mürekkep, noktalı motif). En üste HouseNerd şeridi, en alta "Deniz ve Emirhan tarafından yapıldı." yazısı eklendi (bütün sayfalar). Deniz'in isteğiyle afiş renkleri bir ton koyulaştırıldı ve şerit sabitlendi. Ondan önce İSG 320 soruyla tamamlandı.
+- **Bitti (28 Aralık):** Kullanım kaydı ve `/dedem` paneli eklendi, sunucusu yayında (aşağıda "Kullanım kaydı").
 - **Sıradaki:** sitesi olmayan iki ders: MBP281 İnternet Programcılığı II (7 Ocak) ve MBP208 Sunucu İşletim Sistemi (13 Ocak). İkisi için de materyal ve sınav biçimi gerekiyor; hocalardan bekleniyor.
 - **Bekleyen onay:** yok.
 - **Dikkat:** İSG'nin 10 Aralık kayıtlarında Panopto'da slayt yok (yalnız kamera görüntüsü); o dersten soru yazılmadı.
+
+## Kullanım kaydı (28 Aralık 2026)
+- **`takip.js`** her sayfada `gezin.js`'ten sonra yüklenir: sayfa, etkin süre, test, cevap, puan, NerdHouse tıklaması. Test olaylarını `canli.js` yollar (`encorist` olayı). Yeni ders sitesine bu satırı da ekle; ders adını `dedem/panel.js`'teki `DERS` listesine yaz.
+- **Kim:** tarayıcıya rastgele numara + kişinin isterse yazdığı ad. Sayfa altındaki "Kullanım kaydı ve adın" düğmesinden ad değişir, kayıt kapatılır. IP kaydedilmez.
+- **Panel:** `/dedem` (`dedem/`). Giriş bilgisi repoda yoktur, Deniz'dedir; Cloudflare'de gizli anahtar olarak durur. Değiştirmek: `takip/sunucu` içinde `npx wrangler secret put PANEL_SIFRE`.
+- **Sunucu:** `takip/sunucu/` (Cloudflare Worker + D1, ad `encorist-takip`, Deniz'in hesabı). Değişince `npx wrangler deploy`. Yerelde `.dev.vars` ister (git'e girmez) ve `npx wrangler dev --port 8787`; site localhost'ta kendiliğinden ona bağlanır.
 
 ## Bilinmesi gerekenler
 - **Vizeyi geri getirmek:** kök `index.html` içinde `VIZE_GIZLI = true` → `false`. Hiçbir şey silinmedi.

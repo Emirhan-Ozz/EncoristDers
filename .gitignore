@@ -2,3 +2,5 @@
 mbp207/GörselProgramlama2/
 __pycache__/
 *.pyc
+takip/sunucu/.dev.vars
+.wrangler/

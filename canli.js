@@ -18,6 +18,14 @@
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function kaydet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* gizli pencere */ } }
 
+  /* takip.js'e haber: test açıldı, soru cevaplandı, sonuç çıktı */
+  function haber(tur, v) { document.dispatchEvent(new CustomEvent('encorist', { detail: { tur: tur, v: v } })); }
+  function bildir(i) {
+    var d = T.durum[i]; if (T.bildi[i] || (d !== 'ok' && d !== 'bad')) return; T.bildi[i] = 1;
+    var m = T.sorular[i].querySelector('.q-text, .qt') || T.sorular[i];
+    haber('cevap', { no: i + 1, d: d === 'ok' ? 1 : 0, soru: m.textContent.replace(/\s+/g, ' ').trim().slice(0, 160) });
+  }
+
   /* ---------- Kapaklar ---------- */
   /* ders.css ve canli.css telefon düzenine 640px pencerede geçer; motif de aynı anda küçülmeli, yoksa yazının üstüne biner */
   var telefon = matchMedia('(max-width: 640px)');
@@ -86,7 +94,9 @@
     var qs = hepsi('.q', app), prog = document.getElementById('prog');
     if (!qs.length) { T = null; document.documentElement.classList.remove('odak'); var e = document.querySelector('.canli-alt'); if (e) e.remove(); return; }
     if (T && T.sorular[0] === qs[0] && T.sorular.length === qs.length) { boya(); return; }
-    T = { sorular: qs, durum: qs.map(durumu), simdi: 0, seri: 0, prog: prog };
+    T = { sorular: qs, durum: qs.map(durumu), simdi: 0, seri: 0, prog: prog, bildi: [] };
+    T.durum.forEach(function (d, i) { if (d === 'ok' || d === 'bad') T.bildi[i] = 1; }); /* önceki ziyaretten kalanlar */
+    if (!liste) haber('test', { soru: qs.length });
 
     var sar = yap('div', 'harita'), geri = yap('button', 'h-ok', '‹'), ileri = yap('button', 'h-ok', '›'), s = yap('div', 'h-serit');
     geri.setAttribute('aria-label', 'Önceki soru'); geri.title = 'Önceki soru (←)'; ileri.setAttribute('aria-label', 'Sonraki soru'); ileri.title = 'Sonraki soru (→)';
@@ -168,6 +178,7 @@
     boya();
     if (yeni.length > 1 || document.querySelector('#result .result')) return; /* sınav topluca puanlandı */
     var i = yeni[0], q = T.sorular[i], d = T.durum[i], c = T.serit.children[i];
+    bildir(i);
     simdiYap(i); c.classList.remove('zip'); void c.offsetWidth; c.classList.add('zip');
     if (d === 'ok') {
       T.seri++;
@@ -199,7 +210,8 @@
       var p = Pano(r, { aralik: ara, mercek: 58, yer: function (w, h) { var k = dar(w) ? 130 : Math.min(230, h - 40); return { x: w - k - (dar(w) ? 12 : 40), y: dar(w) ? 12 : 24, s: k }; }, maske: motifMaske });
       if (p) { r.classList.add('panolu'); if (!isNaN(puan)) p.doluluk(puan / 100); }
     }
-    if (T) { T.durum = T.sorular.map(durumu); if (T.prog && !T.prog.isConnected) { T.prog = null; altaAl(T.serit.parentNode); } simdiYap(0); boya(); }
+    if (T) { T.durum = T.sorular.map(durumu); if (T.prog && !T.prog.isConnected) { T.prog = null; altaAl(T.serit.parentNode); } simdiYap(0); boya(); T.sorular.forEach(function (q, i) { bildir(i); }); }
+    if (!isNaN(puan)) haber('sonuc', T ? { puan: puan, soru: T.durum.length, dogru: T.durum.filter(function (d) { return d === 'ok'; }).length, yanlis: T.durum.filter(function (d) { return d === 'bad'; }).length } : { puan: puan });
     hepsi('.kip [data-kip]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kip === 'liste'); });
     if (isNaN(puan) || az.matches) return;
     var b = 0, tamam = false; t.nodeValue = '0 ';
