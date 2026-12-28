@@ -36,7 +36,7 @@
   }
 
   /* ---------- Çerçeve ---------- */
-  var SEKME = { genel: 'Genel', kisiler: 'Kişiler', dersler: 'Dersler', nerdhouse: 'NerdHouse', akis: 'Akış', sorular: 'Zor sorular' };
+  var SEKME = { genel: 'Genel', kisiler: 'Kişiler', dersler: 'Dersler', nerdhouse: 'NerdHouse', akis: 'Akış', sorular: 'Zor sorular', eski: '28 Aralık öncesi' };
   function cerceve() {
     var say = localStorage.getItem('encorist-takip-kapali') === '1';
     kok.innerHTML = '<div class="ust"><h1>Panel</h1><select id="gun" aria-label="Zaman aralığı">' + [[1, 'Son 24 saat'], [7, 'Son 7 gün'], [30, 'Son 30 gün'], [3650, 'Tümü']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === D.gun ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
@@ -48,8 +48,9 @@
   function hata(e) { if (e.kod === 401) return; var i = document.getElementById('ic'); if (i) i.innerHTML = '<p class="hata">Veri alınamadı. Yenile düğmesine bas.</p>'; }
   function yukle() {
     var n = ++istek; sekmeler();
-    if (D.kisi) return iste('/kisi?id=' + encodeURIComponent(D.kisi)).then(function (j) { if (n === istek) kisi(j); }, hata);
+    if (D.kisi) return iste('/kisi?id=' + encodeURIComponent(D.kisi)).then(function (j) { return (j.eski.length ? sorular() : Promise.resolve()).then(function () { if (n === istek) kisi(j); }); }, hata);
     if (D.sekme === 'akis') return akis(false);
+    if (D.sekme === 'eski') return Promise.all([iste('/eski'), sorular()]).then(function (j) { if (n === istek) eski(j[0]); }, hata);
     return iste('/ozet?gun=' + D.gun).then(function (j) { if (n === istek) { D.veri = j; ciz(); } }, hata);
   }
   function ic(h) { document.getElementById('ic').innerHTML = h; }
@@ -87,6 +88,43 @@
     if (D.sekme === 'sorular') ic(kutu('En çok yanlış yapılan sorular', tablo(['Ders', 'Soru', 'Test', '#Yanlış', '#Cevap', '#Kişi'], v.yanlislar.map(function (s) { return '<tr><td>' + esc(ders(s.ders)) + '</td><td>' + esc(s.soru) + '</td><td>' + esc(s.test) + '</td><td class="s">' + s.yanlis + '</td><td class="s">' + s.n + '</td><td class="s">' + s.kisi + '</td></tr>'; }))));
   }
 
+  /* ---------- Takipten önceki sonuçlar ----------
+     Bazı dersler yanlışı yalnız soru numarasıyla saklamış: yazısı dersin kendi soru dosyasından bulunur. Test adları adlar.js'te. */
+  var SORU = {}, soruSozu = null;
+  function sorular() {
+    if (soruSozu) return soruSozu;
+    function al(yol) { return new Promise(function (r) { var s = document.createElement('script'); s.src = '../' + yol; s.onload = s.onerror = function () { r(); }; document.head.appendChild(s); }); }
+    function motor(d) { window.TOPIC_QUESTIONS = null; return al(d + '/questions.js').then(function () { var t = window.TOPIC_QUESTIONS || {}, m = SORU[d] = {}; Object.keys(t).forEach(function (k) { t[k].forEach(function (q) { if (q.k) m[q.k] = q.q; }); }); }); }
+    return soruSozu = motor('bnk297').then(function () { return motor('mmat113'); }).then(function () { return Promise.all([al('misg101/questions.js'), al('mbp251/sorular.js'), al('dedem/adlar.js')]); }).then(function () {
+      var m = SORU.misg101 = {}; (window.ISG || []).forEach(function (t) { t.qs.forEach(function (q) { m[q.id] = q.q; }); });
+    });
+  }
+  function soruAdi(d, s) { return SORU[d] && SORU[d][s] || s; }
+  function testAdi(d, k) { return (window.ADLAR && ADLAR[d] || {})[k] || (/^yazili:/.test(k) ? 'Yazılı ' + k.slice(7) : /^prova:/.test(k) ? 'Prova ' + k.slice(6) : k); }
+  function ort(x) { return x.test ? Math.round(x.puan / x.test) : '–'; }
+  function eski(j) {
+    ic('<p class="sus">Takip başlamadan önce tarayıcılarda kalmış sonuçlar. Kişi siteye yeniden girince bir kez gelir; süre ve giriş sayısı yoktur. Diğer sekmelere karışmaz, zaman aralığı seçimi burayı etkilemez.</p>' +
+      kutu('Dersler', tablo(['Ders', '#Kişi', '#Bitirilen test', '#En iyi puan ort.', '#Çözülen uygulama', '#Yanlışta kalan', '#Verilen cevap'], j.dersler.map(function (d) { return '<tr><td>' + esc(ders(d.ders)) + '</td><td class="s">' + d.kisi + '</td><td class="s">' + (d.test || 0) + '</td><td class="s">' + ort(d) + '</td><td class="s">' + (d.gorev || 0) + '</td><td class="s">' + (d.yanlis || 0) + '</td><td class="s">' + (d.cevap || 0) + '</td></tr>'; }), 'Henüz gelen eski sonuç yok.')) +
+      kutu('Kişiler', tablo(['Kişi', '#Bitirilen test', '#En iyi puan ort.', '#Yanlışta kalan', 'Dersler', 'Cihaz'], j.kisiler.map(function (k) { return '<tr data-kisi="' + esc(k.id) + '"><td>' + kisiBag(k) + '</td><td class="s">' + (k.test || 0) + '</td><td class="s">' + ort(k) + '</td><td class="s">' + (k.yanlis || 0) + '</td><td>' + esc(k.dersler.split(',').map(ders).join(', ')) + '</td><td>' + esc(k.cihaz) + '</td></tr>'; }), 'Henüz kimse yok.')) +
+      kutu('En çok kişide yanlış kalan sorular', tablo(['Ders', 'Soru', '#Kişi', 'Son yanlış'], j.yanlislar.map(function (y) { return '<tr><td>' + esc(ders(y.ders)) + '</td><td>' + esc(soruAdi(y.ders, y.soru)) + '</td><td class="s">' + y.kisi + '</td><td class="z">' + (y.son ? tarih(y.son) : '–') + '</td></tr>'; }), 'Kayıt yok.')));
+  }
+  function kisiEski(l) {
+    if (!l.length) return '';
+    var p = [], y = [], c = [];
+    l.forEach(function (e) {
+      if (e.tur === 'yanlis') e.veri.y.forEach(function (x) { y.push([e.ders, x]); });
+      else if (e.tur === 'cevap') (window.SORULAR || []).forEach(function (q) { if (q.n in e.veri.p) c.push([q, e.veri.p[q.n]]); });
+      else Object.keys(e.veri.p).forEach(function (k) { p.push([e.ders, k, e.veri.p[k], e.tur]); });
+    });
+    y.sort(function (a, b) { return b[1].t - a[1].t; });
+    var h = '';
+    if (p.length) h += kutu('28 Aralık öncesi · puanlar', tablo(['Ders', 'Test', '#En iyi puan'], p.map(function (x) { return '<tr><td>' + esc(ders(x[0])) + '</td><td>' + esc(testAdi(x[0], x[1])) + '</td><td class="s">' + (x[3] === 'gorev' ? 'çözdü' : esc(x[2])) + '</td></tr>'; })));
+    if (y.length) h += kutu('28 Aralık öncesi · yanlışta kalan sorular', tablo(['Zaman', 'Ders', 'Soru'], y.map(function (x) { return '<tr><td class="z">' + (x[1].t ? tarih(x[1].t) : '–') + '</td><td>' + esc(ders(x[0])) + '</td><td>' + esc(soruAdi(x[0], x[1].s)) + '</td></tr>'; })));
+    if (c.length) h += kutu('28 Aralık öncesi · Yapay Zeka cevapları', tablo(['#No', 'Soru', 'Cevabı'], c.map(function (x) {
+      var q = x[0], v = x[1], d = q.a === v; return '<tr><td class="s">' + q.n + '</td><td>' + esc(q.q) + '</td><td>' + (!q.opts || v === 'open' ? 'Örnek cevabı açtı' : (q.a < 0 ? '' : '<b class="' + (d ? 'ok">Doğru' : 'bad">Yanlış') + '</b> · ') + esc('ABCDE'[v] + ') ' + (q.opts[v] || ''))) + '</td></tr>'; })));
+    return h;
+  }
+
   /* ---------- Olay satırları ---------- */
   function ayrinti(o) {
     var v = o.veri;
@@ -114,7 +152,7 @@
       sayi([['etkin çalışma', sure(sn)], ['cevap', c], ['doğru oranı', yuzde(d, c)], ['biten test', j.sonuclar.length], ['NerdHouse girişi', nh]]) +
       '<div class="iki">' + kutu('Dersleri', tablo(['Ders', '#Süre', '#Cevap', '#Doğru', 'İlk', 'Son'], j.dersler.map(function (x) { return '<tr><td>' + esc(ders(x.ders)) + '</td><td class="s">' + sure(x.sn) + '</td><td class="s">' + x.cevap + '</td><td class="s">' + yuzde(x.dogru, x.cevap) + '</td><td class="z">' + tarih(x.ilk) + '</td><td class="z">' + tarih(x.son) + '</td></tr>'; }))) +
       kutu('Bitirdiği testler', tablo(['Zaman', 'Ders', 'Sonuç'], j.sonuclar.map(function (o) { o.tur = 'sonuc'; return '<tr><td class="z">' + tarih(o.zaman) + '</td><td>' + esc(ders(o.ders)) + '</td><td>' + ayrinti(o) + '</td></tr>'; }), 'Henüz test bitirmemiş.')) + '</div>' +
-      kutu('Bütün hareketleri (en yeni 1500)', tablo(['Zaman', 'Ders', 'Hareket', 'Sayfa', 'Ayrıntı'], j.olaylar.map(function (o) { return olaySatir(o); }))));
+      kutu('Bütün hareketleri (en yeni 1500)', tablo(['Zaman', 'Ders', 'Hareket', 'Sayfa', 'Ayrıntı'], j.olaylar.map(function (o) { return olaySatir(o); }))) + kisiEski(j.eski));
   }
   function csv() {
     iste('/akis?gun=' + D.gun + '&adet=2000').then(function (j) {

@@ -11,6 +11,7 @@
 - **`takip.js`** her sayfada `gezin.js`'ten sonra yüklenir: sayfa, etkin süre, test, cevap, puan, NerdHouse tıklaması. Test olaylarını `canli.js` yollar (`encorist` olayı). Yeni ders sitesine bu satırı da ekle; ders adını `dedem/panel.js`'teki `DERS` listesine yaz.
 - **Kim:** tarayıcıya rastgele numara + kişinin isterse yazdığı ad. Sayfa altındaki "Kullanım kaydı ve adın" düğmesinden ad değişir, kayıt kapatılır. IP kaydedilmez.
 - **Panel:** `/dedem` (`dedem/`). Giriş bilgisi repoda yoktur, Deniz'dedir; Cloudflare'de gizli anahtar olarak durur. Değiştirmek: `takip/sunucu` içinde `npx wrangler secret put PANEL_SIFRE`.
+- **28 Aralık öncesi:** takipten önce tarayıcılarda biriken puan, yanlış ve cevaplar tarayıcı başına bir kez alınır (`takip.js` → `eskiTopla`, bilgi kartı görüldükten sonra gider), ayrı `eski` tablosunda durur, panelde ayrı sekmededir. Test adları `dedem/adlar.js`'te. Karttaki bilgi yazısı değişirse `takip.js`'teki `BILGI` artırılır, kart herkese bir kez daha çıkar.
 - **Sunucu:** `takip/sunucu/` (Cloudflare Worker + D1, ad `encorist-takip`, Deniz'in hesabı). Değişince `npx wrangler deploy`. Yerelde `.dev.vars` ister (git'e girmez) ve `npx wrangler dev --port 8787`; site localhost'ta kendiliğinden ona bağlanır.
 
 ## Bilinmesi gerekenler

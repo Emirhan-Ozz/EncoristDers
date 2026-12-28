@@ -22,8 +22,8 @@
   function haber(tur, v) { document.dispatchEvent(new CustomEvent('encorist', { detail: { tur: tur, v: v } })); }
   function bildir(i) {
     var d = T.durum[i]; if (T.bildi[i] || (d !== 'ok' && d !== 'bad')) return; T.bildi[i] = 1;
-    var m = T.sorular[i].querySelector('.q-text, .qt') || T.sorular[i];
-    haber('cevap', { no: i + 1, d: d === 'ok' ? 1 : 0, soru: m.textContent.replace(/\s+/g, ' ').trim().slice(0, 160) });
+    var m = T.sorular[i].querySelector('.q-text, .qt') || T.sorular[i], kod = T.sorular[i].querySelector('.codeblock pre, pre'); /* "Ekranda ne görünür?" gibi sorular koddan ayırt edilir */
+    haber('cevap', { no: i + 1, d: d === 'ok' ? 1 : 0, soru: (m.textContent + (kod && !m.contains(kod) ? ' · ' + kod.textContent : '')).replace(/\s+/g, ' ').trim().slice(0, 160) });
   }
 
   /* ---------- Kapaklar ---------- */

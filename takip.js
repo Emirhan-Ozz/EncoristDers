@@ -5,7 +5,7 @@
   'use strict';
   var YEREL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var SUNUCU = YEREL ? 'http://127.0.0.1:8787' : 'https://encorist-takip.debateastranger.workers.dev';
-  var KIM = 'encorist-kim', AD = 'encorist-ad', KAPALI = 'encorist-takip-kapali', KUYRUK = 'encorist-kuyruk', OTURUM = 'encorist-oturum';
+  var KIM = 'encorist-kim', AD = 'encorist-ad', KAPALI = 'encorist-takip-kapali', KUYRUK = 'encorist-kuyruk', OTURUM = 'encorist-oturum', ESKI = 'encorist-eski', SORULDU = 'encorist-ad-soruldu', BILGI = '2'; /* bilgi yazısı değişince artır: kart bir kez daha çıkar */
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* gizli pencere */ } }
   function no() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
@@ -93,28 +93,70 @@
   document.addEventListener('click', tikla, true);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) tikla(e); }, true);
 
+  /* ---------- Takipten önceki sonuçlar: tarayıcı başına bir kez ----------
+     Bütün dersler aynı localStorage'ı paylaşır, o yüzden hangi sayfa açılırsa açılsın hepsi alınır. İlk açılışta fotoğrafı çekilir
+     (sonraki çalışmalar karışmasın), bilgi kartı görüldükten sonra gider, sunucu "aldım" deyince silinip '1' yazılır. */
+  var SINIR = Date.parse('2026-12-28T15:32:00+03:00'); /* takibin yayına girdiği an */
+  function nesne(k) { try { var o = JSON.parse(oku(k)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function eskiTopla() {
+    var out = [];
+    function koy(d, tur, v) { out.push({ id: no(), ders: d, tur: tur, v: v }); }
+    function puanlar(d, tur, p) { var k = Object.keys(p); for (var i = 0; i < k.length; i += 100) { var x = {}; k.slice(i, i + 100).forEach(function (a) { x[a] = p[a]; }); koy(d, tur, { p: x }); } }
+    var D = { bnk297: 'bnk297-best', ger101: 'ger101-best', mbp193: 'mbp193-best', mbp203: 'mbp203-best', mbp205: 'mbp205-best', mbp207: 'pythonvize-best', mbp221: 'mbp221-best', misg101: 'misg101-best', mmat113: 'mmat113-best', mpaz114: 'mpaz114-best', mtoi225: 'mtoi225-best' };
+    Object.keys(D).forEach(function (d) {
+      var b = nesne(D[d]), p = {}, g = {};
+      Object.keys(b).forEach(function (k) { if (typeof b[k] === 'number') (d === 'mbp193' && /^g-/.test(k) ? g : p)[k] = b[k]; });
+      if (d === 'mbp205') { var y = nesne('mbp205-yazili'); Object.keys(y).forEach(function (k) { if (/^best100:/.test(k)) p['yazili:' + k.slice(8)] = y[k]; }); }
+      if (d === 'mbp207') { var r = nesne('mbp207-prova'); Object.keys(r).forEach(function (k) { if (/^res:/.test(k) && r[k] && r[k][1]) p['prova:' + k.slice(4)] = Math.round(100 * r[k][0] / r[k][1]); }); }
+      puanlar(d, 'puan', p); puanlar(d, 'gorev', g);
+      var w = nesne(d === 'misg101' ? 'misg101-yanlis' : D[d] + '-yanlis'), l = [];
+      Object.keys(w).forEach(function (k) {
+        var x = w[k], q = x && x.q, t = typeof x === 'number' ? x : x && x.t || 0; if (t >= SINIR) return;
+        l.push({ s: (q && q.q ? (q.title ? q.title + ': ' : '') + q.q + (q.code ? ' · ' + q.code : '') : k).replace(/\s+/g, ' ').slice(0, 160), t: t > 1e12 ? t : 0 });
+      });
+      for (var i = 0; i < l.length; i += 25) koy(d, 'yanlis', { y: l.slice(i, i + 25) });
+    });
+    puanlar('mbp251', 'cevap', nesne('mbp251-cevaplar'));
+    return out;
+  }
+  var eski = null;
+  if (oku(ESKI) !== '1' && !kapali()) {
+    try { eski = JSON.parse(oku(ESKI)); } catch (e) { eski = null; }
+    if (!Array.isArray(eski)) eski = eskiTopla();
+    yaz(ESKI, eski.length ? JSON.stringify(eski) : '1');
+  }
+  var eskiYolda = false;
+  function eskiGonder() {
+    if (!eski || !eski.length || eskiYolda || kapali()) return;
+    var p = eski.slice(0, 8); eskiYolda = true;
+    fetch(SUNUCU + '/eski', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ z: kim, ad: oku(AD) || '', eski: p }) }).then(function (r) {
+      eskiYolda = false; if (!r.ok || !eski) return;
+      eski = eski.slice(p.length); yaz(ESKI, eski.length ? JSON.stringify(eski) : '1'); eskiGonder();
+    }, function () { eskiYolda = false; });
+  }
+
   /* ---------- Ad kartı ve bilgi ---------- */
   var kart = null;
   function kartAc(elle) {
     if (kart) return;
     kart = document.createElement('form'); kart.className = 'takip'; kart.setAttribute('aria-label', 'Adın ve kullanım kaydı');
-    kart.innerHTML = '<b>Adın ne?</b><p>Site; açtığın dersleri, sürelerini, test cevaplarını, cihaz türünü ve şehri kaydeder. Kayıtları siteyi yapanlar görür. Ad yazmak isteğe bağlı.</p>' +
+    kart.innerHTML = '<b>Adın ne?</b><p>Site; açtığın dersleri, sürelerini, test cevaplarını, cihaz türünü ve şehri kaydeder; bu tarayıcıda kalan eski test sonuçlarını da bir kez alır. Kayıtları siteyi yapanlar görür. Ad yazmak isteğe bağlı.</p>' +
       '<input name="ad" maxlength="40" autocomplete="given-name" aria-label="Adın" placeholder="Adın"><div><button type="submit" class="k">Kaydet</button><button type="button" data-is="gec"></button></div>' +
       '<button type="button" class="y" data-is="kayit"></button>';
     var g = kart.elements.ad; g.value = oku(AD) || '';
-    kart.querySelector('[data-is="gec"]').textContent = elle ? 'Kapat' : 'Adsız devam et';
+    kart.querySelector('[data-is="gec"]').textContent = elle || oku(AD) ? 'Kapat' : 'Adsız devam et';
     kart.querySelector('[data-is="kayit"]').textContent = kapali() ? 'Kaydı aç' : 'Beni kaydetme';
-    function bitir() { yaz('encorist-ad-soruldu', '1'); kart.remove(); kart = null; }
+    function bitir() { yaz(SORULDU, BILGI); kart.remove(); kart = null; eskiGonder(); }
     kart.addEventListener('submit', function (e) { e.preventDefault(); yaz(AD, g.value.replace(/\s+/g, ' ').trim() || null); ekle('dugme', { yazi: 'Adını kaydetti' }); gonder(); bitir(); });
     kart.addEventListener('click', function (e) {
       var i = e.target.getAttribute('data-is');
       if (i === 'gec') { if (elle && g.value.trim() !== (oku(AD) || '') && !confirm('Kaydetmeden çıkılsın mı?')) return; bitir(); }
-      if (i === 'kayit') { var k = !kapali(); yaz(KAPALI, k ? '1' : null); if (k) { kuyruk = []; sn = 0; yaz(KUYRUK, null); } else geldi(); bitir(); }
+      if (i === 'kayit') { var k = !kapali(); yaz(KAPALI, k ? '1' : null); if (k) { kuyruk = []; sn = 0; yaz(KUYRUK, null); eski = null; yaz(ESKI, '1'); } else geldi(); bitir(); }
     });
     document.body.appendChild(kart); if (elle) g.focus();
   }
   /* test çözerken araya girmesin */
-  function kartBak() { if (!kart && !oku(AD) && !oku('encorist-ad-soruldu') && !kapali() && !document.querySelector('#prog, .canli-alt, .sinav-alt')) kartAc(false); }
+  function kartBak() { if (oku(SORULDU) === BILGI) return eskiGonder(); if (kart || kapali() || document.querySelector('#prog, .canli-alt, .sinav-alt')) return; kartAc(false); setTimeout(eskiGonder, 20000); /* karta dokunmayan da yazıyı okuyacak kadar bekler */ }
 
   var stil = document.createElement('style');
   stil.textContent = '.takip{position:fixed;right:16px;bottom:16px;z-index:60;width:min(330px,calc(100vw - 32px));padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--golge-ust);font:400 .95rem/1.45 var(--font)}' +

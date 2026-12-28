@@ -1,7 +1,8 @@
 /* EncoristDers takip sunucusu (Cloudflare Worker + D1).
    POST /olay   siteden gelen kayıtlar (herkese açık, yalnız yazar)
+   POST /eski   takipten önceki sonuçlar, tarayıcı başına bir kez
    POST /giris  { ad, sifre } → 12 saatlik imzalı anahtar
-   GET  /ozet, /kisi, /akis · POST /sil   yalnız anahtarla */
+   GET  /ozet, /kisi, /akis, /eski · POST /sil   yalnız anahtarla */
 const TURLER = new Set(['giris', 'sayfa', 'sure', 'test', 'cevap', 'sonuc', 'nerdhouse', 'dugme', 'baglanti']);
 const KIMLIK = /^[a-z0-9-]{8,40}$/, SAAT = 36e5, GUN = 864e5;
 const enc = new TextEncoder();
@@ -31,14 +32,40 @@ function cihaz(ua) {
   return [c, t];
 }
 
+function kisiYaz(g, req, env, simdi) {
+  const [c, t] = cihaz(req.headers.get('user-agent') || ''), cf = req.cf || {};
+  return env.DB.prepare(`INSERT INTO ziyaretci (id,ad,ilk,son,cihaz,tarayici,sehir,ulke) VALUES (?1,?2,?3,?3,?4,?5,?6,?7)
+    ON CONFLICT(id) DO UPDATE SET ad=?2, son=?3, cihaz=?4, tarayici=?5, sehir=?6, ulke=?7`).bind(g.z, kes(g.ad, 40), simdi, c, t, kes(cf.city, 60), kes(cf.country, 4));
+}
+/* gelen kayıt yeniden kurulur: beklenen biçimin dışında bir şey yazılmaz */
+function eskiSuz(o) {
+  const v = o.v || {};
+  if (o.tur === 'yanlis') { const y = (Array.isArray(v.y) ? v.y : []).slice(0, 80).map(x => ({ s: kes(x && x.s, 160), t: +(x && x.t) || 0 })).filter(x => x.s); return [y.length, 0, { y }]; }
+  const p = {}; let n = 0, top = 0;
+  for (const [k, x] of Object.entries(v.p || {}).slice(0, 150)) { if (x !== 'open' && !(Number.isFinite(x) && x >= 0 && x <= 100)) continue; p[kes(k, 80)] = x; n++; top += +x || 0; }
+  return [n, Math.round(top), { p }];
+}
+async function eskiYaz(req, env) {
+  const ham = await req.text(); if (ham.length > 60000) return [413, { hata: 'buyuk' }];
+  let g; try { g = JSON.parse(ham); } catch { return [400, { hata: 'json' }]; }
+  if (!g || !KIMLIK.test(g.z) || !Array.isArray(g.eski)) return [400, { hata: 'bicim' }];
+  const simdi = Date.now(), is = [kisiYaz(g, req, env, simdi)];
+  for (const o of g.eski.slice(0, 40)) {
+    if (!o || !KIMLIK.test(o.id) || !['puan', 'gorev', 'yanlis', 'cevap'].includes(o.tur)) continue;
+    const [n, top, v] = eskiSuz(o); if (!n) continue;
+    is.push(env.DB.prepare('INSERT OR IGNORE INTO eski (id,z,ders,tur,n,toplam,veri,zaman) VALUES (?,?,?,?,?,?,?,?)').bind(o.id, g.z, kes(o.ders, 20), o.tur, n, top, JSON.stringify(v), simdi));
+  }
+  await env.DB.batch(is);
+  return [200, { ok: 1 }];
+}
+
 async function olayYaz(req, env) {
   const ham = await req.text(); if (ham.length > 60000) return [413, { hata: 'buyuk' }];
   let g; try { g = JSON.parse(ham); } catch { return [400, { hata: 'json' }]; }
   if (!g || !KIMLIK.test(g.z) || !Array.isArray(g.olaylar)) return [400, { hata: 'bicim' }];
-  const simdi = Date.now(), fark = simdi - (+g.simdi || simdi), ua = req.headers.get('user-agent') || '', [c, t] = cihaz(ua), cf = req.cf || {};
+  const simdi = Date.now(), fark = simdi - (+g.simdi || simdi);
   const ekle = env.DB.prepare('INSERT OR IGNORE INTO olay (id,z,oturum,zaman,tur,ders,sayfa,veri) VALUES (?,?,?,?,?,?,?,?)');
-  const is = [env.DB.prepare(`INSERT INTO ziyaretci (id,ad,ilk,son,cihaz,tarayici,sehir,ulke) VALUES (?1,?2,?3,?3,?4,?5,?6,?7)
-    ON CONFLICT(id) DO UPDATE SET ad=?2, son=?3, cihaz=?4, tarayici=?5, sehir=?6, ulke=?7`).bind(g.z, kes(g.ad, 40), simdi, c, t, kes(cf.city, 60), kes(cf.country, 4))];
+  const is = [kisiYaz(g, req, env, simdi)];
   for (const o of g.olaylar.slice(0, 150)) {
     if (!o || !KIMLIK.test(o.id) || !KIMLIK.test(o.o) || !TURLER.has(o.tur)) continue;
     /* telefonun saati yanlış olabilir: sunucu saatine çevrilir; bağlantısızken biriken kayıt en çok 7 gün geriye gider */
@@ -80,13 +107,23 @@ async function ozet(u, env) {
 }
 async function kisi(u, env) {
   const id = u.searchParams.get('id') || '', q = s => env.DB.prepare(s).bind(id);
-  const [k, d, s, o] = (await env.DB.batch([
+  const [k, d, s, o, e] = (await env.DB.batch([
     q('SELECT * FROM ziyaretci WHERE id=?'),
     q(`SELECT ders, SUM(CASE WHEN tur='sure' THEN ${J('sn')} END) sn, SUM(tur='cevap') cevap, SUM(tur='cevap' AND ${J('d')}=1) dogru, SUM(tur='nerdhouse') nh, MIN(zaman) ilk, MAX(zaman) son FROM olay WHERE z=? GROUP BY ders ORDER BY sn DESC`),
     q("SELECT zaman, ders, sayfa, veri FROM olay WHERE z=? AND tur='sonuc' ORDER BY zaman DESC LIMIT 200"),
-    q("SELECT id, oturum, zaman, tur, ders, sayfa, veri FROM olay WHERE z=? ORDER BY zaman DESC LIMIT 1500")
+    q("SELECT id, oturum, zaman, tur, ders, sayfa, veri FROM olay WHERE z=? ORDER BY zaman DESC LIMIT 1500"),
+    q('SELECT ders, tur, veri FROM eski WHERE z=?')
   ])).map(x => x.results);
-  return k[0] ? [200, { kisi: k[0], dersler: d, sonuclar: s.map(satir), olaylar: o.map(satir) }] : [404, { hata: 'yok' }];
+  return k[0] ? [200, { kisi: k[0], dersler: d, sonuclar: s.map(satir), olaylar: o.map(satir), eski: e.map(satir) }] : [404, { hata: 'yok' }];
+}
+async function eski(env) {
+  const T = "SUM(CASE WHEN tur='puan' THEN n END) test, SUM(CASE WHEN tur='puan' THEN toplam END) puan, SUM(CASE WHEN tur='gorev' THEN n END) gorev, SUM(CASE WHEN tur='yanlis' THEN n END) yanlis, SUM(CASE WHEN tur='cevap' THEN n END) cevap";
+  const [d, k, y] = (await env.DB.batch([
+    env.DB.prepare(`SELECT ders, COUNT(DISTINCT z) kisi, ${T} FROM eski GROUP BY ders ORDER BY kisi DESC, test DESC`),
+    env.DB.prepare(`SELECT k.id, k.ad, k.cihaz, GROUP_CONCAT(DISTINCT ders) dersler, ${T} FROM eski JOIN ziyaretci k ON k.id=eski.z GROUP BY k.id ORDER BY test DESC LIMIT 500`),
+    env.DB.prepare(`SELECT ders, json_extract(j.value,'$.s') soru, COUNT(DISTINCT z) kisi, MAX(json_extract(j.value,'$.t')) son FROM eski, json_each(eski.veri,'$.y') j WHERE tur='yanlis' GROUP BY ders, soru ORDER BY kisi DESC, son DESC LIMIT 60`)
+  ])).map(x => x.results);
+  return [200, { dersler: d, kisiler: k, yanlislar: y }];
 }
 async function akis(u, env) {
   const p = u.searchParams, k = ['o.zaman>=?'], a = [aralik(u)];
@@ -108,10 +145,10 @@ export default {
     let c;
     try {
       if (!izinli) c = [403, { hata: 'kaynak' }];
-      else if (yol === 'POST /olay') {
+      else if (yol === 'POST /olay' || yol === 'POST /eski') {
         /* okulda bütün sınıf aynı IP'den çıkar: sınır IP + ziyaretçi başına */
         const kopya = req.clone(), z = ((await kopya.text()).match(/"z":"([a-z0-9-]{8,40})"/) || [])[1] || '';
-        c = (await env.OLAY.limit({ key: ip + z })).success ? await olayYaz(req, env) : [429, { hata: 'sinir' }];
+        c = (await env.OLAY.limit({ key: ip + z })).success ? await (u.pathname === '/eski' ? eskiYaz : olayYaz)(req, env) : [429, { hata: 'sinir' }];
       } else if (yol === 'POST /giris') {
         if (!(await env.GIRIS.limit({ key: ip })).success) c = [429, { hata: 'sinir' }];
         else {
@@ -121,11 +158,12 @@ export default {
       } else if (!(await yetkili(req, env))) c = [401, { hata: 'giris' }];
       else if (yol === 'GET /ozet') c = await ozet(u, env);
       else if (yol === 'GET /kisi') c = await kisi(u, env);
+      else if (yol === 'GET /eski') c = await eski(env);
       else if (yol === 'GET /akis') c = await akis(u, env);
       else if (yol === 'POST /sil') {
         const g = await req.json().catch(() => ({}));
         if (!KIMLIK.test(g.id)) c = [400, { hata: 'bicim' }];
-        else { await env.DB.batch([env.DB.prepare('DELETE FROM olay WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM ziyaretci WHERE id=?').bind(g.id)]); c = [200, { ok: 1 }]; }
+        else { await env.DB.batch([env.DB.prepare('DELETE FROM olay WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM eski WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM ziyaretci WHERE id=?').bind(g.id)]); c = [200, { ok: 1 }]; }
       } else c = [404, { hata: 'yok' }];
     } catch (e) { console.error(yol, e && e.message); c = [500, { hata: 'sunucu' }]; }
     return new Response(JSON.stringify(c[1]), { status: c[0], headers: bas });
