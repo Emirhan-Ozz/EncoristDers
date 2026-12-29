@@ -79,18 +79,22 @@ double r = Convert.ToDouble(Console.ReadLine());
 double alan = 3.14 * r * r;
 Console.WriteLine("Alan: " + alan);
 ''', [D([5], v=['78,5']), D([10], v=['314'])], ['Alan = π × r × r.', 'π ondalıklı olduğu için sonuç `double` tutulmalı.'], 'Sunum 12 · slayt 31')
-G('elli', 20, 'kosul', '50’den büyük mü?', 'Kullanıcıdan bir sayı al. 50’den büyükse **“50’den büyük bir değer girişi yaptınız”**, değilse **“50’den küçük bir değer girişi yaptınız”** yazdır.', '''
+G('elli', 20, 'kosul', '50’den büyük mü?', 'Kullanıcıdan bir sayı al. 50’den büyükse **“50’den büyük bir değer girişi yaptınız”**, 50’ye eşitse **“Tam olarak 50 girdiniz”**, değilse **“50’den küçük bir sayı girdiniz”** yazdır. Koşulları `if`, `else if` ve `else` ile yaz.', '''
 Console.Write("Bir sayı giriniz: ");
 int sayi = Convert.ToInt32(Console.ReadLine());
 if (sayi > 50)
 {
     Console.WriteLine("50'den büyük bir değer girişi yaptınız");
 }
+else if (sayi == 50)
+{
+    Console.WriteLine("Tam olarak 50 girdiniz");
+}
 else
 {
-    Console.WriteLine("50'den küçük bir değer girişi yaptınız");
+    Console.WriteLine("50'den küçük bir sayı girdiniz");
 }
-''', [D([72], v=['den büyük bir'], y=['den küçük bir']), D([13], v=['den küçük bir'], y=['den büyük bir'])], ['Koşul: `sayi > 50`. Slayttaki iki mesajı kullan. 50 de else dalına girer, ancak matematiksel olarak 50’ye eşittir.', 'Metnin içindeki kesme işareti sorun çıkarmaz, çift tırnak kullanman yeter.'], 'Sunum 12 · slayt 43')
+''', [D([72], v=['den büyük bir'], y=['den küçük bir', 'olarak 50']), D([50], v=['olarak 50'], y=['den küçük bir', 'den büyük bir']), D([13], v=['den küçük bir'], y=['den büyük bir', 'olarak 50'])], ['Önce `if (sayi > 50)`, sonra `else if (sayi == 50)`, en son `else`.', 'Eşitlik iki eşittirle sorulur: `==`. Tek `=` değer atar.', 'Metnin içindeki kesme işareti sorun çıkarmaz, çift tırnak kullanman yeter.'], 'Sunum 12 · slayt 43')
 G('parola', 20, 'kosul', 'Parola doğru mu?', 'Programın içinde bir parola belirle: **ekonomi123**. Kullanıcıdan parola iste; doğruysa **“Şifre Girişi Başarılı”**, değilse **“Hatalı Giriş Yaptınız”** yazdır.', '''
 string parola = "ekonomi123";
 Console.Write("Parola: ");

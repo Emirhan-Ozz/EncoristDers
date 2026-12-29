@@ -1,7 +1,7 @@
 # Devir notu
 
 
-**29.12.2026 17:45, soru düzeltmeleri yayında.** Bütün değişiklikler gerekçesiyle `docs/duzeltme.md`'de. Aşağıdaki notlarda "push yok", "yayında değil" ya da "bekçide" denen soru düzeltmesi adımları tamamlandı. Emirhan'ın MPAZ114 içeriği aynen duruyor. Açık kalan tek konu `docs/duzeltme.md` sonundaki "Deniz'e sorulacak" listesi: hocanın notuna bakılması gerekenler.
+**29.12.2026 17:45, soru düzeltmeleri yayında.** Bütün değişiklikler gerekçesiyle `docs/duzeltme.md`'de. Aşağıdaki notlarda "push yok", "yayında değil" ya da "bekçide" denen soru düzeltmesi adımları tamamlandı. Emirhan'ın MPAZ114 içeriği aynen duruyor. "Deniz'e sorulacak" listesi 29.12'de Emirhan'la görüşüldü; sonuçlar ve hâlâ açık üç madde `docs/duzeltme.md` sonunda. Aşağıdaki notlardan ikisi bu yüzden eskidi: MBP251 S18 ve S77 artık C sayılıyor, MBP193 S8'e 50 için `else if` dalı eklendi. MBP191 dersi de bununla yayına alındı.
 **29.12.2026 16:20, kullanım kaydı eski hâline döndü (Deniz'in kararı):** varsayılan açık, "Beni kaydetme" ile kapanır; kapatanın tercihi korunur. Aşağıda ve bildirim.md'de "varsayılan kapalı" denen yerler artık geçerli değil.
 ## Şu anki durum (29 Aralık 2026)
 - **29.12 `origin/main` (d7e159f, Emirhan'ın MPAZ114 güncellemesi) `soru-duzeltme` dalına birleştirildi.** Çakışan `mpaz114/index.html` çözüldü, `questions.js` `tools/build.py` ile yeniden üretildi (hata 0). Onun içeriği eksiksiz: 283 soru, 11 konu (33 kuram sorusu), 25 tuzak, `hoca33` + `final1`–`final6`. Dört düzeltmemiz duruyor; `app.js`'teki eski ilerleme anahtarları da. Sürüm `20270103b` (ana sayfadaki `KAYNAK` dahil).

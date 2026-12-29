@@ -213,8 +213,8 @@ window.SORULAR = [
 "K-en yakın komşu",
 "Naive Bayes"
 ],
-"a": -1,
-"exp": "Dört yöntem de eğitim verisi kullanır. k-en yakın komşu ayrı bir model kurmadan tahmin sırasında etiketli eğitim örneklerine bakar."
+"a": 2,
+"exp": "Beklenen cevap k-en yakın komşu: ayrı bir eğitim aşaması yoktur, model kurmaz. Soru yine de tam doğru değil, çünkü tahmin sırasında etiketli eğitim örneklerine bakar."
 },
 {
 "n": 19,
@@ -921,8 +921,8 @@ window.SORULAR = [
 "2 önerme sembolü",
 "Önerme sembolü yok"
 ],
-"a": -1,
-"exp": "Önerme sembollerinin sayısı sabit değildir. P, Q, R üç farklı sembol örneğidir. Klasik mantıkta iki olan, doğruluk değerlerinin sayısıdır (doğru ve yanlış)."
+"a": 2,
+"exp": "Beklenen cevap 2: soru bankaları “doğru ve yanlış” sembollerini sayar. Soru yine de tam doğru değil: iki olan, doğruluk değerlerinin sayısıdır; P, Q, R gibi önerme sembollerinin sayısı sabit değildir."
 },
 {
 "n": 78,

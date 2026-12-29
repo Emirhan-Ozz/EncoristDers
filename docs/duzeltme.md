@@ -85,7 +85,7 @@ Numaralar bu daldaki test sırasını gösterir. Yazılılarda sabit soru kodlar
 ## MBP193
 
 - MBP193 S5 kar — İki tam sonuç → ayrıca 125 TL ve %30 için 162,5 TL. Kesir kaybını yakalar.
-- MBP193 S8 elli — İpucuna 50’nin else dalına girdiği ve küçük olmadığı eklendi. Slayt mesajları korundu.
+- MBP193 S8 elli — `else if (sayi == 50)` dalı ve “Tam olarak 50 girdiniz” mesajı eklendi, `else` mesajı “50’den küçük bir sayı girdiniz” oldu; soru metni, ipuçları ve denemeler (72, 50, 13) buna göre yenilendi (29.12, Emirhan'ın isteği). Slayttaki soru yalnız iki dallıydı.
 - MBP193 S10 tekcift — Tüm ekranda kelime arama → girdiden sonraki sonucu denetleme. “Tek mi çift mi?” istemi doğru cevabı bozmuyor.
 - MBP193 S14 harf — 0,4 ve 0,6 ile ayrı çarpım → (2v + 3f) / 5,0. 6 ve 96 için 59,999… yerine 60 ve DD.
 - MBP193 S18 besaralik — 11 bekleme → 10 bekleme. Son sayıdan sonra ara yok.
@@ -123,8 +123,8 @@ Numaralar bu daldaki test sırasını gösterir. Yazılılarda sabit soru kodlar
 
 ## MBP251
 
-- MBP251 S18 — C → şıklarda yok. k-NN de eğitim örneklerini kullanır. Hocanın soru metni ve seçenekleri korundu.
-- MBP251 S77 — C → şıklarda yok. İki olan doğruluk değerleridir, önerme sembollerinin sayısı sabit değildir. S7 gibi puan dışı.
+- MBP251 S18 — C → şıklarda yok → **yine C** (29.12, Emirhan'ın kararı). Kaynaklar k-NN'nin ayrı eğitim aşaması olmadığını söylüyor; açıklama sorunun teknik kusurunu da yazıyor. Hocanın soru metni ve seçenekleri korundu.
+- MBP251 S77 — C → şıklarda yok → **yine C** (29.12, Emirhan'ın kararı). Soru bankaları “2 (doğru ve yanlış)” cevabını veriyor; açıklama teknik kusuru da yazıyor. Puan dışı kalan tek soru S7.
 
 ## GER101
 
@@ -165,13 +165,17 @@ Dinamik sorularda sabit numara olmadığından üretici ve kelime belirtilmişti
 - MTOI225 rekabet S17 — İkinci ve üçüncü şık → taklit ve pazar sınırı. Karıştırma sonrası riskler ters anlatılıyordu.
 - MTOI225 pitch S2 — Eksik özne → “Aşağıdakilerden hangisi” eklendi. İstisna sorusu tamamlandı.
 
-## Deniz'e sorulacak
+## Sorulanlar ve sonuçları (29 Aralık 2026, Emirhan)
 
-- MBP193 S8 için Sunum 12 slayt 43’teki ikinci mesaj “50 veya daha küçük” olarak değiştirilsin mi? Mevcut çıktı korundu.
-- MBP221 expo S2’de PDF modül yazımı ile yapılandırmayı eşleştiriyor. C korundu, kök yapılandırmayı soruyor. Hoca S4’te PDF anahtarı ve metni çelişiyor, mevcut uyarı ve cevap korundu.
-- MBP251 S18 ve S77 için hocanın düzeltilmiş metni veya resmi anahtarı var mı? Çalışma metnine dokunulmadı, teknik olarak doğru şık yok. S67, S97 ve S107’de kaynak yorumları farklı olduğundan D, C ve B korundu.
-- GER101 Akkusativ Cola için bölgesel das biçimi sınava dahil mi? Kitaptaki die korundu.
+- **MBP193 S8:** 50 için ayrı `else if` dalı eklendi (yukarıda).
+- **MBP251 S18 ve S77:** internette araştırıldı, ikisi de C sayılıyor. Hocanın kendi anahtarı görülmedi. S77'nin aynı şıklı İngilizce hâli [Wayground'da](https://wayground.com/admin/quiz/621107e21461bf001e84af4a/digital-fluency-2), benzer sorunun “2: true ve false” cevabı [CS8691 soru bankasında](https://www.chettinadtech.ac.in/MCQ2021/CS8691_AI_Unit%203.pdf). S18 için [k-NN'nin eğitim aşaması yoktur](https://sebastianraschka.com/faq/docs/lazy-knn.html). S67, S97 ve S107 değişmedi.
+- **GER101 Cola:** kitaptaki `die Cola` kalıyor.
+- **MBP205 tahta S12 ve S13:** `mbp205/assets/tahta.jpg` ile karşılaştırıldı. Tahtada “Tüm metotları soyuttur, private ve default normal metot yazılabilir” ve “Herşey public” yazıyor; iki cevap da tahtayla aynı, değişmedi.
+- **MBP221 expo S2:** PDF 3. bölümde “Native modüller yazabilme ve kütüphane desteği (Expo Config Plugins)” diyor; C doğru, değişmedi.
+- **MISG101 yangin S15 ve deneme3 S6:** cevaplar kaldı, açıklamalarına not düşüldü. Genel kaynaklarda doğru akımın tehlike sınırı 120 V ([EU-OSHA](https://oshwiki.osha.europa.eu/lv/themes/electricity)); 30 V'u ve “kum daha çok orman yangınlarında” bilgisini doğrulayan kaynak bulunamadı.
 
-- MBP205 tahta S12 ve S13 için hocanın tahtasındaki genellemeler yerine doğrudan Java kuralları sorulsun mu? Cevaplar ve tahtanın dökümü korundu, açıklamalara istisnalar eklendi.
-- MBP203 kahoot-tum S113 / K11 S5 için dersin zaman birimleri listesi doğrulanabilir mi? MySQL WEEK destekliyor, soru ders listesini soruyor. Cevap değişmedi.
-- MISG101 yangin S15 ve deneme3 S6 için 30 V DC eşiğinin koşulları ve kumun en çok orman yangınında kullanıldığı iddiasının ders kaynağı gerekli. Kesin alternatif doğrulanamadığı için değiştirilmedi.
+## Hâlâ açık (hocanın notu gerekiyor)
+
+- MISG101 yangin S15 (30 V) ve deneme3 S6 (kum): hocanın slaytı bulunursa bakılacak.
+- MBP221 Hoca S4: PDF'in cevap anahtarı “D”, aynı PDF'in anlatımı ise React Native'in WebView kullanmadığını söylüyor. Yanlış cevabı ve uyarı korundu; hocaya sorulmalı.
+- MBP203 kahoot-tum S113 / K11 S5: Kahoot'un cevabı WEEK. MySQL WEEK'i destekliyor, soru dersteki listeyi soruyor; liste elimizde yok.

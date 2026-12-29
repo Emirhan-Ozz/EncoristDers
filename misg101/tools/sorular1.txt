@@ -577,7 +577,7 @@
 - 5 V
 - 12 V
 - 220 V
-! Pil, batarya ve akümülatörler doğru akım üretir.
+! Pil, batarya ve akümülatörler doğru akım üretir. Not: Genel kaynaklarda doğru akımın tehlike sınırı 120 V olarak geçer; 30 V için kaynak bulunamadı.
 ? Alternatif akımla çarpılmak neden çok kolaydır?
 + Vücut devreyi yere basan ayaklarla tamamladığı için
 - Alternatif akım yalnızca metalden geçtiği için

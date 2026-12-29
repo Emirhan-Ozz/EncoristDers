@@ -406,7 +406,7 @@
 - Elektrik yangınlarında
 - Baca yangınlarında
 - Gaz yangınlarında
-! Diğer yangınlarda da havayı kesen boğucu madde olarak kullanılabilir.
+! Diğer yangınlarda da havayı kesen boğucu madde olarak kullanılabilir. Not: “Daha çok orman yangınlarında” bilgisini doğrulayan genel bir kaynak bulunamadı.
 #fizik
 ? UV ışınlarına **kronik** olarak maruz kalmak neye yol açar?
 + Derinin hızla yaşlanmasına
