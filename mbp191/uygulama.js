@@ -165,11 +165,28 @@
     });
   }
 
+  /* ---------- Şablonu kâğıda yazdırma: hoca da şablonu çıktı olarak veriyor ---------- */
+  function kagida(p, h, c, rs) {
+    var W = 1200, T = 64, MR = 150, k = document.createElement('div'), f = DN.cerceve(W), ic;
+    k.className = 'kagit'; k.innerHTML = '<p><b>MBP191 · ' + esc(p.ad) + '</b> Şablondaki siteyi <code>index.html</code> ve <code>main.css</code> ile yaz. Telefonda da düzgün görünecek.</p><div class="kagit-alan"><div class="kagit-ic"></div></div>';
+    ic = k.querySelector('.kagit-ic'); ic.appendChild(f); document.body.appendChild(k);
+    DN.kur(f, DN.birlestir(h, c, p.tema, rs), function (d) {
+      var st = d.createElement('style'), H = boy(d, c), w = W + 2 * MR, y = H + T + 60, o = Math.min(700 / w, 900 / y); // A4'e tek sayfa
+      st.textContent = '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'; d.head.appendChild(st);
+      f.style.cssText = 'width:' + W + 'px;height:' + H + 'px;left:' + MR + 'px;top:' + T + 'px';
+      ic.insertAdjacentHTML('beforeend', cizgiler(d, S.olcu(p), W, T, MR).replace(/ok-/g, 'kok-'));
+      ic.style.cssText = 'width:' + w + 'px;height:' + y + 'px;transform:scale(' + o + ')'; ic.parentNode.style.cssText = 'width:' + w * o + 'px;height:' + y * o + 'px';
+      document.documentElement.classList.add('kagitta');
+      window.addEventListener('afterprint', function () { document.documentElement.classList.remove('kagitta'); k.remove(); }, { once: true });
+      window.print();
+    });
+  }
+
   /* ---------- Şablon sınavı ---------- */
   function sinavSayfa(p) {
     var yeni = p.id === 'rastgele', key = 's:' + p.id, t = S.TEMA[p.tema], h = S.html(p), c = S.css(p), rs = S.resimler(p), t0 = Date.now(), bitti = false, v;
     app.innerHTML = '<div class="test-head genis"><a class="back" href="#test">← Çalışmalar</a><h1>' + esc(p.ad) + '</h1><div class="info"><span class="badge exam">Sınav modu</span><span>100 puan · çözüm ve puan sonda açılır</span></div></div><div id="result"></div><div class="son"></div>' +
-      '<section class="card gorev" id="g-' + p.id + '"><div class="gorev-m"><p><strong>Şablondaki siteyi yaz.</strong> ' + esc(t.ad) + ' için navbar, menü, banner, kartlar ve footer olacak; sayfa telefonda da düzgün görünecek. HTML’i <code>index.html</code>, CSS’i <code>main.css</code> dosyasına yaz.</p></div>' +
+      '<section class="card gorev" id="g-' + p.id + '"><div class="gorev-m"><p><strong>Şablondaki siteyi yaz.</strong> ' + esc(t.ad) + ' için navbar, menü, banner, kartlar ve footer olacak; sayfa telefonda da düzgün görünecek. HTML’i <code>index.html</code>, CSS’i <code>main.css</code> dosyasına yaz.</p><p>Sınavdaki gibi çalışmak için şablonu kâğıda yazdır, siteyi VS Code’da yaz, bitince iki dosyayı buradaki editöre yapıştırıp ölçtür.</p><p><button type="button" class="btn ghost" data-r="yazdir">Şablonu yazdır</button></p></div>' +
       '<ul class="olculer">' + S.olculer(p).map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '<li><b>Telefon</b>menü sığar, kartlar alt alta gelir, sayfa sağa kaymaz</li></ul>' + renkSatir(S.renkler(p)) + resimSatir(p.tema, rs) + '</section>' +
       '<div class="atolye"><div class="at-sol"><div class="ed"></div></div><div class="at-sag"></div></div>' +
       '<div class="progress sinav-alt"><span id="sbYaz"></span><span class="grow"></span><span class="sure" id="sbSure" title="Geçen süre">00:00</span><button type="button" class="btn" id="sbBit">Sınavı bitir</button></div>';
@@ -181,7 +198,7 @@
       var d = ed.deger();
       DN.calistir(d.html, d.css, { kural: S.kural(p), tema: p.tema, resim: rs }, function (r) {
         var top = r.reduce(function (a, b) { return a + b.al; }, 0); M().best(p.id, top);
-        document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + top + ' <small>/ 100</small></div><p class="ozet">Sayfan 1200 ve 375 piksel genişlikte ölçüldü. Puan dağılımı bu siteye ait; hoca farklı puanlayabilir.</p><div class="rows">' + r.map(function (b) { return '<div class="row"><span>' + esc(b.ad) + '</span><div class="bar"><span style="width:' + Math.round(100 * b.al / b.puan) + '%"></span></div><span class="v">' + b.al + ' / ' + b.puan + '</span></div>'; }).join('') + '</div>' +
+        document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + top + ' <small>/ 100</small></div><p class="ozet">Sayfan 1200 ve 375 piksel genişlikte ölçüldü. Ağırlık navbar, menü, footer ve telefon uyumunda (65 puan). Hocanın dağılımı bilinmiyor, bu dağılım siteye ait.</p><div class="rows">' + r.map(function (b) { return '<div class="row"><span>' + esc(b.ad) + '</span><div class="bar"><span style="width:' + Math.round(100 * b.al / b.puan) + '%"></span></div><span class="v">' + b.al + ' / ' + b.puan + '</span></div>'; }).join('') + '</div>' +
           '<div class="actions"><button type="button" class="btn" data-r="yeni">' + (yeni ? 'Yeni şablon üret' : 'Baştan yaz') + '</button><a class="btn ghost" href="#test">Çalışmalara dön</a></div></div>';
         app.querySelector('.son').innerHTML = '<section class="card rapor"><h2>Neler tamam, neler eksik?</h2>' + sonucListe(r) + '<div class="at-dug"><button type="button" class="btn" data-r="tekrar">Düzelttim, yeniden ölç</button><button type="button" class="btn ghost" data-r="coz">Çözümü göster</button></div><div class="coz"></div></section>';
         if (ilk) { v.telefonAc(); window.scrollTo(0, 0); }
@@ -193,7 +210,8 @@
     });
     app.firstElementChild.parentNode.onclick = function (e) {
       var b = e.target.closest('[data-r], [data-y]'); if (!b || !document.contains(b)) return;
-      if (b.dataset.r === 'yeni') { sakli(key, null); if (yeni) { sakli('rastgele-p', null); sinavSayfa(rastgeleAl()); } else { birak(); sinavSayfa(p); } window.scrollTo(0, 0); }
+      if (b.dataset.r === 'yazdir') kagida(p, h, c, rs);
+      else if (b.dataset.r === 'yeni') { sakli(key, null); if (yeni) { sakli('rastgele-p', null); sinavSayfa(rastgeleAl()); } else { birak(); sinavSayfa(p); } window.scrollTo(0, 0); }
       else if (b.dataset.r === 'tekrar') { bosalt(); puanla(true); }
       else if (b.dataset.r === 'coz') { var k = app.querySelector('.rapor .coz'), ac = !k.innerHTML; k.innerHTML = ac ? cozumHtml(h, c, true) : ''; b.textContent = ac ? 'Çözümü gizle' : 'Çözümü göster'; }
       else if (b.dataset.y === 'al' && window.confirm('Yazdığın kodun yerine çözüm gelsin mi?')) { ed.koy(h, c); app.querySelector('.atolye').scrollIntoView(); }
@@ -208,7 +226,7 @@
       return '<a class="test-card sab" href="#test/' + p.id + '"><img src="resim/' + p.tema + '/kapak.svg" alt="" loading="lazy" width="1200" height="500"><div class="t">' + esc(p.ad) + '</div><div class="d">' + p.n + ' kart, ' + { yatay: '2 yatay kart', tablo: 'tablo', form: 'form', aside: 'yazı ve yan menü' }[p.alt] + (p.hoca ? '. Hocanın verdiği örnek şablon.' : '.') + '</div><div class="meta"><span class="badge exam">100 puan</span>' + (p.id in b ? '<span class="badge best">En iyi: ' + b[p.id] + '/100</span>' : kod['s:' + p.id] ? '<span class="badge">Yarım kaldı</span>' : '') + '</div></a>';
     }
     app.innerHTML = '<header class="kapak"><h1>Sınav ve Uygulama</h1><p class="lead">Şablona bakıp siteyi burada yaz, sonucu yanında gör. <strong>' + S.DENEME.length + ' deneme</strong> ve <strong>' + L.length + ' parça çalışması</strong>; sayfan ölçülerek denetlenir.</p></header>' +
-      '<div class="group-title">Şablon denemeleri</div><p class="lead">Sınavdaki gibi: ölçülü bir şablon verilir, navbar, menü, banner, kartlar ve footer’ı telefona uyumlu yazarsın.</p><div class="test-grid">' +
+      '<div class="group-title">Şablon denemeleri</div><p class="lead">Sınav <strong>12 Ocak Salı, 18:15–19:45</strong>. Şablon kâğıtta verilir, site VS Code’da yazılır. Burada da şablonu yazdırabilir, VS Code’da yazdığın kodu yapıştırıp ölçtürebilirsin. Puanın çoğu navbar, menü, footer ve telefon uyumunda.</p><div class="test-grid">' +
       '<a class="test-card rast" href="#test/rastgele"><div class="t">Rastgele şablon</div><div class="d">Tema, ölçüler ve bölümler her seferinde değişir. Yarım bırakırsan kaldığın yerden açılır.</div><div class="meta"><span class="badge exam">100 puan</span>' + ('rastgele' in b ? '<span class="badge best">En iyi: ' + b.rastgele + '/100</span>' : kod['s:rastgele'] ? '<span class="badge">Yarım kaldı</span>' : '') + '</div></a>' + S.DENEME.map(kart).join('') + '</div>' +
       '<div class="group-title" id="parca">Parça parça çalış</div><p class="lead">' + ck + ' / ' + L.length + ' çözüldü. Şablonun her parçası ayrı bir küçük çalışma; ipucu, çözüm ve kontrol hep açık.</p>' +
       GRUP.map(function (g) { return '<h3 class="uyg-k" id="k-' + g[0] + '">' + esc(g[1]) + '</h3><ul class="uyg-l">' + L.filter(function (x) { return x.grup === g[0]; }).map(function (x) { return '<li><a href="#test/g-' + x.id + '"' + (cozuldu(x.id) ? ' class="ck"' : '') + '><span>' + esc(x.ad) + '</span></a></li>'; }).join('') + '</ul>'; }).join('');

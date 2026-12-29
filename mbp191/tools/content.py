@@ -51,7 +51,7 @@ T = [
      ['`<meta name="keywords" …>`', 'Google için anahtar kelimeler'],
      ['`<meta name="description" …>`', 'Sayfanın kısa açıklaması'],
      ['`<meta name="author" …>`', 'Sayfanın yazarı']),
-  TIP('VS Code’da boş bir `.html` dosyasına `!` yazıp Tab’a basınca iskelet kendiliğinden gelir. Buradaki editörde de çalışır. Yine de ezbere bil; sınavda program kapalı olabilir.'),
+  TIP('VS Code’da boş bir `.html` dosyasına `!` yazıp Tab’a basınca iskelet kendiliğinden gelir. Buradaki editörde de çalışır. Sınavda da VS Code kullanılacak; Tab çalışmazsa diye iskeleti ezbere de bil.'),
   H('Başlık, paragraf, açıklama satırı'),
   K('''
 <h1>En büyük başlık</h1>
@@ -468,6 +468,11 @@ aside {
   LOW('Şablon sınavında zorunlu görünmüyor; vaktin kalırsa butona `transition` eklemek yeter.'),
  ]),
  dict(id='sablon', title='Şablondan siteye: sınavda izlenecek yol', src='Hocanın örnek şablonu ve bütün konular', blocks=[
+  P('Sınav **12 Ocak Salı, 18:15–19:45**; süren 90 dakika. Şablon kâğıtta, çıktı olarak verilir; siteyi VS Code’da yazarsın. Puan navbar, menü, footer ve telefon uyumundan gelecek, dağılımı belli değil.'),
+  H('VS Code’da başlangıç'),
+  OL('Boş bir klasör aç: **File → Open Folder**. İçine `index.html` ve `main.css` dosyalarını ekle.', '`index.html` içinde `!` yazıp Tab’a bas, `main.css` bağlantısını ekle.', 'Dosyaları **Ctrl+S** ile kaydet, `index.html`’i tarayıcıda aç. Her değişiklikten sonra kaydedip sayfayı yenile.', 'Telefon görünümü: tarayıcıda **F12**, sonra **Ctrl+Shift+M**.'),
+  UL('Kâğıtta renk kodu yazmıyorsa yakın bir renk seç. VS Code’da CSS’teki rengin üstüne gelince renk seçici açılır.', 'Resim dosyası verilmezse yerini boş bırakma: aynı ölçüde bir kutuya `background-color` ver.'),
+  H('Yazma sırası'),
   P('Şablona bakıp önce **kutuları**, sonra **ölçüleri**, en son **renkleri** oku. Aynı sırayı her şablonda kullan.'),
   OL('**İskelet**: `<!DOCTYPE html>`, `head`, viewport, `main.css` bağlantısı.', '**Bütün HTML**: `nav`, `header`, `section`, `footer`. Önce içerik tamam olsun, görünüşe bakma.', '**Sıfırlama**: `* { margin: 0; padding: 0; box-sizing: border-box; }`', '**Navbar**: `height`, `display: flex`, `space-between`.', '**Banner**: `height`, arka plan resmi, yazı kutusu, buton.', '**Tek kart**: ölçü, resim, yazı, fiyat etiketi. Bir kart olunca hepsi olur.', '**Kart sırası**: saran kutuya `display: flex` ve `gap`.', '**Footer**: `height`, `display: flex`.', '**Telefon**: `@media` en sona.', '**Kontrol**: bilgisayar ve telefon genişliğinde bak, resim adlarını ve parantezleri gözden geçir.'),
   H('Şablondaki yazı ne demek?'),
@@ -497,7 +502,7 @@ aside {
     <div> … </div>
     <div> … </div>
 </footer>''', cap='Neredeyse her şablona uyar'),
-  TIP('Zaman azalırsa öncelik: iskelet, navbar, kartlar, footer ve `@media`. Hepsi az çok görünen bir sayfa, tek bölümü kusursuz olandan iyidir.'),
+  TIP('Zaman azalırsa öncelik: iskelet, navbar ve menü, footer, `@media`, sonra banner ve kartlar. Hepsi az çok görünen bir sayfa, tek bölümü kusursuz olandan iyidir.'),
  ]),
 ]
 

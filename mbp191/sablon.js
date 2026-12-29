@@ -107,7 +107,7 @@
   // Ölçü çizgileri: s seçici, t: h yükseklik, w genişlik, wh ikisi, pad üst dolgu, ara iki öğe arası; yer: sol/sag dış kenar, ic içeride
   function olcu(p) {
     var o = [{ s: 'body', t: 'w', yer: 'ust' }, { s: 'nav', t: 'h', yer: 'sol' }, { s: 'nav', t: 'h', yer: 'sag' }, { s: '.banner', t: 'h', yer: 'sol' }, { s: '.banner-yazi', t: 'w', r: 2 },
-      { s: '.urunler', t: 'pad', y: p.dolgu + 'px 10%' }, { s: '.kart', t: 'wh', r: 3 }, { s: '.kart', t: 'ara', i: p.n - 2 }, { s: 'footer', t: 'h', yer: 'sol' }, { s: 'footer', t: 'h', yer: 'sag' }];
+      { s: '.urunler', t: 'pad', y: p.dolgu + 'px 10%' }, { s: '.kart', t: 'wh', r: 3 }, { s: '.kart', t: 'ara', i: p.alt === 'aside' ? 0 : p.n - 2 }, { s: 'footer', t: 'h', yer: 'sol' }, { s: 'footer', t: 'h', yer: 'sag' }];
     if (p.alt === 'yatay') o.push({ s: '.yatay', t: 'ara', i: 0 });
     if (p.alt === 'form') o.push({ s: 'form', t: 'w', r: 2 });
     if (p.alt === 'aside') o.push({ s: 'aside', t: 'w', r: 2 });
@@ -116,19 +116,20 @@
 
   function kural(p) {
     var t = TEMA[p.tema], urun = t.urun.slice(0, p.n), alt = {
-      yatay: ['Yatay kartlar', 10, [[4, 'yatayYan', { l: t.yatay }], [3, 'yatayAra', { l: t.yatay, ara: p.ara }], [3, 'yatayResim', { l: t.yatay }]]],
-      tablo: ['Tablo', 10, [[4, 'tablo', { sat: 4, sut: 3 }], [3, 'tabloBaslik', { l: t.tablo[1] }], [3, 'tabloStil', {}]]],
-      form: ['Form', 10, [[4, 'formAlan', { l: ['input[type=text]', 'input[type=date]', 'select', 'textarea'] }], [2, 'formEtiket', { n: 4 }], [2, 'formGonder', {}], [2, 'genislik', { s: 'form', w: 500, ad: 'Form' }]]],
-      aside: ['Yazı ve yan menü', 10, [[4, 'asideYan', {}], [3, 'genislik', { s: 'aside', w: 280, ad: 'Yan menü (`<aside>`)' }], [3, 'asideListe', { n: 3 }]]]
+      yatay: ['Yatay kartlar', 5, [[2, 'yatayYan', { l: t.yatay }], [1, 'yatayAra', { l: t.yatay, ara: p.ara }], [2, 'yatayResim', { l: t.yatay }]]],
+      tablo: ['Tablo', 5, [[2, 'tablo', { sat: 4, sut: 3 }], [2, 'tabloBaslik', { l: t.tablo[1] }], [1, 'tabloStil', {}]]],
+      form: ['Form', 5, [[2, 'formAlan', { l: ['input[type=text]', 'input[type=date]', 'select', 'textarea'] }], [1, 'formEtiket', { n: 4 }], [1, 'formGonder', {}], [1, 'genislik', { s: 'form', w: 500, ad: 'Form' }]]],
+      aside: ['Yazı ve yan menü', 5, [[2, 'asideYan', {}], [1, 'genislik', { s: 'aside', w: 280, ad: 'Yan menü (`<aside>`)' }], [2, 'asideListe', { n: 3 }]]]
     }[p.alt];
+    // Hoca navbar, menü, footer ve telefon uyumundan puan verecek; dağılımı bilinmiyor. O kısımlar 65, kalanı 35 puan.
     return [
-      ['HTML iskeleti', 10, [[4, 'iskelet', {}], [3, 'viewport', {}], [3, 'cssBagli', {}]]],
-      ['Navbar ve menü', 15, [[2, 'barVar', { ad: t.ad }], [5, 'barBoy', { h: p.nav }], [4, 'barDuzen', { ad: t.ad }], [4, 'barLink', { n: 3 }]]],
-      ['Banner', 15, [[4, 'bannerBoy', { y: t.h1, h: p.banner }], [4, 'bannerResim', { y: t.h1, d: kapak(p) }], [4, 'bannerKutu', { y: t.h1, w: p.yazi, h: p.banner, ortali: p.ortali }], [3, 'buton', { y: t.buton }]]],
-      ['Kartlar', 25, [[3, 'baslikOrta', { y: t.baslik }], [4, 'dolgu', { y: t.baslik, d: p.dolgu }], [8, 'kart', { n: p.n, w: p.w, h: p.h, l: urun }], [5, 'kartAra', { n: p.n, w: p.w, h: p.h, ara: p.ara, l: urun }], [5, 'kartIc', { l: urun }]]],
+      ['HTML iskeleti', 5, [[2, 'iskelet', {}], [2, 'viewport', {}], [1, 'cssBagli', {}]]],
+      ['Navbar ve menü', 25, [[4, 'barVar', { ad: t.ad }], [7, 'barBoy', { h: p.nav }], [7, 'barDuzen', { ad: t.ad }], [7, 'barLink', { n: 3 }]]],
+      ['Banner', 10, [[3, 'bannerBoy', { y: t.h1, h: p.banner }], [2, 'bannerResim', { y: t.h1, d: kapak(p) }], [3, 'bannerKutu', { y: t.h1, w: p.yazi, h: p.banner, ortali: p.ortali }], [2, 'buton', { y: t.buton }]]],
+      ['Kartlar', 15, [[2, 'baslikOrta', { y: t.baslik }], [2, 'dolgu', { y: t.baslik, d: p.dolgu }], [5, 'kart', { n: p.n, w: p.w, h: p.h, l: urun }], [3, 'kartAra', { n: p.n, w: p.w, h: p.h, ara: p.ara, l: urun }], [3, 'kartIc', { l: urun }]]],
       alt,
-      ['Footer', 10, [[5, 'footerBoy', { h: p.footer }], [5, 'footerSutun', { n: 3 }]]],
-      ['Telefon uyumu', 15, [[3, 'telMedya', {}], [5, 'telTasma', {}], [4, 'telKart', { l: urun }], [3, 'telMenu', { n: 3 }]]]
+      ['Footer', 15, [[7, 'footerBoy', { h: p.footer }], [8, 'footerSutun', { n: 3 }]]],
+      ['Telefon uyumu', 25, [[5, 'telMedya', {}], [8, 'telTasma', {}], [6, 'telKart', { l: urun }], [6, 'telMenu', { n: 3 }]]]
     ];
   }
 

@@ -80,8 +80,8 @@
 - 1–4. bölümler finalde yok: notları ve konu testleri duruyor, denemelere ve "Karışık 20 soru"ya girmiyor.
 
 ## MBP191 (29 Aralık 2026)
-- **Sınav uygulamalı:** hoca ölçülü bir şablon verir, öğrenci navbar, menü ve footer'ı olan, telefona uyan basit bir site yazar. Sınav tarihi bilinmiyor; öğrenilince `index.html`'de `EXAMS`'e satır eklenir, karttaki "Tarihi bekleniyor" değişir ve kart tarih sırasına taşınır. Çoktan seçmeli test bilerek yok.
-- **`mbp191/sablon.js`** 6 hazır denemeyi (`deneme1` hocanın örnek şablonu) ve rastgele şablonları tek üreticiden kurar: HTML, CSS, ölçü çizgileri, puanlama. Puan dağılımı (10 iskelet, 15 navbar, 15 banner, 25 kartlar, 10 alt bölüm, 10 footer, 15 telefon) bizim varsayımımız.
+- **Sınav uygulamalı:** hoca ölçülü bir şablon verir, öğrenci navbar, menü ve footer'ı olan, telefona uyan basit bir site yazar. **12 Ocak 2027 Salı, 18:15–19:45.** Şablon kâğıtta çıktı olarak veriliyor, kod VS Code'da yazılıyor. Çoktan seçmeli test bilerek yok.
+- **`mbp191/sablon.js`** 6 hazır denemeyi (`deneme1` hocanın örnek şablonu) ve rastgele şablonları tek üreticiden kurar: HTML, CSS, ölçü çizgileri, puanlama. Puan navbar, menü, footer ve telefon uyumundan gelecek ama hocanın dağılımı bilinmiyor; bizimki 25 navbar ve menü, 15 footer, 25 telefon, 5 iskelet, 10 banner, 15 kartlar, 5 alt bölüm. "Şablonu yazdır" düğmesi şablonu ölçüleriyle tek A4'e basar (`uygulama.js` → `kagida`).
 - **`mbp191/denetle.js`** yazılan sayfayı 1200 ve 375 piksellik gizli çerçevede ölçer. Sınıf adına değil ölçüye ve yazıya bakar; float ya da grid ile yazılan sayfa da tam puan alır. Çerçeveler `sandbox` içinde, yazılan betik çalışmaz.
 - Konular `tools/content.py`, 24 parça çalışması `tools/gorevler.py`, resimler `tools/resim.py` (hepsi çizim; hocanın dosyaları repoda yok).
 - **Sıra:** `python3 mbp191/tools/build.py`, sonra `node mbp191/tools/denetle.mjs` (Playwright; bütün çözümler, bozuk hâlleri ve 90 rastgele şablon; "hata: 0" olmalı). Canlı örnek değiştiyse betik `yukseklik.json`'u yeniler, build bir kez daha çalıştırılır. Sonra `mbp191/index.html`'de `?v=` artır.
