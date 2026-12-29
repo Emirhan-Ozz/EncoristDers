@@ -40,7 +40,7 @@ mc('Sosyal psikoloji özellikle hangi etkenler arasındaki diyalektik ilişkiye 
 mc('Amerikan Psikoloji Derneği\'ne göre psikolojinin tanımı hangisidir?',
    ['Zihin ve davranışın incelenmesidir', 'Sosyal hayatın ve sosyal değişimin incelenmesidir', 'Toplumsal yapıların incelenmesidir',
     'Beynin anatomisinin incelenmesidir', 'Kültürlerin karşılaştırılmasıdır'],
-   'İkinci şık Amerikan Sosyoloji Derneği\'nin sosyoloji tanımına yakındır.')
+   '“Sosyal hayatın ve sosyal değişimin incelenmesi” Amerikan Sosyoloji Derneği\'nin sosyoloji tanımına yakındır.')
 mc('"Sosyal hayatın, sosyal değişimin ve insan davranışının sosyal neden ve sonuçlarının incelenmesi" hangi alanın tanımıdır?',
    ['Sosyoloji (Amerikan Sosyoloji Derneği)', 'Psikoloji (Amerikan Psikoloji Derneği)', 'Sosyal psikoloji (Allport)', 'Antropoloji', 'Sosyal psikiyatri'],
    'Sosyoloji bireyin toplumla ilişkisine odaklanır.')
@@ -171,7 +171,7 @@ mc('Heider\'e göre atıf konusunda önemli olan nedir?',
 mc('Bernard Weiner Heider\'in kuramına hangi üç boyutu eklemiştir?',
    ['İçsel–dışsal, kalıcı–geçici, kontrol edilebilir–edilemez', 'Bilişsel, duygusal, davranışsal', 'Tutum, norm, kontrol',
     'İd, ego, süperego', 'Yakınlık, tutku, bağlılık'],
-   'Üçüncü şık Ajzen, sonuncusu Sternberg\'dir.')
+   'Tutum, norm ve kontrol Ajzen’in modeline aittir. Yakınlık, tutku ve bağlılık Sternberg’in aşk kuramındaki bileşenlerdir.')
 mc('Sınavda başarısız olan bir öğrenci "Ben matematiğe hiç yetenekli değilim." diyor. Weiner\'in boyutlarına göre bu atıf nasıldır?',
    ['İçsel, kalıcı ve kontrol edilemez', 'Dışsal, geçici ve kontrol edilebilir', 'İçsel, geçici ve kontrol edilebilir',
     'Dışsal, kalıcı ve kontrol edilemez', 'Dışsal, geçici ve kontrol edilemez'],
@@ -193,7 +193,7 @@ mc('"Çevreyi korumanın önemli olduğunu düşünüyorum ama genelde plastik �
 mc('Notlara göre tutumların öğrenilmesinde etkili olan üç temel unsur hangileridir?',
    ['Doğrudan deneyim, sosyal çevre, medyanın etkileri', 'Genler, hormonlar, beyin yapısı', 'Tutum, norm, kontrol', 'İd, ego, süperego', 'Edinme, kullanma, elden çıkarma'],
    'Tutumlar doğuştan gelmez, sonradan öğrenilir.')
-mc('Icek Ajzen\'in Planlı Davranış Teorisi\'ne göre niyeti besleyen üç kaynaktan biri değildir?',
+mc('Aşağıdakilerden hangisi Icek Ajzen\'in Planlı Davranış Teorisi\'ne göre niyeti besleyen üç kaynaktan biri değildir?',
    ['Duygudurum', 'Davranışa yönelik tutum', 'Öznel normlar', 'Algılanan davranışsal kontrol', 'Hepsi niyetin kaynağıdır'],
    'Niyet tutum, öznel normlar ve algılanan davranışsal kontrolle oluşur.')
 mc('Sigarayı bırakmayı düşünen Mert\'in "Ailem bu kararıma ne der? Arkadaşlarım destekler mi?" diye düşünmesi Planlı Davranış Teorisi\'nin hangi öğesidir?',
@@ -331,7 +331,7 @@ mc('Üniversite öğrencilerinin rastgele "gardiyan" ve "mahkûm" rollerine atan
    ['Zimbardo\'nun Stanford hapishane deneyi; kimliksizleşme (deindividualization)', 'Milgram\'ın itaat deneyi; sorumluluğun devri',
     'Asch\'ın uyma deneyi; kabul görme arzusu', 'Sherif\'in norm deneyi; bilgi ihtiyacı', 'Bandura\'nın deneyi; taklit'],
    'Roller ve ortam normal insanları zalim ya da kurban hâline getirebilir.')
-mc('Dört klasik sosyal etki deneyinden hangileri dikey bir baskıyı (otorite) inceler?',
+mc('Dört klasik sosyal etki deneyinden hangisi dikey bir baskıyı (otorite) inceler?',
    ['Milgram', 'Sherif ve Asch', 'Asch', 'Sherif', 'Hiçbiri'],
    'Sherif ve Asch yatay (akran) baskı; Zimbardo\'da baskının kaynağı sistem ve rol.')
 mc('Sherif ve Asch deneyleri arasındaki temel fark nedir?',

@@ -316,7 +316,7 @@ print(notlar["Burak"]["Final"])'''), '`95`', ['`50`', '`9`', '`KeyError` hatası
 notlar = {"Arda": [95, 35, 45]}
 notlar["Arda"][1] = 50
 print(sum(notlar["Arda"]))'''), '`190`', ['`175`', '`50`', 'Hata verir'],
-      'Listenin 1. elemanı 50 olur: 95 + 50 + 45 = 190.', chk=OUT),
+      '1 indeksindeki ikinci eleman 35’ten 50’ye çıkar: 95 + 50 + 45 = 190.', chk=OUT),
     Q('sozluk', 'Ekranda ne görünür?', C('''
 urunler = {"çay": 15, "kahve": 45}
 print(15 in urunler)'''), '`False`', ['`True`', '`çay`', 'Hata verir'],

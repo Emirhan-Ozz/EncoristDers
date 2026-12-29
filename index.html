@@ -1184,13 +1184,13 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     }).filter(Boolean);
   }
   var KAYNAK = {
-    MMAT113:['mmat113/questions.js', motorSoru],
-    BNK297:['bnk297/questions.js', motorSoru],
-    MPAZ114:['mpaz114/questions.js', function(w){ return duz(w.EXAMS); }],
-    MTOI225:['mtoi225/questions.js', function(w){ return duz(w.EXAMS); }],
-    MISG101:['misg101/questions.js', function(w){ return duz(w.ISG); }],
-    MBP207:['mbp207/final.js', function(w){ return duz(w.FINAL.exams.concat(w.FINAL.kahoot)); }],
-    MBP251:['mbp251/sorular.js', function(w){ return w.SORULAR; }],
+    MMAT113:['mmat113/questions.js?v=20261230c', motorSoru],
+    BNK297:['bnk297/questions.js?v=20261230c', motorSoru],
+    MPAZ114:['mpaz114/questions.js?v=20270103b', function(w){ return duz(w.EXAMS); }],
+    MTOI225:['mtoi225/questions.js?v=20261230c', function(w){ return duz(w.EXAMS); }],
+    MISG101:['misg101/questions.js?v=3', function(w){ return duz(w.ISG); }],
+    MBP207:['mbp207/final.js?v=20261229a', function(w){ return duz(w.FINAL.exams.concat(w.FINAL.kahoot)); }],
+    MBP251:['mbp251/sorular.js?v=20261230c', function(w){ return w.SORULAR; }],
     GER101:[['ger101/assets/questions.js','ger101/assets/questions-final.js'], function(w){ return duz(w.EXAMS.filter(function(e){ return e.group === 'final'; })); }]
   }, HAVUZ = {}, soruKutu = $('pSoru'), ana = $('pAna'), seri = 0, simdi = null, cevrim = 0;
   var enIyi = 0; try { enIyi = +localStorage.getItem('encorist-seri') || 0; } catch(e){}

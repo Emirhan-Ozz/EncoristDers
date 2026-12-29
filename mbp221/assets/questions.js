@@ -59,7 +59,7 @@ window.EXAMS = [
      "`<FlatList>`",
      "`<Text>`"
     ],
-    "exp": "**FlatList** sadece ekranda görünen öğeleri çizer, ekran dışına çıkanları bellekten boşaltır (virtualization).",
+    "exp": "**FlatList** görünür alanı ve çevresini kapsayan bir penceredeki öğeleri çizer (virtualization).",
     "why": {
      "0": "ScrollView tüm çocukları baştan belleğe alır; büyük listede uygulamayı kilitler.",
      "1": "View bir kapsayıcıdır (div), liste performansı sağlamaz.",
@@ -205,7 +205,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "ekosistem",
-    "q": "Google tarafından Flutter için geliştirilen, AOT ve JIT derleme sunan dil hangisidir?",
+    "q": "Google tarafından geliştirilen ve Flutter’ın kullandığı, AOT ve JIT derleme sunan dil hangisidir?",
     "opts": [
      "Dart",
      "Swift",
@@ -250,7 +250,7 @@ window.EXAMS = [
     ],
     "exp": "**EAS**: bulutta derleme ve mağazalara otomatik gönderim.",
     "why": {
-     "0": "Config Plugins native modül ve kütüphane desteği içindir.",
+     "0": "Config Plugins prebuild sırasında yerel proje ayarlarını değiştirmek içindir.",
      "1": "Expo Go fiziksel cihazda **canlı test** uygulamasıdır.",
      "2": "Hermes bir JS motorudur, Expo hizmeti değildir."
     },
@@ -449,22 +449,22 @@ window.EXAMS = [
      "Tüm alt bileşenlerini yüklendiğinde belleğe alır ve çizer",
      "Büyük listeler için önerilen bileşendir"
     ],
-    "exp": "ScrollView tüm çocukları **baştan** belleğe alır. Diğer üç özellik **FlatList**’e aittir.",
+    "exp": "ScrollView tüm çocukları **baştan** belleğe alır. **FlatList** büyük listelerde görünür alan ve çevresini kapsayan bir pencere kullanır.",
     "a": 2
    },
    {
     "type": "mc",
     "topic": "navigasyon",
-    "q": "Mobil uygulamalarda sayfalar arası geçiş hangi yapı üzerinde gerçekleşir?",
+    "q": "İleri ve geri geçişlerde ekranları üst üste tutan veri yapısı hangisidir?",
     "opts": [
      "HTML bağlantıları (link)",
      "URL adresleri",
      "Kuyruk (queue)",
      "Stack (yığın)"
     ],
-    "exp": "Mobilde geçiş URL tabanlı değil, **Stack (yığın)** yapısı üzerindedir.",
+    "exp": "**Stack (yığın)** son eklenen ekranı önce çıkarır.",
     "why": {
-     "1": "URL tabanlı geçiş **web**’e aittir."
+     "1": "URL mobilde de ekranı adresleyebilir, ancak ekranları yığın halinde tutmaz."
     },
     "a": 3
    },
@@ -510,7 +510,7 @@ window.EXAMS = [
     "q": "Apache Cordova ve Ionic hangi mimari türüne örnektir?",
     "opts": [
      "Native uygulama",
-     "Çapraz platform (native UI)",
+     "Çapraz platform",
      "PWA",
      "Hibrit uygulama"
     ],
@@ -622,14 +622,14 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "liste",
-    "q": "FlatList’in, ekran dışına çıkan öğeleri bellekten boşaltarak performansı korumasına ne ad verilir?",
+    "q": "FlatList’in, görünür alan ve çevresindeki öğelere öncelik vererek performansı korumasına ne ad verilir?",
     "opts": [
      "Lazy loading",
      "Virtualization",
      "Serialization",
      "Hot reload"
     ],
-    "exp": "Sadece görünen öğeleri çizip ekran dışındakileri bellekten boşaltmaya **virtualization** denir.",
+    "exp": "Tüm listeyi baştan çizmek yerine kayan bir pencere içinde öğeleri oluşturmaya **virtualization** denir.",
     "why": {
      "0": "Lazy loading notlarda **TurboModules** için geçer.",
      "2": "Serialization veriyi (ör. JSON’a) dönüştürmektir; eski Bridge’in sorunuydu."
@@ -733,7 +733,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "bilesen",
-    "q": "iOS’taki UILabel hangi React Native bileşeninin native karşılığıdır?",
+    "q": "Ders tablosuna göre iOS’taki UILabel hangi React Native bileşeninin native karşılığıdır?",
     "opts": [
      "`<TextInput>`",
      "`<Image>`",
@@ -853,14 +853,14 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "mimari",
-    "q": "Tek bir kod tabanıyla hem iOS hem Android’e çıktı üreten ve kodu doğrudan native UI bileşenlerine dönüştüren yapı hangisidir?",
+    "q": "Tek bir kod tabanıyla hem iOS hem Android’e çıktı üreten ve arayüzü WebView gerektirmeden çizen yapı hangisidir?",
     "opts": [
      "Native",
      "Çapraz platform (Cross-Platform)",
      "Web tabanlı",
      "Hibrit"
     ],
-    "exp": "**Çapraz platform** (React Native, Flutter): tek kod tabanı, native UI.",
+    "exp": "**Çapraz platform** (React Native, Flutter): tek kod tabanı. React Native yerel bileşenler kullanır, Flutter kendi widget’larını çizer.",
     "why": {
      "0": "Native’de her platform için **ayrı** kod tabanı vardır.",
      "3": "Hibrit de tek kod tabanıdır ama **WebView**’de çizer, native UI’a dönüştürmez."
@@ -913,7 +913,7 @@ window.EXAMS = [
     "exp": "Bridge üzerinden veriler **JSON’a dönüştürülüp asenkron** taşındığı için darboğaz oluşuyordu.",
     "why": {
      "0": "Lazy yükleme yeni mimarideki TurboModules’in **iyileştirmesidir**.",
-     "1": "React Native hiçbir mimaride WebView kullanmaz.",
+     "1": "Bridge, arayüzü WebView içinde çizmez.",
      "2": "Hermes tersine **düşük bellek** kullanır."
     },
     "a": 3
@@ -937,7 +937,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "bilesen",
-    "q": "React Native’deki `<FlatList>` bileşeninin iOS ve Android’deki native karşılıkları hangileridir?",
+    "q": "Ders tablosuna göre React Native’deki `<FlatList>` bileşeninin iOS ve Android’deki native karşılıkları hangileridir?",
     "opts": [
      "UIScrollView / ScrollView",
      "UIView / ViewGroup",
@@ -1074,7 +1074,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "bilesen",
-    "q": "`<TouchableOpacity>` bileşeninin iOS’taki native karşılığı hangisidir?",
+    "q": "Ders tablosuna göre `<TouchableOpacity>` bileşeninin iOS’taki native karşılığı hangisidir?",
     "opts": [
      "UIImageView",
      "UITextField",
@@ -1383,7 +1383,7 @@ window.TOPIC_QUESTIONS = {
    "topic": "mimari",
    "q": "Çapraz platform framework’leri (React Native, Flutter) arayüzü WebView içinde çizer.",
    "a": 1,
-   "exp": "**Yanlış.** Çapraz platform framework’leri WebView yerine native derleme veya hızlı yerel köprü/motorlarla **native UI bileşenleri** üretir.",
+   "exp": "**Yanlış.** React Native yerel arayüz bileşenleri kullanır. Flutter kendi çizim motoruyla widget’ları çizer.",
    "opts": [
     "Doğru",
     "Yanlış"
@@ -1615,7 +1615,7 @@ window.TOPIC_QUESTIONS = {
   },
   {
    "type": "tf",
-   "q": "Hermes, React Native için varsayılan JavaScript motorudur ve APK/IPA boyutlarını küçültür.",
+   "q": "Hermes, React Native için varsayılan JavaScript motorudur ve APK/IPA boyutlarını küçültebilir.",
    "a": 0,
    "exp": "**Doğru.**",
    "topic": "rn-mimari",
@@ -1674,14 +1674,14 @@ window.TOPIC_QUESTIONS = {
   },
   {
    "type": "mc",
-   "q": "Expo’da native modül yazabilme ve kütüphane desteği hangi yapı ile sağlanır?",
+   "q": "Expo’da prebuild sırasında yerel proje ayarlarını değiştirmek için hangi yapı kullanılır?",
    "opts": [
     "EAS",
     "Expo Router",
     "Expo Config Plugins",
     "Expo Go"
    ],
-   "exp": "Native modül ve kütüphane desteği: **Expo Config Plugins**.",
+   "exp": "**Expo Config Plugins** yerel projeyi yapılandırır. Özel modül yazmak için Expo Modules API kullanılır.",
    "topic": "expo",
    "a": 2
   },
@@ -1823,7 +1823,7 @@ window.TOPIC_QUESTIONS = {
    ],
    "exp": "`<ScrollView>` → iOS UIScrollView, Android ScrollView.",
    "why": {
-    "1": "FlatList’in iOS karşılığı UITableView’dir."
+    "1": "Ders tablosunda FlatList’in iOS karşılığı UITableView’dir."
    },
    "topic": "bilesen",
    "a": 0
@@ -1857,7 +1857,7 @@ window.TOPIC_QUESTIONS = {
   },
   {
    "type": "tf",
-   "q": "`<FlatList>` bileşeninin Android karşılığı RecyclerView’dir.",
+   "q": "Ders tablosuna göre `<FlatList>` bileşeninin Android karşılığı RecyclerView’dir.",
    "a": 0,
    "exp": "**Doğru.**",
    "topic": "bilesen",
@@ -2109,7 +2109,7 @@ window.TOPIC_QUESTIONS = {
   },
   {
    "type": "tf",
-   "q": "FlatList, ekran dışına çıkan öğeleri bellekten boşaltır.",
+   "q": "FlatList, görünür alanın çevresini de kapsayan bir pencere kullanır.",
    "a": 0,
    "exp": "**Doğru.** Buna virtualization denir.",
    "topic": "liste",
@@ -2134,7 +2134,7 @@ window.TOPIC_QUESTIONS = {
    "topic": "liste",
    "q": "ScrollView, alt bileşenlerinden sadece ekranda görünenleri render eder.",
    "a": 1,
-   "exp": "**Yanlış.** ScrollView tüm alt bileşenleri **baştan** belleğe alır. Sadece görünenleri çizen **FlatList**’tir.",
+   "exp": "**Yanlış.** ScrollView tüm alt bileşenleri **baştan** belleğe alır. **FlatList** görünür alanı ve çevresini kapsayan bir pencere kullanır.",
    "opts": [
     "Doğru",
     "Yanlış"
@@ -2183,7 +2183,7 @@ window.TOPIC_QUESTIONS = {
   },
   {
    "type": "tf",
-   "q": "Mobil uygulamalarda sayfa geçişleri Stack (yığın) yapısı üzerindedir.",
+   "q": "Stack Navigator ekranları yığın yapısında tutar.",
    "a": 0,
    "exp": "**Doğru.**",
    "topic": "navigasyon",
@@ -2206,9 +2206,9 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "tf",
    "topic": "navigasyon",
-   "q": "Mobil uygulamalarda sayfalar arası geçiş, web’deki gibi URL tabanlıdır.",
+   "q": "Mobil uygulamalarda sayfalar arası geçiş için mutlaka URL gerekir.",
    "a": 1,
-   "exp": "**Yanlış.** Mobilde geçiş **Stack (yığın)** yapısı üzerindedir.",
+   "exp": "**Yanlış.** Stack ile URL olmadan da geçiş yapılabilir.",
    "opts": [
     "Doğru",
     "Yanlış"
@@ -2488,7 +2488,7 @@ window.EXTRA_CODE = [
   "type": "code",
   "topic": "stil",
   "title": "Ürün kartı stilleri",
-  "q": "Kapsayıcı tüm ekranı kaplayacak. Kartta öğeler yan yana dizildiği için dikeyde ortalanacak ve iki uca yayılacak. Fiyat metni soldan 10 birim boşluklu olacak. Boşlukları tamamla.",
+  "q": "Kapsayıcı tüm ekranı kaplayacak. Kartta öğeler yan yana dizildiği için dikeyde ortalanacak ve iki uca yayılacak. Fiyat metni soldan 10 birim dış boşluklu olacak. Boşlukları tamamla.",
   "code": "const styles = StyleSheet.create({\n  container: {\n    {{1}}: 1,\n    backgroundColor: '#fff',\n  },\n  kart: {\n    flexDirection: 'row',\n    {{2}}: 'center',\n    {{3}}: 'space-between',\n  },\n  fiyat: {\n    {{4}}: 10,\n    fontWeight: 'bold',\n  },\n});",
   "blanks": [
    {
@@ -2520,7 +2520,7 @@ window.EXTRA_CODE = [
    "Tüm esnek alanı kaplamak: `flex: 1`.",
    "Yön row olduğu için dikey artık **çapraz eksen**; çapraz eksende hizalama `alignItems`.",
    "İki uca yaymak ana eksende olur: `justifyContent: 'space-between'`.",
-   "Soldan boşluk camelCase ve birimsiz: `marginLeft: 10`."
+   "Soldan dış boşluk camelCase ve birimsiz: `marginLeft: 10`."
   ],
   "note": "Tuzak: row yönünde eksenler yer değiştirir. `margin-left` yazılmaz."
  },

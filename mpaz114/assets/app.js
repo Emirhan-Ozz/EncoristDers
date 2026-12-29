@@ -228,7 +228,19 @@
   }
   // Rastgele testlerde az görülen sorular öne alınır (tarayıcıda sayılır)
   var SEEN_KEY = BEST_KEY + '-seen';
-  function sig(q) { return (q.q + '|' + (q.code || '')).slice(0, 160); }
+  // Metni düzeltilen soruların eski ilerleme anahtarlarını koru.
+  var eskiImza = {
+    "Aşağıdakilerden hangisi Icek Ajzen'in Planlı Davranış Teorisi'ne göre niyeti besleyen üç kaynaktan biri değildir?": "Icek Ajzen'in Planlı Davranış Teorisi'ne göre niyeti besleyen üç kaynaktan biri değildir?|",
+    "Dört klasik sosyal etki deneyinden hangisi dikey bir baskıyı (otorite) inceler?": "Dört klasik sosyal etki deneyinden hangileri dikey bir baskıyı (otorite) inceler?|"
+  };
+  function sig(q) { return eskiImza[q.q] || (q.q + '|' + (q.code || '')).slice(0, 160); }
+  function guncelYanlis(k, saved) {
+    var aday = (TQ[saved.topic] || []).concat(EXTRA);
+    EXAMS.forEach(function (e) { aday = aday.concat(e.questions); });
+    return copy(aday.find(function (q) {
+      return q.type === saved.type && sig(q) === k;
+    }) || saved);
+  }
 
   /* ---------- Yanlışlarım ---------- */
   var WRONG_KEY = BEST_KEY + '-yanlis';
@@ -361,7 +373,7 @@
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
     get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return guncelYanlis(k, w[k].q); })); }
   });
 
   /* ---------- Sekmeler ---------- */

@@ -148,7 +148,31 @@
   }
   // Rastgele testlerde az görülen sorular öne alınır (tarayıcıda sayılır)
   var SEEN_KEY = BEST_KEY + '-seen';
-  function sig(q) { return (q.q + '|' + (q.code || '')).slice(0, 160); }
+  // Metni düzeltilen soruların eski ilerleme anahtarlarını koru.
+  var eskiImza = {
+    "Hermes, React Native için varsayılan JavaScript motorudur ve APK/IPA boyutlarını küçültebilir.": "Hermes, React Native için varsayılan JavaScript motorudur ve APK/IPA boyutlarını küçültür.|",
+    "Expo’da prebuild sırasında yerel proje ayarlarını değiştirmek için hangi yapı kullanılır?": "Expo’da native modül yazabilme ve kütüphane desteği hangi yapı ile sağlanır?|",
+    "Ders tablosuna göre `<FlatList>` bileşeninin Android karşılığı RecyclerView’dir.": "`<FlatList>` bileşeninin Android karşılığı RecyclerView’dir.|",
+    "FlatList, görünür alanın çevresini de kapsayan bir pencere kullanır.": "FlatList, ekran dışına çıkan öğeleri bellekten boşaltır.|",
+    "Stack Navigator ekranları yığın yapısında tutar.": "Mobil uygulamalarda sayfa geçişleri Stack (yığın) yapısı üzerindedir.|",
+    "Mobil uygulamalarda sayfalar arası geçiş için mutlaka URL gerekir.": "Mobil uygulamalarda sayfalar arası geçiş, web’deki gibi URL tabanlıdır.|",
+    "Google tarafından geliştirilen ve Flutter’ın kullandığı, AOT ve JIT derleme sunan dil hangisidir?": "Google tarafından Flutter için geliştirilen, AOT ve JIT derleme sunan dil hangisidir?|",
+    "İleri ve geri geçişlerde ekranları üst üste tutan veri yapısı hangisidir?": "Mobil uygulamalarda sayfalar arası geçiş hangi yapı üzerinde gerçekleşir?|",
+    "FlatList’in, görünür alan ve çevresindeki öğelere öncelik vererek performansı korumasına ne ad verilir?": "FlatList’in, ekran dışına çıkan öğeleri bellekten boşaltarak performansı korumasına ne ad verilir?|",
+    "Ders tablosuna göre iOS’taki UILabel hangi React Native bileşeninin native karşılığıdır?": "iOS’taki UILabel hangi React Native bileşeninin native karşılığıdır?|",
+    "Tek bir kod tabanıyla hem iOS hem Android’e çıktı üreten ve arayüzü WebView gerektirmeden çizen yapı hangisidir?": "Tek bir kod tabanıyla hem iOS hem Android’e çıktı üreten ve kodu doğrudan native UI bileşenlerine dönüştüren yapı hangisidir?|",
+    "Ders tablosuna göre React Native’deki `<FlatList>` bileşeninin iOS ve Android’deki native karşılıkları hangileridir?": "React Native’deki `<FlatList>` bileşeninin iOS ve Android’deki native karşılıkları hangileridir?|",
+    "Ders tablosuna göre `<TouchableOpacity>` bileşeninin iOS’taki native karşılığı hangisidir?": "`<TouchableOpacity>` bileşeninin iOS’taki native karşılığı hangisidir?|",
+    "Kapsayıcı tüm ekranı kaplayacak. Kartta öğeler yan yana dizildiği için dikeyde ortalanacak ve iki uca yayılacak. Fiyat metni soldan 10 birim dış boşluklu olacak. Boşlukları tamamla.": "Kapsayıcı tüm ekranı kaplayacak. Kartta öğeler yan yana dizildiği için dikeyde ortalanacak ve iki uca yayılacak. Fiyat metni soldan 10 birim boşluklu olacak. Bo"
+  };
+  function sig(q) { return eskiImza[q.q] || (q.q + '|' + (q.code || '')).slice(0, 160); }
+  function guncelYanlis(k, saved) {
+    var aday = (TQ[saved.topic] || []).concat(EXTRA);
+    EXAMS.forEach(function (e) { aday = aday.concat(e.questions); });
+    return copy(aday.find(function (q) {
+      return q.type === saved.type && sig(q) === k;
+    }) || saved);
+  }
 
   /* ---------- Yanlışlarım ---------- */
   var WRONG_KEY = BEST_KEY + '-yanlis';
@@ -239,7 +263,7 @@
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
     get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return guncelYanlis(k, w[k].q); })); }
   });
 
   /* ---------- Sekmeler ---------- */

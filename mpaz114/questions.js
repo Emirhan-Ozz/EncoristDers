@@ -4184,7 +4184,7 @@ window.TOPIC_QUESTIONS = {
     "Kültürlerin karşılaştırılmasıdır"
    ],
    "a": 0,
-   "exp": "İkinci şık Amerikan Sosyoloji Derneği'nin sosyoloji tanımına yakındır."
+   "exp": "“Sosyal hayatın ve sosyal değişimin incelenmesi” Amerikan Sosyoloji Derneği'nin sosyoloji tanımına yakındır."
   },
   {
    "type": "mc",
@@ -4720,7 +4720,7 @@ window.TOPIC_QUESTIONS = {
     "İçsel–dışsal, kalıcı–geçici, kontrol edilebilir–edilemez"
    ],
    "a": 4,
-   "exp": "Üçüncü şık Ajzen, sonuncusu Sternberg'dir."
+   "exp": "Tutum, norm ve kontrol Ajzen’in modeline aittir. Yakınlık, tutku ve bağlılık Sternberg’in aşk kuramındaki bileşenlerdir."
   },
   {
    "type": "mc",
@@ -4809,7 +4809,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "dusunce",
-   "q": "Icek Ajzen'in Planlı Davranış Teorisi'ne göre niyeti besleyen üç kaynaktan biri değildir?",
+   "q": "Aşağıdakilerden hangisi Icek Ajzen'in Planlı Davranış Teorisi'ne göre niyeti besleyen üç kaynaktan biri değildir?",
    "opts": [
     "Öznel normlar",
     "Davranışa yönelik tutum",
@@ -5384,7 +5384,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "davranis",
-   "q": "Dört klasik sosyal etki deneyinden hangileri dikey bir baskıyı (otorite) inceler?",
+   "q": "Dört klasik sosyal etki deneyinden hangisi dikey bir baskıyı (otorite) inceler?",
    "opts": [
     "Hiçbiri",
     "Asch",

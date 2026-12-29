@@ -2936,7 +2936,7 @@ window.FINAL = {
 "`50`"
 ],
 "a": 1,
-"exp": "Listenin 1. elemanı 50 olur: 95 + 50 + 45 = 190.",
+"exp": "1 indeksindeki ikinci eleman 35’ten 50’ye çıkar: 95 + 50 + 45 = 190.",
 "fin": 1,
 "pts": 5,
 "code": "notlar = {\"Arda\": [95, 35, 45]}\nnotlar[\"Arda\"][1] = 50\nprint(sum(notlar[\"Arda\"]))"
@@ -3885,7 +3885,7 @@ window.FINAL = {
 {
 "type": "mc",
 "topic": "liste",
-"q": "Listeye eleman eklemek için hangisi kullanılır?",
+"q": "Tek argüman alıp onu listenin sonuna tek eleman olarak ekleyen metot hangisidir?",
 "opts": [
 "`push()`",
 "`append()`",
@@ -3893,10 +3893,11 @@ window.FINAL = {
 "`insert`"
 ],
 "a": 1,
-"exp": "Listenin sonuna ekleme `append()`. `push` Python listesinde yok, `add` kümelerde.",
+"exp": "`append(x)` sona ekler. `insert(i, x)` ayrıca konum ister.",
 "fin": 1,
 "pts": 5,
-"src": "Kahoot"
+"src": "Kahoot",
+"oldSig": "Listeye eleman eklemek için hangisi kullanılır?|"
 },
 {
 "type": "mc",
@@ -3928,10 +3929,10 @@ window.FINAL = {
 "topic": "dongu",
 "q": "`for i in range(3): print(i)` ne yazdırır?",
 "opts": [
-"`1 2 3`",
+"`1 / 2 / 3`",
 "`3`",
-"`0 1 2`",
-"`0 1 2 3`"
+"`0 / 1 / 2`",
+"`0 / 1 / 2 / 3`"
 ],
 "a": 2,
 "exp": "range(3) → 0, 1, 2 (alt alta).",
@@ -4024,10 +4025,10 @@ window.FINAL = {
 "topic": "dongu",
 "q": "`for i in range(1, 6)` döngüsünün gövdesinde önce `if i % 2 == 0: continue`, alt satırda `print(i)` var. Çıktı nedir?",
 "opts": [
-"`1 3 5`",
+"`1 / 3 / 5`",
 "`1`",
-"`2 4`",
-"`1 2 3 4 5`"
+"`2 / 4`",
+"`1 / 2 / 3 / 4 / 5`"
 ],
 "a": 0,
 "exp": "Çiftlerde `continue` print’i atlar; tekler yazılır.",
@@ -4541,10 +4542,10 @@ window.FINAL = {
 "topic": "sozluk",
 "q": "Çıktısı nedir?",
 "opts": [
-"`1 2`",
-"`a b`",
+"`1 / 2`",
+"`a / b`",
 "Hata verir",
-"`a 1 b 2`"
+"`a 1 / b 2`"
 ],
 "a": 1,
 "exp": "Sözlükte `for` **anahtarlar** üzerinde döner; değerler için `d.values()`, ikisi için `d.items()`.",
@@ -4746,9 +4747,9 @@ window.FINAL = {
 "q": "Çıktısı nedir?",
 "opts": [
 "Hata verir",
-"`5 7`",
-"`5 7 3`",
-"`4 5`"
+"`5 / 7`",
+"`5 / 7 / 3`",
+"`4 / 5`"
 ],
 "a": 1,
 "exp": "`zip` **kısa olan** liste bitince durur: 1+4, 2+5.",
@@ -4768,7 +4769,7 @@ window.FINAL = {
 "`[2, 4, 6]`"
 ],
 "a": 1,
-"exp": "`x` sadece elemanın kopyası olan bir değişken; ona atama yapmak listeyi değiştirmez.",
+"exp": "`x` sıradaki nesneye bağlanır. Tam sayılar değişmez. `x *= 2` yeni sonucu `x` değişkenine atar, listedeki değer aynı kalır.",
 "fin": 1,
 "pts": 5,
 "code": "L = [1, 2, 3]\nfor x in L:\n    x *= 2\nprint(L)",

@@ -3,8 +3,8 @@ onc: öncüllü soru; doğru cevap 'I ve II' gibi verilir, şıkları build kura
 Q = []
 _t = [None]
 def topic(t): _t[0] = t
-def mc(q, opts, exp, durum=None, tablo=None, why=None):
-    Q.append({'topic': _t[0], 'q': q, 'opts': list(opts), 'exp': exp, 'durum': durum, 'tablo': tablo, 'why': why})
+def mc(q, opts, exp, durum=None, tablo=None, why=None, eski_k=None):
+    Q.append({'topic': _t[0], 'q': q, 'opts': list(opts), 'exp': exp, 'durum': durum, 'tablo': tablo, 'why': why, 'eski_k': eski_k})
 def onc(q, l, dogru, exp, durum=None, tablo=None):
     Q.append({'topic': _t[0], 'q': q, 'onc': list(l), 'dogru': dogru, 'exp': exp, 'durum': durum, 'tablo': tablo})
 def TB(head, *rows, cap=None):
@@ -79,8 +79,8 @@ mc('Tabloya göre hangisi söylenebilir?', ['Fiyatı en yavaş artan grup temel 
 mc('Verilere göre ülkenin dış ticareti nasıl yorumlanır?', ['İthalat fazla olduğu için 92 milyar dolar açık vardır', 'İhracat fazla olduğu için 92 milyar dolar fazla vardır', 'İhracat ve ithalat birbirini dengelemiştir', 'Ülke yalnız ihracat yapmaktadır', 'Açık 638 milyar dolardır'],
    '365 − 273 = 92 milyar dolar. İthalat ihracattan büyük olduğu için dış ticaret açığı vardır.',
    durum='2025 yılında bir ülkenin ihracatı 273 milyar dolar, ithalatı 365 milyar dolar oldu.')
-mc('Bu değişimin en uygun yorumu hangisidir?', ['Tasarruf sahiplerinin Türk lirasına güveni artmıştır', 'Bankalardaki toplam para azalmıştır', 'Halk birikimini bankadan çekip yastık altına taşımıştır', 'Döviz kullanımı yasaklanmıştır', 'TL mevduatın getirisi sıfırlanmıştır'],
-   'Notlardaki grafiğin başlığı da budur: mevduatın içinde TL\'nin payı artmış, yabancı paranın payı azalmıştır. Bu bir pay bilgisidir; toplam tutar hakkında tek başına bilgi vermez.',
+mc('Bu değişimin en uygun yorumu hangisidir?', ['Tasarruf sahiplerinin Türk lirasına güveni artmış olabilir', 'Bankalardaki toplam para azalmıştır', 'Halk birikimini bankadan çekip yastık altına taşımıştır', 'Döviz kullanımı yasaklanmıştır', 'TL mevduatın getirisi sıfırlanmıştır'],
+   'Mevduatın içinde TL\'nin payı artmış, yabancı paranın payı azalmıştır. Bu bir pay bilgisidir; toplam tutar hakkında tek başına bilgi vermez.',
    durum='Bir ülkede toplam mevduat içinde TL\'nin payı üç yılda %32\'den %61,5\'e çıktı; yabancı paranın payı ise geriledi.')
 mc('Tabloya göre hangisi söylenebilir?', ['Kayıt dışı çalışma tarımda daha yaygındır', 'Tarımda kayıt dışı çalışan yoktur', 'Kayıt dışı istihdam 2014\'ten beri artmıştır', 'Tarım dışı sektörde oran genel orandan yüksektir', 'Kayıt dışı istihdam 2025\'te sıfırlanmıştır'],
    'Tarım çıkarılınca oran düşüyorsa (25,9 → 16,8) genel oranı yukarı çeken tarımdır. Ayrıca iki oran da 2014\'e göre azalmıştır.',
@@ -94,9 +94,9 @@ mc('Bu bilgilere göre hangi yorum yapılabilir?', ['Sektörler aynı anda aynı
 onc('Enflasyonun yüksek olduğu bir ortamla ilgili hangileri söylenebilir?',
     ['Evde nakit tutan kişinin satın alma gücü düşer.', 'Aynı gelirle daha az mal ve hizmet alınabilir.', 'Fiyatlar genel düzeyi sürekli düşer.'],
     'I ve II', 'Enflasyon fiyatların sürekli artmasıdır; III deflasyonu anlatır.')
-mc('Bu düşünceye göre hangisi enflasyonla mücadeleye tek başına yetmez?', ['Yalnız faiz artırmak', 'Hukuka güveni güçlendirmek', 'Kurumların kapasitesini geliştirmek', 'Öngörülebilirliği korumak', 'Toplumsal dayanışmayı artırmak'],
+mc('Alıntıda tek başına yetersiz görülen ekonomik araçlara hangisi örnektir?', ['Yalnız faiz artırmak', 'Hukuka güveni güçlendirmek', 'Kurumların kapasitesini geliştirmek', 'Öngörülebilirliği korumak', 'Toplumsal dayanışmayı artırmak'],
    'Notlarda yalnız ekonomik araçların yetmediği; siyasi güven, kurumsal kapasite ve hukukun da gerektiği belirtilir. Faiz artırmak yalnız ekonomik bir araçtır.',
-   durum='"Yaşanan sorunları çözmek için sadece ekonomik araçlar yetmez; güven, yönetişim ve adalet duygusu da gerekir."')
+   durum='"Yaşanan sorunları çözmek için sadece ekonomik araçlar yetmez; güven, yönetişim ve adalet duygusu da gerekir."', eski_k='ekonomi-93a2740')
 mc('Küçük bir işletme sahibi olan Hakan için en uygun ilk adım hangisidir?', ['KOSGEB, İŞKUR gibi kurumların desteklerini araştırmak', 'Kredi kartlarından nakit avans çekmek', 'Üretimi tamamen durdurup beklemek', 'Kayıt dışı işçi çalıştırarak üretim maliyetini düşürmek', 'Tanımadığı birinden yüksek faizle borç almak'],
    'Notlarda krediler pahalı ve sınırlıyken alternatif kaynak olarak devlet teşvikleri (KOSGEB, İŞKUR, TÜBİTAK…) gösterilir.',
    durum='Hakan yeni bir makine almak istiyor. Kredi faizleri çok yüksek, bankalar da kredi vermekte isteksiz.')
@@ -162,7 +162,7 @@ onc('Bir ailenin bütçesini birlikte yapmasının yararlarıyla ilgili hangiler
 # ===================================================================== 4. para (15)
 topic('para')
 mc('Leyla\'nın bir yıllık sonucu nasıl yorumlanır?', ['Parası arttı ama satın alma gücü azaldı', 'Parası da satın alma gücü de arttı', 'Parası azaldı, satın alma gücü arttı', 'Reel olarak %30 kazandı', 'Enflasyon mevduatı etkilemediği için kaybı yok'],
-   'Nominal getiri %30, enflasyon %40: reel getiri yaklaşık −%10. Hesaptaki tutar büyüse de alabildiği mal azalmıştır.',
+   'Nominal getiri %30, enflasyon %40: reel getiri 1,30 / 1,40 − 1 ≈ −%7,14. Hesaptaki tutar büyüse de alabildiği mal azalmıştır.',
    durum='Leyla parasını yıllık %30 faizle mevduata yatırdı. O yıl enflasyon %40 oldu.')
 mc('Tabloya göre hangi yatırımcı yıl sonunda satın alma gücünü artırmıştır?', ['Yalnız Musa', 'Yalnız Nehir', 'Yalnız Oya', 'Musa ve Nehir', 'Nehir ve Oya'],
    'Enflasyon %35. Yalnız Musa\'nın getirisi (%42) bunun üstündedir. Nehir\'inki tam enflasyon kadar (değişmez), Oya\'nınki altındadır (kaybeder).',
@@ -270,9 +270,9 @@ mc('Aşağıdaki borçlardan hangisi "değeri artacak şey için borçlanma" ön
 mc('Vildan\'a verilecek, notlardaki yaklaşıma en uygun öneri hangisidir?', ['Kendi bütçesini koruyup durumunu açıkça anlatması', 'İlişki bozulmasın diye hemen kredi çekmesi', 'Kredi kartından nakit avans çekip vermesi', 'Kefil olup konuyu kimseye söylememesi', 'Parayı verip geri istememeyi baştan kabul etmesi'],
    'Not: "Kolayı değil doğruyu seçin; kendini korumak bencillik değil. Siz de batarsanız kimseye yaramaz."',
    durum='Vildan\'ın kuzeni "Benim için kredi çek, ben öderim" diyor. Vildan\'ın bütçesi zaten sıkışık.')
-mc('Bu grafiği okuyan birinin çıkaracağı doğru sonuç hangisidir?', ['Belirsizlik artınca insanlar daha kısa vadeyi tercih eder', 'Belirsizlik artınca vadeler uzar', 'Belirsizlik düzeyi ile tercih edilen vade arasında ilişki yoktur', 'Belirsizlik azalınca kimse yatırım yapmaz', 'Uzun vadede risk her zaman sıfırdır'],
+mc('Bu tabloyu okuyan birinin çıkaracağı doğru sonuç hangisidir?', ['Belirsizlik artınca insanlar daha kısa vadeyi tercih eder', 'Belirsizlik artınca vadeler uzar', 'Belirsizlik düzeyi ile tercih edilen vade arasında ilişki yoktur', 'Belirsizlik azalınca kimse yatırım yapmaz', 'Uzun vadede risk her zaman sıfırdır'],
    'Notlardaki ilişki: belirsizlik arttıkça vade azalır; çünkü geleceği görmek zorlaşır.',
-   tablo=TB(['Belirsizlik düzeyi', 'Tercih edilen ortalama vade'], ['Düşük', '24 ay'], ['Orta', '9 ay'], ['Yüksek', '1 ay']))
+   tablo=TB(['Belirsizlik düzeyi', 'Tercih edilen ortalama vade'], ['Düşük', '24 ay'], ['Orta', '9 ay'], ['Yüksek', '1 ay']), eski_k='risk-6030c21')
 mc('İhracatçı şirketin yaptığı işlem ne amaç taşır?', ['Kuru bugünden sabitleyip riski yönetmek', 'Riski tamamen yok edip kazancı garantilemek', 'Vergiden kaçınmak', 'Daha fazla borç almak', 'Hisse fiyatını yükseltmek'],
    'Bu hedging\'dir (korunma). Riski yok etmez; belirsizliği yönetilebilir hâle getirir.',
    durum='Üç ay sonra 100.000 euro alacak bir ihracatçı, kurun düşmesinden çekinip bankayla bugünden belirlenen kurdan forward sözleşmesi yaptı.')

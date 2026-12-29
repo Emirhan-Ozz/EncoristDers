@@ -47,12 +47,12 @@ public class Main {
 q(1, 'kal2', '"Is-a" ilişkisi ne demektir? Kalıtımda `super` anahtar kelimesinin iki kullanımını örnek vererek açıklayınız.',
   [('is-a: alt sınıf bir üst sınıf türüdür ("Vampir bir Karakterdir")', ['is a', 'bir hayvandir', 'bir karakterdir', 'bir insandir', 'turudur', 'bir turu'], 2),
    ('Kalıtım / extends', ['extends', 'kalitim', 'miras', 'inheritance'], 2),
-   ('super(...): üst sınıfın yapıcısını çağırır', ['super(', 'ust sinifin yapici', 'ust sinifin constructor', 'yapiciyi cagir', 'constructor cagir'], 2),
-   ('super.metot(): üst sınıfın metodunu çağırır', ['super.', 'ust sinifin metod', 'ust sinifin kos', 'super kos', 'super bilgigoster'], 2),
-   ('super yapıcının ilk satırında olmalı', ['ilk satir', 'en basta', 'ilk sirada', 'ilk komut'], 1),
+   ('super(...): üst sınıfın yapıcısını çağırır', [r're:\bsuper\s*\(', 'ust sinifin yapici', 'ust sinifin constructor', 'yapiciyi cagir', 'constructor cagir'], 2),
+   ('super.metot(): üst sınıfın metodunu çağırır', [r're:\bsuper\s*\.\s*\w+\s*\(', 'ust sinifin metod', 'ust sinifin kos', 'super kos', 'super bilgigoster'], 2),
+   ('Java 17’de super çağrısı yapıcının ilk deyimi olmalı', ['ilk satir', 'ilk deyim', 'en basta', 'ilk sirada', 'ilk komut'], 1),
    ('Örnek kod', ['class', 'public'], 1)],
   ['**Is-a** ilişkisi kalıtımı anlatır: alt sınıf, üst sınıfın bir türüdür. "Vampir **bir** Karakterdir", "Tavşan **bir** Hayvandır". Java\'da `extends` ile kurulur.',
-   '`super` üst sınıfa erişmek için kullanılır: **1)** `super(...)` üst sınıfın **yapıcısını** çağırır ve alt sınıf yapıcısının **ilk satırında** olmalıdır. Hocanın oyununda `Vampir()` yapıcısı `super(100, 60, 20, 20)` ile Karakter\'in can, saldırı, savunma, kritik değerlerini verir. **2)** `super.metot()` üst sınıftaki metodun **ezilmeden önceki** sürümünü çağırır: `AnaKarakter`, `bilgiGoster()`\'i ezip önce ASCII resmini çizer, sonra `super.bilgiGoster()` ile ortak bilgileri yazar.'],
+   '`super` üst sınıfa erişmek için kullanılır: **1)** `super(...)` üst sınıfın **yapıcısını** çağırır ve Java 17’de alt sınıf yapıcısının **ilk deyimi** olmalıdır. Java 25’te belirli işlemler çağrıdan önce yapılabilir. Hocanın oyununda `Vampir()` yapıcısı `super(100, 60, 20, 20)` ile Karakter\'in can, saldırı, savunma, kritik değerlerini verir. **2)** `super.metot()` üst sınıftaki metodun **ezilmeden önceki** sürümünü çağırır: `AnaKarakter`, `bilgiGoster()`\'i ezip önce ASCII resmini çizer, sonra `super.bilgiGoster()` ile ortak bilgileri yazar.'],
   '''class Karakter {
     private int can;
     public Karakter(int can) {
@@ -111,7 +111,9 @@ q(2, 'kap1', 'Kapsülleme (encapsulation) nedir? Erişim belirleyicileri (public
    ('Alanlar private', ['private'], 2),
    ('Getter / setter metotları', ['getter', 'setter', 'get', 'set', 'getbakiye', 'setbakiye'], 2),
    ('public / protected açıklaması', ['public', 'protected', 'alt sinif', 'her yerden'], 1),
-   ('UML simgeleri + − #', ['arti', 'eksi', 'diyez', 'simge', 'uml'], 1),
+   ('UML simgeleri + − #', [r're:^(?=[\s\S]*\bpublic\b[\s`(*:]*(?:UML.de\s*)?[*]*(?:\+|art[ıi]))'
+                               r'(?=[\s\S]*\bprivate\b[\s`(*:]*(?:[-−]|eksi))'
+                               r'(?=[\s\S]*\bprotected\b[\s`(*:]*(?:#|diyez))'], 1),
    ('Örnek: setter içinde kontrol (bakiye >= 0 vb.)', ['bakiye', 'if', 'kontrol', 'negatif'], 2)],
   ['**Kapsülleme**, bir sınıfın verilerini dışarıdan **doğrudan erişime kapatıp** sadece sınıfın izin verdiği metotlarla erişilmesini sağlamaktır. Alanlar `private` yapılır, okumak için **getter**, değiştirmek için **setter** yazılır. Setter içinde kontrol konarak verinin yanlış değer alması engellenir.',
    '**Erişim belirleyiciler:** `public` (UML\'de **+**) her yerden erişilir; `private` (**−**) sadece sınıfın içinden; `protected` (**#**) aynı paket ve alt sınıflardan; hiçbir şey yazılmazsa (default, **~**) aynı paketten.',
@@ -164,11 +166,11 @@ public class Main {
     }
 }''', 'Yetersiz Bakiye!\n70')
 
-q(2, 'kap3', '`protected` erişim belirleyicisi ne işe yarar? Kalıtımla ilişkisini bir örnekle açıklayınız.',
+q(2, 'kap3', '`protected` erişim belirleyicisi ne işe yarar? UML simgesini belirtiniz. Kalıtımla ilişkisini bir örnekle açıklayınız.',
   [('protected: aynı paket + alt sınıflardan erişilir', ['alt sinif', 'ayni paket', 'miras alan', 'tureyen'], 3),
    ('private\'tan farkı: alt sınıf erişebilir', ['private', 'erisemez', 'erisebilir'], 2),
    ('Kalıtım / extends ile kullanım', ['extends', 'kalitim', 'miras'], 2),
-   ('UML\'de # (diyez)', ['diyez', 'uml', 'simge'], 1),
+   ('UML\'de # (diyez)', ['diyez', 're:#'], 1),
    ('Örnek (noOlustur, Calisan/Musteri)', ['nooluştur', 'noolustur', 'calisan', 'musteri', 'class', 'override'], 2)],
   ['`protected` üyeler sınıfın kendisi, **aynı paketteki** sınıflar ve **alt sınıflar** tarafından erişilebilir; dışarıdaki diğer sınıflardan gizlidir. `private`\'tan farkı alt sınıfın da erişebilmesidir. UML\'de **#** ile gösterilir.',
    'Hocanın örneğinde (H4_1) `Insan` sınıfında `protected String noOlustur()` var. `Calisan` ve `Musteri` bu sınıftan **extends** ile türeyip metodu override ediyor: çalışan numarası "C" ile, müşteri numarası "M" ile başlıyor.'],
@@ -444,11 +446,11 @@ q(6, 'ara1', 'Arayüz (interface) nedir? Özelliklerini maddeler hâlinde yazıp
    ('implements ile kullanılır', ['implements'], 1.5),
    ('Bir sınıf birden çok arayüz uygulayabilir', ['birden fazla', 'birden cok', 'sinirsiz', 'coklu'], 1.5),
    ('Nesne üretilmez, constructor yok', ['nesne', 'constructor', 'yapici'], 1),
-   ('Metotlar soyut (default/private hariç)', ['soyut', 'govdesiz', 'abstract', 'default'], 1.5),
-   ('Alanlar sabit (final), her şey public', ['sabit', 'final', 'public'], 1),
+   ('Gövdesiz metotlar soyut', ['soyut', 'govdesiz', 'abstract', 'default'], 1.5),
+   ('Alanlar public static final', ['sabit', 'final', 'public'], 1),
    ('Örnek: extends + implements', ['extends', 'interface', 'class kedi'], 2)],
-  ['**Arayüz**, bir sınıfın **ne yapabileceğini** belirten bir sözleşmedir (yetenek listesi): `public interface YemekYiyebilir`. Sınıflar arayüzü `implements` ile uygular ve içindeki metotları yazmak zorundadır.',
-   '• Nesne üretilmez, ama **referans olabilir**. • `implements` ile kullanılır; bir sınıf **sınırsız sayıda** arayüz uygulayabilir. • Tüm metotları **soyuttur**; Java 8\'den sonra `default`, Java 9\'dan sonra `private` gövdeli metot yazılabilir. • Her şey **public**. • Özellikler **sabittir** (`public static final`). • **Constructor yoktur**.',
+  ['**Arayüz**, bir sınıfın **ne yapabileceğini** belirten bir sözleşmedir (yetenek listesi): `public interface YemekYiyebilir`. Sınıflar arayüzü `implements` ile uygular ve somut sınıflar soyut metotların uygulamasını sağlar.',
+   '• Nesne üretilmez, ama **referans olabilir**. • `implements` ile kullanılır; bir sınıf **sınırsız sayıda** arayüz uygulayabilir. • Gövdesiz metotlar **public abstract** olur. Java 8 ile `default` ve `static`, Java 9 ile `private` gövdeli metot yazılabilir. • Özellikler **sabittir** (`public static final`). • **Constructor yoktur**.',
    'Örnek: `class Kedi extends Hayvan implements Kosabilir, SesCikarabilir, Surunebilir`: tek üst sınıf, üç arayüz.'],
   '''interface Kosabilir { void kos(); }
 interface SesCikarabilir { void sesCikar(); }
@@ -497,10 +499,10 @@ q(6, 'ara3', 'Arayüzde tanımlanan bir değişkenin ve `default` metodun özell
   [('Değişkenler sabittir: public static final, değiştirilemez', ['sabit', 'final', 'degistirilemez', 'static'], 3),
    ('Arayüz metotları varsayılan olarak public abstract', ['public abstract', 'soyut', 'govdesiz'], 2),
    ('default metot gövdelidir, sınıf yazmak zorunda değildir', ['default', 'govdeli', 'zorunda degil'], 2),
-   ('private metot sadece default metotlar içinde kullanılır', ['private'], 1),
+   ('private metot arayüz içinde kullanılır', ['private'], 1),
    ('Örnek', ['yemekyiyebilir', 'interface', 'yas', 'renk'], 2)],
   ['Arayüzdeki değişkenler otomatik olarak `public static final`\'dır, yani **sabittir**: `int YAS = 5;` yazılınca sonradan değiştirilemez (`YemekYiyebilir.YAS = 10;` hata). Sınıf adıyla erişilir.',
-   'Metotlar yazılmasa da `public abstract`\'tır. **`default` metot** ise gövdelidir; uygulayan sınıf isterse ezer, istemezse hazır sürümü kullanır. **`private` metot** sadece arayüzün içindeki default metotlarda yardımcı olarak kullanılır.'],
+   'Gövdesiz metotlar varsayılan olarak `public abstract`\'tır. **`default` metot** ise gövdelidir; uygulayan sınıf isterse ezer, istemezse hazır sürümü kullanır. **`private` metot** yalnız arayüz içinde yardımcı olarak kullanılır.'],
   '''interface YemekYiyebilir {
     int YAS = 5;                  // public static final
     String RENK = "Beyaz";
@@ -528,10 +530,10 @@ q(7, 'kar1', 'Soyut sınıf ile arayüz arasındaki farkları en az beş madde h
   [('extends – implements', ['extends', 'implements'], 2),
    ('Tek üst sınıf – sınırsız arayüz', ['bir tane', 'tek', 'birden fazla', 'sinirsiz', 'birden cok'], 2),
    ('Constructor var – yok', ['constructor', 'yapici'], 1.5),
-   ('Normal metot/alan serbest – alanlar sabit, metotlar soyut', ['sabit', 'final', 'normal metot', 'soyut'], 1.5),
-   ('Erişim: arayüzde her şey public; soyut sınıfta private/protected olabilir', ['public', 'private', 'protected', 'kapsulleme'], 1),
+   ('Normal metot/alan serbest – alanlar sabit, gövdesiz metotlar soyut', ['sabit', 'final', 'normal metot', 'soyut'], 1.5),
+   ('Erişim: arayüzde alanlar public; soyut sınıfta private/protected olabilir', ['public', 'private', 'protected', 'kapsulleme'], 1),
    ('Seçim: ortak kod/alan → soyut sınıf, ortak yetenek → arayüz', ['ortak', 'yetenek', 'is a', 'can do'], 2)],
-  ['• Soyut sınıf `extends`, arayüz `implements` ile kullanılır. • Bir sınıfın **en fazla bir** üst sınıfı olur ama **sınırsız** arayüz uygulayabilir. • Soyut sınıfta **constructor vardır**, arayüzde **yoktur**. • Soyut sınıf soyut ve normal metot ile her türlü alanı içerebilir; arayüzde metotlar soyuttur (default/private hariç), alanlar **sabittir** (final). • Arayüzde **her şey public**tir; soyut sınıfta private/protected kullanılır (kapsülleme). • Ortak nokta: ikisinden de **nesne üretilmez**, ikisi de **referans** olabilir.',
+  ['• Soyut sınıf `extends`, arayüz `implements` ile kullanılır. • Bir sınıfın **en fazla bir** üst sınıfı olur ama **sınırsız** arayüz uygulayabilir. • Soyut sınıfta **constructor vardır**, arayüzde **yoktur**. • Soyut sınıf soyut ve normal metot ile her türlü alanı içerebilir; arayüzde gövdesiz metotlar soyuttur (default, static ve private metotlar gövdelidir), alanlar **sabittir** (final). • Arayüzde alanlar public, metotlar public veya private olabilir; soyut sınıfta private/protected kullanılır (kapsülleme). • Ortak nokta: ikisinden de **nesne üretilmez**, ikisi de **referans** olabilir.',
    '**Seçim:** alt sınıflar **ortak alan ve kod** paylaşıyorsa ("is-a": Kedi bir Hayvandır) soyut sınıf; farklı türden sınıflara **ortak bir yetenek** kazandırılacaksa ("can-do": Kedi de Robot da koşabilir) arayüz.'],
   '''interface Kosabilir { void kos(); }
 abstract class Hayvan {
@@ -555,7 +557,7 @@ q(7, 'uml1', 'UML sınıf diyagramı nedir? Bir sınıf kutusunun bölümlerini 
    ('Kutu: ad / özellikler / metotlar; + − #', ['ozellik', 'metot', 'erisim', 'arti', 'eksi'], 1.5),
    ('Kalıtım: düz çizgi + boş üçgen', ['ucgen', 'duz cizgi', 'kalitim', 'generalization'], 2),
    ('Gerçekleşme: kesikli çizgi (implements)', ['kesikli', 'realization', 'gerceklesme', 'implements'], 1.5),
-   ('Bağlantı (has-a) ve çokluk', ['has a', 'association', 'baglanti', 'sahip', '0..*', '1..*', 'cokluk'], 1.5),
+   ('Bağlantı (has-a) ve çokluk', ['has a', 'association', 'baglanti', 'sahip', r're:\b[01]\s*\.\.\s*\*', 'cokluk'], 1.5),
    ('Aggregation (boş elmas) / composition (dolu elmas)', ['aggregation', 'composition', 'elmas', 'tekerlek', 'kalp'], 2)],
   ['**UML**, yazılım tasarımını görselleştiren genel amaçlı bir **modelleme dilidir** (programlama dili değildir). **Sınıf diyagramı** sınıfları ve aralarındaki ilişkileri gösterir.',
    '**Sınıf kutusu** üç bölümdür: en üstte **ad** (soyutsa italik ya da «abstract», arayüzse «interface»), ortada **özellikler** (`- isim : String`), altta **metotlar** (`+ kos() : void`). `+` public, `-` private, `#` protected.',

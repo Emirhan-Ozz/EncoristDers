@@ -35,9 +35,9 @@ mc('Bir ülkede herkes parasını yastık altında saklasa hangisi beklenir?', [
 mc('Bu verilerden hangisi çıkarılabilir?', ['Gençlerin altın birikimi evden bankaya kaymaktadır', 'Gençler altın almayı tamamen bırakmıştır', 'Yastık altı altın bütün yaş gruplarında tamamen bitmiştir', 'Altın hesabı fiziki altından daha pahalıdır', 'Gençler hiç tasarruf yapmamaktadır'],
    'Yastık altı azalırken altın hesabının artması, altından vazgeçildiğini değil, saklama biçiminin değiştiğini gösterir.',
    durum='Bir araştırmada gençler arasında altın hesabı kullananların oranı artarken, yastık altında altın saklayanların oranı azaldı.')
-mc('Aynı tutarı biriktiren iki kişi arasında 30 yıl sonra büyük fark oluşmasının nedeni hangisidir?', ['Erken başlayanın getirisinin daha uzun süre getiri üretmesi', 'Geç başlayanın daha yüksek faiz alması', 'Erken başlayanın daha çok risk alması', 'Geç başlayanın parasını hiç harcamaması', 'Enflasyonun erken başlayanı değil yalnız geç başlayanı etkilemesi'],
-   'Bileşik getiride süre en güçlü etkendir; kazanılan getiri de her yıl yeniden getiri üretir.',
-   durum='Hande 25, İlker 35 yaşında başladı. İkisi de aynı aracı seçti, her ay aynı tutarı yatırdı ve getirisine dokunmadı.')
+mc('55 yaşına geldiklerinde Hande’nin daha fazla birikimi olmasının nedeni hangisidir?', ['Erken başlayanın getirisinin daha uzun süre getiri üretmesi', 'Geç başlayanın daha yüksek faiz alması', 'Erken başlayanın daha çok risk alması', 'Geç başlayanın parasını hiç harcamaması', 'Enflasyonun erken başlayanı değil yalnız geç başlayanı etkilemesi'],
+   'Hande 30 yıl, İlker 20 yıl bekler. Kazanılan getiri de her yıl yeniden getiri üretir.',
+   durum='Hande 25, İlker 35 yaşında aynı tutarı birer kez yatırdı. İkisi de aynı sabit pozitif yıllık getiriyle birikimini 55 yaşına kadar değerlendirdi.', eski_k='tasarruf-21e9485')
 mc('Jülide\'nin uyguladığı kural hangisidir?', ['Giren = çıkan', '50/30/20', 'Otomasyon', '3X acil durum', '%1 kuralı'],
    'Her yeni eşya için bir eskisini çıkarmak, gereksiz birikmeyi ve ani alışverişi frenler.',
    durum='Jülide yeni bir tişört aldığında dolabındaki eski bir tişörtü ihtiyaç sahibine veriyor.')
@@ -140,7 +140,7 @@ mc('BES\'te fon değişikliği yapan biri için hangisi doğrudur?', ['Yılda 12
 mc('Öğrenci evinde kiracı olan Gizem\'in "Ev benim değil, konut sigortası bana gerekmez" sözü nasıl değerlendirilir?', ['Yanlıştır; kiracı kendi eşyasını sigortalatabilir', 'Doğrudur; konut sigortasını yalnız ev sahibi yaptırabilir', 'Doğrudur; eşyayı ev sahibi öder', 'Yanlıştır; kiracı evin sahibi sayılır', 'Doğrudur; konut sigortası yalnız deprem içindir'],
    'Notlarda konut sigortasında kiracı kişilerin de eşyası için teminat alabileceği belirtilir: yangın, su baskını, hırsızlık.')
 mc('Araştırma sonucunun sigorta şirketleri için en uygun yorumu hangisidir?', ['Ürünler küçük ödemeli ve dijital olmalıdır', 'Gençlere hiçbir biçimde sigorta satmak mümkün değildir', 'Gençler sigortayı gereksiz bulmaktadır', 'Primler artırılırsa ilgi yükselir', 'Satış yalnız şubeden yapılmalıdır'],
-   'İnanç yüksek, ama ödeme ve erişim biçimi beklentiye uymuyor. Sorun ilgisizlik değil, sunum biçimidir.',
+   'Gençlerin çoğu küçük taksit (%66) ve dijital satın alma (%58) istiyor.',
    durum='Gençlerin %72\'si sigortanın hayatı kolaylaştırdığını düşünüyor, %66\'sı küçük taksit istiyor, %58\'i dijital kanaldan satın almak istiyor.')
 mc('Sigortanın çalışma mantığını en iyi hangisi anlatır?', ['Küçük ve belli bir ödemeyle büyük ve belirsiz kaybı devretmek', 'Riskin gerçekleşmesini tamamen önlemek', 'Kaza olmasa da ödenen primin her yıl sonunda geri alınması', 'Yüksek riskle yüksek kazanç hedeflemek', 'Kaza yapan kişinin cezadan kurtulması'],
    'Sigorta kazayı engellemez; kazanın maddi sonucunu üstlenir.')
@@ -231,8 +231,8 @@ mc('Merkez Bankası\'nın "araç bağımsızlığı" ne demektir?', ['Para polit
 mc('Bir hisse alım satımında kurumların işlevi hangi sırayla doğru eşleşir?', ['Borsa İstanbul – Takasbank – MKK', 'MKK – Borsa İstanbul – Takasbank', 'Takasbank – MKK – Borsa İstanbul', 'Borsa İstanbul – MKK – Takasbank', 'MKK – Takasbank – Borsa İstanbul'],
    'Alıcı ve satıcı borsada buluşur; para ile hissenin el değiştirmesi (takas) Takasbank\'ta, kayıt ve saklama MKK\'da yapılır.',
    durum='1) Alıcı ile satıcının emirleri eşleşir.\n2) Para ile hisse el değiştirir.\n3) Hisse alıcının adına kaydedilir.')
-mc('Aşağıdaki kuruluşlardan hangisi halktan mevduat toplayabilir?', ['Katılım bankası', 'Sigorta şirketi', 'Faktoring şirketi', 'Leasing şirketi', 'Aracı kurum'],
-   'Mevduat ya da katılım fonu toplama yetkisi bankalardadır; diğerleri mevduat toplamayan finans kuruluşlarıdır.')
+mc('Aşağıdaki kuruluşlardan hangisi katılım fonu kabul edebilir?', ['Katılım bankası', 'Sigorta şirketi', 'Faktoring şirketi', 'Leasing şirketi', 'Aracı kurum'],
+   'Katılım bankası katılım fonu kabul eder. Mevduat kabul etme yetkisi mevduat bankalarındadır.', eski_k='kurum-c6b0509')
 mc('Ekrem\'in hisselerinin gerçekten kendi adına kayıtlı olup olmadığını görmek için en doğru adres hangisidir?', ['MKK', 'TÜİK', 'BDDK', 'TBB', 'FKB'],
    'Menkul kıymetler MKK\'da yatırımcı adına kaydedilir; yatırımcı kendi hesabını buradan izleyebilir.')
 onc('Kurumlarla ilgili hangileri doğrudur?', ['KAP, halka açık şirketlerin bildirimlerini yayımlar.', 'SPL, sermaye piyasası çalışanlarının lisans işlemlerini yürütür.', 'TÜİK, para politikasını belirler.'],

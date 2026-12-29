@@ -132,14 +132,14 @@ K3 = [
       'Köşeli parantez → KeyError; `get()` → None (ya da verilen varsayılan).'),
     K('liste', '`liste = [3, 1, 2]` → `len(liste)` kaçtır?', None, '`3`', ['`2`', '`0`', '`6`'],
       '`len` eleman sayısını verir: 3.'),
-    K('liste', 'Listeye eleman eklemek için hangisi kullanılır?', None, '`append()`', ['`insert`', '`push()`', '`add()`'],
-      'Listenin sonuna ekleme `append()`. `push` Python listesinde yok, `add` kümelerde.'),
+    dict(K('liste', 'Tek argüman alıp onu listenin sonuna tek eleman olarak ekleyen metot hangisidir?', None, '`append()`', ['`insert`', '`push()`', '`add()`'],
+      '`append(x)` sona ekler. `insert(i, x)` ayrıca konum ister.'), oldSig='Listeye eleman eklemek için hangisi kullanılır?|'),
     K('sozluk', 'İki paralel liste yerine sözlük kullanmanın ana avantajı nedir?', None, 'İlgili veriler bir arada kalır, indeks kaymaz', ['Daha hızlı yazdırır', 'Daha az bellek', 'Sıralama yapar'],
       'Ürün adı ile fiyatı aynı kayıtta: `{"çay": 30}`; iki listenin sırası bozulamaz.'),
 ]
 
 K4 = [
-    K('dongu', '`for i in range(3): print(i)` ne yazdırır?', None, '`0 1 2`', ['`3`', '`1 2 3`', '`0 1 2 3`'],
+    K('dongu', '`for i in range(3): print(i)` ne yazdırır?', None, '`0 / 1 / 2`', ['`3`', '`1 / 2 / 3`', '`0 / 1 / 2 / 3`'],
       'range(3) → 0, 1, 2 (alt alta).'),
     K('dongu', '`range(2, 10, 3)` hangi sayıları üretir?', None, '`2 5 8`', ['`2 4 6 8`', '`3 6 9`', '`2 5 8 11`'],
       '2’den başla, 3 ekle, 10’a ulaşmadan dur: 2, 5, 8.'),
@@ -151,7 +151,7 @@ K4 = [
       '0 → 2 → 4 → 6; 6 < 5 False → durur, x = 6.', run='x = 0\nwhile x < 5:\n    x += 2\nprint(x)', chk='out'),
     K('dongu', 'Kullanıcı geçerli bir sayı girene kadar soru sormanın en yaygın kalıbı hangisidir?', None, '`while True` + `break`', ['`if` + `else`', '`match`', '`for i in range(100)`'],
       'Sonsuz döngü kurulur, geçerli girdi gelince `break` ile çıkılır.'),
-    K('dongu', '`for i in range(1, 6)` döngüsünün gövdesinde önce `if i % 2 == 0: continue`, alt satırda `print(i)` var. Çıktı nedir?', None, '`1 3 5`', ['`2 4`', '`1`', '`1 2 3 4 5`'],
+    K('dongu', '`for i in range(1, 6)` döngüsünün gövdesinde önce `if i % 2 == 0: continue`, alt satırda `print(i)` var. Çıktı nedir?', None, '`1 / 3 / 5`', ['`2 / 4`', '`1`', '`1 / 2 / 3 / 4 / 5`'],
       'Çiftlerde `continue` print’i atlar; tekler yazılır.'),
     K('dongu', 'İç içe döngüde dış döngü 3, iç döngü 4 tur dönerse iç gövde kaç kez çalışır?', None, '`12`', ['`3`', '`4`', '`7`'],
       'Dışın her turunda iç döngü baştan 4 tur: 3 × 4 = 12.'),
@@ -231,8 +231,8 @@ K6 = [
 d = {"a": 1, "b": 2}
 for k in d:
     print(k)
-'''), '`a b`', ['`a 1 b 2`', 'Hata verir', '`1 2`'],
-      'Sözlükte `for` **anahtarlar** üzerinde döner; değerler için `d.values()`, ikisi için `d.items()`.', chk='out', out='a / b'),
+'''), '`a / b`', ['`a 1 / b 2`', 'Hata verir', '`1 / 2`'],
+      'Sözlükte `for` **anahtarlar** üzerinde döner; değerler için `d.values()`, ikisi için `d.items()`.', chk='out'),
     K('sozluk', O, 'd = {}; d["x"] = d.get("x", 0) + 1; d["x"] += 1; print(d["x"])', '`2`', ['`1`', '`KeyError`', '`None`'],
       '`get` 0 verir → x = 1; `+= 1` → 2.', chk='out'),
     K('sozluk', O, 'd = {"a": 1, "a": 2}; print(len(d))', '`1`', ['Hata verir', '`2`', '`0`'],
@@ -276,15 +276,15 @@ for i in range(2):
       'Dış döngü 2 kez × iç döngü 3 kez = 6 satır.'),
     K('dongu', O, 'for i, x in enumerate(["a", "b"], 1): print(i, x)', '`1 a / 2 b`', ['`a 1 / b 2`', 'Hata verir', '`0 a / 1 b`'],
       '`enumerate(..., 1)` saymaya 1’den başlar ve önce sayı, sonra eleman verir.', chk='out'),
-    K('dongu', O, 'for a, b in zip([1, 2, 3], [4, 5]): print(a + b)', '`5 7`', ['`4 5`', '`5 7 3`', 'Hata verir'],
-      '`zip` **kısa olan** liste bitince durur: 1+4, 2+5.', chk='out', out='5 / 7'),
+    K('dongu', O, 'for a, b in zip([1, 2, 3], [4, 5]): print(a + b)', '`5 / 7`', ['`4 / 5`', '`5 / 7 / 3`', 'Hata verir'],
+      '`zip` **kısa olan** liste bitince durur: 1+4, 2+5.', chk='out'),
     K('dongu', O, C('''
 L = [1, 2, 3]
 for x in L:
     x *= 2
 print(L)
 '''), '`[1, 2, 3]`', ['`[2, 2, 2]`', '`[2, 4, 6]`', 'Hata verir'],
-      '`x` sadece elemanın kopyası olan bir değişken; ona atama yapmak listeyi değiştirmez.', chk='out'),
+      '`x` sıradaki nesneye bağlanır. Tam sayılar değişmez. `x *= 2` yeni sonucu `x` değişkenine atar, listedeki değer aynı kalır.', chk='out'),
     K('sinif', O, C('''
 class K:
     def __init__(self, ad):

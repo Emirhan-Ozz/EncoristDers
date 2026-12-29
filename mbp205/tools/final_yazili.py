@@ -519,8 +519,8 @@ class Kopek extends Hayvan { @Override void ses() { System.out.println("Hav"); }
         for (Hayvan h : liste) h.ses();''', 'Miyav\nHav')
 
 kod(5, 'kk4', 'Soyut bir metodu olan **soyut** `Sekil` sınıfı ve ondan türeyen `Kare` sınıfını yazınız.',
-  [('abstract class', [r'abstract\s+class\s+\w+'], 8),
-   ('Gövdesiz soyut metot', [r'abstract\s+(?!class)[\w<>]+\s+\w+\s*\([^)]*\)\s*;'], 5),
+  [('abstract class', [r'abstract\s+(?:public\s+)?class\s+\w+'], 8),
+   ('Gövdesiz soyut metot', [r'abstract\s+(?:(?:public|protected)\s+)?(?!class)[\w<>]+\s+\w+\s*\([^)]*\)\s*;'], 5),
    ('extends ile türetme', [r'class\s+\w+\s+extends\s+\w+'], 4),
    ('Soyut metot alt sınıfta yazılmış', [r'return', r'println'], 3)],
   ['İki yerde **`abstract`** var: sınıfta ve metotta. Soyut metot **gövdesizdir**, `;` ile biter.'],
@@ -563,8 +563,8 @@ class Ordek extends Hayvan implements Ucabilir, Yuzebilir {
 
 kod(8, 'kk7', 'Her tipte eleman tutabilen **generic** bir `Kutu` sınıfı yazınız ve bir sayı kutusu oluşturunuz.',
   [('Sınıf adından sonra <T>', [r'class\s+\w+\s*<\s*[A-Z]\w*\s*>'], 11),
-   ('İçeride T tipinin kullanılması', [r'<\s*T\s*>\s*\w+\s*=', r'\bT\s+\w+'], 4),
-   ('Kullanırken tip verilmesi: Kutu<Integer>', [r'\w+\s*<\s*(Integer|String|Double|Character|Boolean|Long)\s*>\s*\w+\s*=\s*new'], 5)],
+   ('İçeride tip parametresinin kullanılması', [r'class\s+\w+\s*<\s*(\w+)\s*>[^}]*\b\1\b'], 4),
+   ('Kullanırken tip verilmesi: Kutu<Integer>', [r'\w+\s*<\s*(Integer|String|Double|Character|Boolean|Long)\s*>\s*\w+\s*=\s*new', r'\bvar\s+\w+\s*=\s*new\s+Kutu\s*<\s*Integer\s*>'], 5)],
   ['Anahtar kısım **`class Kutu<T>`**. Kullanırken `Kutu<Integer>`; `Kutu<int>` yazılmaz.'],
   '''class Kutu<T> {
     private T eleman;
@@ -595,9 +595,9 @@ kod(9, 'kk8', 'Sıfıra bölme hatasını yakalayan ve her durumda "Bitti" yazan
 kod(9, 'kk9', 'Kendi hata sınıfınızı yazınız ve yaş 18\'den küçükse bu hatayı **fırlatan** bir metot oluşturunuz.',
   [('extends Exception', [r'extends\s+(Runtime)?Exception'], 8),
    ('throw new', [r'\bthrow\s+new\s+\w+'], 5),
-   ('throws (metot başlığında)', [r'\)\s*throws\s+\w+'], 4),
+   ('throws veya denetimsiz istisna', [r'\)\s*throws\s+\w+', r'class\s+(\w+)\s+extends\s+RuntimeException\b[\s\S]*\bthrow\s+new\s+\1\b'], 4),
    ('Koşul', [r'if\s*\('], 3)],
-  ['Üç anahtar: **`extends Exception`**, **`throw new`**, **`throws`**.'],
+  ['`Exception` alt sınıfını `throw new` ile fırlatıp metotta `throws` ile bildiririz. `RuntimeException` alt sınıfında bildirim isteğe bağlıdır.'],
   '''class YasHatasi extends Exception {
     public YasHatasi(String mesaj) { super(mesaj); }
 }

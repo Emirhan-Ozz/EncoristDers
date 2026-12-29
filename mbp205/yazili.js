@@ -56,7 +56,11 @@
     }
     if (toks.length < 8) { res.miss = q.keys.slice(); res.short = true; return res; }
     q.keys.forEach(function (k) {
-      var hit = k.any.some(function (ph) { return phraseIn(toks, tokens(ph)); });
+      var hit = k.any.some(function (ph) {
+        // İşaretler sözcüklere ayırma sırasında kaybolur.
+        if (ph.startsWith('re:')) return new RegExp(ph.slice(3), 'i').test(text);
+        return phraseIn(toks, tokens(ph));
+      });
       (hit ? res.hits : res.miss).push(k);
       if (hit) res.score += k.w;
     });

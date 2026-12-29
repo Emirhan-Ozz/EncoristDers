@@ -28,7 +28,7 @@ window.TRAPS = [
   { t: 'Stil **string değil, JS nesnesi**: `marginLeft: 10` (camelCase, birimsiz). `"margin-left: 10px"` yanlış.', topic: 'stil' },
   { t: 'Çok sayıda veri → **FlatList** (virtualization). ScrollView hepsini baştan belleğe alır.', topic: 'liste' },
   { t: 'Expo artık kısıtlı değil: **Expo Prebuild** ve Config Plugins ile özel native kod eklenebilir.', topic: 'expo' },
-  { t: 'Mobil navigasyon URL tabanlı değil, **Stack (yığın)** tabanlıdır. Kütüphane: **React Navigation**.', topic: 'navigasyon' },
+  { t: '**Stack (yığın)** ile ileri ve geri geçiş yapılır. Kütüphane: **React Navigation**.', topic: 'navigasyon' },
   { t: 'Dokunma hedefi en az **44×44 pt** (iOS) veya **48×48 dp** (Android).', topic: 'ux' },
   { t: 'Google Play **tek seferlik** ücret ve **.aab** zorunlu; Apple App Store **yıllık** üyelik.', topic: 'ekosistem' },
   { t: 'Kotlin → Android, Swift → Apple, Dart → Flutter, C# → .NET MAUI / Unity, Lua → Solar2D.', topic: 'ekosistem' }
@@ -67,7 +67,7 @@ window.TOPICS = [
         ['**Web tabanlı**', 'Tarayıcıda çalışan, HTML5/CSS3/JS ile responsive site', 'Kurulum yok, mağaza onayı yok, tek kod tabanı', 'Donanıma (GPS, kamera, Bluetooth) erişim çok az, **çevrimdışı çalışmaz**, düşük performans'],
         ['**PWA**', 'Web + **Service Worker** + **Web App Manifest**', 'Çevrimdışı çalışma, ana ekrana eklenme, düşük veri, arka plan senkronizasyonu', 'iOS/Safari API kısıtları, App Store dağıtım zorluğu'],
         ['**Hibrit**', 'HTML/CSS/JS, yerel bir kılıf olan **WebView** içinde (Cordova, Ionic)', 'Web bilgisiyle mobil uygulama', 'Arayüz WebView’de çizildiği için **performans düşük**'],
-        ['**Çapraz platform**', 'Tek kod tabanı → iOS + Android; **native UI bileşenlerine** dönüşür (React Native, Flutter)', 'Tek kod, native’e yakın performans', '—']
+        ['**Çapraz platform**', 'Tek kod tabanı → iOS + Android; React Native yerel bileşenler kullanır, Flutter kendi widget’larını çizer', 'Tek kod, native’e yakın performans', '—']
       ] },
       { t: 'trap', text: 'Hibrit ile çapraz platform karışmasın: **WebView = hibrit**. React Native ve Flutter WebView yerine **native derleme veya hızlı yerel köprü/motor** kullanır.' },
       { t: 'tip', text: '“Çevrimdışı çalışır + ana ekrana eklenir + Service Worker” → **PWA**. “Çevrimdışı çalışmaz + donanım erişimi yok” → **web tabanlı**.' }
@@ -123,10 +123,10 @@ window.TOPICS = [
         'Xcode / Android Studio karmaşası olmadan **hızlı kurulum**',
         '**Expo Go** uygulamasıyla fiziksel cihazda anında canlı test',
         '**EAS** (Expo Application Services): bulutta APK/IPA derleme ve mağazalara otomatik gönderme',
-        'Native modül yazma ve kütüphane desteği: **Expo Config Plugins**'
+        'Yerel proje ayarları: **Expo Config Plugins**. Özel modül yazımı: **Expo Modules API**'
       ] },
       { t: 'p', text: '**React Native CLI:** `ios` ve `android` klasörleri üzerinde **tam kontrol** veren geleneksel yöntem. Çok özel native SDK entegrasyonlarında veya **mevcut native projeye** React Native eklerken tercih edilir.' },
-      { t: 'tip', text: 'Expo Go = cihazda canlı test, EAS = bulutta derleme ve mağazaya gönderme, Config Plugins = native modül desteği. Bu üçü eşleştirme sorusu olarak gelebilir.' }
+      { t: 'tip', text: 'Expo Go = cihazda canlı test, EAS = bulutta derleme ve mağazaya gönderme, Config Plugins = prebuild sırasında yerel proje ayarları. Bu üçü eşleştirme sorusu olarak gelebilir.' }
     ]
   },
   {
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     blocks: [
       { t: 'table', head: ['', 'ScrollView', 'FlatList (önerilen)'], rows: [
         ['Ne render eder', 'Tüm alt bileşenleri (children) **baştan** belleğe alır ve çizer', 'Sadece ekranda görünen (ve yakınındaki) öğeleri'],
-        ['Ekran dışı öğeler', 'Bellekte kalır', 'Bellekten boşaltılır (**virtualization**)'],
+        ['Ekran dışı öğeler', 'Bellekte kalır', 'Görünür alanın yakınındakiler bellekte kalabilir (**virtualization**)'],
         ['Uygun olduğu yer', 'Az sayıda, sabit içerik', 'Çok sayıda, dinamik veri'],
         ['Büyük listede', 'RAM tüketir, uygulamayı kilitler', 'Performanslı']
       ] },
@@ -220,7 +220,7 @@ export default function ListExample() {
   {
     id: 'navigasyon', title: 'Navigasyon (React Navigation)', src: 'Notlar: Bölüm 3.7',
     blocks: [
-      { t: 'p', text: 'Mobilde sayfa geçişi web’deki gibi **URL tabanlı değil**, **Stack (yığın)** yapısı üzerindedir. Güncel standart kütüphane: **React Navigation**.' },
+      { t: 'p', text: 'Mobilde **Stack (yığın)** ekranları üst üste tutar. Ekranlar URL ile de açılabilir. Güncel standart kütüphane: **React Navigation**.' },
       { t: 'table', head: ['Navigator', 'Görünüm'], rows: [
         ['**Stack Navigator**', 'Sayfaları üst üste ekler (ileri / geri geçiş)'],
         ['**Bottom Tabs Navigator**', 'Ekranın altında sabit sekme menüsü'],
@@ -274,14 +274,14 @@ export default function ListExample() {
 
 window.TOPIC_RULES = {
   pazar: 'Mobil trafik payı küresel %58–62, Türkiye’de %70 üzeri. Mobil sürenin %85–90’ı uygulamalarda. Oyun en büyük mağaza geliri; AR m-ticarette, VOD streaming’de.',
-  mimari: 'Native = iki kod tabanı, en yüksek performans. Web = kurulum yok ama çevrimdışı yok. PWA = Service Worker + Manifest, çevrimdışı çalışır. Hibrit = WebView (Cordova, Ionic). Çapraz platform = tek kod, native UI (React Native, Flutter).',
+  mimari: 'Native = iki kod tabanı, en yüksek performans. Web = kurulum yok ama çevrimdışı yok. PWA = Service Worker + Manifest, çevrimdışı çalışır. Hibrit = WebView (Cordova, Ionic). Çapraz platform = tek kod tabanı (React Native, Flutter).',
   ekosistem: 'Kotlin Android, Swift Apple, Dart Flutter (AOT+JIT), C# MAUI/Unity, Lua Solar2D. React Native Meta’nın, Flutter Google’ın. Play: tek seferlik ücret + .aab; App Store: yıllık üyelik.',
   'rn-mimari': 'Eski mimaride asenkron JSON Bridge darboğaz yapıyordu. Yeni mimaride JSI doğrudan C++ erişimi, Fabric render motoru, TurboModules lazy loading, Hermes varsayılan JS motoru.',
-  expo: 'Expo bugün tavsiye edilen yaklaşım; Prebuild ile native kod eklenebilir. Expo Go cihazda canlı test, EAS bulutta derleme, Config Plugins native modül. CLI ios/android klasörlerinde tam kontrol.',
-  bilesen: 'View = div (UIView / ViewGroup), Text = p/span (UILabel / TextView), Image = img, TextInput = input (UITextField / EditText), TouchableOpacity = button, FlatList = UITableView / RecyclerView.',
+  expo: 'Expo bugün tavsiye edilen yaklaşım; Prebuild ile native kod eklenebilir. Expo Go cihazda canlı test, EAS bulutta derleme, Config Plugins yerel proje ayarları. CLI ios/android klasörlerinde tam kontrol.',
+  bilesen: 'View = div (UIView / ViewGroup), Text = p/span (UILabel / TextView), Image = img, TextInput = input (UITextField / EditText), TouchableOpacity = button, ders tablosundaki benzetmeyle FlatList = UITableView / RecyclerView.',
   stil: 'Stil JS nesnesidir, camelCase ve birimsiz yazılır, StyleSheet.create() ile tanımlanır. Varsayılan flexDirection column. justifyContent ana eksen, alignItems çapraz eksen, flex: 1 tüm alanı kaplar.',
-  liste: 'ScrollView tüm çocukları baştan çizer; az ve sabit içerik içindir. FlatList sadece görünenleri çizer (virtualization); data, keyExtractor ve renderItem ({ item }) alır.',
-  navigasyon: 'Mobil navigasyon URL değil Stack (yığın) tabanlı; kütüphane React Navigation. Stack = üst üste sayfa, Bottom Tabs = alt sekme, Drawer = yandan çekmece.',
+  liste: 'ScrollView tüm çocukları baştan çizer; az ve sabit içerik içindir. FlatList görünür alanı ve çevresini içeren bir pencere kullanır (virtualization); data, keyExtractor ve renderItem ({ item }) alır.',
+  navigasyon: 'Mobil navigasyonda Stack (yığın) kullanılabilir; kütüphane React Navigation. Stack = üst üste sayfa, Bottom Tabs = alt sekme, Drawer = yandan çekmece.',
   ux: 'Dokunma hedefi en az 44×44 pt / 48×48 dp. Kritik butonlar başparmak bölgesinde (alt-orta). Nielsen: görünürlük (yükleniyor), Undo = kullanıcı kontrolü, form doğrulama = hataları önleme, kodsuz mesaj = hataları teşhis.',
   tasarim: 'HIG = Apple/iOS (akıcı animasyon, yuvarlak köşe). Material 3 / Material You = Google/Android (katman, dinamik renk). Erişilebilirlik: accessible + accessibilityLabel, kontrast, Dynamic Type.'
 };

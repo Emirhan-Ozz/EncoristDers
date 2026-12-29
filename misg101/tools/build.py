@@ -3,6 +3,7 @@
 Biçim:  == id | Test başlığı      yeni test (20 soru)
         #konu                     (denemelerde) sonraki soruların konusu
         ? soru metni @görsel      görsel isteğe bağlı: assets/isaret/<görsel>.webp
+        @id eski_kimlik            soru metni değiştiğinde ilerlemeyi korur
         + doğru şık   - yanlış şık (3 tane)   ! açıklama
 Şık yerleri burada karıştırılır; her testte A/B/C/D eşit dağılır.
 """
@@ -30,6 +31,8 @@ for ad in ('sorular1.txt', 'sorular2.txt', 'sorular3.txt'):
             m = re.match(r'^(.*?)(?:\s@(\w+))?$', s[2:])
             q = {'topic': konu, 'q': m[1], 'img': m[2], 'ok': [], 'bad': [], 'exp': '', 'yer': yer}
             tests[-1]['qs'].append(q)
+        elif re.fullmatch(r'@id [0-9a-f]{8}', s):
+            q['id'] = s[4:]
         elif s[0] == '+':
             q['ok'].append(s[2:])
         elif s[0] == '-':
@@ -76,12 +79,14 @@ for t in tests:
         r.shuffle(q['bad'])
         opts = q['bad'][:]
         opts.insert(a, q['ok'][0])
-        d = {'id': hashlib.md5(key.encode()).hexdigest()[:8], 'topic': q['topic'], 'q': q['q'], 'opts': opts, 'a': a, 'exp': q['exp']}
+        d = {'id': q.get('id') or hashlib.md5(key.encode()).hexdigest()[:8], 'topic': q['topic'], 'q': q['q'], 'opts': opts, 'a': a, 'exp': q['exp']}
         if q['img']:
             d['img'] = q['img']
         out.append(d)
     cikti.append({'id': t['id'], 'title': t['title'], 'qs': out})
 
+ids = [q['id'] for t in cikti for q in t['qs']]
+if len(set(ids)) != len(ids): hata.append('Tekrarlanan soru kimliği')
 if hata:
     sys.exit('\n'.join(hata))
 js = '/* tools/build.py üretir; elle değiştirme. */\nwindow.ISG = ' + json.dumps(cikti, ensure_ascii=False, separators=(',', ':')) + ';\n'

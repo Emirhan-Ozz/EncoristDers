@@ -76,6 +76,7 @@ def emit(q, src=None):
         o['code'] = q['code']
     if src:
         o['src'] = src
+    if 'oldSig' in q: o['oldSig'] = q['oldSig']
     return o
 
 

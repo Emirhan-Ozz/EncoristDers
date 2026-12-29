@@ -90,7 +90,7 @@
       id: 'arayuz', title: 'Arayüz (Interface)',
       tanim: 'Bir sınıfın **ne yapabileceğini** bildiren sözleşmedir (yetenek listesi). `interface` ile tanımlanır, sınıflar `implements` ile uygular.',
       maddeler: [
-        'Metotlar gövdesizdir (soyut), uygulayan sınıf hepsini `public` olarak yazar.',
+        'Gövdesiz metotlar public abstract olur. default, static ve private metotlar gövdelidir.',
         'Alanlar sadece **sabit** olur (`public static final`).',
         'Nesnesi üretilmez, ama referans olabilir.',
         'Bir sınıf **birden çok** arayüz uygulayabilir → Java\'da çoklu kalıtım arayüzlerle sağlanır.',

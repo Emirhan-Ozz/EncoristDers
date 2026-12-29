@@ -92,8 +92,8 @@ tahta('Arayüz tipinde referans tanımlanabilir mi? `YemekYiyebilir y = new Kedi
 tahta('Arayüz bir sınıfa hangi anahtar kelimeyle eklenir?', ['implements', 'extends', 'interface', 'abstract'], 0, 'Kural: "implements ile kullanılır."', 'arayuz')
 tahta('Bir sınıf kaç arayüz uygulayabilir?', ['Sınırsız', 'Bir', 'İki', 'Sadece üst sınıfı yoksa bir'], 0, 'Kural: "Bir sınıfın sınırsız arayüzü olabilir." Virgülle yazılır.', 'arayuz')
 tahta('Arayüzdeki metotlar için hangisi doğrudur?', ['Tüm metotlar soyuttur; private ve default metotlar gövdeli yazılabilir', 'Hepsi gövdeli olmak zorundadır', 'Hepsi private\'tır', 'Metot yazılamaz, sadece alan olur'], 0,
-      'Kural: "Tüm metotları soyuttur → private ve default normal metot yazılabilir."', 'arayuz')
-tahta('Arayüzdeki üyelerin erişim düzeyi nedir?', ['Her şey public', 'Her şey private', 'Her şey protected', 'Paket düzeyi (default)'], 0, 'Kural: "Herşey public."', 'arayuz')
+      'Tahtadaki özet gövdesiz metotları anlatır. Java 8 ile default ve static, Java 9 ile private metotlar da gövde alabilir.', 'arayuz')
+tahta('Arayüzdeki üyelerin erişim düzeyi nedir?', ['Her şey public', 'Her şey private', 'Her şey protected', 'Paket düzeyi (default)'], 0, 'Tahtada “Her şey public” yazıyor. Bu kural alanlar ve erişim belirleyicisi yazılmayan metotlar için geçerlidir. Java 9 ile private yardımcı metot da yazılabilir.', 'arayuz')
 tahta('Arayüzde tanımlanan özellikler (alanlar) nasıldır?', ['Sabittir (final), değiştirilemez', 'Her nesnede ayrı değer alır', 'Private\'tır', 'Sadece constructor\'da atanır'], 0,
       'Kural: "Özellikler SABİT (final)." Otomatik public static final.', 'arayuz',
       java='interface A { int YAS = 5; }\n' + M('A.YAS = 10;'))
@@ -344,8 +344,8 @@ public class Main {
         {{3}} h = new {{4}}();
         h.kos();
     }
-}''', [['abstract'], ['extends'], ['Hayvan'], ['Kedi']],
-     ['Soyut sınıf.', 'Soyut sınıf extends ile.', 'Referans soyut sınıf tipinde olabilir.', 'Nesne alt sınıftan üretilir.'], expect='Kedi kosuyor!')
+}''', [['abstract'], ['extends'], ['Hayvan', 'Kedi', 'var'], ['Kedi']],
+     ['Soyut sınıf.', 'Soyut sınıf extends ile.', 'Hayvan veya Kedi tipi kullanılabilir. Java 10 ve sonrasında var da geçerlidir.', 'Nesne alt sınıftan üretilir.'], expect='Kedi kosuyor!')
 
 # =================================================================== arayuz
 topic('arayuz')
@@ -377,7 +377,7 @@ mc('Hangisi doğru sıradır?', ['class Kedi extends Hayvan implements A, B', 'c
    java='interface A { } interface B { }\nabstract class Hayvan { }\nclass Kedi extends Hayvan implements A, B { }\n' + M('System.out.println("ok");'), kind='compile')
 mc('Arayüzü uygulayan sınıf, arayüzdeki soyut metotları yazmazsa ne olur?', ['Derleme hatası (sınıf abstract değilse)', 'Metotlar otomatik eklenir', 'Hiçbir şey olmaz', 'Çalışma zamanında hata'], 0, 'Sözleşme: bütün soyut metotlar yazılmalı.',
    java='interface Kosabilir { void kos(); }\nclass Kedi implements Kosabilir { }\n' + M(''), kind='nocompile')
-mc('Arayüzde hangi metot türleri gövdeli yazılabilir?', ['default ve private', 'Sadece public', 'Sadece abstract', 'protected ve final', 'Hiçbiri'], 0, 'Kural: "private ve default normal metot yazılabilir."')
+mc('Arayüzde hangi metot türleri gövdeli yazılabilir?', ['default ve private', 'Sadece public', 'Sadece abstract', 'protected ve final', 'Hiçbiri'], 0, 'İkisi de gövdeli olabilir. Ayrıca static metot da gövde alır.')
 mc('Arayüzde constructor (yapıcı) yazılırsa ne olur?', ['Derleme hatası', 'Nesne üretilebilir hâle gelir', 'Uyarı verir ama çalışır', 'Sadece default olarak çalışır'], 0, 'Arayüzün yapıcısı olmaz.',
    java='interface A { public A() { } }\n' + M(''), fixed=True)
 mc('Java\'da çoklu kalıtımın yerine ne kullanılır?', ['Birden çok arayüz uygulamak', 'Birden çok extends', 'static sınıflar', 'final sınıflar', 'Paketler'], 0, 'implements A, B, C.')
@@ -386,7 +386,7 @@ fill('Boşluğu doldurun: Kedi iki arayüzü uygulasın.', 'class Kedi extends H
      java='interface YemekYiyebilir { } interface Uyuyabilir { }\nabstract class Hayvan { }\nclass Kedi extends Hayvan ____ YemekYiyebilir, Uyuyabilir { }\n' + M(''), whyFill={'extends': 'extends sınıf içindir; arayüz implements ile.'})
 fill('Boşluğu doldurun: arayüz tanımı.', 'public ____ Uyuyabilir {\n    void uyu();\n}', ['interface'], 'Arayüz interface ile tanımlanır.',
      java='____ Uyuyabilir { void uyu(); }\n' + M(''))
-fill('Boşluğu doldurun: arayüzde gövdeli metot.', '____ void istisna() {\n    System.out.println("Bu bir default metot");\n}', ['default'], 'Arayüzde gövdeli public metot default ile.',
+fill('Boşluğu doldurun: arayüzde gövdeli metot.', '____ void istisna() {\n    System.out.println("Bu bir default metot");\n}', ['default', 'static', 'private', 'private static', 'public default', 'default public', 'public static', 'static public', 'static private'], 'Örnek metot default ile devralınabilir. static ve Java 9 ile gelen private metotlar da gövdeli olabilir.',
      java='interface A { ____ void istisna() { System.out.println("x"); } }\n' + M(''))
 code('Arayüz uygulama', 'Kedi, Hayvan\'dan kalıtım alsın ve iki arayüzü uygulasın.',
      '''{{1}} Kosabilir { void kos(); }

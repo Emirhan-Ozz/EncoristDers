@@ -101,11 +101,11 @@ window.TRAPS = [
   "topic": "soyut"
  },
  {
-  "t": "Arayüz: nesne yok, referans var, constructor **yok**, alanlar sabit (final), her şey public.",
+  "t": "Arayüz: nesne yok, referans var, constructor **yok**, alanlar public static final.",
   "topic": "arayuz"
  },
  {
-  "t": "Arayüzde gövdeli metot sadece `default` ve `private` olabilir.",
+  "t": "Arayüzde `default` ve `static` metotlar gövdelidir. Java 9 ile `private` yardımcı metotlar da yazılabilir.",
   "topic": "arayuz"
  },
  {
@@ -580,11 +580,11 @@ window.TOPICS = [
      ],
      [
       "↳ private ve default normal metot yazılabilir",
-      "Java 8+ `default`, Java 9+ `private` gövdeli metotlar"
+      "Java 8+ `default` ve `static`, Java 9+ `private` gövdeli metotlar"
      ],
      [
       "Her şey public",
-      "Metotlar ve alanlar otomatik public"
+      "Alanlar public, erişim belirleyicisi yazılmayan metotlar public"
      ],
      [
       "Özellikler SABİT (final)",
@@ -598,7 +598,7 @@ window.TOPICS = [
    },
    {
     "t": "code",
-    "code": "interface YemekYiyebilir {\n    int YAS = 5;                   // = public static final int YAS = 5;\n    String RENK = \"Beyaz\";\n    void cigneme();                // = public abstract void cigneme();\n    void yutma();\n    private void yardimci() {      // sadece default metotlar içinde kullanılır\n        System.out.println(\"Private metot kullanildi\");\n    }\n    default void istisna() {       // gövdeli default metot\n        System.out.println(\"Bu bir default metot\");\n        yardimci();\n    }\n}\ninterface Uyuyabilir {\n    void uyu();\n}\nabstract class Hayvan {\n    public abstract void kos();\n}\nclass Kedi extends Hayvan implements YemekYiyebilir, Uyuyabilir {\n    @Override public void kos()     { System.out.println(\"Kedi kosuyor!\"); }\n    @Override public void cigneme() { System.out.println(\"Kedi cigniyor\"); }\n    @Override public void yutma()   { System.out.println(\"Kedi yutuyor\"); }\n    @Override public void uyu()     { System.out.println(\"Kedi uyuyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        YemekYiyebilir y = new Kedi();   // arayüz tipinde referans\n        y.cigneme();\n        y.istisna();\n        System.out.println(YemekYiyebilir.YAS);\n    }\n}",
+    "code": "interface YemekYiyebilir {\n    int YAS = 5;                   // = public static final int YAS = 5;\n    String RENK = \"Beyaz\";\n    void cigneme();                // = public abstract void cigneme();\n    void yutma();\n    private void yardimci() {      // arayüz içindeki yardımcı metot\n        System.out.println(\"Private metot kullanildi\");\n    }\n    default void istisna() {       // gövdeli default metot\n        System.out.println(\"Bu bir default metot\");\n        yardimci();\n    }\n}\ninterface Uyuyabilir {\n    void uyu();\n}\nabstract class Hayvan {\n    public abstract void kos();\n}\nclass Kedi extends Hayvan implements YemekYiyebilir, Uyuyabilir {\n    @Override public void kos()     { System.out.println(\"Kedi kosuyor!\"); }\n    @Override public void cigneme() { System.out.println(\"Kedi cigniyor\"); }\n    @Override public void yutma()   { System.out.println(\"Kedi yutuyor\"); }\n    @Override public void uyu()     { System.out.println(\"Kedi uyuyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        YemekYiyebilir y = new Kedi();   // arayüz tipinde referans\n        y.cigneme();\n        y.istisna();\n        System.out.println(YemekYiyebilir.YAS);\n    }\n}",
     "out": "Kedi cigniyor\nBu bir default metot\nPrivate metot kullanildi\n5"
    },
    {
@@ -661,7 +661,7 @@ window.TOPICS = [
      [
       "Metotlar",
       "Soyut + normal metot karışık",
-      "Hepsi soyut (istisna: private ve default)"
+      "Gövdesizler soyut, default/static/private gövdeli"
      ],
      [
       "Alanlar",
@@ -671,7 +671,7 @@ window.TOPICS = [
      [
       "Erişim",
       "public / private / protected",
-      "Her şey public"
+      "Alanlar public, metotlar public veya private"
      ],
      [
       "Constructor",
@@ -1766,7 +1766,7 @@ window.TOPIC_RULES = {
  "soyutlama": "Soyutlama: ne yapıldığını gösterip nasıl yapıldığını gizlemek. Java'da abstract class ve interface ile. Kapsülleme veriyi korur, soyutlama karmaşıklığı gizler.",
  "polimorfizm": "Çok biçimlilik: üst tip referans alt tip nesneyi tutar (Hayvan h = new Kedi()), aynı çağrı nesneye göre farklı çalışır. Çağrılabilir metotlar referans tipine, çalışan sürüm nesnenin tipine bağlı.",
  "soyut": "Soyut sınıf: abstract class, nesne üretilmez ama referans olur, extends ile kullanılır, soyut ve normal metot, private alan ve constructor içerebilir. Soyut metotları alt sınıf yazmak zorunda.",
- "arayuz": "Arayüz: interface, implements ile, nesne ve constructor yok, sınıf birden çok arayüz uygulayabilir. Metotlar soyut (default/private hariç), her şey public, alanlar sabit (final).",
+ "arayuz": "Arayüz: interface, implements ile, nesne ve constructor yok, sınıf birden çok arayüz uygulayabilir. Gövdesiz metotlar public abstract, alanlar public static final. default, static ve private metotlar gövdelidir.",
  "karsilastirma": "Soyut sınıf: tek extends, constructor var, her türlü alan. Arayüz: çok implements, constructor yok, sadece sabit. İkisinden de nesne üretilmez, ikisi de referans olur.",
  "uml": "UML sınıf kutusu: ad / özellikler / metotlar, + - # erişim. Kalıtım düz çizgi + boş üçgen, gerçekleşme kesikli + boş üçgen, bağlantı düz ok (has-a), aggregation boş elmas, composition dolu elmas.",
  "oyun": "Oyunda kalıtım (Vampir extends Karakter), kapsülleme (private can + getCan), override (bilgiGoster), çok biçimlilik (ArrayList<Karakter>), soyutlama (new Oyun().baslat()) birlikte kullanılır.",

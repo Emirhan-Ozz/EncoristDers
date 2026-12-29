@@ -93,10 +93,10 @@
 + Tahriş edici gazlar
 - Basit boğucu gazlar
 - Kimyasal boğucu gazlar
-- Sistematik zehir etkisi gösterenler
+- Sistemik zehir etkisi gösterenler
 ! Fosgen, azotoksitler, ozon ve formaldehit de bu gruptadır.
 ? Arsin, stibin ve fosfin hangi gaz grubundadır?
-+ Sistematik zehir etkisi gösterenler
++ Sistemik zehir etkisi gösterenler
 - Tahriş edici gazlar
 - Basit boğucu gazlar
 - Kimyasal boğucu gazlar
@@ -553,18 +553,19 @@
 - 20–25 °C
 - 25–30 °C
 ! 15–20 °C hafif işler içindir.
-? Radyasyonun kansere yol açabilmesinin nedeni nedir?
-+ DNA’yı parçalayabilecek kadar enerji taşıması
+? İyonlaştırıcı radyasyonun kansere yol açabilmesinin nedeni nedir?
+@id 2511c785
++ DNA’ya zarar verebilecek kadar enerji taşıması
 - Vücut sıcaklığını düşürmesi
 - Kemikleri uzatması
 - Kan basıncını dengelemesi
-! DNA parçalanınca hücreler ölür, dokular zarar görür.
+! Hayatta kalan hücrelerde onarılmayan DNA hasarı kalıcı değişikliklere yol açarak kanser riskini artırabilir.
 #kimya
 ? Aşağıdaki eşleştirmelerden hangisi **yanlıştır**?
 + Karbonmonoksit – basit boğucu gaz
 - Metan – basit boğucu gaz
 - Klor – tahriş edici gaz
-- Fosfin – sistematik zehir etkisi gösteren gaz
+- Fosfin – sistemik zehir etkisi gösteren gaz
 ! Karbonmonoksit **kimyasal** boğucu gazdır.
 ? MSDS hangi tehlikeleri belirtir?
 + Sağlık, yangın, reaktivite ve çevresel tehlikeleri
@@ -662,7 +663,7 @@
 ? Çalışma hayatında sağlığı tehdit eden dört faktör grubu hangisidir?
 + Fiziksel, kimyasal, biyolojik, psikososyal
 - Fiziksel, duygusal, zihinsel, sosyal
-- Basit, kimyasal, tahriş edici, sistematik
+- Basit, kimyasal, tahriş edici, sistemik
 - Birincil, ikincil, üçüncül, dördüncül
 ! Diğer seçenekler stres belirtileri, gaz türleri ve koruma düzeyleriyle ilgilidir.
 #yangin
