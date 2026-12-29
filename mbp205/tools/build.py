@@ -82,8 +82,21 @@ for q in yazili.S:
     if sc2 > 2: err('alakasız cevap yüksek puan', q['id'], sc2)
 ids = {q['id']: q for q in yazili.S}
 assert len(ids) == len(yazili.S)
+# Denemeler: 20 desen + 40 tanım + 40 kod; desen (slot 12) yalnız kendi bölümünde sorulur
+DAGILIM = {'desen': 20, 'anlat': 40, 'kod': 40}
 for d in final_yazili.DENEMELER:
-    assert sum(ids[i]['puan'] for i in d['ids']) == 100 and len(set(d['ids'])) == 7, d['id']
+    s = Counter()
+    for i in d['ids']:
+        s[ids[i]['tur']] += ids[i]['puan']
+        if (ids[i]['slot'] == 12) != (ids[i]['tur'] == 'desen'): err('desen kendi bölümünde değil', d['id'], i)
+    if s != DAGILIM or len(set(d['ids'])) != len(d['ids']): err('deneme dağılımı', d['id'], dict(s))
+# Bir desenin model cevabı başka desenin sorusundan yarıdan çok almamalı (bui2, Factory farkını da anlattığı için dışarıda)
+DS = [q for q in yazili.S if q['tur'] == 'desen']
+for a in DS:
+    for b in DS:
+        if a['id'][:3] != b['id'][:3] and b['id'] != 'bui2':
+            sc, _ = grade(a, ' '.join(b['cevap']))
+            if sc > 10: err('yanlış desen yüksek puan', a['id'], '←', b['id'], sc)
 
 # ---------------- test soruları
 tids = [t['id'] for t in TOPICS]
@@ -101,33 +114,34 @@ for d in qs.TAHTA:
     for x in qs.verify(d, run_java): err('tahta', d['q'][:60], x)
 TAHTA = [{k: v for k, v in d.items() if k != 'chk'} for d in TAHTA]
 
+# Karma deneme: 4 desen (20) + 8 tanım (40) + 2 kod tamamlama (40). sec: bölüm başlığı (assets/app.js)
+BOLUM = {'tanim': ['kalitim', 'kapsulleme', 'soyutlama', 'polimorfizm', 'soyut', 'arayuz', 'karsilastirma', 'uml', 'generic', 'exception', 'koleksiyon', 'spring'],
+         'desen': ['factory', 'observer', 'strategy', 'singleton', 'builder']}
 def deneme(seed, used):
     r = random.Random(seed); sel = []
-    ana = ['exception', 'generic', 'koleksiyon', 'spring', 'desen', 'polimorfizm', 'arayuz', 'soyut', 'uml', 'kargo', 'kalitim', 'kapsulleme', 'soyutlama', 'karsilastirma']
-    pools = {t: [q for q in TQ.get(t, []) if q['type'] == 'mc' and id(q) not in used] for t in ana}
-    k = 0
-    while len(sel) < 16:
-        t = ana[k % len(ana)]; k += 1
-        if pools[t]:
-            q = pools[t].pop(r.randrange(len(pools[t]))); sel.append(q); used.add(id(q))
-    fills = [q for t in ana for q in TQ.get(t, []) if q['type'] == 'fill' and id(q) not in used]
-    for q in r.sample(fills, 4): sel.append(q); used.add(id(q))
+    def al(sec, havuz):
+        havuz = [q for q in havuz if id(q) not in used]
+        q = r.choice(havuz); used.add(id(q)); sel.append(dict(q, sec=sec))
+    for alt in r.sample(BOLUM['desen'], 4): al('desen', [q for q in TQ['desen'] if q.get('alt') == alt])
+    for t in sorted(r.sample(BOLUM['tanim'], 8), key=BOLUM['tanim'].index): al('tanim', [q for q in TQ[t] if q['type'] == 'mc' and 'code' not in q])
+    for _ in range(2): al('kod', [q for t in tids if t != 'desen' for q in TQ[t] if q['type'] == 'code'])
     return sel
 used = set()
 EXAMS = [
     {'id': 'tahta', 'title': 'Temel kurallar', 'group': 'hoca', 'mode': 'practice', 'featured': True,
      'desc': 'Final tahtasındaki 8 başlığın temel kuralları.', 'questions': TAHTA},
-    {'id': 'deneme1', 'title': 'Karma test 1', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(1, used)},
-    {'id': 'deneme2', 'title': 'Karma test 2', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(2, used)},
-    {'id': 'deneme3', 'title': 'Karma test 3', 'desc': '16 test + 4 boşluk; final konularından.', 'questions': deneme(3, used)},
+    {'id': 'karma1', 'title': 'Karma deneme 1', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(1, used)},
+    {'id': 'karma2', 'title': 'Karma deneme 2', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(2, used)},
+    {'id': 'karma3', 'title': 'Karma deneme 3', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(3, used)},
 ]
 total = sum(len(v) for v in TQ.values()) + len(TAHTA)
 course = {
     'id': 'mbp205', 'lang': 'java', 'storeKey': 'mbp205-best', 'themeKey': 'mbp205-theme',
     'points': {'mc': 5, 'fill': 5, 'code': 20},
-    'randomMix': ['mc'] * 15 + ['fill'] * 4 + ['code'],
-    'randomTitle': 'Rastgele test (20 soru)',
-    'randomDesc': 'Bütün konulardan 15 test, 4 boşluk, 1 kod tamamlama. Az gördüğün sorular önce gelir.',
+    'randomBolum': [{'sec': 'desen', 'type': 'mc', 'alt': BOLUM['desen'], 'n': 4}, {'sec': 'tanim', 'type': 'mc', 'topics': BOLUM['tanim'], 'n': 8},
+                    {'sec': 'kod', 'type': 'code', 'topics': BOLUM['tanim'], 'n': 2}],
+    'randomTitle': 'Rastgele deneme',
+    'randomDesc': '20 puan desen, 40 puan tanım, 40 puan kod. Az gördüğün sorular önce gelir.',
     'reviewTitle': 'Konular',
     'reviewLead': 'Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.',
     'testLead': '%d soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.' % total,

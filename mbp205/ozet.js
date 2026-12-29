@@ -159,9 +159,34 @@
     },
     {
       id: 'desen', title: 'Tasarım desenleri (GoF)',
-      tanim: 'Yazılımda sık karşılaşılan tasarım problemlerine verilmiş **tekrar kullanılabilir çözüm kalıplarıdır**. GoF (Gang of Four), 23 deseni anlatan kitabın dört yazarıdır.',
-      maddeler: ['**Yaratımsal:** nesne nasıl oluşturulur (Singleton, Factory Method, Builder).', '**Yapısal:** sınıflar nasıl birleştirilir (Adapter, Decorator, Facade).', '**Davranışsal:** nesneler nasıl haberleşir (Observer, Strategy, State).', 'Finalde sorulacak 5 desen açıklanınca buraya ayrıntısı eklenecek.'],
-      kodlar: []
+      tanim: 'Yazılımda sık karşılaşılan tasarım problemlerine verilmiş **tekrar kullanılabilir çözüm kalıplarıdır**. GoF (Gang of Four), 23 deseni anlatan kitabın dört yazarıdır. Finalde aşağıdaki 5 desenden **1 tanesi** sorulacak (20 puan).',
+      tablo: [
+        ['Desen', 'Tanımı', 'Ne iş yapar?', 'Örnek', 'Grup'],
+        ['Factory (fabrika)', 'Nesne üretmeyi tek yere toplayan desen', 'İstenen **türe göre** doğru sınıftan nesne üretip verir', 'Kargo türüne göre standart / hızlı kargo', 'Yaratımsal'],
+        ['Observer (gözlemci)', 'Değişikliği bağlı nesnelere duyuran desen', 'Bir nesne değişince **abonelerine haber** verir', 'YouTube kanalı ve aboneler', 'Davranışsal'],
+        ['Strategy (strateji)', 'Aynı işin farklı yollarını ayrı sınıflara koyan desen', 'Algoritmayı **çalışırken değiştirir**', 'Ödeme: kart / nakit', 'Davranışsal'],
+        ['Singleton (tek nesne)', 'Sınıftan yalnız bir nesne olmasını sağlayan desen', 'Herkese **aynı nesneyi** verir', 'Program ayarları, veritabanı bağlantısı', 'Yaratımsal'],
+        ['Builder (inşa edici)', 'Çok parçalı nesneyi kuran desen', 'Parçaları **adım adım** ekler, sonda `build()` nesneyi verir', 'Hamburger siparişi', 'Yaratımsal']
+      ],
+      maddeler: [
+        'Cevabı dört parçada yaz: **tanım**, **ne iş yapar**, **grup**, **örnek**.',
+        '**Yaratımsal:** nesne nasıl oluşturulur (Factory, Singleton, Builder). **Davranışsal:** nesneler nasıl haberleşir, işi nasıl paylaşır (Observer, Strategy). **Yapısal:** sınıflar nasıl birleştirilir (bu 5 desende yok).',
+        '**Factory / Builder:** Factory hangi nesnenin üretileceğini seçer, Builder tek nesneyi parça parça kurar.',
+        '**Strategy / Observer:** Strategy işin nasıl yapılacağını değiştirir, Observer değişikliği kimin duyacağını yönetir.',
+        'Aşağıdaki kodlar anlamak için; kod bölümünde desen kodu yok.'
+      ],
+      kodlar: [
+        { b: 'Factory', pre: 'interface Kargo { } class HizliKargo implements Kargo { } class StandartKargo implements Kargo { }', k:
+'class KargoFabrikasi {\n    static Kargo uret(String tur) {\n        if (tur.equals("hizli"))\n            return new HizliKargo();\n        return new StandartKargo();\n    }\n}\n// Kargo k = KargoFabrikasi.uret("hizli");' },
+        { b: 'Observer', pre: 'import java.util.*; interface Gozlemci { void haberAl(String video); }', k:
+'class Kanal {\n    List<Gozlemci> aboneler = new ArrayList<>();\n    void aboneOl(Gozlemci g) { aboneler.add(g); }\n    void videoYukle(String v) {\n        for (Gozlemci g : aboneler) g.haberAl(v);\n    }\n}' },
+        { b: 'Strategy', pre: 'interface OdemeYontemi { void ode(int tutar); }', k:
+'class Sepet {\n    OdemeYontemi yontem;          // kart, nakit...\n    void setYontem(OdemeYontemi y) { yontem = y; }\n    void bitir(int tutar) { yontem.ode(tutar); }\n}' },
+        { b: 'Singleton', k:
+'class Ayarlar {\n    private static Ayarlar nesne;\n    private Ayarlar() { }          // new yapılamaz\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}' },
+        { b: 'Builder (kullanımı)', pre: 'class Hamburger { static class Builder { Builder peynir() { return this; } Builder domates() { return this; } Hamburger build() { return new Hamburger(); } } }', wrap: true, k:
+'Hamburger h = new Hamburger.Builder()\n        .peynir()\n        .domates()     // yalnız istediğin parçalar\n        .build();      // hazır nesne' }
+      ]
     }
   ];
 
@@ -181,7 +206,7 @@
     '.oz-ex pre{margin:0;white-space:pre;font:.87rem/1.6 var(--mono);background:var(--code-bg);color:var(--code-text);border-radius:14px;padding:14px 18px;overflow:auto}' +
     '.oz-ex pre code{background:none;border:0;padding:0;font:inherit;color:inherit}' +
     '.oz-ex pre.uml{background:var(--surface-2);color:var(--text);margin-bottom:8px}' +
-    '.oz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}' +
+    '.oz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}' +
     /* sayfa başı: ders kapağı */
     '.oz-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;min-height:150px;margin-bottom:16px;padding:32px 210px 32px 44px;border-radius:24px;background:var(--kapak)}' +
     '.oz-head h1{margin:0;font-size:clamp(2rem,4.4vw,2.75rem);line-height:1.06}.oz-head h1 a{color:inherit;text-decoration:none}' +
@@ -240,8 +265,8 @@
      Yeni konu anlatımı eklenince ilgili satıra k yaz; k boşsa kartta "Konu anlatımı henüz eklenmedi" yazar. */
   var FINAL_MODE = true;
   var FINAL = [
-    { t: 'Tasarım desenleri (GoF)', m: ['Hoca 5 desen seçti, sunumlar bitince açıklayacak. Finalde bunlardan **1 tanesi** sorulacak.'], k: [['#tekrar/desen', 'Genel bakış'], ['#test/konu-desen', 'Test']] },
-    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
+    { t: 'Tasarım desenleri (GoF)', m: ['Seçilen 5 desen: **Factory, Observer, Strategy, Singleton, Builder**', 'Finalde **1 tanesi** sorulacak: tanımı ve ne iş yaptığı, 20 puan.'], k: [['#tekrar/desen', 'Konu'], ['#ozet/desen', 'Kısa özet'], ['#test/konu-desen', 'Test'], ['#yazili/konu-12', 'Yazılı']] },
+    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#yazili/konu-0', 'Dördü birden'], ['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
     { t: 'Soyut sınıf ve arayüz', m: ['Tahtadaki karşılaştırma tablosu aşağıda.'], k: [['#tekrar/soyut', 'Soyut sınıf'], ['#tekrar/arayuz', 'Arayüz'], ['#tekrar/karsilastirma', 'Farkları'], ['#tekrar/kargo', 'Kargo Projesi']] },
     { t: 'Generic (jenerik) sınıflar', m: ['Örnek: `Kitap<T>`'], k: [['#tekrar/generic', 'Konu'], ['#test/konu-generic', 'Test'], ['#yazili/konu-8', 'Yazılı']] },
     { t: 'Exception handling (hata yakalama)', m: ['`try` – `catch` – `finally`'], k: [['#tekrar/exception', 'Konu'], ['#test/konu-exception', 'Test'], ['#yazili/konu-9', 'Yazılı']] },
@@ -273,7 +298,7 @@
   ];
   function renderFinal(app) {
     document.title = 'Final konuları · MBP205';
-    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">5 Ocak, 14:45. Vizedeki gibi: birkaç anlatma, birkaç kod yazma sorusu (yaklaşık 7 soru). Aşağıda hocanın tahtaya yazdığı 8 başlık var.</p></header>' +
+    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">5 Ocak, 14:45. Puanlama: <b>20 tasarım deseni, 40 tanım, 40 kod yazma</b>. Desenlerin kodu sorulmaz. Aşağıda hocanın tahtaya yazdığı 8 başlık var.</p></header>' +
       '<div class="fn-grid">' + FINAL.map(function (f, i) {
         return '<section class="oz-card fn" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
           f.m.map(function (x) { return '<p>' + md(x) + '</p>'; }).join('') +

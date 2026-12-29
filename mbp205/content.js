@@ -9,33 +9,63 @@ window.COURSE = {
   "fill": 5,
   "code": 20
  },
- "randomMix": [
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "fill",
-  "fill",
-  "fill",
-  "fill",
-  "code"
+ "randomBolum": [
+  {
+   "sec": "desen",
+   "type": "mc",
+   "alt": [
+    "factory",
+    "observer",
+    "strategy",
+    "singleton",
+    "builder"
+   ],
+   "n": 4
+  },
+  {
+   "sec": "tanim",
+   "type": "mc",
+   "topics": [
+    "kalitim",
+    "kapsulleme",
+    "soyutlama",
+    "polimorfizm",
+    "soyut",
+    "arayuz",
+    "karsilastirma",
+    "uml",
+    "generic",
+    "exception",
+    "koleksiyon",
+    "spring"
+   ],
+   "n": 8
+  },
+  {
+   "sec": "kod",
+   "type": "code",
+   "topics": [
+    "kalitim",
+    "kapsulleme",
+    "soyutlama",
+    "polimorfizm",
+    "soyut",
+    "arayuz",
+    "karsilastirma",
+    "uml",
+    "generic",
+    "exception",
+    "koleksiyon",
+    "spring"
+   ],
+   "n": 2
+  }
  ],
- "randomTitle": "Rastgele test (20 soru)",
- "randomDesc": "Bütün konulardan 15 test, 4 boşluk, 1 kod tamamlama. Az gördüğün sorular önce gelir.",
+ "randomTitle": "Rastgele deneme",
+ "randomDesc": "20 puan desen, 40 puan tanım, 40 puan kod. Az gördüğün sorular önce gelir.",
  "reviewTitle": "Konular",
  "reviewLead": "Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.",
- "testLead": "188 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
+ "testLead": "213 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
  "hocaTitle": "Buradan başla",
  "hocaNote": "Bütün konuların en temel kuralları, her soru anında kontrol edilir.",
  "codeDesc": "extends, implements, super, abstract ve @Override kalıplarını boşluk doldurarak tekrar et.",
@@ -130,6 +160,14 @@ window.TRAPS = [
  {
   "t": "MVC'de Model veri, View ekran, Controller ikisinin arasındaki aracıdır.",
   "topic": "spring"
+ },
+ {
+  "t": "Factory **hangi nesnenin** üretileceğini seçer, Builder **tek nesneyi** adım adım kurar.",
+  "topic": "desen"
+ },
+ {
+  "t": "Factory, Singleton, Builder **yaratımsal**; Observer, Strategy **davranışsal**.",
+  "topic": "desen"
  }
 ];
 window.TOPICS = [
@@ -1379,7 +1417,7 @@ window.TOPICS = [
  {
   "id": "desen",
   "title": "Tasarım desenleri (GoF)",
-  "src": "Final tahtası · genel bilgi (hocanın dosyası yok)",
+  "src": "Factory, Observer, Strategy, Singleton, Builder · genel bilgi (hocanın sunumu elimizde yok)",
   "blocks": [
    {
     "t": "p",
@@ -1387,36 +1425,222 @@ window.TOPICS = [
    },
    {
     "t": "p",
-    "text": "**GoF = Gang of Four (dörtlü çete):** 1994'te 23 deseni anlatan *Design Patterns* kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides."
+    "text": "**GoF = Gang of Four (dörtlü çete):** 1994'te 23 deseni anlatan \"Design Patterns\" kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides."
    },
    {
     "t": "tip",
-    "text": "Hoca sunumlardan **5 deseni** seçti, sunumlar bitince açıklayacak ve finalde **bunlardan 1 tanesini** soracak. Açıklanınca o 5 desen burada ayrıntılı anlatılacak. Şimdilik üç grubu ve desenlerin ne işe yaradığını bil."
+    "text": "Finalde bu 5 desenden **1 tanesi** sorulacak: **20 puan**, tanımı ve ne iş yaptığı. Cevabı dört parçada yaz: **tanım**, **ne iş yapar**, **hangi grupta**, **bir örnek**. Kod bölümünde desen kodu yok; buradaki kodlar yalnız anlamak için."
    },
    {
     "t": "table",
     "head": [
      "Grup",
      "Neyle ilgilenir?",
-     "Kaç desen?"
+     "Seçilen 5 desenden"
     ],
     "rows": [
      [
       "**Yaratımsal** (Creational)",
       "Nesnenin nasıl **oluşturulacağı**",
-      "5"
+      "Factory, Singleton, Builder"
      ],
      [
       "**Yapısal** (Structural)",
       "Sınıf ve nesnelerin nasıl **birleştirileceği**",
-      "7"
+      "(yok)"
      ],
      [
       "**Davranışsal** (Behavioral)",
-      "Nesnelerin nasıl **haberleşeceği**",
-      "11"
+      "Nesnelerin nasıl **haberleşeceği**, işi nasıl paylaşacağı",
+      "Observer, Strategy"
      ]
     ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "Desen",
+     "Ne iş yapar?",
+     "Akılda kalsın"
+    ],
+    "rows": [
+     [
+      "**Factory**",
+      "Nesneyi üretir: hangi sınıftan üretileceğine fabrika karar verir",
+      "Sipariş verirsin, fabrika üretir"
+     ],
+     [
+      "**Observer**",
+      "Bir nesne değişince abonelerine haber verir",
+      "YouTube kanalı ve aboneler"
+     ],
+     [
+      "**Strategy**",
+      "Bir işin yapılış yolunu çalışırken değiştirir",
+      "Ödeme: kart mı, nakit mi?"
+     ],
+     [
+      "**Singleton**",
+      "Sınıftan yalnız bir nesne olmasını sağlar",
+      "Okulun tek müdürü"
+     ],
+     [
+      "**Builder**",
+      "Çok parçalı nesneyi adım adım kurar",
+      "Hamburgeri malzeme seçerek hazırlatmak"
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "text": "1. Factory (Fabrika) · yaratımsal"
+   },
+   {
+    "t": "p",
+    "text": "**Tanım:** nesne üretme işini (`new`) tek bir yere, **fabrikaya** toplayan desendir. Kullanan kod \"bana hızlı kargo ver\" der; hangi sınıfın üretildiğini bilmek zorunda kalmaz."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Ne iş yapar?** İstenen türe göre doğru sınıftan nesne üretip **ortak üst tiple** (arayüz ya da üst sınıf) geri verir.",
+     "**Neden?** `new` satırları koda dağılmaz. Yeni bir tür eklenince yalnız fabrika değişir, onu kullanan kod değişmez.",
+     "**Örnek:** kargo türüne göre `StandartKargo` ya da `HizliKargo` üretmek."
+    ]
+   },
+   {
+    "t": "code",
+    "code": "interface Kargo { int ucret(); }\nclass StandartKargo implements Kargo { public int ucret() { return 25; } }\nclass HizliKargo implements Kargo { public int ucret() { return 40; } }\n\nclass KargoFabrikasi {\n    public static Kargo uret(String tur) {         // üretim tek yerde\n        if (tur.equals(\"hizli\")) return new HizliKargo();\n        return new StandartKargo();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kargo k = KargoFabrikasi.uret(\"hizli\");    // sınıf adı geçmiyor\n        System.out.println(k.ucret());\n    }\n}",
+    "out": "40"
+   },
+   {
+    "t": "low",
+    "text": "Kitaptaki tam adı **Factory Method**: üretim kararı alt sınıflara bırakılır. Yukarıdaki tek sınıflı hâli en sade biçimidir (Simple Factory). \"Abstract Factory\" ise ayrı bir desendir."
+   },
+   {
+    "t": "h",
+    "text": "2. Observer (Gözlemci) · davranışsal"
+   },
+   {
+    "t": "p",
+    "text": "**Tanım:** bir nesnenin durumu değişince, ona **abone olan** bütün nesnelere **kendiliğinden haber verilmesini** sağlayan desendir. İlişki **bire çoktur**: bir yayıncı, birçok abone."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Yayıncı (subject):** abone listesini tutar; değişiklik olunca hepsine haber verir.",
+     "**Gözlemci (observer):** abone olan nesnedir; haber gelince kendi işini yapar.",
+     "**Neden?** Aboneler \"değişti mi?\" diye sürekli sormaz. Yayıncı aboneleri yalnız arayüzünden tanır; abone ekleyip çıkarmak yayıncının kodunu değiştirmez.",
+     "**Örnek:** YouTube kanalına video gelince abonelere bildirim gitmesi; butona tıklanınca dinleyicilerin çalışması."
+    ]
+   },
+   {
+    "t": "code",
+    "code": "import java.util.ArrayList;\n\ninterface Gozlemci { void haberAl(String video); }\n\nclass Abone implements Gozlemci {\n    private String isim;\n    public Abone(String isim) { this.isim = isim; }\n    public void haberAl(String video) {\n        System.out.println(isim + \" : \" + video);\n    }\n}\nclass Kanal {                                      // yayıncı (subject)\n    private ArrayList<Gozlemci> aboneler = new ArrayList<>();\n    public void aboneOl(Gozlemci g) { aboneler.add(g); }\n    public void videoYukle(String video) {\n        for (Gozlemci g : aboneler) g.haberAl(video);   // hepsine haber\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kanal kanal = new Kanal();\n        kanal.aboneOl(new Abone(\"Ali\"));\n        kanal.aboneOl(new Abone(\"Ayse\"));\n        kanal.videoYukle(\"Java dersi\");\n    }\n}",
+    "out": "Ali : Java dersi\nAyse : Java dersi"
+   },
+   {
+    "t": "h",
+    "text": "3. Strategy (Strateji) · davranışsal"
+   },
+   {
+    "t": "p",
+    "text": "**Tanım:** aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyup, hangisinin kullanılacağını **program çalışırken** seçmeyi sağlayan desendir."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Ne iş yapar?** İşin yapılış yolunu değiştirir; işi isteyen sınıf aynı kalır.",
+     "**Neden?** Her seçenek için uzayan `if – else` zinciri biter. Yeni yöntem eklemek için yeni bir sınıf yazmak yeter.",
+     "**Örnek:** alışverişte kart ya da nakit ödeme; haritada araba ya da yürüyüş rotası."
+    ]
+   },
+   {
+    "t": "code",
+    "code": "interface OdemeYontemi { void ode(int tutar); }\nclass KartlaOde implements OdemeYontemi {\n    public void ode(int tutar) { System.out.println(\"Kart : \" + tutar); }\n}\nclass NakitOde implements OdemeYontemi {\n    public void ode(int tutar) { System.out.println(\"Nakit : \" + tutar); }\n}\nclass Sepet {\n    private OdemeYontemi yontem;                   // seçilen strateji\n    public void setYontem(OdemeYontemi y) { yontem = y; }\n    public void bitir(int tutar) { yontem.ode(tutar); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Sepet s = new Sepet();\n        s.setYontem(new KartlaOde());\n        s.bitir(100);\n        s.setYontem(new NakitOde());               // çalışırken değişti\n        s.bitir(50);\n    }\n}",
+    "out": "Kart : 100\nNakit : 50"
+   },
+   {
+    "t": "h",
+    "text": "4. Singleton (Tek nesne) · yaratımsal"
+   },
+   {
+    "t": "p",
+    "text": "**Tanım:** bir sınıftan **yalnız bir nesne** oluşmasını sağlayan ve bu nesneye **her yerden aynı noktadan** ulaştıran desendir."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nasıl sağlar?** Yapıcı `private` olur (dışarıdan `new` yapılamaz), tek nesne `static` alanda durur, `getInstance()` hep onu verir.",
+     "**Neden?** Program boyunca ortak kullanılan şeyin ikinci kopyası oluşmaz; herkes aynı bilgiyi görür.",
+     "**Örnek:** program ayarları, veritabanı bağlantısı, kayıt (log) tutucu."
+    ]
+   },
+   {
+    "t": "code",
+    "code": "class Ayarlar {\n    private static Ayarlar nesne;          // tek nesne burada tutulur\n    private Ayarlar() { }                  // dışarıdan new yapılamaz\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Ayarlar a = Ayarlar.getInstance();\n        Ayarlar b = Ayarlar.getInstance();\n        System.out.println(a == b);\n    }\n}",
+    "out": "true"
+   },
+   {
+    "t": "h",
+    "text": "5. Builder (İnşa edici) · yaratımsal"
+   },
+   {
+    "t": "p",
+    "text": "**Tanım:** çok parçalı, karmaşık bir nesneyi **adım adım** kuran desendir. Parçalar tek tek eklenir, en sonda `build()` nesneyi verir."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Ne iş yapar?** Nesnenin kurulmasını nesnenin kendisinden ayırır; aynı adımlarla farklı ürünler çıkar.",
+     "**Neden?** `new Hamburger(true, false, true, 2)` gibi uzun ve okunmayan yapıcılardan kurtarır. İstemediğin parçayı hiç yazmazsın.",
+     "**Örnek:** hamburger siparişi, parçaları seçilen bilgisayar."
+    ]
+   },
+   {
+    "t": "code",
+    "code": "class Hamburger {\n    private String icindekiler;\n    private Hamburger(String i) { icindekiler = i; }\n    public String toString() { return icindekiler; }\n\n    static class Builder {\n        private String liste = \"Ekmek, kofte\";\n        public Builder peynir() { liste += \", peynir\"; return this; }\n        public Builder domates() { liste += \", domates\"; return this; }\n        public Hamburger build() { return new Hamburger(liste); }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hamburger h = new Hamburger.Builder().peynir().domates().build();\n        System.out.println(h);\n    }\n}",
+    "out": "Ekmek, kofte, peynir, domates"
+   },
+   {
+    "t": "h",
+    "text": "Karıştırılanlar"
+   },
+   {
+    "t": "table",
+    "head": [
+     "Soru",
+     "Cevap"
+    ],
+    "rows": [
+     [
+      "Factory mi, Builder mı?",
+      "Factory **hangi nesnenin** üretileceğini seçer, nesneyi tek seferde verir. Builder **tek bir nesneyi** parça parça kurar."
+     ],
+     [
+      "Strategy mi, Observer mı?",
+      "Strategy işin **nasıl yapılacağını** değiştirir. Observer değişikliği **kimlerin duyacağını** yönetir."
+     ],
+     [
+      "Strategy mi, Factory mi?",
+      "Strategy **davranış** seçer, Factory **nesne** üretir."
+     ],
+     [
+      "Singleton mı, Factory mi?",
+      "Singleton hep **aynı** nesneyi verir. Factory istenen türden nesne üretir."
+     ]
+    ]
+   },
+   {
+    "t": "trap",
+    "text": "Üç yaratımsal desen: **Factory, Singleton, Builder**. İki davranışsal desen: **Observer, Strategy**. Bu beşin içinde yapısal desen yok."
+   },
+   {
+    "t": "h",
+    "text": "GoF'un bütün desenleri"
+   },
+   {
+    "t": "low",
+    "text": "Buradan sonrası seçilen 5 desenin dışında kalıyor; vaktin azsa atla. GoF kitabında 5 yaratımsal, 7 yapısal, 11 davranışsal, toplam **23** desen var."
    },
    {
     "t": "table",
@@ -1426,11 +1650,11 @@ window.TOPICS = [
     ],
     "rows": [
      [
-      "Singleton",
+      "**Singleton**",
       "Sınıftan yalnız **bir** nesne olur, herkes onu kullanır"
      ],
      [
-      "Factory Method",
+      "**Factory Method**",
       "Hangi nesnenin üretileceğine alt sınıf karar verir"
      ],
      [
@@ -1438,7 +1662,7 @@ window.TOPICS = [
       "Birbiriyle uyumlu nesne **ailelerini** üretir"
      ],
      [
-      "Builder",
+      "**Builder**",
       "Karmaşık nesneyi **adım adım** kurar"
      ],
      [
@@ -1492,11 +1716,11 @@ window.TOPICS = [
     ],
     "rows": [
      [
-      "Observer",
+      "**Observer**",
       "Bir nesne değişince **abonelerine haber** verir"
      ],
      [
-      "Strategy",
+      "**Strategy**",
       "Algoritmayı çalışırken **değiştirmeyi** sağlar (ödeme yöntemi)"
      ],
      [
@@ -1536,15 +1760,6 @@ window.TOPICS = [
       "Basit bir dilin kurallarını yorumlar"
      ]
     ]
-   },
-   {
-    "t": "p",
-    "text": "En kısa örnek olan **Singleton** kalıbı, desenlerin nasıl koda döküldüğünü gösterir:"
-   },
-   {
-    "t": "code",
-    "code": "class Ayarlar {\n    private static Ayarlar nesne;          // tek nesne burada tutulur\n    private Ayarlar() { }                  // dışarıdan new yapılamaz\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Ayarlar a = Ayarlar.getInstance();\n        Ayarlar b = Ayarlar.getInstance();\n        System.out.println(a == b);\n    }\n}",
-    "out": "true"
    }
   ]
  }
@@ -1565,5 +1780,5 @@ window.TOPIC_RULES = {
  "exception": "try hatalı olabilecek kod, catch hata olunca, finally her durumda çalışır. throw fırlatır, throws bildirir. Kendi hatan: extends Exception. Genel Exception en son catch.",
  "koleksiyon": "List sıralı ve tekrarlı, Set benzersiz, Map anahtar–değer. List ve Set add, Map put/get kullanır. Aynı anahtara put günceller.",
  "spring": "Spring framework, Spring Boot onun hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.",
- "desen": "Tasarım deseni: sık problemlere tekrar kullanılabilir çözüm kalıbı. GoF 23 desen: yaratımsal 5, yapısal 7, davranışsal 11."
+ "desen": "Factory nesne üretimini tek yerde toplar. Observer değişikliği abonelere haber verir. Strategy algoritmayı çalışırken değiştirir. Singleton tek nesne sağlar. Builder nesneyi adım adım kurar. Factory, Singleton, Builder yaratımsal; Observer, Strategy davranışsal."
 };

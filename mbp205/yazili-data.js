@@ -8,6 +8,7 @@ window.YAZILI = {
   "5": "Soyut sınıf",
   "6": "Arayüz",
   "7": "Karşılaştırma ve UML",
+  "0": "Dört temel prensip",
   "8": "Generic sınıflar",
   "9": "Exception handling",
   "10": "List, HashSet, HashMap",
@@ -92,7 +93,7 @@ window.YAZILI = {
    "kod": "class Hayvan {\n    public int konum = 6;\n    public void kos() {\n        System.out.println(\"Hayvan kosuyor\");\n    }\n}\nclass Tavsan extends Hayvan {\n    @Override\n    public void kos() {\n        super.kos();\n        System.out.println(\"Tavsan zipladi!\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Tavsan t = new Tavsan();\n        t.kos();\n        System.out.println(t.konum);\n    }\n}",
    "out": "Hayvan kosuyor\nTavsan zipladi!\n6",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 1,
@@ -169,7 +170,7 @@ window.YAZILI = {
    "kod": "class Karakter {\n    private int can;\n    public Karakter(int can) {\n        this.can = can;\n    }\n    public void bilgiGoster() {\n        System.out.println(\"Can : \" + can);\n    }\n}\nclass Vampir extends Karakter {\n    public Vampir() {\n        super(100);                    // 1) üst sınıfın yapıcısı\n    }\n    @Override\n    public void bilgiGoster() {\n        System.out.println(\"( o  o )\");\n        super.bilgiGoster();           // 2) üst sınıfın metodu\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Vampir().bilgiGoster();\n    }\n}",
    "out": "( o  o )\nCan : 100",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 1,
@@ -244,7 +245,7 @@ window.YAZILI = {
    "kod": "class Hayvan {\n    public int konum;\n    public Hayvan() { konum = 6; }                     // overloading\n    public Hayvan(int konum) { this.konum = konum; }   // overloading\n    public void kos() { System.out.println(\"Hayvan kosuyor\"); }\n}\nclass Tavsan extends Hayvan {\n    @Override\n    public void kos() { System.out.println(\"Tavsan zipliyor\"); }   // overriding\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Hayvan().konum + \" \" + new Hayvan(20).konum);\n        Hayvan h = new Tavsan();\n        h.kos();\n    }\n}",
    "out": "6 20\nTavsan zipliyor",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 2,
@@ -322,7 +323,7 @@ window.YAZILI = {
    "kod": "class Insan {\n    private int bakiye = 100;            // - bakiye : int\n    public int getBakiye() {             // + getBakiye() : int\n        return bakiye;\n    }\n    public void setBakiye(int bakiye) {  // + setBakiye(bakiye : int) : void\n        if (bakiye >= 0) {\n            this.bakiye = bakiye;\n        }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Insan m = new Insan();\n        m.setBakiye(-50);\n        System.out.println(m.getBakiye());\n        m.setBakiye(300);\n        System.out.println(m.getBakiye());\n    }\n}",
    "out": "100\n300",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 2,
@@ -390,7 +391,7 @@ window.YAZILI = {
    "kod": "class Musteri {\n    private int bakiye = 100;\n    public int getBakiye() { return bakiye; }\n    private void setBakiye(int b) { if (b >= 0) bakiye = b; }\n    public void paraCek(int miktar) {\n        if (miktar <= getBakiye()) setBakiye(getBakiye() - miktar);\n        else System.out.println(\"Yetersiz Bakiye!\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Musteri m = new Musteri();\n        m.paraCek(30);\n        m.paraCek(500);\n        System.out.println(m.getBakiye());\n        // m.bakiye = -500;   derleme hatası\n    }\n}",
    "out": "Yetersiz Bakiye!\n70",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 2,
@@ -454,7 +455,7 @@ window.YAZILI = {
    "kod": "class Insan {\n    protected String noOlustur() { return \"?\"; }\n    public void bilgiGoster() { System.out.println(noOlustur()); }\n}\nclass Calisan extends Insan {\n    @Override\n    protected String noOlustur() { return \"C1234\"; }\n}\nclass Musteri extends Insan {\n    @Override\n    protected String noOlustur() { return \"M123456\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Calisan().bilgiGoster();\n        new Musteri().bilgiGoster();\n    }\n}",
    "out": "C1234\nM123456",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 3,
@@ -524,7 +525,7 @@ window.YAZILI = {
    "kod": "abstract class Hayvan {\n    public abstract void kos();          // ne yapılacağı\n}\nclass Kedi extends Hayvan {\n    @Override\n    public void kos() {                  // nasıl yapılacağı\n        System.out.println(\"Kedi kosuyor!\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Kedi();\n        h.kos();\n    }\n}",
    "out": "Kedi kosuyor!",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 3,
@@ -592,7 +593,7 @@ window.YAZILI = {
    "kod": "class Musteri {\n    private int bakiye = 100;                 // kapsülleme: veri korunuyor\n    public void paraCek(int miktar) {         // soyutlama: kullanıcı sadece bunu bilir\n        if (miktar <= bakiye) bakiye -= miktar;\n        else System.out.println(\"Yetersiz Bakiye!\");\n    }\n    public int getBakiye() { return bakiye; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Musteri m = new Musteri();\n        m.paraCek(40);\n        System.out.println(m.getBakiye());\n    }\n}",
    "out": "60",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 3,
@@ -649,7 +650,7 @@ window.YAZILI = {
    "kod": "class Karakter {\n    private int can = 100;\n    private int savun() { return 20; }               // ayrıntı gizli\n    public void saldir(Karakter dusman) {            // kullanıcı sadece bunu bilir\n        int hasar = 50 - dusman.savun();\n        dusman.can -= hasar;\n        System.out.println(hasar + \" hasar verildi\");\n    }\n    public int getCan() { return can; }\n}\nclass Oyun {\n    public void baslat() {\n        Karakter mc = new Karakter(), dusman = new Karakter();\n        mc.saldir(dusman);\n        System.out.println(\"Dusman can: \" + dusman.getCan());\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Oyun().baslat();\n    }\n}",
    "out": "30 hasar verildi\nDusman can: 70",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 4,
@@ -714,7 +715,7 @@ window.YAZILI = {
    "kod": "import java.util.ArrayList;\n\nabstract class Hayvan {\n    public abstract void sesCikar();\n}\nclass Kedi extends Hayvan {\n    @Override public void sesCikar() { System.out.println(\"Miyav\"); }\n}\nclass Kopek extends Hayvan {\n    @Override public void sesCikar() { System.out.println(\"Hav\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Kedi();\n        h.sesCikar();\n        ArrayList<Hayvan> liste = new ArrayList<>();\n        liste.add(new Kopek());\n        liste.add(new Kedi());\n        for (Hayvan x : liste) x.sesCikar();\n    }\n}",
    "out": "Miyav\nHav\nMiyav",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 4,
@@ -780,7 +781,7 @@ window.YAZILI = {
    "kod": "class Insan {\n    public void bilgiGoster() { System.out.println(\"Insan\"); }\n}\nclass Musteri extends Insan {\n    @Override public void bilgiGoster() { System.out.println(\"Musteri\"); }\n    public void bakiyeGoster() { System.out.println(\"500 TL\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Insan insan2 = new Musteri();\n        insan2.bilgiGoster();             // Musteri sürümü çalışır\n        // insan2.bakiyeGoster();         derleme hatası\n        Musteri m = new Musteri();\n        m.bakiyeGoster();\n    }\n}",
    "out": "Musteri\n500 TL",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 4,
@@ -835,7 +836,7 @@ window.YAZILI = {
    "kod": "class Hesap {\n    int topla(int a, int b) { return a + b; }              // overloading\n    double topla(double a, double b) { return a + b; }\n}\nclass Hayvan { void kos() { System.out.println(\"Hayvan kosuyor\"); } }\nclass Tavsan extends Hayvan {\n    @Override void kos() { System.out.println(\"Tavsan zipliyor\"); }   // overriding\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hesap h = new Hesap();\n        System.out.println(h.topla(2, 3) + \" \" + h.topla(2.5, 1.5));\n        Hayvan x = new Tavsan();\n        x.kos();\n    }\n}",
    "out": "5 4.0\nTavsan zipliyor",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 5,
@@ -916,7 +917,7 @@ window.YAZILI = {
    "kod": "abstract class Hayvan {\n    private String isim;\n    public Hayvan(String isim) { this.isim = isim; }\n    public void bilgiGoster() { System.out.println(\"Isim : \" + isim); }\n    public abstract void kos();\n}\nclass Kedi extends Hayvan {\n    public Kedi(String isim) { super(isim); }\n    @Override public void kos() { System.out.println(\"Kedi kosuyor!\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Kedi(\"Tekir\");\n        h.bilgiGoster();\n        h.kos();\n    }\n}",
    "out": "Isim : Tekir\nKedi kosuyor!",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 5,
@@ -983,7 +984,7 @@ window.YAZILI = {
    "kod": "abstract class Hayvan {\n    public abstract void kos();\n    public void uyu() { System.out.println(\"Zzz\"); }\n}\nclass Tavsan extends Hayvan {\n    @Override public void kos() { System.out.println(\"Tavsan zipliyor\"); }\n}\n// class Kaplumbaga extends Hayvan { }   → hata: kos() yazılmadı\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Tavsan();\n        h.kos();\n        h.uyu();\n    }\n}",
    "out": "Tavsan zipliyor\nZzz",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 5,
@@ -1046,7 +1047,7 @@ window.YAZILI = {
    "kod": "abstract class Karakter {\n    private int can;\n    public Karakter(int can) { this.can = can; }\n    public abstract void resimCiz();\n    public void bilgiGoster() {\n        resimCiz();\n        System.out.println(\"Can : \" + can);\n    }\n}\nclass Vampir extends Karakter {\n    public Vampir() { super(100); }\n    @Override public void resimCiz() { System.out.println(\"( o  o )\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Karakter mc = new Vampir();\n        mc.bilgiGoster();\n    }\n}",
    "out": "( o  o )\nCan : 100",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 6,
@@ -1126,7 +1127,7 @@ window.YAZILI = {
    "kod": "interface Kosabilir { void kos(); }\ninterface SesCikarabilir { void sesCikar(); }\nabstract class Hayvan {\n    public void uyu() { System.out.println(\"Zzz\"); }\n}\nclass Kedi extends Hayvan implements Kosabilir, SesCikarabilir {\n    @Override public void kos() { System.out.println(\"Kedi kosuyor\"); }\n    @Override public void sesCikar() { System.out.println(\"Miyav\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kedi k = new Kedi();\n        k.kos();\n        k.sesCikar();\n        k.uyu();\n        SesCikarabilir s = k;                 // arayüz tipinde referans\n        s.sesCikar();\n    }\n}",
    "out": "Kedi kosuyor\nMiyav\nZzz\nMiyav",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 6,
@@ -1182,7 +1183,7 @@ window.YAZILI = {
    "kod": "interface Kosabilir { void kos(); }\ninterface Uyuyabilir { void uyu(); }\nclass Kedi implements Kosabilir, Uyuyabilir {\n    public void kos() { System.out.println(\"Kedi kosuyor\"); }\n    public void uyu() { System.out.println(\"Kedi uyuyor\"); }\n}\nclass Robot implements Kosabilir {\n    public void kos() { System.out.println(\"Robot kosuyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kosabilir[] liste = { new Kedi(), new Robot() };\n        for (Kosabilir k : liste) k.kos();\n    }\n}",
    "out": "Kedi kosuyor\nRobot kosuyor",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 6,
@@ -1242,7 +1243,7 @@ window.YAZILI = {
    "kod": "interface YemekYiyebilir {\n    int YAS = 5;                  // public static final\n    String RENK = \"Beyaz\";\n    void cigneme();               // public abstract\n    private void yardimci() { System.out.println(\"Private metot kullanildi\"); }\n    default void istisna() {\n        System.out.println(\"Bu bir default metot\");\n        yardimci();\n    }\n}\nclass Kedi implements YemekYiyebilir {\n    public void cigneme() { System.out.println(\"Kedi cigniyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        YemekYiyebilir y = new Kedi();\n        y.cigneme();\n        y.istisna();\n        System.out.println(YemekYiyebilir.YAS + \" \" + YemekYiyebilir.RENK);\n    }\n}",
    "out": "Kedi cigniyor\nBu bir default metot\nPrivate metot kullanildi\n5 Beyaz",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 7,
@@ -1314,7 +1315,7 @@ window.YAZILI = {
    "kod": "interface Kosabilir { void kos(); }\nabstract class Hayvan {\n    private String isim;\n    public Hayvan(String isim) { this.isim = isim; }\n    public String getIsim() { return isim; }\n}\nclass Kedi extends Hayvan implements Kosabilir {\n    public Kedi(String isim) { super(isim); }\n    public void kos() { System.out.println(getIsim() + \" kosuyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kosabilir k = new Kedi(\"Tekir\");\n        k.kos();\n    }\n}",
    "out": "Tekir kosuyor",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 7,
@@ -1395,7 +1396,7 @@ window.YAZILI = {
    "kod": "import java.util.Random;\n\nclass Karakter {                      // Karakter ──> Random  (association, has-a)\n    private Random r = new Random();\n    public int zar() { return r.nextInt(1, 7); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        int z = new Karakter().zar();\n        System.out.println(z >= 1 && z <= 6);\n    }\n}",
    "out": "true",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 7,
@@ -1460,7 +1461,7 @@ window.YAZILI = {
    "kod": "interface Kosabilir { void kos(); }\ninterface SesCikarabilir { void sesCikar(); }\ninterface Surunebilir { void surun(); }\nabstract class Hayvan {\n    public abstract void ye();\n}\nclass Kedi extends Hayvan implements Kosabilir, SesCikarabilir, Surunebilir {\n    public void ye() { System.out.println(\"Kedi mama yiyor\"); }\n    public void kos() { System.out.println(\"Kedi kosuyor\"); }\n    public void sesCikar() { System.out.println(\"Miyav\"); }\n    public void surun() { System.out.println(\"Kedi sürünüyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Kedi();\n        h.ye();\n        SesCikarabilir s = new Kedi();\n        s.sesCikar();\n    }\n}",
    "out": "Kedi mama yiyor\nMiyav",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 7,
@@ -1525,7 +1526,134 @@ window.YAZILI = {
    "kod": "interface TeslimEdilebilir { void teslimEt(); }\nabstract class Gonderi implements TeslimEdilebilir {\n    protected double agirlik;\n    public Gonderi(double agirlik) { this.agirlik = agirlik; }\n    public abstract double ucretHesapla();\n}\nclass StandartKargo extends Gonderi {\n    public StandartKargo(double agirlik) { super(agirlik); }\n    @Override public double ucretHesapla() { return agirlik * 25; }\n    @Override public void teslimEt() { System.out.println(\"Standart kargo teslim edildi.\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Gonderi g = new StandartKargo(4);\n        System.out.println(g.ucretHesapla());\n        g.teslimEt();\n    }\n}",
    "out": "100.0\nStandart kargo teslim edildi.",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
+  },
+  {
+   "slot": 0,
+   "id": "ntp1",
+   "q": "Nesne tabanlı programlamanın dört temel prensibini birer cümleyle açıklayınız ve her birine Java'dan kısa bir örnek veriniz.",
+   "keys": [
+    {
+     "k": "Kalıtım: üst sınıfın özelliklerini miras alma (extends)",
+     "any": [
+      "kalitim",
+      "miras",
+      "extends",
+      "inheritance"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Kapsülleme: veriyi private yapıp getter / setter ile erişim",
+     "any": [
+      "kapsulleme",
+      "private",
+      "getter",
+      "encapsulation"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Soyutlama: ne yaptığını gösterip nasıl yaptığını gizleme",
+     "any": [
+      "soyutlama",
+      "abstraction",
+      "nasil yaptigi"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Çok biçimlilik: aynı çağrı, farklı davranış",
+     "any": [
+      "cok bicimlilik",
+      "polimorfizm",
+      "polymorphism",
+      "farkli davran"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Her birine örnek (Hayvan–Kedi, bakiye...)",
+     "any": [
+      "hayvan",
+      "kedi",
+      "bakiye",
+      "ornegin",
+      "mesela",
+      "ornek"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "• **Kalıtım:** alt sınıf, üst sınıfın alan ve metotlarını **miras alır**: `class Kedi extends Hayvan`. • **Kapsülleme:** veri `private` yapılır, erişim **getter / setter** ile verilir: `private int bakiye;`. • **Soyutlama:** **ne** yapıldığı gösterilir, **nasıl** yapıldığı gizlenir: `abstract class` ve `interface`. • **Çok biçimlilik:** aynı çağrı farklı nesnelerde **farklı davranır**: `Hayvan h = new Kedi(); h.ses();`"
+   ],
+   "kod": "abstract class Hayvan {                       // soyutlama\n    private String isim;                      // kapsülleme\n    public Hayvan(String isim) { this.isim = isim; }\n    public String getIsim() { return isim; }\n    public abstract String ses();\n}\nclass Kedi extends Hayvan {                   // kalıtım\n    public Kedi() { super(\"Tekir\"); }\n    public String ses() { return \"Miyav\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Hayvan h = new Kedi();                // çok biçimlilik\n        System.out.println(h.getIsim() + \" : \" + h.ses());\n    }\n}",
+   "out": "Tekir : Miyav",
+   "tur": "anlat",
+   "puan": 10
+  },
+  {
+   "slot": 7,
+   "id": "uml2",
+   "q": "Bir sınıfın UML kutusunu çiziniz ya da tarif ediniz: `private` bir `bakiye` alanı ve `public` bir `paraCek` metodu olsun. Kalıtım ve arayüz uygulama okları nasıl çizilir?",
+   "keys": [
+    {
+     "k": "Kutu üç bölüm: ad, özellikler, metotlar",
+     "any": [
+      "uc bolum",
+      "uce ayri",
+      "ad ozellik",
+      "sinif adi",
+      "ustte",
+      "ortada",
+      "altta"
+     ],
+     "w": 2.5
+    },
+    {
+     "k": "Eksi: private alan (- bakiye : int)",
+     "any": [
+      "eksi",
+      "bakiye int",
+      "private"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Artı: public metot (+ paraCek)",
+     "any": [
+      "arti",
+      "paracek",
+      "public"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Kalıtım: düz çizgi + içi boş üçgen",
+     "any": [
+      "duz cizgi",
+      "bos ucgen",
+      "ici bos"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Arayüz: kesikli çizgi + içi boş üçgen",
+     "any": [
+      "kesikli"
+     ],
+     "w": 1.5
+    }
+   ],
+   "cevap": [
+    "Sınıf kutusu **üç bölümdür**: üstte **sınıf adı** (`Hesap`), ortada **özellikler** (`- bakiye : int`), altta **metotlar** (`+ paraCek(miktar : int) : void`). `-` **private**, `+` **public**, `#` protected demektir; tip, iki noktadan sonra yazılır.",
+    "**Kalıtım** alt sınıftan üst sınıfa **düz çizgi + içi boş üçgen** ile, **arayüz uygulama** sınıftan arayüze **kesikli çizgi + içi boş üçgen** ile çizilir."
+   ],
+   "kod": "class Hesap {                              // Hesap\n    private int bakiye = 100;             // - bakiye : int\n    public void paraCek(int miktar) {     // + paraCek(miktar : int) : void\n        if (miktar <= bakiye) bakiye -= miktar;\n        System.out.println(bakiye);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Hesap().paraCek(30);\n    }\n}",
+   "out": "70",
+   "tur": "anlat",
+   "puan": 10
   },
   {
    "slot": 8,
@@ -1590,7 +1718,70 @@ window.YAZILI = {
    "kod": "class Kitap<T> {\n    private T icerik;\n    public Kitap(T icerik) { this.icerik = icerik; }\n    public T getIcerik() { return icerik; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kitap<String> a = new Kitap<>(\"Roman\");\n        Kitap<Integer> b = new Kitap<>(2026);\n        System.out.println(a.getIcerik() + \" \" + b.getIcerik());\n    }\n}",
    "out": "Roman 2026",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
+  },
+  {
+   "slot": 8,
+   "id": "gen2",
+   "q": "`class Kutu<T>` tanımındaki `T` nedir? `Kutu<Integer>` içine metin konursa ne olur, neden `Kutu<int>` yazılamaz? Açıklayınız.",
+   "keys": [
+    {
+     "k": "T: tip parametresi, yerine gerçek tip gelir",
+     "any": [
+      "tip parametre",
+      "tipi parametre",
+      "gercek tip",
+      "yerine",
+      "type"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Metin konursa derleme hatası",
+     "any": [
+      "derleme",
+      "derlenmez",
+      "compile"
+     ],
+     "w": 2.5
+    },
+    {
+     "k": "Buna tip güvenliği denir",
+     "any": [
+      "tip guven",
+      "guvenli",
+      "guvenlig"
+     ],
+     "w": 1.5
+    },
+    {
+     "k": "int ilkel tiptir, generic'te yazılamaz",
+     "any": [
+      "ilkel",
+      "primitive"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Yerine sarmalayıcı sınıf: Integer",
+     "any": [
+      "sarmalayici",
+      "wrapper",
+      "integer yaz",
+      "integer kullan"
+     ],
+     "w": 1
+    }
+   ],
+   "cevap": [
+    "`T` bir **tip parametresidir**. Sınıf yazılırken tip belli değildir; nesne oluşturulurken `T` yerine **gerçek tip** gelir: `Kutu<Integer>`, `Kutu<String>`.",
+    "`Kutu<Integer>` içine `\"Ali\"` koymak **derleme hatası** verir. Yanlış tip program çalışmadan yakalandığı için buna **tip güvenliği** denir.",
+    "`int` **ilkel** tiptir, generic ise yalnız sınıf tipi kabul eder. Bu yüzden **sarmalayıcı** sınıf yazılır: `int` için `Integer`, `double` için `Double`."
+   ],
+   "kod": "class Kutu<T> {\n    private T eleman;\n    public void koy(T e) { eleman = e; }\n    public T al() { return eleman; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kutu<Integer> k = new Kutu<>();\n        k.koy(5);\n        // k.koy(\"Ali\");   // derleme hatası\n        System.out.println(k.al() + 1);\n    }\n}",
+   "out": "6",
+   "tur": "anlat",
+   "puan": 10
   },
   {
    "slot": 9,
@@ -1654,7 +1845,7 @@ window.YAZILI = {
    "kod": "public class Main {\n    public static void main(String[] args) {\n        try {\n            System.out.println(5 / 0);\n        } catch (ArithmeticException e) {\n            System.out.println(\"Hata: \" + e.getMessage());\n        } finally {\n            System.out.println(\"Bitti\");\n        }\n    }\n}",
    "out": "Hata: / by zero\nBitti",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 9,
@@ -1712,7 +1903,7 @@ window.YAZILI = {
    "kod": "class MyException extends Exception {\n    public MyException(String mesaj) { super(mesaj); }\n}\npublic class Main {\n    static void dene() throws MyException {\n        throw new MyException(\"Bir hata!\");\n    }\n    public static void main(String[] args) {\n        try {\n            dene();\n        } catch (MyException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}",
    "out": "Bir hata!",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 10,
@@ -1781,7 +1972,7 @@ window.YAZILI = {
    "kod": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        List<String> liste = new ArrayList<>();\n        liste.add(\"Sali\");\n        liste.add(\"Sali\");\n        Set<String> kume = new HashSet<>(liste);\n        Map<Integer, String> map = new HashMap<>();\n        map.put(35, \"Izmir\");\n        System.out.println(liste.size() + \" \" + kume.size() + \" \" + map.get(35));\n    }\n}",
    "out": "2 1 Izmir",
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 11,
@@ -1853,7 +2044,7 @@ window.YAZILI = {
    "kod": "@RestController\npublic class BookController {\n    @Autowired\n    private BookRepo bookRepo;\n\n    @GetMapping(\"/getAllBooks\")\n    public List<Book> getAllBooks() {\n        return bookRepo.findAll();\n    }\n}",
    "out": null,
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 11,
@@ -1918,12 +2109,14 @@ window.YAZILI = {
    "kod": "@SpringBootApplication\npublic class H12DbcrudApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(H12DbcrudApplication.class, args);   // gömülü Tomcat başlar\n    }\n}",
    "out": null,
    "tur": "anlat",
-   "puan": 14
+   "puan": 10
   },
   {
    "slot": 12,
    "id": "gof1",
    "q": "Tasarım deseni nedir? GoF kimdir ve desenler hangi üç gruba ayrılır? Her gruptan birer örnek veriniz.",
+   "tur": "anlat",
+   "puan": 20,
    "keys": [
     {
      "k": "Sık problemlere tekrar kullanılabilir çözüm",
@@ -1932,7 +2125,7 @@ window.YAZILI = {
       "kalip",
       "tekrar kullan"
      ],
-     "w": 2.5
+     "w": 5
     },
     {
      "k": "GoF: Gang of Four, dört yazar",
@@ -1942,7 +2135,7 @@ window.YAZILI = {
       "dort yazar",
       "dort kisi"
      ],
-     "w": 2
+     "w": 4
     },
     {
      "k": "Yaratımsal (Singleton, Factory...)",
@@ -1951,7 +2144,7 @@ window.YAZILI = {
       "creational",
       "olusturucu"
      ],
-     "w": 1.5
+     "w": 3
     },
     {
      "k": "Yapısal (Adapter, Facade...)",
@@ -1959,7 +2152,7 @@ window.YAZILI = {
       "yapisal",
       "structural"
      ],
-     "w": 1.5
+     "w": 3
     },
     {
      "k": "Davranışsal (Observer, Strategy...)",
@@ -1967,7 +2160,7 @@ window.YAZILI = {
       "davranissal",
       "behavioral"
      ],
-     "w": 1.5
+     "w": 3
     },
     {
      "k": "Örnek desen adı",
@@ -1982,7 +2175,7 @@ window.YAZILI = {
       "observer",
       "strategy"
      ],
-     "w": 1
+     "w": 2
     }
    ],
    "cevap": [
@@ -1990,23 +2183,729 @@ window.YAZILI = {
     "• **Yaratımsal:** nesnenin nasıl oluşturulacağı (Singleton, Factory Method). • **Yapısal:** sınıfların nasıl birleştirileceği (Adapter, Facade). • **Davranışsal:** nesnelerin nasıl haberleşeceği (Observer, Strategy)."
    ],
    "kod": "class Ayarlar {\n    private static Ayarlar nesne;\n    private Ayarlar() { }\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Ayarlar.getInstance() == Ayarlar.getInstance());\n    }\n}",
-   "out": "true",
-   "tur": "anlat",
-   "puan": 14
+   "out": "true"
+  },
+  {
+   "slot": 12,
+   "id": "fac1",
+   "q": "**Factory (fabrika)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Tanım: nesne üretme işini tek yere (fabrikaya) toplar",
+     "any": [
+      "nesne uret",
+      "nesne olustur",
+      "uretme isi",
+      "uretimi",
+      "uretim isi",
+      "nesnenin uretil",
+      "nesnenin olustur"
+     ],
+     "w": 6
+    },
+    {
+     "k": "Ne iş yapar: istenen türe göre doğru sınıftan nesne verir",
+     "any": [
+      "ture gore",
+      "turune gore",
+      "istenen tur",
+      "hangi sinif",
+      "hangi nesne",
+      "dogru sinif",
+      "dogru nesne"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Kullanan kod üretilen sınıfı bilmez, ortak üst tiple çalışır",
+     "any": [
+      "bilmez",
+      "bilmeden",
+      "bilmesi gerek",
+      "bilmek zorunda",
+      "ust tip",
+      "arayuz",
+      "ust sinif"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Örnek: kargo, araç, pizza fabrikası gibi",
+     "any": [
+      "kargo",
+      "pizza",
+      "arac",
+      "araba",
+      "hayvan",
+      "sekil",
+      "ornegin",
+      "mesela"
+     ],
+     "w": 4
+    }
+   ],
+   "cevap": [
+    "**Factory**, **nesne üretme işini** (`new`) tek bir yerde, fabrikada toplayan **yaratımsal** bir tasarım desenidir.",
+    "**Ne iş yapar?** İstenen **türe göre** doğru sınıftan nesne üretir ve ortak üst tiple (arayüz ya da üst sınıf) geri verir. Kullanan kod hangi sınıfın üretildiğini **bilmek zorunda kalmaz**. Yeni bir tür eklenince yalnız fabrika değişir.",
+    "**Örneğin** kargo programında `KargoFabrikasi.uret(\"hizli\")` çağrısı `HizliKargo`, başka bir tür istenince `StandartKargo` nesnesi verir."
+   ],
+   "kod": "interface Kargo { int ucret(); }\nclass StandartKargo implements Kargo { public int ucret() { return 25; } }\nclass HizliKargo implements Kargo { public int ucret() { return 40; } }\nclass KargoFabrikasi {\n    public static Kargo uret(String tur) {\n        if (tur.equals(\"hizli\")) return new HizliKargo();\n        return new StandartKargo();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kargo k = KargoFabrikasi.uret(\"hizli\");\n        System.out.println(k.ucret());\n    }\n}",
+   "out": "40"
+  },
+  {
+   "slot": 12,
+   "id": "fac2",
+   "q": "Bir oyunda \"kedi\", \"köpek\", \"kuş\" gibi bir ad verilince o hayvanın nesnesi üretilecek; oyunun geri kalanı sınıf adlarını bilmeyecek. Hangi tasarım desenini kullanırsınız? Bu desenin ne iş yaptığını ve faydasını açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Desenin adı: Factory (fabrika)",
+     "any": [
+      "factory",
+      "fabrika"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Ne iş yapar: türe göre nesne üretir",
+     "any": [
+      "ture gore",
+      "turune gore",
+      "ada gore",
+      "adina gore",
+      "nesne uret",
+      "nesne olustur",
+      "nesnesini uret",
+      "nesnesini olustur"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Üretim (new) tek yerde toplanır",
+     "any": [
+      "tek yer",
+      "tek bir yer",
+      "bir yerde",
+      "dagilmaz"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Fayda: yeni tür eklemek kolay, kullanan kod değişmez",
+     "any": [
+      "yeni tur",
+      "yeni hayvan",
+      "yeni bir",
+      "degismez",
+      "kolay"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "Uygun desen **Factory**'dir (fabrika); **yaratımsal** gruptadır.",
+    "Fabrikaya hayvanın adı verilir, o da **ada göre** doğru sınıftan **nesne üretip** ortak `Hayvan` tipiyle geri verir. Böylece `new Kedi()`, `new Kopek()` satırları koda dağılmaz, üretim **tek bir yerde** toplanır.",
+    "**Faydası:** oyuna **yeni bir hayvan** eklenince sınıfı yazılır ve yalnız fabrikaya eklenir; oyunun geri kalanı **değişmez**."
+   ],
+   "kod": "interface Hayvan { String ses(); }\nclass Kedi implements Hayvan { public String ses() { return \"Miyav\"; } }\nclass Kopek implements Hayvan { public String ses() { return \"Hav\"; } }\nclass HayvanFabrikasi {\n    public static Hayvan uret(String ad) {\n        if (ad.equals(\"kedi\")) return new Kedi();\n        return new Kopek();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(HayvanFabrikasi.uret(\"kedi\").ses());\n    }\n}",
+   "out": "Miyav"
+  },
+  {
+   "slot": 12,
+   "id": "obs1",
+   "q": "**Observer (gözlemci)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Tanım: bir nesne değişince ona bağlı nesneler haber alır",
+     "any": [
+      "degisince",
+      "degistiginde",
+      "degisiklik",
+      "degisirse",
+      "durumu degis"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Ne iş yapar: abonelere kendiliğinden haber verir",
+     "any": [
+      "haber ver",
+      "haber gid",
+      "haberdar",
+      "bildirim",
+      "bildirir",
+      "haber gonder",
+      "duyur"
+     ],
+     "w": 6
+    },
+    {
+     "k": "Parçalar: yayıncı (subject) ve gözlemciler / aboneler",
+     "any": [
+      "abone",
+      "gozlemci",
+      "subject",
+      "yayinci"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: davranışsal",
+     "any": [
+      "davranissal",
+      "behavioral"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Örnek: YouTube kanalı, haber sitesi, buton tıklaması",
+     "any": [
+      "youtube",
+      "kanal",
+      "haber sitesi",
+      "buton",
+      "dergi",
+      "hava durumu",
+      "ornegin",
+      "mesela"
+     ],
+     "w": 4
+    }
+   ],
+   "cevap": [
+    "**Observer**, bir nesnenin durumu **değişince** ona **abone** olan bütün nesnelere kendiliğinden **haber verilmesini** sağlayan **davranışsal** bir tasarım desenidir. İlişki bire çoktur.",
+    "**Ne iş yapar?** Yayıncı (subject) abone listesini tutar. Bir değişiklik olunca listedeki her gözlemciye (observer) haber verir; gözlemci de kendi işini yapar. Aboneler \"değişti mi?\" diye sürekli sormak zorunda kalmaz.",
+    "**Örneğin** bir YouTube kanalına video yüklenince bütün abonelere bildirim gider: kanal yayıncı, aboneler gözlemcidir."
+   ],
+   "kod": "import java.util.ArrayList;\ninterface Gozlemci { void haberAl(String video); }\nclass Abone implements Gozlemci {\n    public void haberAl(String video) { System.out.println(\"Yeni video: \" + video); }\n}\nclass Kanal {\n    private ArrayList<Gozlemci> aboneler = new ArrayList<>();\n    public void aboneOl(Gozlemci g) { aboneler.add(g); }\n    public void videoYukle(String video) {\n        for (Gozlemci g : aboneler) g.haberAl(video);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kanal k = new Kanal();\n        k.aboneOl(new Abone());\n        k.videoYukle(\"Java dersi\");\n    }\n}",
+   "out": "Yeni video: Java dersi"
+  },
+  {
+   "slot": 12,
+   "id": "obs2",
+   "q": "Bir mağaza uygulamasında ürünün fiyatı düşünce, o ürünü takip eden bütün kullanıcılara mesaj gidecek. Hangi tasarım desenini kullanırsınız? Bu desenin parçalarını ve ne iş yaptığını açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Desenin adı: Observer (gözlemci)",
+     "any": [
+      "observer",
+      "gozlemci"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Yayıncı (subject): ürün, takipçi listesini tutar",
+     "any": [
+      "subject",
+      "yayinci",
+      "liste"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Gözlemciler: takip eden kullanıcılar",
+     "any": [
+      "kullanici",
+      "abone",
+      "takipci",
+      "takip eden"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Ne iş yapar: değişince hepsine haber verir",
+     "any": [
+      "haber ver",
+      "haber gid",
+      "haberdar",
+      "bildirim",
+      "mesaj gid",
+      "mesaj gonder",
+      "hepsine"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Grup: davranışsal",
+     "any": [
+      "davranissal",
+      "behavioral"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "Uygun desen **Observer**'dır (gözlemci); **davranışsal** gruptadır.",
+    "• **Yayıncı (subject):** üründür; kendisini takip edenlerin **listesini** tutar. • **Gözlemciler (observer):** ürünü takip eden **kullanıcılardır**.",
+    "**Ne iş yapar?** Fiyat değişince ürün, listedeki gözlemcilerin **hepsine haber verir**. Yeni bir kullanıcı takibe başlarsa yalnız listeye eklenir, ürünün kodu değişmez."
+   ],
+   "kod": "import java.util.ArrayList;\ninterface Gozlemci { void haberAl(int fiyat); }\nclass Kullanici implements Gozlemci {\n    public void haberAl(int fiyat) { System.out.println(\"Fiyat dustu: \" + fiyat); }\n}\nclass Urun {\n    private ArrayList<Gozlemci> takipciler = new ArrayList<>();\n    public void takipEt(Gozlemci g) { takipciler.add(g); }\n    public void fiyatDegisti(int fiyat) {\n        for (Gozlemci g : takipciler) g.haberAl(fiyat);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Urun u = new Urun();\n        u.takipEt(new Kullanici());\n        u.takipEt(new Kullanici());\n        u.fiyatDegisti(80);\n    }\n}",
+   "out": "Fiyat dustu: 80\nFiyat dustu: 80"
+  },
+  {
+   "slot": 12,
+   "id": "str1",
+   "q": "**Strategy (strateji)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Tanım: aynı işi yapan algoritmalar ayrı sınıflara konur",
+     "any": [
+      "algoritma",
+      "farkli yol",
+      "farkli yontem",
+      "ayri sinif",
+      "yapilis yolu"
+     ],
+     "w": 6
+    },
+    {
+     "k": "Ne iş yapar: hangisinin kullanılacağı çalışırken seçilir / değişir",
+     "any": [
+      "calisirken",
+      "calisma zaman",
+      "calisma an",
+      "secilir",
+      "secile",
+      "secmey",
+      "degistirilir",
+      "degistirilebil",
+      "degistirebil",
+      "degistirmey",
+      "birbirinin yerine"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Ortak arayüz; if–else zinciri biter",
+     "any": [
+      "arayuz",
+      "interface",
+      "if else",
+      "else"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: davranışsal",
+     "any": [
+      "davranissal",
+      "behavioral"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Örnek: ödeme yöntemi, rota seçimi, sıralama",
+     "any": [
+      "odeme",
+      "kart",
+      "nakit",
+      "rota",
+      "siralama",
+      "harita",
+      "ornegin",
+      "mesela"
+     ],
+     "w": 4
+    }
+   ],
+   "cevap": [
+    "**Strategy**, aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyan **davranışsal** bir tasarım desenidir.",
+    "**Ne iş yapar?** Hangi algoritmanın kullanılacağını program **çalışırken** seçmeyi ve değiştirmeyi sağlar. Algoritmalar ortak bir **arayüzü** uygular, bu yüzden biri çıkarılıp yerine öteki konabilir. Uzun `if – else` zinciri gerekmez.",
+    "**Örneğin** alışverişte ödeme yöntemi: `KartlaOde` ve `NakitOde` birer stratejidir, kullanıcı hangisini seçerse sepet onu çalıştırır."
+   ],
+   "kod": "interface OdemeYontemi { void ode(int tutar); }\nclass KartlaOde implements OdemeYontemi {\n    public void ode(int tutar) { System.out.println(\"Kart : \" + tutar); }\n}\nclass NakitOde implements OdemeYontemi {\n    public void ode(int tutar) { System.out.println(\"Nakit : \" + tutar); }\n}\nclass Sepet {\n    private OdemeYontemi yontem;\n    public void setYontem(OdemeYontemi y) { yontem = y; }\n    public void bitir(int tutar) { yontem.ode(tutar); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Sepet s = new Sepet();\n        s.setYontem(new KartlaOde());\n        s.bitir(100);\n        s.setYontem(new NakitOde());\n        s.bitir(50);\n    }\n}",
+   "out": "Kart : 100\nNakit : 50"
+  },
+  {
+   "slot": 12,
+   "id": "str2",
+   "q": "Harita uygulamasında rota; araba, yürüyüş ya da bisiklet seçimine göre farklı hesaplanıyor ve kullanıcı seçimini istediği an değiştirebiliyor. Hangi tasarım desenini kullanırsınız? Ne iş yaptığını ve faydasını açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Desenin adı: Strategy (strateji)",
+     "any": [
+      "strategy",
+      "strateji"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Her hesaplama yolu ayrı bir sınıf / algoritma",
+     "any": [
+      "ayri sinif",
+      "ayri bir sinif",
+      "algoritma",
+      "birer sinif"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Ne iş yapar: çalışırken seçilir ve değiştirilir",
+     "any": [
+      "calisirken",
+      "calisma zaman",
+      "calisma an",
+      "secilen",
+      "secilir",
+      "secile",
+      "secmey",
+      "degistirilir",
+      "degistirilebil",
+      "degistirebil",
+      "degistirmey",
+      "birbirinin yerine"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Fayda: if–else biter, yeni yöntem eklemek kolay",
+     "any": [
+      "if else",
+      "else",
+      "yeni yontem",
+      "yeni sinif",
+      "yeni bir",
+      "kolay"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: davranışsal",
+     "any": [
+      "davranissal",
+      "behavioral"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "Uygun desen **Strategy**'dir (strateji); **davranışsal** gruptadır.",
+    "Araba, yürüyüş ve bisiklet hesapları ortak bir arayüzü uygulayan **ayrı sınıflar** olur; her biri bir **algoritmadır**. Harita, seçilen stratejiyi kullanır ve kullanıcı seçimini değiştirince strateji de **çalışırken değiştirilir**.",
+    "**Faydası:** uzun `if – else` zinciri gerekmez. Otobüs rotası istenirse **yeni bir sınıf** yazmak yeter, eski hesaplara dokunulmaz."
+   ],
+   "kod": "interface Rota { int dakika(int km); }\nclass Araba implements Rota { public int dakika(int km) { return km * 2; } }\nclass Yuruyus implements Rota { public int dakika(int km) { return km * 12; } }\nclass Harita {\n    private Rota rota;\n    public void setRota(Rota r) { rota = r; }\n    public int sure(int km) { return rota.dakika(km); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Harita h = new Harita();\n        h.setRota(new Araba());\n        System.out.println(h.sure(5));\n        h.setRota(new Yuruyus());\n        System.out.println(h.sure(5));\n    }\n}",
+   "out": "10\n60"
+  },
+  {
+   "slot": 12,
+   "id": "sin1",
+   "q": "**Singleton** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Tanım: sınıftan yalnız bir nesne oluşur",
+     "any": [
+      "tek nesne",
+      "tek bir nesne",
+      "yalniz bir",
+      "yalnizca bir",
+      "sadece bir",
+      "sadece tek",
+      "bir nesne olus",
+      "bir nesne uret",
+      "bir tane nesne",
+      "en fazla bir",
+      "tek ornek",
+      "ikinci nesne"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Ne iş yapar: herkes aynı nesneye tek noktadan ulaşır",
+     "any": [
+      "ayni nesne",
+      "her yerden",
+      "tek nokta",
+      "ayni nokta",
+      "ortak kullan",
+      "herkes"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Nasıl: private yapıcı, static getInstance()",
+     "any": [
+      "private",
+      "getinstance",
+      "static"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Örnek: ayarlar, veritabanı bağlantısı, log",
+     "any": [
+      "ayar",
+      "veritabani",
+      "veri tabani",
+      "log",
+      "yazici",
+      "ornegin",
+      "mesela"
+     ],
+     "w": 4
+    }
+   ],
+   "cevap": [
+    "**Singleton**, bir sınıftan **yalnız bir nesne** oluşmasını sağlayan **yaratımsal** bir tasarım desenidir.",
+    "**Ne iş yapar?** Programın her yerinden **aynı nesneye** tek noktadan ulaşılır; ikinci bir kopya oluşmaz. Bunun için yapıcı `private` yapılır (dışarıdan `new` yazılamaz), tek nesne `static` alanda tutulur ve `getInstance()` metodu hep onu verir.",
+    "**Örneğin** program ayarları ya da veritabanı bağlantısı bir tanedir; bütün sınıflar aynısını kullanır."
+   ],
+   "kod": "class Ayarlar {\n    private static Ayarlar nesne;\n    private Ayarlar() { }\n    public static Ayarlar getInstance() {\n        if (nesne == null) nesne = new Ayarlar();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Ayarlar.getInstance() == Ayarlar.getInstance());\n    }\n}",
+   "out": "true"
+  },
+  {
+   "slot": 12,
+   "id": "sin2",
+   "q": "Bir programda bütün sınıflar aynı veritabanı bağlantısını kullanmalı, ikinci bir bağlantı nesnesi oluşmamalı. Hangi tasarım desenini kullanırsınız? Bunun nasıl sağlandığını açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Desenin adı: Singleton",
+     "any": [
+      "singleton"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Sınıftan yalnız bir nesne olur",
+     "any": [
+      "tek nesne",
+      "tek bir nesne",
+      "yalniz bir",
+      "yalnizca bir",
+      "sadece bir",
+      "sadece tek",
+      "bir nesne olus",
+      "bir nesne uret",
+      "bir tane nesne",
+      "en fazla bir",
+      "tek ornek",
+      "ikinci nesne",
+      "ikinci bir"
+     ],
+     "w": 4
+    },
+    {
+     "k": "Yapıcı private: dışarıdan new yapılamaz",
+     "any": [
+      "private",
+      "new yap",
+      "new yaz",
+      "new ile"
+     ],
+     "w": 4
+    },
+    {
+     "k": "static getInstance() hep aynı nesneyi verir",
+     "any": [
+      "getinstance",
+      "static",
+      "ayni nesne"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "Uygun desen **Singleton**'dır; **yaratımsal** gruptadır. Sınıftan **yalnız bir nesne** olmasını sağlar.",
+    "**Nasıl sağlanır?** • Yapıcı `private` yapılır, böylece dışarıdan `new` **yazılamaz**. • Tek nesne sınıfın içinde `static` bir alanda tutulur. • `getInstance()` metodu nesne yoksa üretir, varsa **aynı nesneyi** verir.",
+    "Bütün sınıflar `Baglanti.getInstance()` ile aynı bağlantıyı kullanır."
+   ],
+   "kod": "class Baglanti {\n    private static Baglanti nesne;\n    private Baglanti() { }\n    public static Baglanti getInstance() {\n        if (nesne == null) nesne = new Baglanti();\n        return nesne;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Baglanti.getInstance() == Baglanti.getInstance());\n    }\n}",
+   "out": "true"
+  },
+  {
+   "slot": 12,
+   "id": "bui1",
+   "q": "**Builder (inşa edici)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Tanım: çok parçalı / karmaşık nesneyi kurar",
+     "any": [
+      "karmasik",
+      "cok parca",
+      "cok parametre",
+      "parcali",
+      "parcalar"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Ne iş yapar: adım adım, istenen parçalar eklenerek kurulur",
+     "any": [
+      "adim adim",
+      "parca parca",
+      "tek tek",
+      "sirayla",
+      "asama asama"
+     ],
+     "w": 6
+    },
+    {
+     "k": "Uzun yapıcılardan kurtarır; sonda build() nesneyi verir",
+     "any": [
+      "build",
+      "yapici",
+      "constructor",
+      "okunma",
+      "okunakli"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    },
+    {
+     "k": "Örnek: hamburger, bilgisayar, ev kurma",
+     "any": [
+      "hamburger",
+      "pizza",
+      "bilgisayar",
+      "ev",
+      "araba",
+      "ornegin",
+      "mesela"
+     ],
+     "w": 4
+    }
+   ],
+   "cevap": [
+    "**Builder**, çok parçalı, **karmaşık** bir nesneyi **adım adım** kuran **yaratımsal** bir tasarım desenidir.",
+    "**Ne iş yapar?** İstenen parçalar tek tek eklenir, en sonda `build()` metodu hazır nesneyi verir. Böylece `new Hamburger(true, false, true, 2)` gibi çok parametreli ve okunmayan **yapıcılara** gerek kalmaz; istenmeyen parça hiç yazılmaz.",
+    "**Örneğin** hamburger siparişinde peynir ve domates eklenir, turşu eklenmez; sonunda istenen hamburger hazır olur."
+   ],
+   "kod": "class Hamburger {\n    private String icindekiler;\n    private Hamburger(String i) { icindekiler = i; }\n    public String toString() { return icindekiler; }\n    static class Builder {\n        private String liste = \"Ekmek, kofte\";\n        public Builder peynir() { liste += \", peynir\"; return this; }\n        public Builder domates() { liste += \", domates\"; return this; }\n        public Hamburger build() { return new Hamburger(liste); }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Hamburger.Builder().peynir().domates().build());\n    }\n}",
+   "out": "Ekmek, kofte, peynir, domates"
+  },
+  {
+   "slot": 12,
+   "id": "bui2",
+   "q": "`Bilgisayar` sınıfının yapıcısı RAM, disk, ekran kartı, kasa gibi çoğu isteğe bağlı 10 parametre alıyor; kod okunmuyor. Hangi tasarım desenini kullanırsınız? Ne iş yaptığını açıklayıp Factory deseninden farkını yazınız.",
+   "tur": "desen",
+   "puan": 20,
+   "keys": [
+    {
+     "k": "Desenin adı: Builder (inşa edici)",
+     "any": [
+      "builder",
+      "insa edici"
+     ],
+     "w": 7
+    },
+    {
+     "k": "Ne iş yapar: nesneyi adım adım kurar",
+     "any": [
+      "adim adim",
+      "parca parca",
+      "tek tek",
+      "asama asama"
+     ],
+     "w": 5
+    },
+    {
+     "k": "Yalnız istenen parçalar eklenir, sonda build()",
+     "any": [
+      "istenen parca",
+      "istedigi parca",
+      "istenmeyen",
+      "build",
+      "istege bagli"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Factory farkı: o hangi nesnenin üretileceğini seçer",
+     "any": [
+      "hangi nesne",
+      "hangi sinif",
+      "hangi tur",
+      "ture gore",
+      "tek seferde",
+      "tek adimda"
+     ],
+     "w": 3
+    },
+    {
+     "k": "Grup: yaratımsal",
+     "any": [
+      "yaratimsal",
+      "creational"
+     ],
+     "w": 2
+    }
+   ],
+   "cevap": [
+    "Uygun desen **Builder**'dır (inşa edici); **yaratımsal** gruptadır.",
+    "**Ne iş yapar?** Nesneyi **adım adım** kurar: `ram(16)`, `disk(512)` gibi adımlarla yalnız **istenen parçalar** eklenir, sonda `build()` hazır nesneyi verir. Hangi değerin ne olduğu koddan okunur.",
+    "**Factory'den farkı:** Factory **hangi nesnenin** üretileceğini seçer ve onu tek seferde verir. Builder ise tek bir nesneyi parçalarını seçerek kurar."
+   ],
+   "kod": "class Bilgisayar {\n    private int ram, disk;\n    private Bilgisayar(int ram, int disk) { this.ram = ram; this.disk = disk; }\n    public String toString() { return ram + \" GB RAM, \" + disk + \" GB disk\"; }\n    static class Builder {\n        private int ram = 8, disk = 256;\n        public Builder ram(int r) { ram = r; return this; }\n        public Builder disk(int d) { disk = d; return this; }\n        public Bilgisayar build() { return new Bilgisayar(ram, disk); }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Bilgisayar.Builder().ram(16).build());\n    }\n}",
+   "out": "16 GB RAM, 256 GB disk"
   },
   {
    "slot": 1,
    "id": "kk1",
    "q": "`Hayvan` sınıfından **kalıtım alan** bir `Kedi` sınıfı yazınız. `sesCikar()` metodunu Kedi'ye göre yeniden yazınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "extends ile kalıtım",
      "re": [
       "class\\s+\\w+\\s+extends\\s+\\w+"
      ],
-     "w": 10
+     "w": 13
     },
     {
      "k": "Override: metot alt sınıfta yeniden yazılmış",
@@ -2014,14 +2913,14 @@ window.YAZILI = {
       "@Override",
       "(void\\s+\\w+\\s*\\([^)]*\\))[\\s\\S]*\\1"
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Üst sınıf ve metot içeriği",
      "re": [
       "println"
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2035,35 +2934,35 @@ window.YAZILI = {
    "id": "kk2",
    "q": "Bakiyesi dışarıdan doğrudan değiştirilemeyen bir `Hesap` sınıfı yazınız (**kapsülleme**). Bakiye negatif olamasın.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "private alan",
      "re": [
       "private\\s+\\w+\\s+\\w+\\s*(=|;)"
      ],
-     "w": 7
+     "w": 9
     },
     {
      "k": "Getter metodu",
      "re": [
       "public\\s+\\w+\\s+get\\w+\\s*\\("
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Setter metodu",
      "re": [
       "public\\s+void\\s+set\\w+\\s*\\("
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Setter içinde kontrol",
      "re": [
       "if\\s*\\("
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2077,7 +2976,7 @@ window.YAZILI = {
    "id": "kk3",
    "q": "**Çok biçimliliği** gösteren bir kod yazınız: farklı hayvanları tek listede tutup hepsinin sesini çıkartınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "Üst sınıf tipinde referans ya da liste",
@@ -2086,14 +2985,14 @@ window.YAZILI = {
       "\\b(?!Main\\b)([A-Z]\\w*)\\s+\\w+\\s*=\\s*new\\s+(?!\\1\\b)[A-Z]\\w*\\s*\\(",
       "\\w+\\[\\]\\s*\\w+\\s*="
      ],
-     "w": 7
+     "w": 9
     },
     {
      "k": "Alt sınıflar extends (ya da implements) ile",
      "re": [
       "\\b(extends|implements)\\b"
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "Metot alt sınıfta yeniden yazılmış",
@@ -2101,7 +3000,7 @@ window.YAZILI = {
       "@Override",
       "(void\\s+\\w+\\s*\\(\\s*\\))[\\s\\S]*\\1"
      ],
-     "w": 2
+     "w": 3
     },
     {
      "k": "Aynı çağrı farklı nesnelerde",
@@ -2109,7 +3008,7 @@ window.YAZILI = {
       "for\\s*\\(",
       "\\w+\\.\\w+\\(\\)\\s*;"
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2123,28 +3022,28 @@ window.YAZILI = {
    "id": "kk4",
    "q": "Soyut bir metodu olan **soyut** `Sekil` sınıfı ve ondan türeyen `Kare` sınıfını yazınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "abstract class",
      "re": [
       "abstract\\s+class\\s+\\w+"
      ],
-     "w": 6
+     "w": 8
     },
     {
      "k": "Gövdesiz soyut metot",
      "re": [
       "abstract\\s+(?!class)[\\w<>]+\\s+\\w+\\s*\\([^)]*\\)\\s*;"
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "extends ile türetme",
      "re": [
       "class\\s+\\w+\\s+extends\\s+\\w+"
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Soyut metot alt sınıfta yazılmış",
@@ -2152,7 +3051,7 @@ window.YAZILI = {
       "return",
       "println"
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2166,35 +3065,35 @@ window.YAZILI = {
    "id": "kk5",
    "q": "`Ucabilir` adında bir **arayüz** ve onu uygulayan `Kus` sınıfını yazınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "interface",
      "re": [
       "interface\\s+\\w+"
      ],
-     "w": 6
+     "w": 8
     },
     {
      "k": "implements",
      "re": [
       "class\\s+\\w+[\\w\\s]*\\bimplements\\s+\\w+"
      ],
-     "w": 6
+     "w": 8
     },
     {
      "k": "Arayüzde gövdesiz metot",
      "re": [
       "\\)\\s*;"
      ],
-     "w": 1.5
+     "w": 2
     },
     {
      "k": "Sınıfta metot public yazılmış",
      "re": [
       "public\\s+void\\s+\\w+\\s*\\("
      ],
-     "w": 1.5
+     "w": 2
     }
    ],
    "cevap": [
@@ -2208,28 +3107,28 @@ window.YAZILI = {
    "id": "kk6",
    "q": "`Hayvan` sınıfından kalıtım alan ve **iki arayüzü** birden uygulayan `Ordek` sınıfını yazınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "extends (tek üst sınıf)",
      "re": [
       "class\\s+\\w+\\s+extends\\s+\\w+"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "implements, extends'ten sonra",
      "re": [
       "extends\\s+\\w+\\s+implements\\s+\\w+"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "İki arayüz virgülle",
      "re": [
       "implements\\s+\\w+\\s*,\\s*\\w+"
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Arayüzlerin tanımı ve metotlar",
@@ -2250,14 +3149,14 @@ window.YAZILI = {
    "id": "kk7",
    "q": "Her tipte eleman tutabilen **generic** bir `Kutu` sınıfı yazınız ve bir sayı kutusu oluşturunuz.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "Sınıf adından sonra <T>",
      "re": [
       "class\\s+\\w+\\s*<\\s*[A-Z]\\w*\\s*>"
      ],
-     "w": 8
+     "w": 11
     },
     {
      "k": "İçeride T tipinin kullanılması",
@@ -2265,14 +3164,14 @@ window.YAZILI = {
       "<\\s*T\\s*>\\s*\\w+\\s*=",
       "\\bT\\s+\\w+"
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Kullanırken tip verilmesi: Kutu<Integer>",
      "re": [
       "\\w+\\s*<\\s*(Integer|String|Double|Character|Boolean|Long)\\s*>\\s*\\w+\\s*=\\s*new"
      ],
-     "w": 4
+     "w": 5
     }
    ],
    "cevap": [
@@ -2286,35 +3185,35 @@ window.YAZILI = {
    "id": "kk8",
    "q": "Sıfıra bölme hatasını yakalayan ve her durumda \"Bitti\" yazan bir kod yazınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "try",
      "re": [
       "\\btry\\s*\\{"
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "catch (hata türü ile)",
      "re": [
       "catch\\s*\\(\\s*\\w*(Exception|Throwable)\\s+\\w+\\s*\\)"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "finally",
      "re": [
       "\\bfinally\\s*\\{"
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "Bölme işlemi ve mesaj",
      "re": [
       "/\\s*\\w+"
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2328,35 +3227,35 @@ window.YAZILI = {
    "id": "kk9",
    "q": "Kendi hata sınıfınızı yazınız ve yaş 18'den küçükse bu hatayı **fırlatan** bir metot oluşturunuz.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "extends Exception",
      "re": [
       "extends\\s+(Runtime)?Exception"
      ],
-     "w": 6
+     "w": 8
     },
     {
      "k": "throw new",
      "re": [
       "\\bthrow\\s+new\\s+\\w+"
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "throws (metot başlığında)",
      "re": [
       "\\)\\s*throws\\s+\\w+"
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "Koşul",
      "re": [
       "if\\s*\\("
      ],
-     "w": 2
+     "w": 3
     }
    ],
    "cevap": [
@@ -2370,35 +3269,35 @@ window.YAZILI = {
    "id": "kk10",
    "q": "Plaka kodu ile şehir adını tutan bir **HashMap** oluşturunuz, iki kayıt ekleyip birini ekrana yazdırınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "HashMap<Integer, String> tanımı",
      "re": [
       "Map\\s*<\\s*\\w+\\s*,\\s*\\w+\\s*>\\s*\\w+"
      ],
-     "w": 6
+     "w": 8
     },
     {
      "k": "new HashMap",
      "re": [
       "new\\s+HashMap"
      ],
-     "w": 2
+     "w": 3
     },
     {
      "k": "put ile ekleme",
      "re": [
       "\\.put\\s*\\("
      ],
-     "w": 4
+     "w": 5
     },
     {
      "k": "get ile okuma",
      "re": [
       "\\.get\\s*\\("
      ],
-     "w": 3
+     "w": 4
     }
    ],
    "cevap": [
@@ -2412,28 +3311,28 @@ window.YAZILI = {
    "id": "kk11",
    "q": "Bir **List** ve bir **HashSet** oluşturup ikisine de aynı kelimeyi iki kez ekleyiniz, eleman sayılarını yazdırınız.",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "ArrayList tanımı",
      "re": [
       "new\\s+(ArrayList|LinkedList)\\s*<"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "HashSet tanımı",
      "re": [
       "new\\s+HashSet\\s*<"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "add ile ekleme",
      "re": [
       "\\.add\\s*\\("
      ],
-     "w": 3
+     "w": 4
     },
     {
      "k": "size ile sayı",
@@ -2454,21 +3353,21 @@ window.YAZILI = {
    "id": "kk12",
    "q": "Bütün kitapları listeleyen bir Spring Boot **controller** sınıfı yazınız (`BookRepo` hazır).",
    "tur": "kod",
-   "puan": 15,
+   "puan": 20,
    "keys": [
     {
      "k": "@RestController",
      "re": [
       "@(Rest)?Controller"
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "@GetMapping ve adres",
      "re": [
       "@(Get|Request)Mapping\\s*\\(\\s*\""
      ],
-     "w": 5
+     "w": 7
     },
     {
      "k": "Repo'nun Spring'den alınması",
@@ -2483,7 +3382,7 @@ window.YAZILI = {
      "re": [
       "findAll\\s*\\("
      ],
-     "w": 3
+     "w": 4
     }
    ],
    "cevap": [
@@ -2495,62 +3394,82 @@ window.YAZILI = {
  ],
  "denemeler": [
   {
-   "id": "f1",
+   "id": "final1",
    "title": "Final denemesi 1",
    "ids": [
+    "fac1",
     "pol1",
     "kar1",
     "exc1",
     "spr1",
-    "gof1",
     "kk1",
     "kk7"
    ]
   },
   {
-   "id": "f2",
+   "id": "final2",
    "title": "Final denemesi 2",
    "ids": [
+    "obs1",
     "kap1",
-    "uml1",
+    "abs1",
     "gen1",
-    "spr2",
-    "kargo1",
-    "kk4",
+    "uml1",
+    "kk5",
     "kk8"
    ]
   },
   {
-   "id": "f3",
+   "id": "final3",
    "title": "Final denemesi 3",
    "ids": [
+    "str1",
     "kal1",
     "ara1",
     "kol1",
-    "spr1",
-    "gof1",
-    "kk5",
+    "spr2",
+    "kk4",
+    "kk9"
+   ]
+  },
+  {
+   "id": "final4",
+   "title": "Final denemesi 4",
+   "ids": [
+    "sin1",
+    "soy1",
+    "ara2",
+    "exc2",
+    "uml2",
+    "kk2",
     "kk10"
    ]
   },
   {
-   "id": "f4",
-   "title": "Final denemesi 4",
+   "id": "final5",
+   "title": "Final denemesi 5",
    "ids": [
-    "soy2",
-    "abs1",
-    "exc2",
-    "spr2",
+    "bui1",
+    "ntp1",
+    "abs2",
+    "gen2",
     "kedi1",
-    "kk2",
+    "kk3",
     "kk12"
    ]
   }
  ],
  "kalip": [
   {
+   "tur": "desen",
+   "slot": [
+    12
+   ]
+  },
+  {
    "tur": "anlat",
    "slot": [
+    0,
     1,
     2,
     3,
@@ -2576,13 +3495,8 @@ window.YAZILI = {
   {
    "tur": "anlat",
    "slot": [
+    7,
     11
-   ]
-  },
-  {
-   "tur": "anlat",
-   "slot": [
-    12
    ]
   },
   {

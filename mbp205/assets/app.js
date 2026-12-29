@@ -282,10 +282,28 @@
     var order = { mc: 0, fill: 1, code: 2, open: 3 };
     return picked.sort(function (a, b) { return (order[a.type] - order[b.type]) || (topicIndex(a.topic) - topicIndex(b.topic)); });
   }
+  // Bölümlü rastgele deneme: C.randomBolum = [{sec, type, n, topics | alt}]; alt ya da konu olabildiğince tekrar etmez
+  function randomBolumlu() {
+    return C.randomBolum.reduce(function (out, b) {
+      var pool = [];
+      Object.keys(TQ).forEach(function (tid) {
+        if (b.topics && b.topics.indexOf(tid) === -1) return;
+        TQ[tid].forEach(function (q) {
+          if (q.type !== b.type || (b.alt && b.alt.indexOf(q.alt) === -1) || (q.type === 'mc' && q.code)) return;
+          pool.push(copy(q, { topic: tid, sec: b.sec }));
+        });
+      });
+      var used = {}, sel = [];
+      pool = freshFirst(pool);
+      pool.forEach(function (q) { var k = q.alt || q.topic; if (sel.length < b.n && !used[k]) { used[k] = 1; sel.push(q); } });
+      pool.forEach(function (q) { if (sel.length < b.n && sel.indexOf(q) === -1) sel.push(q); });
+      return out.concat(sel);
+    }, []);
+  }
   TESTS.push({
     id: 'rastgele', group: 'vize', title: C.randomTitle || 'Rastgele test', desc: C.randomDesc || 'Her açılışta farklı sorular.',
-    mode: 'exam', random: true, showTopic: true, count: (C.randomMix || []).length || 10,
-    build: C.randomMix ? randomMixed : function () {
+    mode: 'exam', random: true, showTopic: true, count: C.randomBolum ? C.randomBolum.reduce(function (t, b) { return t + b.n; }, 0) : (C.randomMix || []).length || 10,
+    build: C.randomBolum ? randomBolumlu : C.randomMix ? randomMixed : function () {
       var nOpen = RX.open || 0;
       if (RX.openMax) nOpen += Math.floor(Math.random() * (RX.openMax - nOpen + 1));
       var qs = pickSpread(poolOf('mc'), (RX.mc || 0) - (nOpen - (RX.open || 0)));
@@ -337,6 +355,7 @@
   /* ---------- Genel tekrar ---------- */
   function renderBlock(b) {
     switch (b.t) {
+      case 'h': return '<h3>' + fmt(b.text) + '</h3>';
       case 'p': return '<p>' + fmt(b.text) + '</p>';
       case 'ul': return '<ul>' + b.items.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
       case 'code': return codeBlock(b.code, b.out);
@@ -479,7 +498,8 @@
     return '<div class="q" id="q-' + i + '">' + top + body + '</div>';
   }
 
-  var SECTION_NAMES = { mc: 'Test', fill: 'Boşluk doldurma', code: 'Kod tamamlama', open: 'Yazma' };
+  var SECTION_NAMES = { desen: 'Tasarım deseni', tanim: 'Tanım', kod: 'Kod tamamlama', mc: 'Test', fill: 'Boşluk doldurma', code: 'Kod tamamlama', open: 'Yazma' };
+  function secOf(q) { return q.sec || q.type; }   // denemelerde bölüm: sec varsa o, yoksa soru türü
 
   function renderTest(id) {
     var t = TESTS.filter(function (x) { return x.id === id; })[0];
@@ -506,12 +526,12 @@
     var body = '';
     var lastType = null;
     qs.forEach(function (q, i) {
-      if (exam && q.type !== lastType) {
-        var idx = qs.map(function (x, k) { return x.type === q.type ? k : -1; }).filter(function (k) { return k >= 0; });
+      if (exam && secOf(q) !== lastType) {
+        var idx = qs.map(function (x, k) { return secOf(x) === secOf(q) ? k : -1; }).filter(function (k) { return k >= 0; });
         var pts = idx.reduce(function (s, k) { return s + qPoints(qs[k]); }, 0);
         var range = idx.length > 1 ? 'Soru ' + (idx[0] + 1) + '–' + (idx[idx.length - 1] + 1) : 'Soru ' + (idx[0] + 1);
-        body += '<div class="section-title"><h2>' + SECTION_NAMES[q.type] + '</h2><span class="sp">' + range + ' · ' + pts + ' puan</span></div>';
-        lastType = q.type;
+        body += '<div class="section-title"><h2>' + SECTION_NAMES[secOf(q)] + '</h2><span class="sp">' + range + ' · ' + pts + ' puan</span></div>';
+        lastType = secOf(q);
       }
       body += qHtml(q, i);
     });
@@ -706,18 +726,20 @@
     S.submitted = true;
     S.qs.forEach(function (q, i) { S.res[i] = grade(i); showResult(i); });
 
-    var sec = { mc: [0, 0], fill: [0, 0], code: [0, 0], open: [0, 0] };
+    var sec = {}, tum = 0;
+    Object.keys(SECTION_NAMES).forEach(function (k) { sec[k] = [0, 0]; });
     var wrong = [];
     S.qs.forEach(function (q, i) {
       var p = qPoints(q);
-      sec[q.type][0] += p * S.res[i].frac;
-      sec[q.type][1] += p;
+      sec[secOf(q)][0] += p * S.res[i].frac;
+      sec[secOf(q)][1] += p;
+      tum += p * S.res[i].frac;
       if (!S.res[i].ok) wrong.push(i);
     });
-    var total = Math.round(sec.mc[0] + sec.fill[0] + sec.code[0] + sec.open[0]);
+    var total = Math.round(tum);
     saveBest(S.t.id, total);
 
-    var rows = ['mc', 'fill', 'code', 'open'].filter(function (k) { return sec[k][1] > 0; }).map(function (k) {
+    var rows = Object.keys(SECTION_NAMES).filter(function (k) { return sec[k][1] > 0; }).map(function (k) {
       var got = Math.round(sec[k][0]), max = sec[k][1];
       return '<div class="row"><span>' + SECTION_NAMES[k] + '</span><div class="bar"><span style="width:' + Math.round(100 * got / max) + '%"></span></div>' +
         '<span class="v">' + got + ' / ' + max + '</span></div>';

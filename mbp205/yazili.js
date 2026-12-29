@@ -1,4 +1,4 @@
-/* MBP205 · Yazılı prova: final biçiminde 5 anlatma (14 puan) + 2 kod yazma (15 puan) = 100.
+/* MBP205 · Yazılı prova: 1 tasarım deseni (20) + 4 tanım (10) + 2 kod yazma (20) = 20 + 40 + 40.
    #yazili · #yazili/<denemeId> · #yazili/rastgele · #yazili/konu-<slot>
    Anlatmada cevaptaki anahtar kavramlara (any), kodda anahtar kelimelere (re: düzenli ifade) bakan otomatik tahmin.
    Sorular tools/yazili.py ve tools/final_yazili.py içinde; anahtar ağırlıkları sorunun puanına ölçeklenir. Gerçek notu hoca verir. */
@@ -91,10 +91,11 @@
 
   function css() { if (!document.getElementById('yz-css')) { var s = document.createElement('style'); s.id = 'yz-css'; s.textContent = CSS; document.head.appendChild(s); } }
   function byId(id) { return window.YAZILI.sorular.filter(function (q) { return q.id === id; })[0]; }
-  function pick() {   // kalıptaki her yer için bir soru, en az çalışılan öne
+  var BOLUM = { desen: 'Tasarım deseni', anlat: 'Tanım', kod: 'Kod yazma' };
+  function pick() {   // kalıptaki her yer için bir soru, en az çalışılan öne; aynı soru iki kez seçilmez
     var st = load(), out = [];
     window.YAZILI.kalip.forEach(function (y) {
-      var c = window.YAZILI.sorular.filter(function (q) { return q.tur === y.tur && y.slot.indexOf(q.slot) !== -1; });
+      var c = window.YAZILI.sorular.filter(function (q) { return q.tur === y.tur && y.slot.indexOf(q.slot) !== -1 && out.indexOf(q.id) === -1; });
       c = c.map(function (q) { return [st['n:' + q.id] || 0, Math.random(), q.id]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
       out.push(c[0][2]);
     });
@@ -111,16 +112,16 @@
     if (m && Y.slots[m[1]]) return deneme(app, { id: null, title: Y.slots[m[1]] + ' · yazılı sorular', ids: Y.sorular.filter(function (q) { return q.slot === +m[1]; }).map(function (q) { return q.id; }) });
     var d = Y.denemeler.filter(function (x) { return x.id === arg; })[0];
     if (d) return deneme(app, d);
-    var st = load(), bicim = '5 anlatma + 2 kod yazma';
+    var st = load(), bicim = '20 desen + 40 tanım + 40 kod';
     document.title = 'Yazılı prova · MBP205';
-    app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1><p class="lead">Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: unuttuğun kavramları gör, sonra model cevapla karşılaştır.</p></header>' +
+    app.innerHTML = '<header class="kapak"><h1>Yazılı prova</h1><p class="lead">Her deneme 7 soru: 1 tasarım deseni (20 puan), 4 tanım (40 puan), 2 kod yazma (40 puan). Cevabını kâğıda yazar gibi yaz, <b>Puanla</b>\'ya bas: unuttuğun kavramları gör, sonra model cevapla karşılaştır.</p></header>' +
       '<div class="yz-list">' + Y.denemeler.map(function (x) { return kart('#yazili/' + x.id, x.title, bicim, st['best100:' + x.id]); }).join('') +
       kart('#yazili/rastgele', 'Rastgele yazılı', 'Az çalıştığın sorular önce gelir', st['best100:rastgele']) + '</div>' +
       '<h2 class="yz-h">Konuya göre çalış</h2><nav class="oz-nav">' + Object.keys(Y.slots).map(function (k) {
         var n = Y.sorular.filter(function (q) { return q.slot === +k; }).length;
         return '<a class="btn-link" href="#yazili/konu-' + k + '">' + esc(Y.slots[k]) + ' (' + n + ')</a>';
       }).join('') + '</nav>' +
-      '<p class="yz-not">Soru sayısı ve puan dağılımı tahmindir. Kod sorularında puanın çoğu <code>extends</code> gibi anahtar kelimelerden gelir. Otomatik puan yalnız bunların geçip geçmediğine bakar; kodun çalışıp çalışmadığını denetlemez.</p>';
+      '<p class="yz-not">Soru sayısı tahmindir. Desenlerin kodu sorulmaz, kod soruları öteki konulardan gelir. Kod sorularında puanın çoğu <code>extends</code> gibi anahtar kelimelerden gelir. Otomatik puan yalnız bunların geçip geçmediğine bakar; kodun çalışıp çalışmadığını denetlemez.</p>';
     window.scrollTo(0, 0);
   }
 
@@ -129,9 +130,14 @@
     document.title = d.title + ' · MBP205';
     app.innerHTML = '<p><a href="#yazili">← Yazılı prova</a></p><h1>' + esc(d.title) + '</h1>' +
       qs.map(function (q, i) {
-        return '<section class="yz-q" data-i="' + i + '"><span class="tag">' + (i + 1) + '. soru · ' + esc(Y.slots[q.slot]) + ' · ' + (q.tur === 'kod' ? 'kod yazma · ' : '') + q.puan + ' puan</span>' +
+        var bas = '';
+        if (d.id && (!i || qs[i - 1].tur !== q.tur)) {   // yalnız denemelerde: bölüm başlığı ve o bölümün puanı
+          var b = qs.filter(function (x) { return x.tur === q.tur; });
+          bas = '<div class="section-title"><h2>' + BOLUM[q.tur] + '</h2><span class="sp">' + b.length + ' soru · <span data-bolum="' + q.tur + '"></span>' + b.reduce(function (t, x) { return t + x.puan; }, 0) + ' puan</span></div>';
+        }
+        return bas + '<section class="yz-q" data-i="' + i + '"><span class="tag">' + (i + 1) + '. soru · ' + esc(Y.slots[q.slot]) + ' · ' + (q.tur === 'kod' && !d.id ? 'kod yazma · ' : '') + q.puan + ' puan</span>' +
           '<div class="soru">' + md(q.q) + '</div>' +
-          (q.tur === 'kod' ? '<textarea class="kod" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Java kodunu buraya yaz (main gerekmez)">' : '<textarea placeholder="Cevabını buraya yaz: tanım, maddeler ve kısa bir örnek">') + esc(st['c:' + q.id] || '') + '</textarea>' +
+          (q.tur === 'kod' ? '<textarea class="kod" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Java kodunu buraya yaz (main gerekmez)">' : '<textarea placeholder="' + (q.slot === 12 ? 'Cevabını buraya yaz: tanım, ne iş yapar, grubu ve bir örnek' : 'Cevabını buraya yaz: tanım, maddeler ve kısa bir örnek') + '">') + esc(st['c:' + q.id] || '') + '</textarea>' +
           '<div class="yz-bar"><button type="button" class="pri yz-grade">Puanla</button><button type="button" class="yz-show">Model cevabı göster</button><span class="n"></span><span class="yz-score" hidden></span></div>' +
           '<div class="yz-res"></div><div class="yz-model" hidden></div></section>';
       }).join('') +
@@ -141,6 +147,10 @@
     function total() {
       var t = 0, n = 0; Object.keys(scores).forEach(function (k) { t += scores[k]; n++; });
       app.querySelector('.yz-tot').textContent = n ? fmt(t) : '–';
+      app.querySelectorAll('[data-bolum]').forEach(function (e) {
+        var p = qs.filter(function (q) { return q.tur === e.dataset.bolum && scores[q.id] != null; });
+        e.textContent = p.length ? fmt(p.reduce(function (s, q) { return s + scores[q.id]; }, 0)) + ' / ' : '';
+      });
       if (d.id && n === qs.length) { var b = load()['best100:' + d.id]; if (b == null || t > b) save('best100:' + d.id, t); }
     }
     app.querySelectorAll('.yz-q').forEach(function (box) {
@@ -174,6 +184,7 @@
             var parts = p.split(/\s*•\s+/).filter(Boolean);
             return p.indexOf('• ') === -1 ? '<p>' + md(p) + '</p>' : (p.trim().indexOf('•') === 0 ? '' : '<p>' + md(parts.shift()) + '</p>') + '<ul>' + parts.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>';
           }).join('') +
+          (q.slot === 12 ? '<small>Desenin koddaki hâli (sınavda kodu istenmiyor, anlamak için):</small>' : '') +
           '<pre class="code">' + (window.VizeHL ? window.VizeHL(q.kod) : esc(q.kod)) + '</pre>' +
           (q.out ? '<small>Çıktı:</small><pre class="out">' + esc(q.out) + '</pre>' : '');
       });
