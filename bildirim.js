@@ -148,7 +148,7 @@
         : '<label>Ders adı ya da kodu<input name="ders" required maxlength="100" pattern=".*\\S.*"></label><div class="eslesme" aria-live="polite"></div>' +
         '<label>Bölüm / üniversite (isteğe bağlı)<input name="bolum" maxlength="120"></label><label>Sınav tarihi (isteğe bağlı)<input type="date" name="tarih" max="9999-12-31"></label>') +
       '<label>Not (isteğe bağlı, en çok 300 karakter)<textarea name="not" maxlength="300" rows="3"></textarea></label>' +
-      '<small>Kullanım kaydı kapalıyken de bildirimin gider; adın ve kişi numaran gönderilmez.</small>' +
+      '<small>“Beni kaydetme” açıkken de bildirimin gider, adın ve kişi numaran gönderilmez.</small>' +
       '<p role="status"></p><div><button type="button">Vazgeç</button> <button type="submit">Gönder</button></div></form>';
     document.body.append(d);
     const f = d.querySelector('form'), durum = f.querySelector('p'), gonder = f.querySelector('[type=submit]');

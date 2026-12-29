@@ -1,5 +1,7 @@
 # Devir notu
 
+
+**29.12.2026 16:20, kullanım kaydı eski hâline döndü (Deniz'in kararı):** varsayılan açık, "Beni kaydetme" ile kapanır; kapatanın tercihi korunur. Aşağıda ve bildirim.md'de "varsayılan kapalı" denen yerler artık geçerli değil.
 ## Şu anki durum (29 Aralık 2026)
 - **Bitti, yayında değil (`bildirim` dalı):** "Bu yanlış", "Dersim yok" ve panel sekmeleri. İkinci görev de yapıldı: 12 ders + ana sayfa telefon/masaüstü, iki tema, çevrimdışı ve "Beni kaydetme" açıkken denendi; `main` ile yan yana davranış ve kullanım kaydı aynı. Bir hata düzeltildi (`bildirim.js`: gönderim sürerken gelen ikinci bildirim bir dakika bekliyordu).
 - **Bitti, yayında değil: Gizlilik.** Kullanım kaydı varsayılan kapalı, "Kaydı aç" ister; eski sonuçlar ayrı ve işaretsiz kutu. Ağ istekleri sayılarak denendi. Görüntü `docs/bildirim/6-onay.png`. Bu iş ayrı commit olarak kalmalı (istenirse geri alınacak).

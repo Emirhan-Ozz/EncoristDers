@@ -38,7 +38,7 @@
   /* ---------- Çerçeve ---------- */
   var SEKME = { genel: 'Genel', bildirim: 'Bildirimler', istek: 'İstenen dersler', kisiler: 'Kişiler', dersler: 'Dersler', nerdhouse: 'NerdHouse', akis: 'Akış', sorular: 'Zor sorular', eski: '28 Aralık öncesi' };
   function cerceve() {
-    var say = localStorage.getItem('encorist-takip-kapali') !== '0'; /* kayıt yalnız '0' iken açık */
+    var say = localStorage.getItem('encorist-takip-kapali') === '1';
     kok.innerHTML = '<div class="ust"><h1>Panel</h1><select id="gun" aria-label="Zaman aralığı">' + [[1, 'Son 24 saat'], [7, 'Son 7 gün'], [30, 'Son 30 gün'], [3650, 'Tümü']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === D.gun ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
       '</select><button class="d" data-is="yenile">Yenile</button><button class="d" data-is="csv">CSV indir</button><button class="d" data-is="say">' + (say ? 'Bu cihazı say' : 'Bu cihazı sayma') + '</button><button class="d" data-is="cik">Çıkış</button></div>' +
       '<div class="sekme" role="tablist">' + Object.keys(SEKME).map(function (s) { return '<button role="tab" data-sekme="' + s + '">' + SEKME[s] + '</button>'; }).join('') + '</div><div id="ic"><p class="sus">Yükleniyor…</p></div>';
@@ -213,7 +213,7 @@
     if (i === 'devam') akis(true);
     if (i === 'csv') csv();
     if (i === 'cik') { anahtar(''); D.kisi = null; giris(); }
-    if (i === 'say') { var k = localStorage.getItem('encorist-takip-kapali') !== '0'; localStorage.setItem('encorist-takip-kapali', k ? '0' : '1'); b.textContent = k ? 'Bu cihazı sayma' : 'Bu cihazı say'; }
+    if (i === 'say') { var k = localStorage.getItem('encorist-takip-kapali') === '1'; if (k) localStorage.removeItem('encorist-takip-kapali'); else localStorage.setItem('encorist-takip-kapali', '1'); b.textContent = k ? 'Bu cihazı sayma' : 'Bu cihazı say'; }
     if (i === 'sil') sor(b.dataset.ad + ' adlı kişinin bütün kayıtları kalıcı olarak silinsin mi?', 'Sil', function () { iste('/sil', { id: D.kisi }).then(function () { D.kisi = null; yukle(); }, hata); });
   });
   kok.addEventListener('change', function (e) {
