@@ -282,10 +282,30 @@
     var order = { mc: 0, fill: 1, code: 2, open: 3 };
     return picked.sort(function (a, b) { return (order[a.type] - order[b.type]) || (topicIndex(a.topic) - topicIndex(b.topic)); });
   }
+  // Rastgele genel sınav: C.sinav.konular'daki her konudan bir soru (kod kadarı kod tamamlama, kalanı test) + tek bir desenin soruları
+  function randomSinav() {
+    var X = C.sinav, seen = getSeen();
+    function havuz(type, tids) {
+      var out = [];
+      tids.forEach(function (tid) { TQ[tid].forEach(function (q) { if (q.type === type && !(type === 'mc' && q.code)) out.push(copy(q, { topic: tid })); }); });
+      return freshFirst(out);
+    }
+    var konular = X.konular.map(function (tids) { return { tids: tids }; });
+    havuz('code', [].concat.apply([], X.konular)).forEach(function (q) {   // az görülen kod soruları önce, her biri başka konudan
+      var k = konular.filter(function (x) { return x.tids.indexOf(q.topic) !== -1; })[0];
+      if (!k.kod && konular.filter(function (x) { return x.kod; }).length < X.kod) k.kod = q;
+    });
+    var ds = EXAMS.filter(function (e) { return e.id === X.desen; })[0].questions, gor = {};
+    ds.forEach(function (q) { gor[q.alt] = (gor[q.alt] || 0) + (seen[sig(q)] || 0); });
+    var alt = shuffle(Object.keys(gor)).sort(function (a, b) { return gor[a] - gor[b]; })[0];
+    return ds.filter(function (q) { return q.alt === alt; }).map(function (q) { return copy(q, { sec: 'desen' }); })
+      .concat(konular.filter(function (k) { return !k.kod; }).map(function (k) { return copy(havuz('mc', k.tids)[0], { sec: 'tanim' }); }))
+      .concat(konular.filter(function (k) { return k.kod; }).map(function (k) { return copy(k.kod, { sec: 'kod' }); }));
+  }
   TESTS.push({
     id: 'rastgele', group: 'vize', title: C.randomTitle || 'Rastgele test', desc: C.randomDesc || 'Her açılışta farklı sorular.',
-    mode: 'exam', random: true, showTopic: true, count: (C.randomMix || []).length || 10,
-    build: C.randomMix ? randomMixed : function () {
+    mode: 'exam', random: true, showTopic: true, count: C.sinav ? C.sinav.count : (C.randomMix || []).length || 10,
+    build: C.sinav ? randomSinav : C.randomMix ? randomMixed : function () {
       var nOpen = RX.open || 0;
       if (RX.openMax) nOpen += Math.floor(Math.random() * (RX.openMax - nOpen + 1));
       var qs = pickSpread(poolOf('mc'), (RX.mc || 0) - (nOpen - (RX.open || 0)));
@@ -337,6 +357,7 @@
   /* ---------- Genel tekrar ---------- */
   function renderBlock(b) {
     switch (b.t) {
+      case 'h': return '<h3>' + fmt(b.text) + '</h3>';
       case 'p': return '<p>' + fmt(b.text) + '</p>';
       case 'ul': return '<ul>' + b.items.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
       case 'code': return codeBlock(b.code, b.out);
@@ -415,7 +436,7 @@
       (Object.keys(getWrong()).length ? group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') : '') +
       group(C.hocaTitle || 'Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
       group('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.') +
-      group('Karma denemeler', 'vize', 'Bütün konulardan, 100 puan üzerinden. Cevaplar sonda topluca puanlanır.') +
+      group('Genel sınavlar', 'vize', 'Bütün konular + 1 desen, 100 puan üzerinden. Cevaplar sonda topluca puanlanır.') +
       group('Ek pratik', 'ek');
   }
 
@@ -479,7 +500,8 @@
     return '<div class="q" id="q-' + i + '">' + top + body + '</div>';
   }
 
-  var SECTION_NAMES = { mc: 'Test', fill: 'Boşluk doldurma', code: 'Kod tamamlama', open: 'Yazma' };
+  var SECTION_NAMES = { desen: 'Tasarım deseni', tanim: 'Tanım', kod: 'Kod tamamlama', mc: 'Test', fill: 'Boşluk doldurma', code: 'Kod tamamlama', open: 'Yazma' };
+  function secOf(q) { return q.sec || q.type; }   // denemelerde bölüm: sec varsa o, yoksa soru türü
 
   function renderTest(id) {
     var t = TESTS.filter(function (x) { return x.id === id; })[0];
@@ -506,12 +528,12 @@
     var body = '';
     var lastType = null;
     qs.forEach(function (q, i) {
-      if (exam && q.type !== lastType) {
-        var idx = qs.map(function (x, k) { return x.type === q.type ? k : -1; }).filter(function (k) { return k >= 0; });
+      if (exam && secOf(q) !== lastType) {
+        var idx = qs.map(function (x, k) { return secOf(x) === secOf(q) ? k : -1; }).filter(function (k) { return k >= 0; });
         var pts = idx.reduce(function (s, k) { return s + qPoints(qs[k]); }, 0);
         var range = idx.length > 1 ? 'Soru ' + (idx[0] + 1) + '–' + (idx[idx.length - 1] + 1) : 'Soru ' + (idx[0] + 1);
-        body += '<div class="section-title"><h2>' + SECTION_NAMES[q.type] + '</h2><span class="sp">' + range + ' · ' + pts + ' puan</span></div>';
-        lastType = q.type;
+        body += '<div class="section-title"><h2>' + SECTION_NAMES[secOf(q)] + '</h2><span class="sp">' + range + ' · ' + pts + ' puan</span></div>';
+        lastType = secOf(q);
       }
       body += qHtml(q, i);
     });
@@ -706,18 +728,20 @@
     S.submitted = true;
     S.qs.forEach(function (q, i) { S.res[i] = grade(i); showResult(i); });
 
-    var sec = { mc: [0, 0], fill: [0, 0], code: [0, 0], open: [0, 0] };
+    var sec = {}, tum = 0;
+    Object.keys(SECTION_NAMES).forEach(function (k) { sec[k] = [0, 0]; });
     var wrong = [];
     S.qs.forEach(function (q, i) {
       var p = qPoints(q);
-      sec[q.type][0] += p * S.res[i].frac;
-      sec[q.type][1] += p;
+      sec[secOf(q)][0] += p * S.res[i].frac;
+      sec[secOf(q)][1] += p;
+      tum += p * S.res[i].frac;
       if (!S.res[i].ok) wrong.push(i);
     });
-    var total = Math.round(sec.mc[0] + sec.fill[0] + sec.code[0] + sec.open[0]);
+    var total = Math.round(tum);
     saveBest(S.t.id, total);
 
-    var rows = ['mc', 'fill', 'code', 'open'].filter(function (k) { return sec[k][1] > 0; }).map(function (k) {
+    var rows = Object.keys(SECTION_NAMES).filter(function (k) { return sec[k][1] > 0; }).map(function (k) {
       var got = Math.round(sec[k][0]), max = sec[k][1];
       return '<div class="row"><span>' + SECTION_NAMES[k] + '</span><div class="bar"><span style="width:' + Math.round(100 * got / max) + '%"></span></div>' +
         '<span class="v">' + got + ' / ' + max + '</span></div>';

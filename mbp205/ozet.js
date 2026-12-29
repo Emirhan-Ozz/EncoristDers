@@ -152,15 +152,39 @@
         { b: 'Map', k: 'Map<Integer, String> m = new HashMap<>();\nm.put(35, "Izmir");\nSystem.out.println(m.get(35));' }]
     },
     {
-      id: 'spring', title: 'Spring Boot ve MVC',
-      tanim: '**Spring** bir Java framework\'üdür. **Spring Boot** onu hazır ayarlarla ve **gömülü Tomcat** sunucusuyla getirir.',
-      maddeler: ['**Model:** veri (`Book`).', '**View:** kullanıcının gördüğü ekran.', '**Controller:** isteği alır, ikisi arasında aracıdır (`BookController`).', '**CRUD:** ekleme, okuma, güncelleme, silme.'],
-      kodlar: [{ b: 'controller', k: '@RestController\npublic class BookController {\n    @Autowired\n    private BookRepo bookRepo;\n\n    @GetMapping("/getAllBooks")\n    public List<Book> getAllBooks() {\n        return bookRepo.findAll();\n    }\n}' }]
+      id: 'spring', title: 'Spring, Spring Boot ve MVC',
+      tanim: '**Spring**, Java ile büyük uygulamalar geliştirmek için kullanılan bir framework\'tür. **Spring Boot**, Spring\'in üzerine kurulu, onu hazır ayarlarla kullandıran araçtır.',
+      tablo: [
+        ['', 'Spring', 'Spring Boot'],
+        ['Nedir?', 'Java framework\'ü (hazır çatı)', 'Spring\'in **üzerine kurulu** araç; onun yerine geçmez'],
+        ['Ne yapar?', 'Nesneleri (**bean**) üretir, yönetir, birbirine bağlar', 'Ayarları **otomatik** yapar, **Tomcat**\'i hazır getirir'],
+        ['Nerede kullanılır?', 'Web uygulamaları, banka ve alışveriş gibi kurumsal sistemler', 'Hızla çalışması istenen web uygulamaları ve servisler']
+      ],
+      maddeler: [
+        '**Dependency injection:** sınıfın ihtiyacı olan nesne `new` ile üretilmez, Spring **dışarıdan verir** (`@Autowired`).',
+        '**IoC:** nesne üretme ve yönetme kontrolü bizden Spring\'e geçer.',
+        '"Tomcat kullandık ama biz seçmedik": sunucuyu Spring Boot getirdi.',
+        '**MVC:** **Model** veri (`Book`), **View** ekran, **Controller** isteği alan aracı (`BookController`).',
+        '**CRUD:** ekleme, okuma, güncelleme, silme.'
+      ],
+      kodlar: []
     },
     {
       id: 'desen', title: 'Tasarım desenleri (GoF)',
-      tanim: 'Yazılımda sık karşılaşılan tasarım problemlerine verilmiş **tekrar kullanılabilir çözüm kalıplarıdır**. GoF (Gang of Four), 23 deseni anlatan kitabın dört yazarıdır.',
-      maddeler: ['**Yaratımsal:** nesne nasıl oluşturulur (Singleton, Factory Method, Builder).', '**Yapısal:** sınıflar nasıl birleştirilir (Adapter, Decorator, Facade).', '**Davranışsal:** nesneler nasıl haberleşir (Observer, Strategy, State).', 'Finalde sorulacak 5 desen açıklanınca buraya ayrıntısı eklenecek.'],
+      tanim: 'Yazılımda sık karşılaşılan tasarım problemlerine verilmiş **tekrar kullanılabilir çözüm kalıplarıdır**. GoF (Gang of Four), 23 deseni anlatan kitabın dört yazarıdır. Finalde aşağıdaki 5 desenden **1 tanesi** sorulacak (20 puan).',
+      tablo: [
+        ['Desen', 'Nedir?', 'Ne yapar?', 'Nerede kullanılır?'],
+        ['Factory (fabrika)', 'Nesne üretme işini **tek yerde** toplayan desen', 'İstenen **türe göre** doğru nesneyi üretip verir', 'Türün çalışırken belli olduğu yerlerde: kargo türü, oyun karakteri, belge türü'],
+        ['Observer (gözlemci)', 'Bir nesnedeki **değişikliği** abone olan nesnelere duyuran desen', 'Durum değişince bütün **abonelere haber** verir', 'Bildirim ve olay sistemlerinde: YouTube aboneliği, buton tıklaması'],
+        ['Strategy (strateji)', 'Aynı işi yapan **algoritmaları** ayrı sınıflara koyan desen', 'İşin yapılış yolunu **çalışırken** seçtirir ve değiştirir', 'Birden çok yolu olan işlerde: ödeme yöntemi, harita rotası'],
+        ['Singleton (tek nesne)', 'Bir sınıftan **yalnız bir nesne** oluşmasını sağlayan desen', 'Herkese **aynı nesneyi** verir', 'Tek olması gereken şeylerde: ayarlar, veritabanı bağlantısı, log'],
+        ['Builder (inşa edici)', 'Çok parçalı, **karmaşık** nesneyi kuran desen', 'Parçaları **adım adım** ekler, sonda hazır nesneyi verir', 'Çok seçenekli nesnelerde: hamburger siparişi, bilgisayar, rapor']
+      ],
+      maddeler: [
+        'Cevapta üç şey yeterli: **ne olduğu**, **ne yaptığı**, **nerede kullanıldığı**. Kodu sorulmaz.',
+        '**Factory / Builder:** Factory hangi nesnenin üretileceğini seçer, Builder tek nesneyi parça parça kurar.',
+        '**Strategy / Observer:** Strategy işin nasıl yapılacağını değiştirir, Observer değişikliği kimin duyacağını yönetir.'
+      ],
       kodlar: []
     }
   ];
@@ -240,14 +264,14 @@
      Yeni konu anlatımı eklenince ilgili satıra k yaz; k boşsa kartta "Konu anlatımı henüz eklenmedi" yazar. */
   var FINAL_MODE = true;
   var FINAL = [
-    { t: 'Tasarım desenleri (GoF)', m: ['Hoca 5 desen seçti, sunumlar bitince açıklayacak. Finalde bunlardan **1 tanesi** sorulacak.'], k: [['#tekrar/desen', 'Genel bakış'], ['#test/konu-desen', 'Test']] },
-    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
+    { t: 'Tasarım desenleri (GoF)', m: ['Seçilen 5 desen: **Factory, Observer, Strategy, Singleton, Builder**', 'Finalde **1 tanesi** sorulacak (20 puan): ne olduğu, ne yaptığı, nerede kullanıldığı.'], k: [['#tekrar/desen', 'Konu'], ['#ozet/desen', 'Kısa özet'], ['#test/desenler', 'Çalışma testi'], ['#yazili/desenler', 'Yazılı çalışma']] },
+    { t: 'NTP\'nin temel prensipleri', m: ['Kalıtım, çok biçimlilik, soyutlama, kapsülleme'], k: [['#yazili/konu-0', 'Dördü birden'], ['#tekrar/kalitim', 'Kalıtım'], ['#tekrar/polimorfizm', 'Çok biçimlilik'], ['#tekrar/soyutlama', 'Soyutlama'], ['#tekrar/kapsulleme', 'Kapsülleme']] },
     { t: 'Soyut sınıf ve arayüz', m: ['Tahtadaki karşılaştırma tablosu aşağıda.'], k: [['#tekrar/soyut', 'Soyut sınıf'], ['#tekrar/arayuz', 'Arayüz'], ['#tekrar/karsilastirma', 'Farkları'], ['#tekrar/kargo', 'Kargo Projesi']] },
     { t: 'Generic (jenerik) sınıflar', m: ['Örnek: `Kitap<T>`'], k: [['#tekrar/generic', 'Konu'], ['#test/konu-generic', 'Test'], ['#yazili/konu-8', 'Yazılı']] },
     { t: 'Exception handling (hata yakalama)', m: ['`try` – `catch` – `finally`'], k: [['#tekrar/exception', 'Konu'], ['#test/konu-exception', 'Test'], ['#yazili/konu-9', 'Yazılı']] },
     { t: 'List, HashSet, HashMap', m: ['Farkları ve hangisinin ne zaman kullanılacağı'], k: [['#tekrar/koleksiyon', 'Konu'], ['#test/konu-koleksiyon', 'Test'], ['#yazili/konu-10', 'Yazılı']] },
     { t: 'UML', m: ['Sınıf diyagramı'], k: [['#tekrar/uml', 'Konu'], ['#test/konu-uml', 'Test'], ['#yazili/konu-7', 'Yazılı']] },
-    { t: 'Spring Boot', m: ['**MVC:** Model (data), View, Controller', '"Spring başka bir şey" · "Tomcat kullandık ama biz seçmedik"'], k: [['#tekrar/spring', 'Konu'], ['#test/konu-spring', 'Test'], ['#yazili/konu-11', 'Yazılı']] }
+    { t: 'Spring ve Spring Boot', m: ['Tanım beklenir: ikisi nedir, farkları ne. **MVC:** Model (data), View, Controller', '"Spring başka bir şey" · "Tomcat kullandık ama biz seçmedik"'], k: [['#tekrar/spring', 'Konu'], ['#test/konu-spring', 'Test'], ['#yazili/konu-11', 'Yazılı']] }
   ];
   /* Final tahtasındaki tablo, satır satır */
   var TAHTA_TABLO = [
@@ -268,12 +292,11 @@
     ['Arayüz', '`interface Ucabilir`', '`class Kus implements Ucabilir`'],
     ['Generic', '`class Kutu<T>`', '`Kutu<Integer>`'],
     ['Hata yakalama', '`try { } catch (Exception e) { } finally { }`', '`throw new`, `throws`, `extends Exception`'],
-    ['Koleksiyonlar', '`HashMap<Integer, String>`', '`put`, `get` · List ve Set için `add`'],
-    ['Spring Boot', '`@RestController`', '`@GetMapping("/adres")`, `@Autowired`']
+    ['Koleksiyonlar', '`HashMap<Integer, String>`', '`put`, `get` · List ve Set için `add`']
   ];
   function renderFinal(app) {
     document.title = 'Final konuları · MBP205';
-    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">5 Ocak, 14:45. Vizedeki gibi: birkaç anlatma, birkaç kod yazma sorusu (yaklaşık 7 soru). Aşağıda hocanın tahtaya yazdığı 8 başlık var.</p></header>' +
+    app.innerHTML = '<header class="kapak"><h1>Final konuları</h1><p class="lead">5 Ocak, 14:45. Puanlama: <b>20 tasarım deseni, 40 tanım, 40 kod yazma</b>. Desenlerden ve Spring’den kod sorulmaz, tanım sorulur. Aşağıda hocanın tahtaya yazdığı 8 başlık var.</p></header>' +
       '<div class="fn-grid">' + FINAL.map(function (f, i) {
         return '<section class="oz-card fn" id="fn-' + (i + 1) + '"><h2><span>' + (i + 1) + '</span>' + esc(f.t) + '</h2>' +
           f.m.map(function (x) { return '<p>' + md(x) + '</p>'; }).join('') +

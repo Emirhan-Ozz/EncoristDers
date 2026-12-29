@@ -101,6 +101,13 @@ public class Main {
 
 # =================================================================== spring
 topic('spring')
+mc('Spring nedir?', ['Java ile büyük uygulamalar geliştirmek için kullanılan bir framework', 'Java\'nın içindeki bir döngü çeşidi', 'Tomcat\'in veritabanı', 'Yalnız ekran tasarlayan bir program', 'UML çizim aracı'], 0, 'Framework: üzerine kendi kodunu yazdığın hazır çatı.')
+mc('Spring framework\'ün temel işi nedir?', ['Uygulamadaki nesneleri üretip birbirine bağlamak', 'Java kodunu C#\'a çevirmek', 'Derleme hatalarını düzeltmek', 'Sınıf diyagramı çizmek', 'Dizileri sıralamak'], 0, 'Nesneleri biz tek tek `new` ile üretip bağlamayız, Spring yapar.')
+mc('Dependency Injection (bağımlılık enjeksiyonu) ne demektir?', ['Sınıfın ihtiyaç duyduğu nesnenin dışarıdan verilmesi', 'Bir sınıfın iki sınıftan birden kalıtım alması', 'Hatanın metot dışına fırlatılması', 'Nesnenin bütün alanlarının public yapılması', 'Projeye virüs taraması eklenmesi'], 0, 'H12\'de `@Autowired` ile BookRepo nesnesini Spring verdi.')
+mc('Spring\'deki IoC (Inversion of Control) fikri neyi anlatır?', ['Nesne üretme ve yönetme işinin Spring\'e bırakılmasını', 'Döngünün sondan başa çalışmasını', 'Alt sınıfın üst sınıfa dönüşmesini', 'İstemci ile sunucunun yer değiştirmesini', 'try bloğunun catch\'ten sonra çalışmasını'], 0, 'Kontrol bizden framework\'e geçer: tersine çevrilir.')
+mc('Spring\'in ürettiği ve yönettiği nesneye ne ad verilir?', ['Bean', 'Token', 'Thread', 'Generic', 'Entry'], 0, 'Bean\'leri Spring üretir, saklar ve gereken yere verir.')
+mc('Spring en çok nerede kullanılır?', ['Web uygulamaları ve kurumsal sistemlerde', 'Fotoğraf düzenlemede', 'İşletim sistemi çekirdeği yazmada', 'Mikrodenetleyici programlamada', 'Metin belgesi biçimlendirmede'], 0, 'Banka, alışveriş sitesi, web servisi gibi büyük projelerde.')
+mc('Spring Boot yerine düz Spring kullansaydık ne değişirdi?', ['Ayarların ve sunucunun çoğunu biz hazırlardık', 'Java yerine başka bir dil yazardık', 'Nesne kullanamazdık', 'Controller yazamazdık', 'Veritabanına hiç bağlanamazdık'], 0, 'Spring Boot otomatik yapılandırma ve gömülü Tomcat getirir; işi yapan yine Spring\'dir.')
 mc('Spring Boot için hangisi doğrudur?', ['Spring\'i hazır ayarlarla kolayca kullanmayı sağlar', 'Spring ile hiçbir ilgisi yoktur', 'Bir programlama dilidir', 'Bir veritabanıdır', 'Java\'nın eski adıdır'], 0, 'Spring framework\'tür; Spring Boot onun üzerine kuruludur.')
 mc('Derste "Tomcat kullandık ama biz seçmedik" denmesinin sebebi nedir?', ['Spring Boot\'un Tomcat\'i hazır (gömülü) getirmesi', 'Tomcat\'in Java\'nın parçası olması', 'Tomcat\'in bir veritabanı olması', 'Tomcat\'in Windows ile gelmesi', 'Projede hiç sunucu olmaması'], 0, 'Otomatik yapılandırma sunucuyu da ayarlar.')
 mc('MVC\'nin açılımı nedir?', ['Model – View – Controller', 'Main – Variable – Class', 'Method – Value – Code', 'Model – Version – Control', 'Map – View – Collection'], 0, 'Veri – ekran – aradaki denetleyici.')
@@ -120,9 +127,24 @@ mc('Tasarım deseni nedir?', ['Sık karşılaşılan tasarım problemlerine tekr
 mc('GoF (Gang of Four) kimlerdir?', ['23 deseni anlatan kitabın dört yazarı', 'Java\'yı geliştiren ekip', 'Dört temel prensibin adı', 'Spring Boot\'un kurucuları', 'Dört sınıf çeşidi'], 0, 'Gamma, Helm, Johnson, Vlissides.')
 mc('GoF desenleri hangi üç gruba ayrılır?', ['Yaratımsal, yapısal, davranışsal', 'Soyut, somut, genel', 'Public, private, protected', 'Model, view, controller', 'Liste, küme, harita'], 0, 'Creational, structural, behavioral.', why={3: 'Bu MVC\'dir.'})
 mc('Nesnenin **nasıl oluşturulacağıyla** ilgilenen desen grubu hangisidir?', ['Yaratımsal', 'Yapısal', 'Davranışsal', 'Soyut', 'Jenerik'], 0, 'Singleton, Factory Method, Builder bu gruptadır.')
-mc('Bir sınıftan yalnız **bir** nesne oluşmasını sağlayan desen hangisidir?', ['Singleton', 'Observer', 'Adapter', 'Decorator', 'Strategy'], 0, 'private yapıcı + static getInstance().')
-mc('Bir nesne değiştiğinde abonelerine haber veren desen hangisidir?', ['Observer', 'Singleton', 'Builder', 'Facade', 'Prototype'], 0, 'Davranışsal gruptadır.')
 mc('Uyumsuz iki arayüzü birlikte çalıştıran desen hangisidir?', ['Adapter', 'Singleton', 'Memento', 'State', 'Builder'], 0, 'Priz dönüştürücü gibi; yapısal gruptadır.')
+# --- durumdan deseni bul
+mc('Kargo programında türü verince doğru kargo nesnesini üreten **tek bir yer** isteniyor. Hangi desen uygundur?', ['Factory', 'Singleton', 'Observer', 'Strategy', 'Builder'], 0, 'İstenen türe göre nesne üretmek fabrikanın işidir.', why={4: 'Builder tür seçmez, tek nesneyi adım adım kurar.'})
+mc('Bir nesne değiştiğinde abonelerine haber veren desen hangisidir?', ['Observer', 'Singleton', 'Builder', 'Facade', 'Prototype'], 0, 'Yayıncı değişir, gözlemciler haber alır.')
+mc('Ürünün fiyatı düşünce onu takip eden bütün kullanıcılara mesaj gidiyor. Hangi desen kullanılmıştır?', ['Observer', 'Factory', 'Strategy', 'Singleton', 'Builder'], 0, 'Ürün yayıncı, kullanıcılar gözlemcidir.')
+mc('Haritada rota; araba, yürüyüş ya da bisiklet seçimine göre başka türlü hesaplanıyor ve seçim **çalışırken** değişiyor. Hangi desen uygundur?', ['Strategy', 'Observer', 'Singleton', 'Builder', 'Factory'], 0, 'Her hesaplama yolu ayrı bir stratejidir.', why={4: 'Factory nesne üretir; burada istenen, işin yapılış yolunu değiştirmek.'})
+mc('Bir sınıftan yalnız **bir** nesne oluşmasını sağlayan desen hangisidir?', ['Singleton', 'Observer', 'Adapter', 'Decorator', 'Strategy'], 0, 'Her isteyene aynı nesne verilir.')
+mc('Bütün sınıflar aynı veritabanı bağlantısını kullanmalı, ikincisi oluşmamalı. Hangi desen uygundur?', ['Singleton', 'Builder', 'Observer', 'Factory', 'Strategy'], 0, 'Tek nesne, herkes için ortak.')
+mc('`Bilgisayar` nesnesinin çoğu isteğe bağlı 10 parçası var. Yalnız istenen parçaları ekleyerek kurmak için hangi desen uygundur?', ['Builder', 'Observer', 'Strategy', 'Singleton', 'Factory'], 0, 'Adım adım, isteğe göre kurma işi Builder\'ındır.', why={4: 'Factory hangi türün üretileceğini seçer, parçaları tek tek eklemez.'})
+# --- faydaları ve farkları
+mc('Factory kullanılan programa yeni bir ürün türü ekleniyor. Nesneyi isteyen kodda ne değişir?', ['Bir şey değişmez; yeni sınıf yazılır, fabrikaya eklenir', 'Bütün `new` satırları tek tek düzeltilir', 'Bütün eski ürün sınıfları silinir', 'Kod her ürün için yeniden yazılır', 'Ürünlerin hepsi tek nesneye çevrilir'], 0, 'Üretim tek yerde olduğu için değişiklik de tek yerdedir.')
+mc('Observer deseninde yayıncı ile gözlemciler arasındaki ilişki nasıldır?', ['Bire çok: bir yayıncı, birçok gözlemci', 'Bire bir: her yayıncıya tek gözlemci', 'Gözlemci yayıncının alt sınıfıdır', 'Aralarında hiçbir ilişki yoktur', 'Yayıncı gözlemcinin içinde tanımlanır'], 0, 'Bir değişiklik bütün abonelere duyurulur.')
+mc('Strategy kullanmak hangi sorunu azaltır?', ['Her seçenek için uzayan if–else zincirini', 'Bellekte birden çok nesne bulunmasını', 'Sınıfların paketlere ayrılmasını', 'Hataların catch ile yakalanmasını', 'Arayüzlerin gövdesiz metot içermesini'], 0, 'Yeni seçenek için yeni sınıf yazılır, eski koda dokunulmaz.')
+mc('Builder deseni en çok hangi sorunu çözer?', ['Çok parametreli, okunması zor yapıcıları', 'Programın çalışırken hata vermesini', 'Aynı nesnenin herkesçe paylaşılmasını', 'Abonelere geç haber gitmesini', 'Arayüzün birden çok sınıfta kullanılmasını'], 0, '`new Hamburger(true, false, true, 2)` yerine adları belli adımlar yazılır.')
+mc('Factory ile Builder arasındaki fark nedir?', ['Factory hangi nesnenin üretileceğini seçer, Builder tek nesneyi adım adım kurar', 'Factory davranışsal, Builder yapısal gruptadır', 'Factory tek nesne üretir, Builder abonelere haber verir', 'Factory arayüzle, Builder yalnız ilkel tiplerle çalışır', 'İkisi aynı desenin iki adıdır'], 0, 'İkisi de nesne üretmekle ilgilidir ama işleri farklıdır.')
+# --- gruplar
+mc('Hangi üçlünün **hepsi** yaratımsal desendir?', ['Factory, Singleton, Builder', 'Observer, Strategy, State', 'Factory, Observer, Builder', 'Singleton, Strategy, Adapter', 'Builder, Facade, Observer'], 0, 'Üçü de nesnenin nasıl oluşturulacağıyla ilgilenir.')
+mc('Observer ve Strategy hangi gruptadır?', ['Davranışsal', 'Yaratımsal', 'Yapısal', 'Biri yaratımsal, biri yapısal', 'Hiçbiri; GoF deseni değiller'], 0, 'Nesnelerin nasıl haberleştiği ve işi nasıl paylaştığıyla ilgilenirler.')
 
 # =================================================================== temel kurallar (final tahtası)
 tahta('Hata olsa da olmasa da çalışan blok hangisidir?', ['finally', 'catch', 'try', 'throws'], 0, 'finally her durumda çalışır.', 'exception')
@@ -131,4 +153,25 @@ tahta('Tekrar eden elemanı kabul etmeyen yapı hangisidir?', ['HashSet', 'Array
 tahta('Anahtar–değer ikilisi tutan yapı hangisidir?', ['HashMap', 'HashSet', 'ArrayList', 'LinkedList'], 0, 'put(anahtar, değer), get(anahtar).', 'koleksiyon')
 tahta('MVC\'de Model ile View arasındaki parça hangisidir?', ['Controller', 'Class', 'Code', 'Collection'], 0, 'Model – View – Controller.', 'spring')
 tahta('Tomcat\'i projeye hazır getiren hangisidir?', ['Spring Boot', 'JVM', 'HashMap', 'UML'], 0, 'Gömülü sunucu Spring Boot ile gelir.', 'spring')
+tahta('Spring ile Spring Boot arasındaki ilişki nedir?', ['Spring framework\'tür, Spring Boot onun üzerine kuruludur', 'İkisi birbirinden bağımsız iki dildir', 'Spring Boot eskidir, yerine Spring gelmiştir', 'Spring, Spring Boot\'un içindeki sunucudur'], 0, 'Spring Boot, Spring\'i hazır ayarlarla kullandırır.', 'spring')
 tahta('GoF neyin kısaltmasıdır?', ['Gang of Four', 'Group of Functions', 'Graph of Files', 'Generic Object Factory'], 0, 'Dörtlü çete: tasarım desenleri kitabının yazarları.', 'desen')
+
+# =================================================================== 5 desen çalışma testi: nedir, ne yapar, nerede kullanılır, örnek
+# Her soruda şıklar beş desenin aynı satırıdır. Genel sınavlar bunlardan tek bir desenin 4 sorusunu alır (alt = desen).
+DESENLER = {
+    'Factory': ('Nesne üretme işini tek bir yerde toplayan desendir', 'İstenen türe göre doğru sınıftan nesne üretip verir', 'Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde',
+                'Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi'),
+    'Observer': ('Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir', 'Durum değişince listedeki bütün abonelere haber verir', 'Bildirim ve olay sistemlerinde',
+                 'Kanala video yüklenince bütün takipçilere bildirim gitmesi'),
+    'Strategy': ('Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir', 'İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar', 'Bir işin birden çok yapılış yolu olan yerlerde',
+                 'Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması'),
+    'Singleton': ('Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir', 'Her isteyene aynı nesneyi verir, ikincisini oluşturmaz', 'Programda tek olması gereken ortak nesnelerde',
+                  'Bütün programın aynı ayar nesnesini kullanması'),
+    'Builder': ('Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir', 'Parçaları adım adım ekler, sonda hazır nesneyi verir', 'Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde',
+                'Hamburgerin malzemeleri tek tek seçilerek hazırlanması'),
+}
+DESEN_TEST = []
+for _i, _s in enumerate(['**%s** deseni nedir?', '**%s** deseni ne iş yapar?', '**%s** deseni nerede kullanılır?', 'Hangisi **%s** desenine örnektir?']):
+    for _d, _v in DESENLER.items():
+        mc(_s % _d, [_v[_i]] + [v[_i] for k, v in DESENLER.items() if k != _d], 0, '%s: %s. Örnek: %s.' % (_d, _v[1][0].lower().replace('i̇', 'i') + _v[1][1:], _v[3][0].lower() + _v[3][1:]),
+           why={j + 1: 'Bu %s deseni.' % k for j, k in enumerate(k for k in DESENLER if k != _d)}, to=DESEN_TEST)['alt'] = _d.lower()

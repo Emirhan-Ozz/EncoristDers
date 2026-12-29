@@ -145,6 +145,7 @@ LEGEND = ('<svg viewBox="0 0 560 196" role="img" aria-label="UML ilişki okları
 # ======================================================================= konular
 T = []
 def add(id, title, src, *blocks): T.append({'id': id, 'title': title, 'src': src, 'blocks': list(blocks)})
+def h(s): return {'t': 'h', 'text': s}
 def p(s): return {'t': 'p', 'text': s}
 def ul(*a): return {'t': 'ul', 'items': list(a)}
 def code(s, out=None, run=False):

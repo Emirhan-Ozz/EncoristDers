@@ -1,6 +1,6 @@
 """MBP205 final konuları: Kargo Projesi, generic, exception, koleksiyonlar, Spring Boot, tasarım desenleri.
 Kaynak: hocanın H9, H10_1, H10_2, H12 kodları, Kargo Projesi.pdf ve final tahtası. content.py'nin listelerine ekler."""
-from content import T, TRAPS, TOPIC_RULES, add, p, ul, code, table, trap, tip, low
+from content import T, TRAPS, TOPIC_RULES, add, h, p, ul, code, table, trap, tip, low
 
 # ======================================================================= Kargo
 add('kargo', 'Kargo Projesi: soyut sınıf ve arayüz birlikte', 'Kargo Projesi.pdf',
@@ -201,20 +201,34 @@ public class Main {
     tip('Hangisini seçeyim? Sıra ve tekrar önemliyse **List**, tekrar istemiyorsan **HashSet**, bir bilgiyle başka bilgiye ulaşacaksan (plaka → şehir) **HashMap**.'))
 
 # ======================================================================= Spring Boot
-add('spring', 'Spring Boot ve MVC', 'H12 · H12Database, H12DBCRUD · final tahtası',
-    p('**Spring**, Java ile büyük uygulamalar (özellikle web) geliştirmek için kullanılan bir **framework**\'tür. **Spring Boot** ise Spring\'in üzerine kurulu, **ayarları kendisi yapan** hâlidir: proje hemen çalışır.'),
+add('spring', 'Spring, Spring Boot ve MVC', 'H12 · H12Database, H12DBCRUD · final tahtası · Spring tanımı genel bilgi',
+    tip('Spring ve Spring Boot\'tan **tanım** beklenir, kod değil: ikisi nedir, ne yapar, farkları ne; MVC\'nin üç parçası.'),
+    h('Spring'),
+    ul('**Nedir?** Java ile büyük uygulamalar geliştirmek için kullanılan, açık kaynaklı bir **framework**\'tür (hazır çatı).',
+       '**Ne yapar?** Uygulamadaki nesneleri **üretir, saklar ve birbirine bağlar**; sen yalnız kendi işinin kodunu yazarsın. Spring\'in yönettiği nesneye **bean** denir.',
+       '**Nerede kullanılır?** Web siteleri ve servislerinde, banka ve alışveriş sistemi gibi kurumsal uygulamalarda, veritabanıyla çalışan projelerde.'),
+    table(['Spring\'in iki temel fikri', 'Anlamı'],
+          ['**IoC** (Inversion of Control)', 'Nesne üretme ve yönetme işi bizden alınıp Spring\'e verilir: kontrol tersine döner'],
+          ['**DI** (Dependency Injection)', 'Bir sınıfın ihtiyaç duyduğu nesne içeride `new` ile üretilmez, **dışarıdan verilir**. H12\'de `@Autowired` bunu yapıyor']),
+    h('Spring Boot'),
+    ul('**Nedir?** Spring\'in **üzerine kurulu**, Spring projelerini hızlıca başlatmayı sağlayan araçtır. Spring\'in yerine geçmez, onu kullanır.',
+       '**Ne yapar?** Ayarların çoğunu **kendisi yapar** (otomatik yapılandırma), Tomcat sunucusunu **hazır getirir**, gerekli kütüphaneleri `starter` paketleriyle toplar.',
+       '**Nerede kullanılır?** Hızla ayağa kalkması istenen web uygulamaları ve servislerde. Derste H12 kitap projesi böyle yazıldı.'),
     p('Tahtadaki not: **"Spring başka bir şey"** ve **"Örneğin Tomcat kullandık ama biz seçmedik"**. Yani web sunucusu olan Tomcat\'i biz kurup ayarlamadık, Spring Boot **hazır getirdi**.'),
     table(['', 'Spring', 'Spring Boot'],
           ['Nedir?', 'Framework\'ün kendisi', 'Spring\'i kolay kullanmayı sağlayan katman'],
           ['Ayarlar', 'Çoğunu sen yaparsın', 'Otomatik yapılandırma (auto-configuration)'],
           ['Sunucu', 'Ayrıca kurulur', '**Gömülü Tomcat** ile gelir'],
           ['Bağımlılıklar', 'Tek tek seçilir', '`starter` paketleriyle toplu gelir']),
+    h('MVC'),
     p('**MVC (Model – View – Controller)**, uygulamayı üç göreve ayıran yapıdır:'),
     table(['Parça', 'Görevi', 'H12 projesinde'],
           ['**Model**', 'Veri', '`Book` sınıfı (`id`, `title`, `author`)'],
           ['**View**', 'Kullanıcının gördüğü ekran', 'Ayrı bir ekran yok; sonuç JSON olarak döner'],
           ['**Controller**', 'İsteği alır, model ile view arasında bağ kurar', '`BookController`']),
     p('Tahtadaki çizimde Controller **ortadadır**: Model ve View birbiriyle doğrudan konuşmaz, ikisi de Controller ile haberleşir.'),
+    h('H12 projesindeki hâli'),
+    low('Bu bölüm derste yazılan kodu anlamak için; finalde Spring kodu beklenmiyor.'),
     code('''@Entity                                  // MODEL: veritabanında tablo olur
 public class Book {
     @Id
@@ -264,19 +278,59 @@ public class BookController {
     low('Hocanın komut dosyasında güncelleme adresi `/updateBook/1` yazıyor; koddaki doğru adres `/updateBookById/1`. Komutu öyle denersen 404 alırsın.'))
 
 # ======================================================================= Tasarım desenleri
-add('desen', 'Tasarım desenleri (GoF)', 'Final tahtası · genel bilgi (hocanın dosyası yok)',
+add('desen', 'Tasarım desenleri (GoF)', 'Factory, Observer, Strategy, Singleton, Builder · genel bilgi',
     p('**Tasarım deseni (design pattern):** yazılımda sık karşılaşılan tasarım problemlerine verilmiş, **denenmiş ve tekrar kullanılabilir çözümdür**. Hazır kod değil, bir **çözüm kalıbıdır**.'),
-    p('**GoF = Gang of Four (dörtlü çete):** 1994\'te 23 deseni anlatan *Design Patterns* kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides.'),
-    tip('Hoca sunumlardan **5 deseni** seçti, sunumlar bitince açıklayacak ve finalde **bunlardan 1 tanesini** soracak. Açıklanınca o 5 desen burada ayrıntılı anlatılacak. Şimdilik üç grubu ve desenlerin ne işe yaradığını bil.'),
-    table(['Grup', 'Neyle ilgilenir?', 'Kaç desen?'],
-          ['**Yaratımsal** (Creational)', 'Nesnenin nasıl **oluşturulacağı**', '5'],
-          ['**Yapısal** (Structural)', 'Sınıf ve nesnelerin nasıl **birleştirileceği**', '7'],
-          ['**Davranışsal** (Behavioral)', 'Nesnelerin nasıl **haberleşeceği**', '11']),
+    p('**GoF = Gang of Four (dörtlü çete):** 1994\'te 23 deseni anlatan "Design Patterns" kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides.'),
+    tip('Finalde bu 5 desenden **1 tanesi** sorulacak (20 puan). Üç şeyi yazman yeterli: **ne olduğu**, **ne yaptığı**, **nerede kullanıldığı**. Desen kodu sorulmaz.'),
+    table(['Desen', 'Ne iş yapar?', 'Akılda kalsın'],
+          ['**Factory**', 'İstenen türe göre nesneyi üretip verir', 'Sipariş verirsin, fabrika üretir'],
+          ['**Observer**', 'Bir nesne değişince abonelerine haber verir', 'YouTube kanalı ve aboneler'],
+          ['**Strategy**', 'Bir işin yapılış yolunu çalışırken değiştirir', 'Ödeme: kart mı, nakit mi?'],
+          ['**Singleton**', 'Sınıftan yalnız bir nesne olmasını sağlar', 'Okulun tek müdürü'],
+          ['**Builder**', 'Çok parçalı nesneyi adım adım kurar', 'Malzemesini seçtiğin hamburger']),
+
+    h('1. Factory (Fabrika)'),
+    ul('**Nedir?** Nesne üretme işini (`new`) tek bir yerde, **fabrikada** toplayan tasarım desenidir.',
+       '**Ne yapar?** İstenen **türe göre** doğru sınıftan nesne üretip verir. Nesneyi isteyen kod hangi sınıfın üretildiğini bilmek zorunda kalmaz; yeni tür eklenince yalnız fabrika değişir.',
+       '**Nerede kullanılır?** Hangi türden nesne gerekeceğinin program çalışırken belli olduğu yerlerde: kargo türü (standart / hızlı), oyunda düşman ve karakter üretme, belge türü (PDF / Word).'),
+
+    h('2. Observer (Gözlemci)'),
+    ul('**Nedir?** Bir nesnedeki değişikliği, ona **abone olan** bütün nesnelere duyuran tasarım desenidir. İlişki bire çoktur: bir yayıncı, birçok abone.',
+       '**Ne yapar?** Yayıncı abone listesini tutar; durumu değişince listedeki **herkese kendiliğinden haber verir**. Aboneler "değişti mi?" diye sürekli sormaz.',
+       '**Nerede kullanılır?** Bildirim ve olay sistemlerinde: YouTube aboneliği, fiyatı düşen ürün için mesaj, butona tıklanınca çalışan kodlar.'),
+
+    h('3. Strategy (Strateji)'),
+    ul('**Nedir?** Aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyan tasarım desenidir.',
+       '**Ne yapar?** Hangi yolun kullanılacağını program **çalışırken seçmeyi ve değiştirmeyi** sağlar. Uzayan `if – else` zinciri gerekmez; yeni yol için yeni bir sınıf yazılır.',
+       '**Nerede kullanılır?** Bir işin birden çok yapılış yolu olan yerlerde: ödeme yöntemi (kart / nakit), haritada rota (araba / yürüyüş), sıralama yöntemi.'),
+
+    h('4. Singleton (Tek nesne)'),
+    ul('**Nedir?** Bir sınıftan **yalnız bir nesne** oluşmasını sağlayan tasarım desenidir.',
+       '**Ne yapar?** Her isteyene **aynı nesneyi** verir, ikinci bir kopya oluşmasını engeller. Böylece herkes aynı bilgiyi görür.',
+       '**Nerede kullanılır?** Programda tek olması gereken ortak şeylerde: program ayarları, veritabanı bağlantısı, kayıt (log) tutucu.'),
+
+    h('5. Builder (İnşa edici)'),
+    ul('**Nedir?** Çok parçalı, karmaşık bir nesneyi **adım adım** kuran tasarım desenidir.',
+       '**Ne yapar?** İstenen parçalar tek tek eklenir, en sonda hazır nesne verilir. Çok parametreli, okunması zor yapıcılardan kurtarır.',
+       '**Nerede kullanılır?** Çoğu isteğe bağlı parçası olan nesnelerde: hamburger siparişi, parçaları seçilen bilgisayar, bölümleri seçilen rapor.'),
+
+    h('Karıştırılanlar'),
+    table(['Soru', 'Cevap'],
+          ['Factory mi, Builder mı?', 'Factory **hangi nesnenin** üretileceğini seçer, nesneyi tek seferde verir. Builder **tek bir nesneyi** parça parça kurar.'],
+          ['Strategy mi, Observer mı?', 'Strategy işin **nasıl yapılacağını** değiştirir. Observer değişikliği **kimlerin duyacağını** yönetir.'],
+          ['Singleton mı, Factory mi?', 'Singleton hep **aynı** nesneyi verir. Factory istenen türden nesne üretir.']),
+
+    h('Gruplar ve GoF\'un bütün desenleri'),
+    low('Buradan sonrası tanım sorusu için şart değil; vaktin azsa atla. GoF kitabında 5 yaratımsal, 7 yapısal, 11 davranışsal, toplam **23** desen var.'),
+    table(['Grup', 'Neyle ilgilenir?', 'Seçilen 5 desenden'],
+          ['**Yaratımsal** (Creational)', 'Nesnenin nasıl **oluşturulacağı**', 'Factory, Singleton, Builder'],
+          ['**Yapısal** (Structural)', 'Sınıf ve nesnelerin nasıl **birleştirileceği**', '(yok)'],
+          ['**Davranışsal** (Behavioral)', 'Nesnelerin nasıl **haberleşeceği**', 'Observer, Strategy']),
     table(['Yaratımsal', 'Bir cümlede'],
-          ['Singleton', 'Sınıftan yalnız **bir** nesne olur, herkes onu kullanır'],
-          ['Factory Method', 'Hangi nesnenin üretileceğine alt sınıf karar verir'],
+          ['**Singleton**', 'Sınıftan yalnız **bir** nesne olur, herkes onu kullanır'],
+          ['**Factory Method**', 'Hangi nesnenin üretileceğine alt sınıf karar verir'],
           ['Abstract Factory', 'Birbiriyle uyumlu nesne **ailelerini** üretir'],
-          ['Builder', 'Karmaşık nesneyi **adım adım** kurar'],
+          ['**Builder**', 'Karmaşık nesneyi **adım adım** kurar'],
           ['Prototype', 'Var olan nesneyi **kopyalayarak** yenisini üretir']),
     table(['Yapısal', 'Bir cümlede'],
           ['Adapter', 'Uyumsuz iki arayüzü birlikte çalıştırır (priz dönüştürücü)'],
@@ -287,8 +341,8 @@ add('desen', 'Tasarım desenleri (GoF)', 'Final tahtası · genel bilgi (hocanı
           ['Flyweight', 'Ortak veriyi paylaştırıp bellek kazandırır'],
           ['Proxy', 'Asıl nesnenin yerine geçen **vekil**; erişimi denetler']),
     table(['Davranışsal', 'Bir cümlede'],
-          ['Observer', 'Bir nesne değişince **abonelerine haber** verir'],
-          ['Strategy', 'Algoritmayı çalışırken **değiştirmeyi** sağlar (ödeme yöntemi)'],
+          ['**Observer**', 'Bir nesne değişince **abonelerine haber** verir'],
+          ['**Strategy**', 'Algoritmayı çalışırken **değiştirmeyi** sağlar (ödeme yöntemi)'],
           ['State', 'Nesnenin durumu değişince davranışı da değişir'],
           ['Command', 'İsteği nesneye çevirir (geri al / yinele)'],
           ['Iterator', 'Koleksiyonu iç yapısını göstermeden gezer'],
@@ -298,7 +352,7 @@ add('desen', 'Tasarım desenleri (GoF)', 'Final tahtası · genel bilgi (hocanı
           ['Memento', 'Eski durumu saklayıp geri yükler'],
           ['Visitor', 'Sınıfı değiştirmeden yeni işlem ekler'],
           ['Interpreter', 'Basit bir dilin kurallarını yorumlar']),
-    p('En kısa örnek olan **Singleton** kalıbı, desenlerin nasıl koda döküldüğünü gösterir:'),
+    p('Desenlerin koda nasıl döküldüğünü merak edersen en kısa örnek **Singleton**:'),
     code('''class Ayarlar {
     private static Ayarlar nesne;          // tek nesne burada tutulur
     private Ayarlar() { }                  // dışarıdan new yapılamaz
@@ -323,12 +377,15 @@ TRAPS += [
     {'t': 'List\'e ve Set\'e `add`, Map\'e `put` ile eklenir.', 'topic': 'koleksiyon'},
     {'t': 'Spring framework\'tür; Spring Boot onu **hazır ayarlarla** ve gömülü Tomcat ile getirir.', 'topic': 'spring'},
     {'t': 'MVC\'de Model veri, View ekran, Controller ikisinin arasındaki aracıdır.', 'topic': 'spring'},
+    {'t': 'Spring Boot, Spring\'in yerine geçmez; **üzerine kuruludur**.', 'topic': 'spring'},
+    {'t': 'Factory **hangi nesnenin** üretileceğini seçer, Builder **tek nesneyi** adım adım kurar.', 'topic': 'desen'},
+    {'t': 'Factory, Singleton, Builder **yaratımsal**; Observer, Strategy **davranışsal**.', 'topic': 'desen'},
 ]
 TOPIC_RULES.update({
     'kargo': 'Kargo: ortak alan ve kod soyut sınıf Gonderi\'de, yetenekler Sigortalanabilir ve TeslimEdilebilir arayüzlerinde. StandartKargo ve HizliKargo extends Gonderi ile türer, soyut metotları yazar.',
     'generic': 'Generic sınıf tipi parametre olarak alır: class Kutu<T>. Kullanırken Kutu<Integer> gibi tip yazılır, ilkel tip olmaz. Kod tekrarını azaltır, tip hatasını derlemede yakalar.',
     'exception': 'try hatalı olabilecek kod, catch hata olunca, finally her durumda çalışır. throw fırlatır, throws bildirir. Kendi hatan: extends Exception. Genel Exception en son catch.',
     'koleksiyon': 'List sıralı ve tekrarlı, Set benzersiz, Map anahtar–değer. List ve Set add, Map put/get kullanır. Aynı anahtara put günceller.',
-    'spring': 'Spring framework, Spring Boot onun hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.',
-    'desen': 'Tasarım deseni: sık problemlere tekrar kullanılabilir çözüm kalıbı. GoF 23 desen: yaratımsal 5, yapısal 7, davranışsal 11.',
+    'spring': 'Spring, nesneleri üretip birbirine bağlayan bir Java framework\'ü. Spring Boot onun üzerine kurulu, hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.',
+    'desen': 'Factory nesne üretimini tek yerde toplar. Observer değişikliği abonelere haber verir. Strategy algoritmayı çalışırken değiştirir. Singleton tek nesne sağlar. Builder nesneyi adım adım kurar. Factory, Singleton, Builder yaratımsal; Observer, Strategy davranışsal.',
 })

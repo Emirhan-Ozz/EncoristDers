@@ -9,35 +9,52 @@ window.COURSE = {
   "fill": 5,
   "code": 20
  },
- "randomMix": [
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "fill",
-  "fill",
-  "fill",
-  "fill",
-  "code"
- ],
- "randomTitle": "Rastgele test (20 soru)",
- "randomDesc": "Bütün konulardan 15 test, 4 boşluk, 1 kod tamamlama. Az gördüğün sorular önce gelir.",
+ "sinav": {
+  "konular": [
+   [
+    "kalitim"
+   ],
+   [
+    "kapsulleme"
+   ],
+   [
+    "soyutlama"
+   ],
+   [
+    "polimorfizm"
+   ],
+   [
+    "soyut",
+    "arayuz",
+    "karsilastirma"
+   ],
+   [
+    "generic"
+   ],
+   [
+    "exception"
+   ],
+   [
+    "koleksiyon"
+   ],
+   [
+    "uml"
+   ],
+   [
+    "spring"
+   ]
+  ],
+  "kod": 2,
+  "desen": "desenler",
+  "count": 14
+ },
+ "randomTitle": "Rastgele genel sınav",
+ "randomDesc": "Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod. Az gördüğün sorular önce gelir.",
  "reviewTitle": "Konular",
  "reviewLead": "Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.",
- "testLead": "188 soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.",
+ "testLead": "228 soru. Önce **Temel kurallar** ve **5 desen çalışma testi**ni çöz, sonra konu testleri ve genel sınavlarla devam et.",
  "hocaTitle": "Buradan başla",
- "hocaNote": "Bütün konuların en temel kuralları, her soru anında kontrol edilir.",
+ "hocaNote": "Bütün konuların temel kuralları ve 5 tasarım deseni. Her soru anında kontrol edilir.",
  "codeDesc": "extends, implements, super, abstract ve @Override kalıplarını boşluk doldurarak tekrar et.",
  "trapsLead": "Sınavda en çok karıştırılan noktalar."
 };
@@ -130,6 +147,18 @@ window.TRAPS = [
  {
   "t": "MVC'de Model veri, View ekran, Controller ikisinin arasındaki aracıdır.",
   "topic": "spring"
+ },
+ {
+  "t": "Spring Boot, Spring'in yerine geçmez; **üzerine kuruludur**.",
+  "topic": "spring"
+ },
+ {
+  "t": "Factory **hangi nesnenin** üretileceğini seçer, Builder **tek nesneyi** adım adım kurar.",
+  "topic": "desen"
+ },
+ {
+  "t": "Factory, Singleton, Builder **yaratımsal**; Observer, Strategy **davranışsal**.",
+  "topic": "desen"
  }
 ];
 window.TOPICS = [
@@ -1217,12 +1246,53 @@ window.TOPICS = [
  },
  {
   "id": "spring",
-  "title": "Spring Boot ve MVC",
-  "src": "H12 · H12Database, H12DBCRUD · final tahtası",
+  "title": "Spring, Spring Boot ve MVC",
+  "src": "H12 · H12Database, H12DBCRUD · final tahtası · Spring tanımı genel bilgi",
   "blocks": [
    {
-    "t": "p",
-    "text": "**Spring**, Java ile büyük uygulamalar (özellikle web) geliştirmek için kullanılan bir **framework**'tür. **Spring Boot** ise Spring'in üzerine kurulu, **ayarları kendisi yapan** hâlidir: proje hemen çalışır."
+    "t": "tip",
+    "text": "Spring ve Spring Boot'tan **tanım** beklenir, kod değil: ikisi nedir, ne yapar, farkları ne; MVC'nin üç parçası."
+   },
+   {
+    "t": "h",
+    "text": "Spring"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Java ile büyük uygulamalar geliştirmek için kullanılan, açık kaynaklı bir **framework**'tür (hazır çatı).",
+     "**Ne yapar?** Uygulamadaki nesneleri **üretir, saklar ve birbirine bağlar**; sen yalnız kendi işinin kodunu yazarsın. Spring'in yönettiği nesneye **bean** denir.",
+     "**Nerede kullanılır?** Web siteleri ve servislerinde, banka ve alışveriş sistemi gibi kurumsal uygulamalarda, veritabanıyla çalışan projelerde."
+    ]
+   },
+   {
+    "t": "table",
+    "head": [
+     "Spring'in iki temel fikri",
+     "Anlamı"
+    ],
+    "rows": [
+     [
+      "**IoC** (Inversion of Control)",
+      "Nesne üretme ve yönetme işi bizden alınıp Spring'e verilir: kontrol tersine döner"
+     ],
+     [
+      "**DI** (Dependency Injection)",
+      "Bir sınıfın ihtiyaç duyduğu nesne içeride `new` ile üretilmez, **dışarıdan verilir**. H12'de `@Autowired` bunu yapıyor"
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Spring Boot"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Spring'in **üzerine kurulu**, Spring projelerini hızlıca başlatmayı sağlayan araçtır. Spring'in yerine geçmez, onu kullanır.",
+     "**Ne yapar?** Ayarların çoğunu **kendisi yapar** (otomatik yapılandırma), Tomcat sunucusunu **hazır getirir**, gerekli kütüphaneleri `starter` paketleriyle toplar.",
+     "**Nerede kullanılır?** Hızla ayağa kalkması istenen web uygulamaları ve servislerde. Derste H12 kitap projesi böyle yazıldı."
+    ]
    },
    {
     "t": "p",
@@ -1259,6 +1329,10 @@ window.TOPICS = [
     ]
    },
    {
+    "t": "h",
+    "text": "MVC"
+   },
+   {
     "t": "p",
     "text": "**MVC (Model – View – Controller)**, uygulamayı üç göreve ayıran yapıdır:"
    },
@@ -1290,6 +1364,14 @@ window.TOPICS = [
    {
     "t": "p",
     "text": "Tahtadaki çizimde Controller **ortadadır**: Model ve View birbiriyle doğrudan konuşmaz, ikisi de Controller ile haberleşir."
+   },
+   {
+    "t": "h",
+    "text": "H12 projesindeki hâli"
+   },
+   {
+    "t": "low",
+    "text": "Bu bölüm derste yazılan kodu anlamak için; finalde Spring kodu beklenmiyor."
    },
    {
     "t": "code",
@@ -1379,7 +1461,7 @@ window.TOPICS = [
  {
   "id": "desen",
   "title": "Tasarım desenleri (GoF)",
-  "src": "Final tahtası · genel bilgi (hocanın dosyası yok)",
+  "src": "Factory, Observer, Strategy, Singleton, Builder · genel bilgi",
   "blocks": [
    {
     "t": "p",
@@ -1387,34 +1469,162 @@ window.TOPICS = [
    },
    {
     "t": "p",
-    "text": "**GoF = Gang of Four (dörtlü çete):** 1994'te 23 deseni anlatan *Design Patterns* kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides."
+    "text": "**GoF = Gang of Four (dörtlü çete):** 1994'te 23 deseni anlatan \"Design Patterns\" kitabını yazan dört kişi: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides."
    },
    {
     "t": "tip",
-    "text": "Hoca sunumlardan **5 deseni** seçti, sunumlar bitince açıklayacak ve finalde **bunlardan 1 tanesini** soracak. Açıklanınca o 5 desen burada ayrıntılı anlatılacak. Şimdilik üç grubu ve desenlerin ne işe yaradığını bil."
+    "text": "Finalde bu 5 desenden **1 tanesi** sorulacak (20 puan). Üç şeyi yazman yeterli: **ne olduğu**, **ne yaptığı**, **nerede kullanıldığı**. Desen kodu sorulmaz."
+   },
+   {
+    "t": "table",
+    "head": [
+     "Desen",
+     "Ne iş yapar?",
+     "Akılda kalsın"
+    ],
+    "rows": [
+     [
+      "**Factory**",
+      "İstenen türe göre nesneyi üretip verir",
+      "Sipariş verirsin, fabrika üretir"
+     ],
+     [
+      "**Observer**",
+      "Bir nesne değişince abonelerine haber verir",
+      "YouTube kanalı ve aboneler"
+     ],
+     [
+      "**Strategy**",
+      "Bir işin yapılış yolunu çalışırken değiştirir",
+      "Ödeme: kart mı, nakit mi?"
+     ],
+     [
+      "**Singleton**",
+      "Sınıftan yalnız bir nesne olmasını sağlar",
+      "Okulun tek müdürü"
+     ],
+     [
+      "**Builder**",
+      "Çok parçalı nesneyi adım adım kurar",
+      "Malzemesini seçtiğin hamburger"
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "text": "1. Factory (Fabrika)"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Nesne üretme işini (`new`) tek bir yerde, **fabrikada** toplayan tasarım desenidir.",
+     "**Ne yapar?** İstenen **türe göre** doğru sınıftan nesne üretip verir. Nesneyi isteyen kod hangi sınıfın üretildiğini bilmek zorunda kalmaz; yeni tür eklenince yalnız fabrika değişir.",
+     "**Nerede kullanılır?** Hangi türden nesne gerekeceğinin program çalışırken belli olduğu yerlerde: kargo türü (standart / hızlı), oyunda düşman ve karakter üretme, belge türü (PDF / Word)."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "2. Observer (Gözlemci)"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Bir nesnedeki değişikliği, ona **abone olan** bütün nesnelere duyuran tasarım desenidir. İlişki bire çoktur: bir yayıncı, birçok abone.",
+     "**Ne yapar?** Yayıncı abone listesini tutar; durumu değişince listedeki **herkese kendiliğinden haber verir**. Aboneler \"değişti mi?\" diye sürekli sormaz.",
+     "**Nerede kullanılır?** Bildirim ve olay sistemlerinde: YouTube aboneliği, fiyatı düşen ürün için mesaj, butona tıklanınca çalışan kodlar."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "3. Strategy (Strateji)"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyan tasarım desenidir.",
+     "**Ne yapar?** Hangi yolun kullanılacağını program **çalışırken seçmeyi ve değiştirmeyi** sağlar. Uzayan `if – else` zinciri gerekmez; yeni yol için yeni bir sınıf yazılır.",
+     "**Nerede kullanılır?** Bir işin birden çok yapılış yolu olan yerlerde: ödeme yöntemi (kart / nakit), haritada rota (araba / yürüyüş), sıralama yöntemi."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "4. Singleton (Tek nesne)"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Bir sınıftan **yalnız bir nesne** oluşmasını sağlayan tasarım desenidir.",
+     "**Ne yapar?** Her isteyene **aynı nesneyi** verir, ikinci bir kopya oluşmasını engeller. Böylece herkes aynı bilgiyi görür.",
+     "**Nerede kullanılır?** Programda tek olması gereken ortak şeylerde: program ayarları, veritabanı bağlantısı, kayıt (log) tutucu."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "5. Builder (İnşa edici)"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Nedir?** Çok parçalı, karmaşık bir nesneyi **adım adım** kuran tasarım desenidir.",
+     "**Ne yapar?** İstenen parçalar tek tek eklenir, en sonda hazır nesne verilir. Çok parametreli, okunması zor yapıcılardan kurtarır.",
+     "**Nerede kullanılır?** Çoğu isteğe bağlı parçası olan nesnelerde: hamburger siparişi, parçaları seçilen bilgisayar, bölümleri seçilen rapor."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Karıştırılanlar"
+   },
+   {
+    "t": "table",
+    "head": [
+     "Soru",
+     "Cevap"
+    ],
+    "rows": [
+     [
+      "Factory mi, Builder mı?",
+      "Factory **hangi nesnenin** üretileceğini seçer, nesneyi tek seferde verir. Builder **tek bir nesneyi** parça parça kurar."
+     ],
+     [
+      "Strategy mi, Observer mı?",
+      "Strategy işin **nasıl yapılacağını** değiştirir. Observer değişikliği **kimlerin duyacağını** yönetir."
+     ],
+     [
+      "Singleton mı, Factory mi?",
+      "Singleton hep **aynı** nesneyi verir. Factory istenen türden nesne üretir."
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Gruplar ve GoF'un bütün desenleri"
+   },
+   {
+    "t": "low",
+    "text": "Buradan sonrası tanım sorusu için şart değil; vaktin azsa atla. GoF kitabında 5 yaratımsal, 7 yapısal, 11 davranışsal, toplam **23** desen var."
    },
    {
     "t": "table",
     "head": [
      "Grup",
      "Neyle ilgilenir?",
-     "Kaç desen?"
+     "Seçilen 5 desenden"
     ],
     "rows": [
      [
       "**Yaratımsal** (Creational)",
       "Nesnenin nasıl **oluşturulacağı**",
-      "5"
+      "Factory, Singleton, Builder"
      ],
      [
       "**Yapısal** (Structural)",
       "Sınıf ve nesnelerin nasıl **birleştirileceği**",
-      "7"
+      "(yok)"
      ],
      [
       "**Davranışsal** (Behavioral)",
       "Nesnelerin nasıl **haberleşeceği**",
-      "11"
+      "Observer, Strategy"
      ]
     ]
    },
@@ -1426,11 +1636,11 @@ window.TOPICS = [
     ],
     "rows": [
      [
-      "Singleton",
+      "**Singleton**",
       "Sınıftan yalnız **bir** nesne olur, herkes onu kullanır"
      ],
      [
-      "Factory Method",
+      "**Factory Method**",
       "Hangi nesnenin üretileceğine alt sınıf karar verir"
      ],
      [
@@ -1438,7 +1648,7 @@ window.TOPICS = [
       "Birbiriyle uyumlu nesne **ailelerini** üretir"
      ],
      [
-      "Builder",
+      "**Builder**",
       "Karmaşık nesneyi **adım adım** kurar"
      ],
      [
@@ -1492,11 +1702,11 @@ window.TOPICS = [
     ],
     "rows": [
      [
-      "Observer",
+      "**Observer**",
       "Bir nesne değişince **abonelerine haber** verir"
      ],
      [
-      "Strategy",
+      "**Strategy**",
       "Algoritmayı çalışırken **değiştirmeyi** sağlar (ödeme yöntemi)"
      ],
      [
@@ -1539,7 +1749,7 @@ window.TOPICS = [
    },
    {
     "t": "p",
-    "text": "En kısa örnek olan **Singleton** kalıbı, desenlerin nasıl koda döküldüğünü gösterir:"
+    "text": "Desenlerin koda nasıl döküldüğünü merak edersen en kısa örnek **Singleton**:"
    },
    {
     "t": "code",
@@ -1564,6 +1774,6 @@ window.TOPIC_RULES = {
  "generic": "Generic sınıf tipi parametre olarak alır: class Kutu<T>. Kullanırken Kutu<Integer> gibi tip yazılır, ilkel tip olmaz. Kod tekrarını azaltır, tip hatasını derlemede yakalar.",
  "exception": "try hatalı olabilecek kod, catch hata olunca, finally her durumda çalışır. throw fırlatır, throws bildirir. Kendi hatan: extends Exception. Genel Exception en son catch.",
  "koleksiyon": "List sıralı ve tekrarlı, Set benzersiz, Map anahtar–değer. List ve Set add, Map put/get kullanır. Aynı anahtara put günceller.",
- "spring": "Spring framework, Spring Boot onun hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.",
- "desen": "Tasarım deseni: sık problemlere tekrar kullanılabilir çözüm kalıbı. GoF 23 desen: yaratımsal 5, yapısal 7, davranışsal 11."
+ "spring": "Spring, nesneleri üretip birbirine bağlayan bir Java framework'ü. Spring Boot onun üzerine kurulu, hazır ayarlı hâli (gömülü Tomcat). MVC: Model veri, View ekran, Controller aracı. @RestController, @GetMapping, @Entity, JpaRepository.",
+ "desen": "Factory nesne üretimini tek yerde toplar. Observer değişikliği abonelere haber verir. Strategy algoritmayı çalışırken değiştirir. Singleton tek nesne sağlar. Builder nesneyi adım adım kurar. Factory, Singleton, Builder yaratımsal; Observer, Strategy davranışsal."
 };
