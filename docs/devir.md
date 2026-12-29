@@ -29,7 +29,7 @@
 - **Dikkat:** bilgisayarda 29.12 13:54'te açılmış bir `workerd` (8787 portu) hâlâ çalışıyor; bu oturum başlatmadığı için kapatılmadı. Gerçek telefon, Safari/Firefox ve canlı sunucu denenmedi.
 - **Bitti:** Bütün sitenin görünümü yenilendi ("afiş": canlı zemin, koyu mürekkep, noktalı motif). En üste HouseNerd şeridi, en alta "Deniz ve Emirhan tarafından yapıldı." yazısı eklendi (bütün sayfalar). Deniz'in isteğiyle afiş renkleri bir ton koyulaştırıldı ve şerit sabitlendi. Ondan önce İSG 320 soruyla tamamlandı.
 - **Bitti (28 Aralık):** Kullanım kaydı ve `/dedem` paneli eklendi, sunucusu yayında (aşağıda "Kullanım kaydı").
-- **Sırada bekleyen dersler:** sitesi olmayan iki ders: MBP281 İnternet Programcılığı II (7 Ocak) ve MBP208 Sunucu İşletim Sistemi (13 Ocak). İkisi için de materyal ve sınav biçimi gerekiyor; hocalardan bekleniyor.
+- **Sırada bekleyen dersler:** sitesi olmayan tek ders MBP208 Sunucu İşletim Sistemi (13 Ocak). Materyal ve sınav biçimi gerekiyor; hocalardan bekleniyor.
 - **Dikkat:** İSG'nin 10 Aralık kayıtlarında Panopto'da slayt yok (yalnız kamera görüntüsü); o dersten soru yazılmadı.
 
 ## Kullanım kaydı (28 Aralık 2026)
@@ -117,3 +117,10 @@
 - **Denetim (.NET SDK ister):** `python mbp193/tools/build.py` bütün örnekleri ve çözümleri gerçek .NET'te ve `cs.js`'te çalıştırıp karşılaştırır. `cs.js` değişirse ayrıca `python mbp193/tools/yorumlayici_denetle.py`; "fark: 0" olmalı.
 - **Kontrol et** yalnız çıktıya bakar: `v` bulunması, `s` sırayla bulunması, `y` bulunmaması gereken değerler; `g` klavyeden girilenler, `r` üretilecek rastgele sayılar.
 - Kayıtlar: `mbp193-best` (sınav puanları, `g-…` çözülen uygulamalar), `mbp193-kod` (yazılan kodlar).
+
+## MBP281 (29 Aralık 2026)
+- Finalde **yalnız PHP** var. Biçim, hocanın "Final Sınavına Hazırlık" çalışmasından: JSON dosyasını okuyan tek sayfalık PHP, 8 soru / 9 kod alanı, 15-15-10-10-15-10-15-10 puan, 60 dakika. Gerçek sınavın dağılımı açıklanmadı. Hocanın ham dosyaları repoda yok.
+- Kaynaklar `mbp281/tools/`: konular `content.py`, küçük çalışmalar `gorevler.py`, denemeler `denemeler.py`. `content.js` ve `gorevler.js` elle düzenlenmez.
+- **`php.js`** tarayıcıda çalışan küçük PHP yorumlayıcısı (heredoc ve sınıf yazımı yok), **`sina.js`** puanlama (yazıma değil davranışa bakar), **`uygulama.js`** arayüz ve önizleme.
+- **Denetim (XAMPP PHP ve Node ister):** `py mbp281/tools/build.py` örnekleri ve çözümleri gerçek PHP ile `php.js`'te karşılaştırır, ardından `denetle.js`'i çalıştırır. `php.js` değişirse ayrıca `py mbp281/tools/yorumlayici_denetle.py`; "fark: 0" olmalı. Sonra `mbp281/index.html`'de `?v=` artır.
+- Kayıtlar: `mbp281-best` (deneme puanları, `g-…` çözülen çalışmalar), `mbp281-kod` (yazılan kodlar).
