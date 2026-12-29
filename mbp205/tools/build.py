@@ -68,7 +68,7 @@ def grade(q, text):
     return sum(k['w'] for k in q['keys'] if any(phrase_in(toks, tokens(a)) for a in k['any'])), [k['k'] for k in q['keys'] if not any(phrase_in(toks, tokens(a)) for a in k['any'])]
 
 for q in yazili.S:
-    st, out = ('OK', q['out']) if q['slot'] == 11 else run_java(q['kod'])   # Spring kodu javac ile tek başına derlenmez
+    st, out = ('OK', q['out']) if q['slot'] == 11 or not q['kod'] else run_java(q['kod'])   # Spring kodu javac ile tek başına derlenmez
     if st != 'OK': err('yazılı kod', q['id'], st, out)
     elif q['out'] is not None and out != q['out']: err('yazılı çıktı', q['id'], repr(out), '≠', repr(q['out']))
     for k in q['keys']:
@@ -82,19 +82,22 @@ for q in yazili.S:
     if sc2 > 2: err('alakasız cevap yüksek puan', q['id'], sc2)
 ids = {q['id']: q for q in yazili.S}
 assert len(ids) == len(yazili.S)
-# Denemeler: 20 desen + 40 tanım + 40 kod; desen (slot 12) yalnız kendi bölümünde sorulur
-DAGILIM = {'desen': 20, 'anlat': 40, 'kod': 40}
+# Genel sınav: tahtadaki 8 başlığın her birinden tek soru, 20 desen + 40 tanım + 40 kod; desen ve Spring kodu sorulmaz
+DAGILIM, gorulen = {'desen': 20, 'anlat': 40, 'kod': 40}, set()
 for d in final_yazili.DENEMELER:
     s = Counter()
-    for i in d['ids']:
-        s[ids[i]['tur']] += ids[i]['puan']
-        if (ids[i]['slot'] == 12) != (ids[i]['tur'] == 'desen'): err('desen kendi bölümünde değil', d['id'], i)
-    if s != DAGILIM or len(set(d['ids'])) != len(d['ids']): err('deneme dağılımı', d['id'], dict(s))
-# Bir desenin model cevabı başka desenin sorusundan yarıdan çok almamalı (bui2, Factory farkını da anlattığı için dışarıda)
+    for i in d['ids']: s[ids[i]['tur']] += ids[i]['puan']
+    if s != DAGILIM: err('sınav dağılımı', d['id'], dict(s))
+    if sorted(ids[i]['bas'] for i in d['ids']) != sorted(final_yazili.KALIP['tanim'] + ['desen']): err('sınav bütün başlıkları kapsamıyor', d['id'])
+    if gorulen & set(d['ids']): err('sınavlar arası ortak soru', d['id'], gorulen & set(d['ids']))
+    gorulen |= set(d['ids'])
+for q in yazili.S:
+    if q['tur'] == 'kod' and q['bas'] not in final_yazili.KALIP['kod']: err('kod sorulmayan başlık', q['id'])
+# Bir desenin model cevabı başka desenin sorusundan yarıdan çok almamalı
 DS = [q for q in yazili.S if q['tur'] == 'desen']
 for a in DS:
     for b in DS:
-        if a['id'][:3] != b['id'][:3] and b['id'] != 'bui2':
+        if a['id'][:3] != b['id'][:3]:
             sc, _ = grade(a, ' '.join(b['cevap']))
             if sc > 10: err('yanlış desen yüksek puan', a['id'], '←', b['id'], sc)
 
@@ -114,39 +117,43 @@ for d in qs.TAHTA:
     for x in qs.verify(d, run_java): err('tahta', d['q'][:60], x)
 TAHTA = [{k: v for k, v in d.items() if k != 'chk'} for d in TAHTA]
 
-# Karma deneme: 4 desen (20) + 8 tanım (40) + 2 kod tamamlama (40). sec: bölüm başlığı (assets/app.js)
-BOLUM = {'tanim': ['kalitim', 'kapsulleme', 'soyutlama', 'polimorfizm', 'soyut', 'arayuz', 'karsilastirma', 'uml', 'generic', 'exception', 'koleksiyon', 'spring'],
-         'desen': ['factory', 'observer', 'strategy', 'singleton', 'builder']}
-def deneme(seed, used):
-    r = random.Random(seed); sel = []
-    def al(sec, havuz):
-        havuz = [q for q in havuz if id(q) not in used]
-        q = r.choice(havuz); used.add(id(q)); sel.append(dict(q, sec=sec))
-    for alt in r.sample(BOLUM['desen'], 4): al('desen', [q for q in TQ['desen'] if q.get('alt') == alt])
-    for t in sorted(r.sample(BOLUM['tanim'], 8), key=BOLUM['tanim'].index): al('tanim', [q for q in TQ[t] if q['type'] == 'mc' and 'code' not in q])
-    for _ in range(2): al('kod', [q for t in tids if t != 'desen' for q in TQ[t] if q['type'] == 'code'])
+DESEN_TEST = [qs.shuffled(d, 613 + i * 37) for i, d in enumerate(final_sorular.DESEN_TEST)]
+for d in final_sorular.DESEN_TEST:
+    for x in qs.verify(d, run_java): err('desen testi', d['q'], x)
+DESEN_TEST = [{k: v for k, v in d.items() if k != 'chk'} for d in DESEN_TEST]
+
+# Karma sınav: 1 desen (4 soru, 20) + bütün konular: 8'i tanım testi (40), 2'si kod tamamlama (40). sec: bölüm başlığı (assets/app.js)
+KONULAR = [['kalitim'], ['kapsulleme'], ['soyutlama'], ['polimorfizm'], ['soyut', 'arayuz', 'karsilastirma'], ['generic'], ['exception'], ['koleksiyon'], ['uml'], ['spring']]
+def karma(alt, kodlu, seed, used):
+    r = random.Random(seed); sel = [dict(q, sec='desen') for q in DESEN_TEST if q['alt'] == alt]
+    def al(sec, konu, uygun):
+        q = r.choice([q for t in konu for q in TQ[t] if uygun(q) and id(q) not in used]); used.add(id(q)); return dict(q, sec=sec)
+    sel += [al('tanim', k, lambda q: q['type'] == 'mc' and 'code' not in q) for k in KONULAR if k[0] not in kodlu]
+    sel += [al('kod', k, lambda q: q['type'] == 'code') for k in KONULAR if k[0] in kodlu]
+    assert len(sel) == 14
     return sel
 used = set()
 EXAMS = [
     {'id': 'tahta', 'title': 'Temel kurallar', 'group': 'hoca', 'mode': 'practice', 'featured': True,
      'desc': 'Final tahtasındaki 8 başlığın temel kuralları.', 'questions': TAHTA},
-    {'id': 'karma1', 'title': 'Karma deneme 1', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(1, used)},
-    {'id': 'karma2', 'title': 'Karma deneme 2', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(2, used)},
-    {'id': 'karma3', 'title': 'Karma deneme 3', 'desc': '20 puan desen, 40 puan tanım, 40 puan kod.', 'questions': deneme(3, used)},
+    {'id': 'desenler', 'title': '5 desen çalışma testi', 'group': 'hoca', 'mode': 'practice', 'featured': True,
+     'desc': 'Factory, Observer, Strategy, Singleton, Builder: nedir, ne yapar, nerede kullanılır.', 'questions': DESEN_TEST},
+    {'id': 'karma1', 'title': 'Genel sınav 1', 'desc': 'Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.', 'questions': karma('factory', ['kalitim', 'generic'], 1, used)},
+    {'id': 'karma2', 'title': 'Genel sınav 2', 'desc': 'Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.', 'questions': karma('observer', ['soyut', 'exception'], 2, used)},
+    {'id': 'karma3', 'title': 'Genel sınav 3', 'desc': 'Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.', 'questions': karma('strategy', ['kapsulleme', 'koleksiyon'], 3, used)},
 ]
-total = sum(len(v) for v in TQ.values()) + len(TAHTA)
+total = sum(len(v) for v in TQ.values()) + len(TAHTA) + len(DESEN_TEST)
 course = {
     'id': 'mbp205', 'lang': 'java', 'storeKey': 'mbp205-best', 'themeKey': 'mbp205-theme',
     'points': {'mc': 5, 'fill': 5, 'code': 20},
-    'randomBolum': [{'sec': 'desen', 'type': 'mc', 'alt': BOLUM['desen'], 'n': 4}, {'sec': 'tanim', 'type': 'mc', 'topics': BOLUM['tanim'], 'n': 8},
-                    {'sec': 'kod', 'type': 'code', 'topics': BOLUM['tanim'], 'n': 2}],
-    'randomTitle': 'Rastgele deneme',
-    'randomDesc': '20 puan desen, 40 puan tanım, 40 puan kod. Az gördüğün sorular önce gelir.',
+    'sinav': {'konular': KONULAR, 'kod': 2, 'desen': 'desenler', 'count': 14},
+    'randomTitle': 'Rastgele genel sınav',
+    'randomDesc': 'Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod. Az gördüğün sorular önce gelir.',
     'reviewTitle': 'Konular',
     'reviewLead': 'Başlığa dokun, konu açılsın. Örnekler derste yazdığımız kodlardan; hepsi derlenip çalıştırılarak kontrol edildi.',
-    'testLead': '%d soru. Önce **Temel kurallar** testini çöz, sonra konu testleri ve karma denemelerle devam et.' % total,
+    'testLead': '%d soru. Önce **Temel kurallar** ve **5 desen çalışma testi**ni çöz, sonra konu testleri ve genel sınavlarla devam et.' % total,
     'hocaTitle': 'Buradan başla',
-    'hocaNote': 'Bütün konuların en temel kuralları, her soru anında kontrol edilir.',
+    'hocaNote': 'Bütün konuların temel kuralları ve 5 tasarım deseni. Her soru anında kontrol edilir.',
     'codeDesc': 'extends, implements, super, abstract ve @Override kalıplarını boşluk doldurarak tekrar et.',
     'trapsLead': 'Sınavda en çok karıştırılan noktalar.',
 }
@@ -161,7 +168,7 @@ open(os.path.join(dest, 'questions.js'), 'w', encoding='utf8').write(
     '/* MBP205 test soruları. tools/build.py ile üretildi. */\nwindow.EXAMS = ' + J(EXAMS) + ';\nwindow.TOPIC_QUESTIONS = ' + J(TQ) + ';\nwindow.EXTRA_CODE = [];\n')
 open(os.path.join(dest, 'yazili-data.js'), 'w', encoding='utf8').write(
     '/* MBP205 yazılı prova: açık uçlu sorular, anahtar kavramlar, model cevaplar. tools/build.py ile üretildi. */\nwindow.YAZILI = ' +
-    J({'slots': yazili.SLOTS, 'sorular': yazili.S, 'denemeler': final_yazili.DENEMELER, 'kalip': final_yazili.KALIP, 'konu': final_yazili.KONU}) + ';\n')
+    J({'slots': yazili.SLOTS, 'sorular': yazili.S, 'denemeler': final_yazili.DENEMELER, 'calisma': final_yazili.CALISMA, 'kalip': final_yazili.KALIP, 'konu': final_yazili.KONU}) + ';\n')
 print('hata', bad, '| konu soruları', {t: len(TQ[t]) for t in tids}, '| tahta', len(TAHTA), '| yazılı', len(yazili.S),
       '| tür', Counter(q['type'] for v in TQ.values() for q in v), '| doğru şık', Counter(q['a'] for v in TQ.values() for q in v if q['type'] == 'mc'))
 json.dump({SURUM: _cache}, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False)

@@ -42,12 +42,12 @@
 
 ## MBP205 sadeleştirme (26 Aralık 2026)
 - Dört sekme var: **ÖNEMLİ** (`#onemli`, açılış sayfası: tahtadaki 8 final başlığı), **Konular** (`#tekrar` ayrıntılı, `#ozet` kısa özet), **Yazılı prova**, **Test**. Konular açılır başlıklardır.
-- **Final biçimi (29 Aralık, Emirhan):** 20 puan tasarım deseni (tanımı ve ne iş yaptığı), 40 puan tanım (tahtadaki öteki başlıklar), 40 puan kod yazma (desen kodu sorulmaz). Soru sayısı kesin değil. Kodda puanın çoğu anahtar kelimeden gelir (vizede kalıtım sorusu 15 puan: `extends` 10, içerik 5).
+- **Final biçimi (29 Aralık, Emirhan; kesin değil):** 20 puan tasarım deseni (5 desenden 1'i; ne olduğu, ne yaptığı, nerede kullanıldığı), 40 puan tanım, 40 puan kod yazma. Desenlerden ve Spring'den kod çıkmaz, tanım çıkar. Kodda puanın çoğu anahtar kelimeden gelir (vizede kalıtım sorusu 15 puan: `extends` 10, içerik 5).
 - **Final içeriği `mbp205/tools/` altında:** `final_konular.py` (Kargo, generic, exception, koleksiyonlar, Spring Boot, tasarım desenleri), `final_sorular.py` (testler), `final_yazili.py` (yazılı sorular, kod yazma soruları, denemeler). `python build.py` hepsini derleyip denetler, "hata 0" olmalı; sonra `mbp205/index.html`'de `?v=` artır.
-- **5 desen:** Factory, Observer, Strategy, Singleton, Builder; finalde 1'i sorulacak. Anlatım genel bilgiden, hocanın sunumu elimizde yok; sunum gelirse örnekleri ona uydur. Dersin Panopto kayıtlarına henüz bakılmadı.
-- **Yazılı denemeler (`final1`–`final5`):** 1 desen (20) + 4 tanım (10) + 2 kod (20). Her denemede başka desen var. `final_yazili.py`'de `desen()` 20, `q()` 10, `kod()` 20 puanlık soru ekler; dağılımı `build.py` denetler. Bir desenin cevabı başka desenin sorusundan 10'dan çok alırsa build hata verir.
-- **Karma denemeler (`karma1`–`karma3`, `rastgele`):** 4 desen + 8 tanım testi (5'er) + 2 kod tamamlama (20'şer). Desen soruları `final_sorular.py`'deki `desen('factory', …)` satırlarından seçilir; bölüm başlığını sorudaki `sec` alanı verir.
-- Kod sorusunun puanı düzenli ifadelerle anahtar kelimelere bakar, kodu çalıştırmaz. Spring kodları derlenerek denenmedi.
+- **5 desen:** Factory, Observer, Strategy, Singleton, Builder. Hocanın sunumu yok, desenleri öğrenciler sundu; anlatım genel bilgiden. Çalışma testi `#test/desenler` (`final_sorular.py` → `DESENLER` tablosu), yazılı çalışma `#yazili/desenler`. Dersin Panopto kayıtlarına henüz bakılmadı.
+- **Yazılı sınavlar (`final1`–`final5`, rastgele):** tahtadaki 8 başlığın her birinden tek soru: 1 desen (20) + 5 tanım (8) + 2 kod (20). Sınavlar arasında ortak soru yok. `final_yazili.py`'de `desen3()`, `q()`, `kod()` soru ekler; dağılımı, başlıkları ve ortak soruyu `build.py` denetler.
+- **Genel sınavlar, test (`karma1`–`karma3`, `rastgele`):** 1 desenin 4 sorusu (20) + 10 konunun hepsi: 8'i tanım testi (40), 2'si kod tamamlama (40). Konu listesi `build.py` → `KONULAR`.
+- Kod sorusunun puanı düzenli ifadelerle anahtar kelimelere bakar, kodu çalıştırmaz. Konu anlatımındaki Spring kodları derlenerek denenmedi.
 - Vize tahtası ve el yazısı notlar `ozet.js` içinde gizli duruyor (`FINAL_MODE = false` ile görünür).
 
 ## GER101 finali (26 Aralık 2026)

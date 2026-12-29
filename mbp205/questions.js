@@ -402,288 +402,677 @@ window.EXAMS = [
    },
    {
     "type": "mc",
+    "topic": "spring",
+    "q": "Spring ile Spring Boot arasındaki ilişki nedir?",
+    "opts": [
+     "Spring Boot eskidir, yerine Spring gelmiştir",
+     "Spring, Spring Boot'un içindeki sunucudur",
+     "İkisi birbirinden bağımsız iki dildir",
+     "Spring framework'tür, Spring Boot onun üzerine kuruludur"
+    ],
+    "a": 3,
+    "exp": "Spring Boot, Spring'i hazır ayarlarla kullandırır.",
+    "src": "Temel"
+   },
+   {
+    "type": "mc",
     "topic": "desen",
     "q": "GoF neyin kısaltmasıdır?",
     "opts": [
      "Graph of Files",
-     "Generic Object Factory",
      "Group of Functions",
+     "Generic Object Factory",
      "Gang of Four"
     ],
     "a": 3,
     "exp": "Dörtlü çete: tasarım desenleri kitabının yazarları.",
     "src": "Temel"
+   }
+  ]
+ },
+ {
+  "id": "desenler",
+  "title": "5 desen çalışma testi",
+  "group": "hoca",
+  "mode": "practice",
+  "featured": true,
+  "desc": "Factory, Observer, Strategy, Singleton, Builder: nedir, ne yapar, nerede kullanılır.",
+  "questions": [
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Factory** deseni nedir?",
+    "opts": [
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir"
+    ],
+    "a": 2,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "3": "Bu Observer deseni.",
+     "4": "Bu Strategy deseni.",
+     "1": "Bu Singleton deseni.",
+     "0": "Bu Builder deseni."
+    },
+    "alt": "factory"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Observer** deseni nedir?",
+    "opts": [
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir"
+    ],
+    "a": 0,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "4": "Bu Strategy deseni.",
+     "2": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "observer"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Strategy** deseni nedir?",
+    "opts": [
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir",
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir"
+    ],
+    "a": 0,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "2": "Bu Observer deseni.",
+     "4": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "strategy"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Singleton** deseni nedir?",
+    "opts": [
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir",
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir"
+    ],
+    "a": 3,
+    "exp": "Singleton: her isteyene aynı nesneyi verir, ikincisini oluşturmaz. Örnek: bütün programın aynı ayar nesnesini kullanması.",
+    "why": {
+     "0": "Bu Factory deseni.",
+     "4": "Bu Observer deseni.",
+     "1": "Bu Strategy deseni.",
+     "2": "Bu Builder deseni."
+    },
+    "alt": "singleton"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Builder** deseni nedir?",
+    "opts": [
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir"
+    ],
+    "a": 0,
+    "exp": "Builder: parçaları adım adım ekler, sonda hazır nesneyi verir. Örnek: hamburgerin malzemeleri tek tek seçilerek hazırlanması.",
+    "why": {
+     "4": "Bu Factory deseni.",
+     "2": "Bu Observer deseni.",
+     "1": "Bu Strategy deseni.",
+     "3": "Bu Singleton deseni."
+    },
+    "alt": "builder"
    },
    {
     "type": "mc",
     "topic": "desen",
     "q": "**Factory** deseni ne iş yapar?",
     "opts": [
-     "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir",
-     "Bir nesne değişince abonelerine haber verir",
-     "Sınıftan yalnız bir nesne oluşmasını sağlar",
-     "Nesne üretimini tek yerde toplar, istenen türden nesne verir"
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz"
     ],
-    "a": 3,
-    "exp": "Nesne üretimini tek yerde toplar, istenen türden nesne verir.",
-    "src": "Temel"
+    "a": 1,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "2": "Bu Observer deseni.",
+     "3": "Bu Strategy deseni.",
+     "4": "Bu Singleton deseni.",
+     "0": "Bu Builder deseni."
+    },
+    "alt": "factory"
    },
    {
     "type": "mc",
     "topic": "desen",
     "q": "**Observer** deseni ne iş yapar?",
     "opts": [
-     "Sınıftan yalnız bir nesne oluşmasını sağlar",
-     "Bir nesne değişince abonelerine haber verir",
-     "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir",
-     "Nesne üretimini tek yerde toplar, istenen türden nesne verir"
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir"
     ],
     "a": 1,
-    "exp": "Bir nesne değişince abonelerine haber verir.",
-    "src": "Temel"
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "0": "Bu Strategy deseni.",
+     "2": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "observer"
    },
    {
     "type": "mc",
     "topic": "desen",
     "q": "**Strategy** deseni ne iş yapar?",
     "opts": [
-     "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir",
-     "Bir nesne değişince abonelerine haber verir",
-     "Sınıftan yalnız bir nesne oluşmasını sağlar",
-     "Nesne üretimini tek yerde toplar, istenen türden nesne verir"
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir"
     ],
-    "a": 0,
-    "exp": "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir.",
-    "src": "Temel"
+    "a": 2,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "1": "Bu Factory deseni.",
+     "0": "Bu Observer deseni.",
+     "3": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "strategy"
    },
    {
     "type": "mc",
     "topic": "desen",
     "q": "**Singleton** deseni ne iş yapar?",
     "opts": [
-     "Sınıftan yalnız bir nesne oluşmasını sağlar",
-     "Nesne üretimini tek yerde toplar, istenen türden nesne verir",
-     "Bir nesne değişince abonelerine haber verir",
-     "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir"
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "İstenen türe göre doğru sınıftan nesne üretip verir"
     ],
-    "a": 0,
-    "exp": "Sınıftan yalnız bir nesne oluşmasını sağlar.",
-    "src": "Temel"
+    "a": 1,
+    "exp": "Singleton: her isteyene aynı nesneyi verir, ikincisini oluşturmaz. Örnek: bütün programın aynı ayar nesnesini kullanması.",
+    "why": {
+     "4": "Bu Factory deseni.",
+     "2": "Bu Observer deseni.",
+     "3": "Bu Strategy deseni.",
+     "0": "Bu Builder deseni."
+    },
+    "alt": "singleton"
    },
    {
     "type": "mc",
     "topic": "desen",
     "q": "**Builder** deseni ne iş yapar?",
     "opts": [
-     "İşin yapılış yolunu (algoritmayı) çalışırken değiştirir",
-     "Bir nesne değişince abonelerine haber verir",
-     "Nesne üretimini tek yerde toplar, istenen türden nesne verir",
-     "Çok parçalı nesneyi adım adım kurar"
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir"
+    ],
+    "a": 4,
+    "exp": "Builder: parçaları adım adım ekler, sonda hazır nesneyi verir. Örnek: hamburgerin malzemeleri tek tek seçilerek hazırlanması.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "3": "Bu Observer deseni.",
+     "1": "Bu Strategy deseni.",
+     "0": "Bu Singleton deseni."
+    },
+    "alt": "builder"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Factory** deseni nerede kullanılır?",
+    "opts": [
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Programda tek olması gereken ortak nesnelerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
+    ],
+    "a": 0,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "1": "Bu Observer deseni.",
+     "2": "Bu Strategy deseni.",
+     "3": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "factory"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Observer** deseni nerede kullanılır?",
+    "opts": [
+     "Programda tek olması gereken ortak nesnelerde",
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde",
+     "Bildirim ve olay sistemlerinde"
+    ],
+    "a": 4,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "1": "Bu Strategy deseni.",
+     "0": "Bu Singleton deseni.",
+     "3": "Bu Builder deseni."
+    },
+    "alt": "observer"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Strategy** deseni nerede kullanılır?",
+    "opts": [
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Programda tek olması gereken ortak nesnelerde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
+    ],
+    "a": 0,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "1": "Bu Observer deseni.",
+     "2": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "strategy"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Singleton** deseni nerede kullanılır?",
+    "opts": [
+     "Programda tek olması gereken ortak nesnelerde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
+    ],
+    "a": 0,
+    "exp": "Singleton: her isteyene aynı nesneyi verir, ikincisini oluşturmaz. Örnek: bütün programın aynı ayar nesnesini kullanması.",
+    "why": {
+     "1": "Bu Factory deseni.",
+     "3": "Bu Observer deseni.",
+     "2": "Bu Strategy deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "singleton"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Builder** deseni nerede kullanılır?",
+    "opts": [
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Programda tek olması gereken ortak nesnelerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
+    ],
+    "a": 4,
+    "exp": "Builder: parçaları adım adım ekler, sonda hazır nesneyi verir. Örnek: hamburgerin malzemeleri tek tek seçilerek hazırlanması.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "1": "Bu Observer deseni.",
+     "0": "Bu Strategy deseni.",
+     "3": "Bu Singleton deseni."
+    },
+    "alt": "builder"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Factory** desenine örnektir?",
+    "opts": [
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması"
     ],
     "a": 3,
-    "exp": "Çok parçalı nesneyi adım adım kurar.",
-    "src": "Temel"
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "0": "Bu Observer deseni.",
+     "2": "Bu Strategy deseni.",
+     "1": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "factory"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Observer** desenine örnektir?",
+    "opts": [
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Bütün programın aynı ayar nesnesini kullanması"
+    ],
+    "a": 0,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "1": "Bu Factory deseni.",
+     "2": "Bu Strategy deseni.",
+     "4": "Bu Singleton deseni.",
+     "3": "Bu Builder deseni."
+    },
+    "alt": "observer"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Strategy** desenine örnektir?",
+    "opts": [
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması"
+    ],
+    "a": 4,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "3": "Bu Observer deseni.",
+     "0": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "strategy"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Singleton** desenine örnektir?",
+    "opts": [
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması"
+    ],
+    "a": 0,
+    "exp": "Singleton: her isteyene aynı nesneyi verir, ikincisini oluşturmaz. Örnek: bütün programın aynı ayar nesnesini kullanması.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "3": "Bu Observer deseni.",
+     "4": "Bu Strategy deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "singleton"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Builder** desenine örnektir?",
+    "opts": [
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi"
+    ],
+    "a": 1,
+    "exp": "Builder: parçaları adım adım ekler, sonda hazır nesneyi verir. Örnek: hamburgerin malzemeleri tek tek seçilerek hazırlanması.",
+    "why": {
+     "4": "Bu Factory deseni.",
+     "2": "Bu Observer deseni.",
+     "0": "Bu Strategy deseni.",
+     "3": "Bu Singleton deseni."
+    },
+    "alt": "builder"
    }
   ]
  },
  {
   "id": "karma1",
-  "title": "Karma deneme 1",
-  "desc": "20 puan desen, 40 puan tanım, 40 puan kod.",
+  "title": "Genel sınav 1",
+  "desc": "Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.",
   "questions": [
    {
     "type": "mc",
     "topic": "desen",
-    "q": "Observer deseninde yayıncı ile gözlemciler arasındaki ilişki nasıldır?",
+    "q": "**Factory** deseni nedir?",
     "opts": [
-     "Gözlemci yayıncının alt sınıfıdır",
-     "Bire bir: her yayıncıya tek gözlemci",
-     "Yayıncı gözlemcinin içinde tanımlanır",
-     "Aralarında hiçbir ilişki yoktur",
-     "Bire çok: bir yayıncı, birçok gözlemci"
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir"
     ],
-    "a": 4,
-    "exp": "Bir değişiklik bütün abonelere duyurulur.",
-    "alt": "observer",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Factory kullanılan programa yeni bir ürün türü ekleniyor. Kullanan kodda ne değişir?",
-    "opts": [
-     "Bütün eski ürün sınıfları silinir",
-     "Ürünlerin yapıcıları public static yapılır",
-     "Kullanan kod her ürün için yeniden yazılır",
-     "Bütün `new` satırları tek tek düzeltilir",
-     "Bir şey değişmez; yeni sınıf yazılır, fabrikaya eklenir"
-    ],
-    "a": 4,
-    "exp": "Üretim tek yerde olduğu için değişiklik de tek yerdedir.",
+    "a": 2,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "3": "Bu Observer deseni.",
+     "4": "Bu Strategy deseni.",
+     "1": "Bu Singleton deseni.",
+     "0": "Bu Builder deseni."
+    },
     "alt": "factory",
     "sec": "desen"
    },
    {
     "type": "mc",
     "topic": "desen",
-    "q": "Factory ile Builder arasındaki fark nedir?",
+    "q": "**Factory** deseni ne iş yapar?",
     "opts": [
-     "Factory arayüzle, Builder yalnız ilkel tiplerle çalışır",
-     "Factory hangi nesnenin üretileceğini seçer, Builder tek nesneyi adım adım kurar",
-     "Factory tek nesne üretir, Builder abonelere haber verir",
-     "Factory davranışsal, Builder yapısal gruptadır",
-     "İkisi aynı desenin iki adıdır"
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz"
     ],
     "a": 1,
-    "exp": "İkisi de yaratımsaldır ama işleri farklıdır.",
-    "alt": "builder",
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "2": "Bu Observer deseni.",
+     "3": "Bu Strategy deseni.",
+     "4": "Bu Singleton deseni.",
+     "0": "Bu Builder deseni."
+    },
+    "alt": "factory",
     "sec": "desen"
    },
    {
     "type": "mc",
     "topic": "desen",
-    "q": "Hangi durum için Singleton uygundur?",
+    "q": "**Factory** deseni nerede kullanılır?",
     "opts": [
-     "Hamburgerin malzemelerinin tek tek seçilmesi",
-     "Sınıftaki her öğrenci için ayrı nesne tutulması",
-     "Haber çıkınca kayıtlı kişilere bildirim gitmesi",
-     "Ödeme yönteminin kullanıcıya göre değişmesi",
-     "Bütün programın aynı ayar nesnesini kullanması"
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Programda tek olması gereken ortak nesnelerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
     ],
-    "a": 4,
-    "exp": "Ortak kullanılan ve tek olması gereken nesneler: ayarlar, veritabanı bağlantısı, log.",
+    "a": 0,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
     "why": {
-     "3": "Bu Strategy'dir.",
-     "0": "Bu Builder'dır.",
-     "2": "Bu Observer'dır."
+     "1": "Bu Observer deseni.",
+     "2": "Bu Strategy deseni.",
+     "3": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
     },
-    "alt": "singleton",
+    "alt": "factory",
     "sec": "desen"
    },
    {
     "type": "mc",
-    "topic": "kalitim",
-    "q": "Üst sınıftaki `private int bakiye;` alanına alt sınıftan nasıl erişilir?",
+    "topic": "desen",
+    "q": "Hangisi **Factory** desenine örnektir?",
     "opts": [
-     "static yaparak",
-     "Üst sınıfın public getter/setter metotlarıyla",
-     "this.bakiye ile doğrudan",
-     "Erişilemez ve değeri kullanılamaz",
-     "super.bakiye ile doğrudan"
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması"
     ],
-    "a": 1,
-    "exp": "Hocanın Musteri sınıfı `this.bakiye += miktar` yerine getBakiye/setBakiye kullanıyor.",
-    "sec": "tanim"
+    "a": 3,
+    "exp": "Factory: istenen türe göre doğru sınıftan nesne üretip verir. Örnek: kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi.",
+    "why": {
+     "0": "Bu Observer deseni.",
+     "2": "Bu Strategy deseni.",
+     "1": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "factory",
+    "sec": "desen"
    },
    {
     "type": "mc",
     "topic": "kapsulleme",
-    "q": "UML'de `- musteriNo : String` satırı ne anlatır?",
+    "q": "`m.bakiye = -500;` satırı (bakiye private) ne olur?",
     "opts": [
-     "Sabit alan",
-     "public musteriNo metodu",
-     "private, String tipinde musteriNo alanı",
-     "Silinmiş alan",
-     "protected alan"
+     "Derleme hatası",
+     "Bakiye -500 olur",
+     "Bakiye 0 olur",
+     "Çalışma zamanında uyarı"
     ],
-    "a": 2,
-    "exp": "− private, ardından ad ve tip.",
+    "a": 0,
+    "exp": "private alana sınıf dışından erişilemez.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "soyutlama",
+    "q": "Soyutlama ile kapsülleme için hangisi doğrudur?",
+    "opts": [
+     "İkisi tamamen aynı şeydir",
+     "Soyutlama sadece private ile yapılır",
+     "İkisi birlikte kullanılamaz",
+     "Kapsülleme abstract ile yapılır",
+     "Soyutlama karmaşıklığı gizler, kapsülleme veriyi korur"
+    ],
+    "a": 4,
+    "exp": "Banka örneğinde ikisi birlikte kullanılıyor.",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "polimorfizm",
-    "q": "Çok biçimlilikte hangi metodun **sürümünün** çalışacağı neye göre belirlenir?",
+    "q": "Hangisi geçerli bir atamadır? (Kedi extends Hayvan)",
     "opts": [
-     "Nesnenin gerçek tipine (çalışma zamanında)",
-     "Sınıfın paketine",
-     "Değişkenin adına",
-     "Metodun adının uzunluğuna",
-     "Referansın tipine"
+     "new Kedi() = Hayvan h;",
+     "Hayvan h = Kedi;",
+     "Kedi k = (Hayvan) new Kedi();",
+     "Kedi k = new Hayvan();",
+     "Hayvan h = new Kedi();"
     ],
-    "a": 0,
-    "exp": "Dinamik bağlama: override edilmişse alt sınıfın sürümü çalışır.",
+    "a": 4,
+    "exp": "Üst tip referans alt tip nesneyi tutar; tersi olmaz.",
     "why": {
-     "4": "Referans tipi hangi metotların çağrılabileceğini belirler, hangi sürümün çalışacağını değil."
+     "3": "Her hayvan kedi değildir: derleme hatası."
     },
     "sec": "tanim"
    },
    {
     "type": "mc",
-    "topic": "soyut",
-    "q": "Hangi durumda soyut sınıf seçilir?",
+    "topic": "arayuz",
+    "q": "Hangisi doğru sıradır?",
     "opts": [
-     "Sadece sabit tanımlanacaksa",
-     "Alt sınıflar ortak alan ve kod paylaşıyor ama bazı davranışlar farklıysa",
-     "Bir sınıf birden çok yerden kalıtım alacaksa",
-     "Farklı türden sınıflara sadece ortak yetenek kazandırılacaksa",
-     "Hiç alan olmayacaksa"
+     "class Kedi implements A, B extends Hayvan",
+     "class Kedi extends Hayvan, A, B",
+     "class Kedi extends A implements Hayvan, B (Hayvan sınıf)",
+     "class Kedi extends Hayvan implements A, B",
+     "class Kedi implements Hayvan extends A"
     ],
-    "a": 1,
-    "exp": "Ortak kod → soyut sınıf; ortak yetenek → arayüz.",
+    "a": 3,
+    "exp": "Önce extends (tek sınıf), sonra implements (arayüzler, virgülle).",
     "sec": "tanim"
    },
    {
     "type": "mc",
-    "topic": "karsilastirma",
-    "q": "Hangisi **sadece arayüz** için doğrudur?",
+    "topic": "exception",
+    "q": "Exception handling ne işe yarar?",
     "opts": [
-     "extends ile kullanılır",
-     "private alan olabilir",
-     "Bir sınıfın en fazla bir tane olabilir",
-     "Constructor vardır",
-     "Alanlar sabittir (final)"
+     "Programı hızlandırır",
+     "Çalışma sırasında oluşan hatayı yakalayıp programın devam etmesini sağlar",
+     "Yazım hatalarını düzeltir",
+     "Sınıfları soyut yapar",
+     "Kodu şifreler"
     ],
-    "a": 4,
-    "exp": "Diğerleri soyut sınıfa ait.",
+    "a": 1,
+    "exp": "try–catch ile hata kontrol altına alınır.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "koleksiyon",
+    "q": "Bir sınıftaki öğrenci numaralarını **tekrarsız** tutmak için en uygun yapı hangisidir?",
+    "opts": [
+     "ArrayList",
+     "String",
+     "HashSet",
+     "LinkedList",
+     "Dizi"
+    ],
+    "a": 2,
+    "exp": "Set her elemandan bir tane tutar.",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "uml",
-    "q": "\"Öğrenci 0 ya da sonsuz derse kaydolabilir\" ilişkisinde ders tarafına ne yazılır?",
+    "q": "UML'de arayüz nasıl gösterilir?",
     "opts": [
-     "0..1",
-     "1",
-     "0..*",
-     "1..*",
-     "1..1"
-    ],
-    "a": 2,
-    "exp": "Sıfır ya da daha fazla.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "generic",
-    "q": "Generic (jenerik) sınıf nedir?",
-    "opts": [
-     "Kullanacağı tipi parametre olarak alan sınıf",
-     "Ana metodu olmayan sınıf",
-     "Birden çok üst sınıfı olan sınıf",
-     "Nesnesi üretilemeyen sınıf",
-     "Sadece sabit içeren sınıf"
+     "Adın üstünde «interface»",
+     "Adı altı çizili",
+     "Adın önüne # konur",
+     "Kutu kesikli çizilir",
+     "Adı kalın ve kırmızı"
     ],
     "a": 0,
-    "exp": "Tip, nesne oluşturulurken belirlenir: `Kutu<Integer>`.",
-    "why": {
-     "3": "Bu soyut sınıfın özelliğidir."
-    },
+    "exp": "Soyut sınıf italik/«abstract», arayüz «interface».",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "spring",
-    "q": "H12 kitap projesinde `Book` sınıfı MVC'nin hangi parçasıdır?",
+    "q": "CRUD hangi işlemlerin kısaltmasıdır?",
     "opts": [
-     "Model",
-     "Hiçbiri",
-     "View",
-     "Controller",
-     "Sunucu"
+     "Create, Read, Update, Delete",
+     "Connect, Read, Use, Disconnect",
+     "Copy, Run, Undo, Debug",
+     "Class, Return, Use, Data",
+     "Create, Return, Upload, Download"
     ],
     "a": 0,
-    "exp": "@Entity ile veritabanı tablosuna karşılık gelir.",
+    "exp": "Ekleme, okuma, güncelleme, silme.",
     "sec": "tanim"
    },
    {
@@ -729,244 +1118,6 @@ window.EXAMS = [
    },
    {
     "type": "code",
-    "topic": "kapsulleme",
-    "title": "Getter ve setter",
-    "q": "Banka hesabını kapsülleyin: alan private, setter negatif değeri reddetsin.",
-    "code": "class Hesap {\n    {{1}} int bakiye = 100;\n    public int getBakiye() {\n        {{2}} bakiye;\n    }\n    public void setBakiye(int bakiye) {\n        if (bakiye >= 0) {\n            {{3}}.bakiye = bakiye;\n        }\n    }\n}",
-    "blanks": [
-     {
-      "ans": [
-       "private"
-      ],
-      "cs": true
-     },
-     {
-      "ans": [
-       "return"
-      ],
-      "cs": true
-     },
-     {
-      "ans": [
-       "this"
-      ],
-      "cs": true
-     }
-    ],
-    "exps": [
-     "Alan dışarıya kapalı.",
-     "Getter değeri döndürür.",
-     "Alan ile parametre aynı adlı: this."
-    ],
-    "expect": "100 / 40",
-    "sec": "kod"
-   }
-  ]
- },
- {
-  "id": "karma2",
-  "title": "Karma deneme 2",
-  "desc": "20 puan desen, 40 puan tanım, 40 puan kod.",
-  "questions": [
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Factory (fabrika) deseninin temel amacı nedir?",
-    "opts": [
-     "Nesne üretme işini tek bir yerde toplamak",
-     "Sınıftan yalnız bir nesne üretilmesini sağlamak",
-     "Algoritmayı çalışırken değiştirmek",
-     "Nesneyi parça parça kurmak",
-     "Değişikliği abonelere duyurmak"
-    ],
-    "a": 0,
-    "exp": "Kullanan kod `new` yazmaz, nesneyi fabrikadan ister.",
-    "why": {
-     "1": "Bu Singleton'dır.",
-     "4": "Bu Observer'dır.",
-     "3": "Bu Builder'dır.",
-     "2": "Bu Strategy'dir."
-    },
-    "alt": "factory",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Builder deseni en çok hangi sorunu çözer?",
-    "opts": [
-     "Aynı nesnenin herkesçe paylaşılmasını",
-     "Abonelere geç haber gitmesini",
-     "Çok parametreli, okunması zor yapıcıları",
-     "Arayüzün birden çok sınıfta kullanılmasını",
-     "Programın çalışırken hata vermesini"
-    ],
-    "a": 2,
-    "exp": "`new Hamburger(true, false, true, 2)` yerine adları belli adımlar yazılır.",
-    "alt": "builder",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Singleton nesnesine dışarıdan nasıl ulaşılır?",
-    "opts": [
-     "`build()` metodunu çağırarak",
-     "Alt sınıfını yazarak",
-     "Abone listesine eklenerek",
-     "`getInstance()` gibi static bir metotla",
-     "Her seferinde `new` yazarak"
-    ],
-    "a": 3,
-    "exp": "Metot her çağrıda aynı nesneyi döndürür.",
-    "why": {
-     "0": "build() Builder desenindedir.",
-     "2": "Abone listesi Observer desenindedir."
-    },
-    "alt": "singleton",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "YouTube kanalına video yüklenince bütün abonelere bildirim gidiyor. Bu durum hangi desene örnektir?",
-    "opts": [
-     "Builder",
-     "Observer",
-     "Factory",
-     "Singleton",
-     "Strategy"
-    ],
-    "a": 1,
-    "exp": "Kanal yayıncı (subject), aboneler gözlemcidir (observer).",
-    "alt": "observer",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "kalitim",
-    "q": "\"is-a\" ilişkisi hangi kavramı anlatır?",
-    "opts": [
-     "Kapsülleme",
-     "Kalıtım",
-     "Association (has-a)",
-     "Aşırı yükleme",
-     "Composition"
-    ],
-    "a": 1,
-    "exp": "\"Tavşan bir Hayvandır.\"",
-    "why": {
-     "2": "has-a sahiplik ilişkisidir."
-    },
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "soyutlama",
-    "q": "Araba sürerken motorun nasıl çalıştığını bilmeden direksiyon, gaz ve frenle arabayı kullanmak hangi kavrama örnektir?",
-    "opts": [
-     "Çok biçimlilik",
-     "Kalıtım",
-     "Composition",
-     "Soyutlama",
-     "Aşırı yükleme"
-    ],
-    "a": 3,
-    "exp": "Klasik soyutlama örneği.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "polimorfizm",
-    "q": "`Object o = new String(\"Ali\");` neden geçerlidir?",
-    "opts": [
-     "new String kullanıldığı için",
-     "Bütün sınıflar Object'ten türediği için",
-     "Object soyut olduğu için",
-     "Geçerli değildir",
-     "String bir arayüz olduğu için"
-    ],
-    "a": 1,
-    "exp": "Hocanın H4_1 örneği: Object her sınıfın en üst sınıfı.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "soyut",
-    "q": "Soyut sınıfta hangisi **olamaz**?",
-    "opts": [
-     "private alan",
-     "Soyut metot",
-     "new ile nesnesinin üretilmesi",
-     "Yapıcı",
-     "Normal (gövdeli) metot"
-    ],
-    "a": 2,
-    "exp": "Diğerlerinin hepsi olabilir.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "arayuz",
-    "q": "Arayüzde hangi metot türleri gövdeli yazılabilir?",
-    "opts": [
-     "default ve private",
-     "Sadece public",
-     "Sadece abstract",
-     "Hiçbiri",
-     "protected ve final"
-    ],
-    "a": 0,
-    "exp": "Kural: \"private ve default normal metot yazılabilir.\"",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "karsilastirma",
-    "q": "Soyut sınıf ile arayüzün **ortak** özelliği hangisidir?",
-    "opts": [
-     "İkisi de implements ile kullanılır",
-     "İkisinde de her şey public'tir",
-     "İkisinin de constructor'ı vardır",
-     "İkisinden de nesne üretilmez ama referans olabilir",
-     "İkisinde de alanlar sabittir"
-    ],
-    "a": 3,
-    "exp": "İkisinde de: nesne yok, referans var.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "exception",
-    "q": "Exception handling ne işe yarar?",
-    "opts": [
-     "Programı hızlandırır",
-     "Çalışma sırasında oluşan hatayı yakalayıp programın devam etmesini sağlar",
-     "Yazım hatalarını düzeltir",
-     "Sınıfları soyut yapar",
-     "Kodu şifreler"
-    ],
-    "a": 1,
-    "exp": "try–catch ile hata kontrol altına alınır.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "koleksiyon",
-    "q": "Plaka numarasından şehir adına ulaşmak için en uygun yapı hangisidir?",
-    "opts": [
-     "HashMap<Integer, String>",
-     "ArrayList<Integer>",
-     "HashSet<String>",
-     "int[]",
-     "LinkedList<String>"
-    ],
-    "a": 0,
-    "exp": "Anahtar (plaka) → değer (şehir).",
-    "sec": "tanim"
-   },
-   {
-    "type": "code",
     "topic": "generic",
     "title": "Generic sınıf",
     "q": "Her tiple çalışan Kutu sınıfını tamamlayın.",
@@ -1005,6 +1156,226 @@ window.EXAMS = [
     ],
     "expect": "1",
     "sec": "kod"
+   }
+  ]
+ },
+ {
+  "id": "karma2",
+  "title": "Genel sınav 2",
+  "desc": "Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.",
+  "questions": [
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Observer** deseni nedir?",
+    "opts": [
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir"
+    ],
+    "a": 0,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "4": "Bu Strategy deseni.",
+     "2": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "observer",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Observer** deseni ne iş yapar?",
+    "opts": [
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir"
+    ],
+    "a": 1,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "0": "Bu Strategy deseni.",
+     "2": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "observer",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Observer** deseni nerede kullanılır?",
+    "opts": [
+     "Programda tek olması gereken ortak nesnelerde",
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde",
+     "Bildirim ve olay sistemlerinde"
+    ],
+    "a": 4,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "1": "Bu Strategy deseni.",
+     "0": "Bu Singleton deseni.",
+     "3": "Bu Builder deseni."
+    },
+    "alt": "observer",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Observer** desenine örnektir?",
+    "opts": [
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Bütün programın aynı ayar nesnesini kullanması"
+    ],
+    "a": 0,
+    "exp": "Observer: durum değişince listedeki bütün abonelere haber verir. Örnek: kanala video yüklenince bütün takipçilere bildirim gitmesi.",
+    "why": {
+     "1": "Bu Factory deseni.",
+     "2": "Bu Strategy deseni.",
+     "4": "Bu Singleton deseni.",
+     "3": "Bu Builder deseni."
+    },
+    "alt": "observer",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "kalitim",
+    "q": "`class Kaplumbaga extends Hayvan { }` için hangisi doğrudur? (Hayvan'da `public int konum = 6;` ve `kos()` var)",
+    "opts": [
+     "Kaplumbaga soyut sınıf olur",
+     "Kaplumbaga, konum ve kos()'u hiç yazmadan kullanabilir",
+     "Kaplumbaga'nın hiç üyesi yoktur",
+     "Derleme hatası verir",
+     "Kaplumbaga, Hayvan'ın yapıcısını miras alır"
+    ],
+    "a": 1,
+    "exp": "Kalıtımla public üyeler gelir. Yapıcılar miras alınmaz.",
+    "why": {
+     "4": "Yapıcılar miras alınmaz; super(...) ile çağrılır."
+    },
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "kapsulleme",
+    "q": "Kapsüllemenin temel fikri hangisidir?",
+    "opts": [
+     "Nesne üretmeyi engellemek",
+     "Aynı adlı metotlar yazmak",
+     "Alanları private yapıp erişimi getter/setter ile kontrol etmek",
+     "Her şeyi public yapmak",
+     "Bir sınıfı birden fazla sınıftan türetmek"
+    ],
+    "a": 2,
+    "exp": "Veri gizlenir, kontrollü erişim verilir.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "soyutlama",
+    "q": "Soyutlamanın tanımı hangisidir?",
+    "opts": [
+     "Nesneleri listede tutmak",
+     "Nesnenin ne yaptığını gösterip nasıl yaptığını gizlemek",
+     "Aynı adlı metotlar yazmak",
+     "Alanları private yapmak",
+     "Bir sınıftan başka sınıf türetmek"
+    ],
+    "a": 1,
+    "exp": "Gereksiz ayrıntı gizlenir, sadece gerekli olan gösterilir.",
+    "why": {
+     "3": "Bu kapsüllemedir."
+    },
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "polimorfizm",
+    "q": "Overloading çok biçimliliğin hangi türüdür?",
+    "opts": [
+     "Çalışma zamanı (dinamik)",
+     "Hiçbiri",
+     "Derleme zamanı (statik)",
+     "Kapsülleme türü"
+    ],
+    "a": 2,
+    "exp": "Hangi metodun çağrılacağı derleyici tarafından parametrelere bakılarak seçilir.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "generic",
+    "q": "`class Kutu<T>` tanımında `T` neyi gösterir?",
+    "opts": [
+     "Tip parametresini",
+     "Tam sayı değişkenini",
+     "Yapıcının adını",
+     "Sınıfın üst sınıfını",
+     "Bir arayüzü"
+    ],
+    "a": 0,
+    "exp": "T = Type. Kullanırken yerine gerçek tip yazılır.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "koleksiyon",
+    "q": "Dizi yerine ArrayList kullanmanın temel avantajı nedir?",
+    "opts": [
+     "Hiç hata vermez",
+     "Tekrarlı elemanı engeller",
+     "Yalnız sayı tutar",
+     "Boyutu eleman eklendikçe büyür",
+     "Anahtarla erişilir"
+    ],
+    "a": 3,
+    "exp": "Dizinin boyutu oluşturulurken sabitlenir.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "uml",
+    "q": "Bir `Dizin`in alt dizinleri yine `Dizin` ise bu ilişki hangisidir?",
+    "opts": [
+     "Generalization",
+     "Aggregation",
+     "Reflexive (dönüşlü) association",
+     "Realization",
+     "Composition"
+    ],
+    "a": 2,
+    "exp": "Sınıfın kendisiyle ilişkisi.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "spring",
+    "q": "MVC'nin açılımı nedir?",
+    "opts": [
+     "Method – Value – Code",
+     "Main – Variable – Class",
+     "Model – View – Controller",
+     "Model – Version – Control",
+     "Map – View – Collection"
+    ],
+    "a": 2,
+    "exp": "Veri – ekran – aradaki denetleyici.",
+    "sec": "tanim"
    },
    {
     "type": "code",
@@ -1046,149 +1417,218 @@ window.EXAMS = [
     ],
     "expect": "Kedi kosuyor / Miyav",
     "sec": "kod"
+   },
+   {
+    "type": "code",
+    "topic": "exception",
+    "title": "try – catch – finally",
+    "q": "Sıfıra bölme hatasını yakalayan kodu tamamlayın.",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        {{1}} {\n            System.out.println(10 / 0);\n        } {{2}} ({{3}} e) {\n            System.out.println(\"Hata olustu\");\n        } {{4}} {\n            System.out.println(\"Bitti\");\n        }\n    }\n}",
+    "blanks": [
+     {
+      "ans": [
+       "try"
+      ],
+      "cs": true
+     },
+     {
+      "ans": [
+       "catch"
+      ],
+      "cs": true
+     },
+     {
+      "ans": [
+       "ArithmeticException",
+       "Exception",
+       "RuntimeException"
+      ],
+      "cs": true
+     },
+     {
+      "ans": [
+       "finally"
+      ],
+      "cs": true
+     }
+    ],
+    "exps": [
+     "Hata çıkabilecek kod try içinde.",
+     "Hatayı catch yakalar.",
+     "Sıfıra bölme ArithmeticException verir; genel Exception da olur.",
+     "Her durumda çalışan blok finally."
+    ],
+    "expect": "Hata olustu / Bitti",
+    "sec": "kod"
    }
   ]
  },
  {
   "id": "karma3",
-  "title": "Karma deneme 3",
-  "desc": "20 puan desen, 40 puan tanım, 40 puan kod.",
+  "title": "Genel sınav 3",
+  "desc": "Bütün konular + 1 desen: 20 desen, 40 tanım, 40 kod.",
   "questions": [
    {
     "type": "mc",
     "topic": "desen",
-    "q": "Bir nesne değiştiğinde abonelerine haber veren desen hangisidir?",
+    "q": "**Strategy** deseni nedir?",
     "opts": [
-     "Builder",
-     "Observer",
-     "Prototype",
-     "Singleton",
-     "Facade"
+     "Aynı işi yapan farklı algoritmaları ayrı sınıflara koyan desendir",
+     "Çok parçalı, karmaşık bir nesneyi kurmaya yarayan desendir",
+     "Bir nesnedeki değişikliği ona abone olan nesnelere duyuran desendir",
+     "Nesne üretme işini tek bir yerde toplayan desendir",
+     "Bir sınıftan yalnız bir nesne oluşmasını sağlayan desendir"
     ],
-    "a": 1,
-    "exp": "Davranışsal gruptadır.",
-    "alt": "observer",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Builder deseni ne iş yapar?",
-    "opts": [
-     "Değişikliği abonelere bildirir",
-     "Var olan nesnenin kopyasını çıkarır",
-     "Sınıftan tek nesne üretilmesini sağlar",
-     "Çok parçalı bir nesneyi adım adım kurar",
-     "Algoritmayı çalışırken değiştirir"
-    ],
-    "a": 3,
-    "exp": "Parçalar tek tek eklenir, sonda build() nesneyi verir.",
-    "alt": "builder",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Singleton sınıfının yapıcısı neden `private` yapılır?",
-    "opts": [
-     "Sınıf kalıtım alabilsin diye",
-     "Dışarıdan `new` ile nesne üretilemesin diye",
-     "Yapıcı birden çok parametre alsın diye",
-     "Aboneler yapıcıyı görebilsin diye",
-     "Nesne daha hızlı oluşsun diye"
-    ],
-    "a": 1,
-    "exp": "Nesneyi yalnız sınıfın kendisi üretir ve hep aynısını verir.",
-    "alt": "singleton",
-    "sec": "desen"
-   },
-   {
-    "type": "mc",
-    "topic": "desen",
-    "q": "Strategy deseninde farklı algoritmalar nasıl yazılır?",
-    "opts": [
-     "Yapıcının parametreleri olarak",
-     "Tek nesneli bir sınıfın private alanları olarak",
-     "Abone listesine eklenen metinler olarak",
-     "Tek metotta uzun bir if–else zinciri olarak",
-     "Ortak bir arayüzü uygulayan ayrı sınıflar olarak"
-    ],
-    "a": 4,
-    "exp": "Arayüz ortak olduğu için biri çıkarılıp yerine öteki konabilir.",
+    "a": 0,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "2": "Bu Observer deseni.",
+     "4": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
     "alt": "strategy",
     "sec": "desen"
    },
    {
     "type": "mc",
-    "topic": "kapsulleme",
-    "q": "`m.bakiye = -500;` satırı (bakiye private) ne olur?",
+    "topic": "desen",
+    "q": "**Strategy** deseni ne iş yapar?",
     "opts": [
-     "Derleme hatası",
-     "Bakiye -500 olur",
-     "Bakiye 0 olur",
-     "Çalışma zamanında uyarı"
+     "Durum değişince listedeki bütün abonelere haber verir",
+     "İstenen türe göre doğru sınıftan nesne üretip verir",
+     "İşin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar",
+     "Her isteyene aynı nesneyi verir, ikincisini oluşturmaz",
+     "Parçaları adım adım ekler, sonda hazır nesneyi verir"
+    ],
+    "a": 2,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "1": "Bu Factory deseni.",
+     "0": "Bu Observer deseni.",
+     "3": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "strategy",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "**Strategy** deseni nerede kullanılır?",
+    "opts": [
+     "Bir işin birden çok yapılış yolu olan yerlerde",
+     "Bildirim ve olay sistemlerinde",
+     "Programda tek olması gereken ortak nesnelerde",
+     "Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde",
+     "Çoğu isteğe bağlı, çok sayıda parçası olan nesnelerde"
     ],
     "a": 0,
-    "exp": "private alana sınıf dışından erişilemez.",
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "3": "Bu Factory deseni.",
+     "1": "Bu Observer deseni.",
+     "2": "Bu Singleton deseni.",
+     "4": "Bu Builder deseni."
+    },
+    "alt": "strategy",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "desen",
+    "q": "Hangisi **Strategy** desenine örnektir?",
+    "opts": [
+     "Bütün programın aynı ayar nesnesini kullanması",
+     "Hamburgerin malzemeleri tek tek seçilerek hazırlanması",
+     "Kargo türü seçilince standart ya da hızlı kargo nesnesinin üretilmesi",
+     "Kanala video yüklenince bütün takipçilere bildirim gitmesi",
+     "Ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması"
+    ],
+    "a": 4,
+    "exp": "Strategy: işin yapılış yolunu çalışırken seçmeyi ve değiştirmeyi sağlar. Örnek: ödemenin kullanıcı seçimine göre kartla ya da nakit yapılması.",
+    "why": {
+     "2": "Bu Factory deseni.",
+     "3": "Bu Observer deseni.",
+     "0": "Bu Singleton deseni.",
+     "1": "Bu Builder deseni."
+    },
+    "alt": "strategy",
+    "sec": "desen"
+   },
+   {
+    "type": "mc",
+    "topic": "kalitim",
+    "q": "`super(100, 60, 20, 20);` satırı nerede ve ne için yazılır?",
+    "opts": [
+     "Alt sınıf yapıcısının ilk satırında, üst sınıfın yapıcısını çağırmak için",
+     "Üst sınıfta, alt sınıfı çağırmak için",
+     "Arayüzde, sabit tanımlamak için",
+     "main içinde, nesne oluşturmak için",
+     "Herhangi bir metodun son satırında"
+    ],
+    "a": 0,
+    "exp": "Hocanın Vampir yapıcısı: Karakter'in can, saldırı, savunma, kritik değerlerini verir.",
+    "sec": "tanim"
+   },
+   {
+    "type": "mc",
+    "topic": "soyutlama",
+    "q": "Araba sürerken motorun nasıl çalıştığını bilmeden direksiyon, gaz ve frenle arabayı kullanmak hangi kavrama örnektir?",
+    "opts": [
+     "Çok biçimlilik",
+     "Kalıtım",
+     "Composition",
+     "Soyutlama",
+     "Aşırı yükleme"
+    ],
+    "a": 3,
+    "exp": "Klasik soyutlama örneği.",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "polimorfizm",
-    "q": "`Insan insan2 = new Musteri(\"Veli\"); insan2.bakiyeGoster();` (bakiyeGoster sadece Musteri'de) ne olur?",
+    "q": "Hocanın oyununda `saldir(Karakter dusman)` metoduna Vampir, Elf, Ejderha nesneleri gönderilebilmesi neyi gösterir?",
     "opts": [
-     "Derleme hatası",
-     "Bakiye yazdırılır",
-     "null yazdırılır",
-     "Çalışma zamanında hata"
-    ],
-    "a": 0,
-    "exp": "Çağrılabilecek metotlar referans tipine (Insan) göre belirlenir.",
-    "sec": "tanim"
-   },
-   {
-    "type": "mc",
-    "topic": "arayuz",
-    "q": "Kedi bir Hayvan, Robot ise Hayvan değil; ama ikisi de koşabiliyor. Ortak koşma yeteneği için en uygun yapı hangisi?",
-    "opts": [
-     "Robot extends Kedi",
-     "Kosabilir soyut sınıfı ve iki extends",
-     "Kosabilir arayüzü",
-     "Hayvan soyut sınıfı",
-     "static bir kos() metodu"
+     "Arayüz zorunluluğunu",
+     "Aşırı yüklemeyi",
+     "Çok biçimliliği: parametre üst sınıf tipinde",
+     "Composition'ı",
+     "Kapsüllemeyi"
     ],
     "a": 2,
-    "exp": "Farklı türden sınıflara ortak yetenek → arayüz (\"can-do\").",
+    "exp": "Karakter tipi her alt sınıf nesnesini kabul eder.",
     "sec": "tanim"
    },
    {
     "type": "mc",
-    "topic": "uml",
-    "q": "Çokluk gösteriminde `1..*` ne anlama gelir?",
+    "topic": "karsilastirma",
+    "q": "Hangisi **sadece soyut sınıf** için doğrudur?",
     "opts": [
-     "Sıfır ya da bir",
-     "Hiç",
-     "Tam olarak bir",
-     "Sıfır ya da daha fazla",
-     "Bir ya da daha fazla"
+     "Bir sınıf sınırsız sayıda uygulayabilir",
+     "Her şey public'tir",
+     "Alanlar otomatik static final'dır",
+     "implements ile kullanılır",
+     "Constructor vardır"
     ],
     "a": 4,
-    "exp": "0..* sıfır ya da daha fazla.",
+    "exp": "Arayüzün constructor'ı yoktur.",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "generic",
-    "q": "`class Kutu<T extends Number>` ne anlama gelir?",
+    "q": "Hangisi generic kullanımının faydası **değildir**?",
     "opts": [
-     "T yalnız String olabilir",
-     "Kutu, Number sınıfından kalıtım alır",
-     "T yalnız sayı tipleri olabilir",
-     "T her tip olabilir",
-     "Kutu en fazla bir sayı tutar"
+     "Tip dönüşümü gerektirmemesi",
+     "Aynı sınıfın farklı tiplerle kullanılması",
+     "Programın internete bağlanması",
+     "Tip hatasını derlemede yakalaması",
+     "Kod tekrarını azaltması"
     ],
     "a": 2,
-    "exp": "Tip sınırlanır: Integer ve Double olur, String olmaz.",
+    "exp": "Diğer dördü generic'in temel faydalarıdır.",
     "sec": "tanim"
    },
    {
@@ -1208,73 +1648,66 @@ window.EXAMS = [
    },
    {
     "type": "mc",
-    "topic": "koleksiyon",
-    "q": "Dizi yerine ArrayList kullanmanın temel avantajı nedir?",
+    "topic": "uml",
+    "q": "\"Öğrenci 0 ya da sonsuz derse kaydolabilir\" ilişkisinde ders tarafına ne yazılır?",
     "opts": [
-     "Hiç hata vermez",
-     "Tekrarlı elemanı engeller",
-     "Yalnız sayı tutar",
-     "Boyutu eleman eklendikçe büyür",
-     "Anahtarla erişilir"
+     "0..1",
+     "1",
+     "0..*",
+     "1..*",
+     "1..1"
     ],
-    "a": 3,
-    "exp": "Dizinin boyutu oluşturulurken sabitlenir.",
+    "a": 2,
+    "exp": "Sıfır ya da daha fazla.",
     "sec": "tanim"
    },
    {
     "type": "mc",
     "topic": "spring",
-    "q": "Derste \"Tomcat kullandık ama biz seçmedik\" denmesinin sebebi nedir?",
+    "q": "Spring nedir?",
     "opts": [
-     "Spring Boot'un Tomcat'i hazır (gömülü) getirmesi",
-     "Tomcat'in Java'nın parçası olması",
-     "Tomcat'in bir veritabanı olması",
-     "Tomcat'in Windows ile gelmesi",
-     "Projede hiç sunucu olmaması"
+     "Yalnız ekran tasarlayan bir program",
+     "Tomcat'in veritabanı",
+     "Java ile büyük uygulamalar geliştirmek için kullanılan bir framework",
+     "UML çizim aracı",
+     "Java'nın içindeki bir döngü çeşidi"
     ],
-    "a": 0,
-    "exp": "Otomatik yapılandırma sunucuyu da ayarlar.",
+    "a": 2,
+    "exp": "Framework: üzerine kendi kodunu yazdığın hazır çatı.",
     "sec": "tanim"
    },
    {
     "type": "code",
-    "topic": "soyut",
-    "title": "Soyut sınıf",
-    "q": "Soyut Hayvan sınıfını ve onu kullanan Kedi sınıfını tamamlayın.",
-    "code": "{{1}} class Hayvan {\n    public abstract void kos();\n}\nclass Kedi {{2}} Hayvan {\n    @Override\n    public void kos() { System.out.println(\"Kedi kosuyor!\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        {{3}} h = new {{4}}();\n        h.kos();\n    }\n}",
+    "topic": "kapsulleme",
+    "title": "Getter ve setter",
+    "q": "Banka hesabını kapsülleyin: alan private, setter negatif değeri reddetsin.",
+    "code": "class Hesap {\n    {{1}} int bakiye = 100;\n    public int getBakiye() {\n        {{2}} bakiye;\n    }\n    public void setBakiye(int bakiye) {\n        if (bakiye >= 0) {\n            {{3}}.bakiye = bakiye;\n        }\n    }\n}",
     "blanks": [
      {
       "ans": [
-       "abstract"
+       "private"
       ],
       "cs": true
      },
      {
       "ans": [
-       "extends"
+       "return"
       ],
       "cs": true
      },
      {
       "ans": [
-       "Hayvan"
-      ],
-      "cs": true
-     },
-     {
-      "ans": [
-       "Kedi"
+       "this"
       ],
       "cs": true
      }
     ],
     "exps": [
-     "Soyut sınıf.",
-     "Soyut sınıf extends ile.",
-     "Referans soyut sınıf tipinde olabilir.",
-     "Nesne alt sınıftan üretilir."
+     "Alan dışarıya kapalı.",
+     "Getter değeri döndürür.",
+     "Alan ile parametre aynı adlı: this."
     ],
-    "expect": "Kedi kosuyor!",
+    "expect": "100 / 40",
     "sec": "kod"
    },
    {
@@ -3524,13 +3957,111 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "spring",
+   "q": "Spring nedir?",
+   "opts": [
+    "Yalnız ekran tasarlayan bir program",
+    "Tomcat'in veritabanı",
+    "Java ile büyük uygulamalar geliştirmek için kullanılan bir framework",
+    "UML çizim aracı",
+    "Java'nın içindeki bir döngü çeşidi"
+   ],
+   "a": 2,
+   "exp": "Framework: üzerine kendi kodunu yazdığın hazır çatı."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Spring framework'ün temel işi nedir?",
+   "opts": [
+    "Uygulamadaki nesneleri üretip birbirine bağlamak",
+    "Java kodunu C#'a çevirmek",
+    "Derleme hatalarını düzeltmek",
+    "Sınıf diyagramı çizmek",
+    "Dizileri sıralamak"
+   ],
+   "a": 0,
+   "exp": "Nesneleri biz tek tek `new` ile üretip bağlamayız, Spring yapar."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Dependency Injection (bağımlılık enjeksiyonu) ne demektir?",
+   "opts": [
+    "Sınıfın ihtiyaç duyduğu nesnenin dışarıdan verilmesi",
+    "Projeye virüs taraması eklenmesi",
+    "Nesnenin bütün alanlarının public yapılması",
+    "Hatanın metot dışına fırlatılması",
+    "Bir sınıfın iki sınıftan birden kalıtım alması"
+   ],
+   "a": 0,
+   "exp": "H12'de `@Autowired` ile BookRepo nesnesini Spring verdi."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Spring'deki IoC (Inversion of Control) fikri neyi anlatır?",
+   "opts": [
+    "Alt sınıfın üst sınıfa dönüşmesini",
+    "Döngünün sondan başa çalışmasını",
+    "İstemci ile sunucunun yer değiştirmesini",
+    "Nesne üretme ve yönetme işinin Spring'e bırakılmasını",
+    "try bloğunun catch'ten sonra çalışmasını"
+   ],
+   "a": 3,
+   "exp": "Kontrol bizden framework'e geçer: tersine çevrilir."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Spring'in ürettiği ve yönettiği nesneye ne ad verilir?",
+   "opts": [
+    "Generic",
+    "Entry",
+    "Token",
+    "Thread",
+    "Bean"
+   ],
+   "a": 4,
+   "exp": "Bean'leri Spring üretir, saklar ve gereken yere verir."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Spring en çok nerede kullanılır?",
+   "opts": [
+    "Web uygulamaları ve kurumsal sistemlerde",
+    "Metin belgesi biçimlendirmede",
+    "Fotoğraf düzenlemede",
+    "İşletim sistemi çekirdeği yazmada",
+    "Mikrodenetleyici programlamada"
+   ],
+   "a": 0,
+   "exp": "Banka, alışveriş sitesi, web servisi gibi büyük projelerde."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
+   "q": "Spring Boot yerine düz Spring kullansaydık ne değişirdi?",
+   "opts": [
+    "Java yerine başka bir dil yazardık",
+    "Ayarların ve sunucunun çoğunu biz hazırlardık",
+    "Veritabanına hiç bağlanamazdık",
+    "Controller yazamazdık",
+    "Nesne kullanamazdık"
+   ],
+   "a": 1,
+   "exp": "Spring Boot otomatik yapılandırma ve gömülü Tomcat getirir; işi yapan yine Spring'dir."
+  },
+  {
+   "type": "mc",
+   "topic": "spring",
    "q": "Spring Boot için hangisi doğrudur?",
    "opts": [
     "Bir veritabanıdır",
     "Bir programlama dilidir",
     "Spring'i hazır ayarlarla kolayca kullanmayı sağlar",
-    "Java'nın eski adıdır",
-    "Spring ile hiçbir ilgisi yoktur"
+    "Spring ile hiçbir ilgisi yoktur",
+    "Java'nın eski adıdır"
    ],
    "a": 2,
    "exp": "Spring framework'tür; Spring Boot onun üzerine kuruludur."
@@ -3540,13 +4071,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "Derste \"Tomcat kullandık ama biz seçmedik\" denmesinin sebebi nedir?",
    "opts": [
-    "Spring Boot'un Tomcat'i hazır (gömülü) getirmesi",
-    "Tomcat'in Java'nın parçası olması",
     "Tomcat'in bir veritabanı olması",
+    "Projede hiç sunucu olmaması",
     "Tomcat'in Windows ile gelmesi",
-    "Projede hiç sunucu olmaması"
+    "Spring Boot'un Tomcat'i hazır (gömülü) getirmesi",
+    "Tomcat'in Java'nın parçası olması"
    ],
-   "a": 0,
+   "a": 3,
    "exp": "Otomatik yapılandırma sunucuyu da ayarlar."
   },
   {
@@ -3554,13 +4085,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "MVC'nin açılımı nedir?",
    "opts": [
-    "Model – View – Controller",
-    "Map – View – Collection",
-    "Model – Version – Control",
     "Method – Value – Code",
-    "Main – Variable – Class"
+    "Main – Variable – Class",
+    "Model – View – Controller",
+    "Model – Version – Control",
+    "Map – View – Collection"
    ],
-   "a": 0,
+   "a": 2,
    "exp": "Veri – ekran – aradaki denetleyici."
   },
   {
@@ -3568,9 +4099,9 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "MVC'de **veriyi** temsil eden parça hangisidir?",
    "opts": [
+    "Tomcat",
     "Controller",
     "View",
-    "Tomcat",
     "Model",
     "Repository adresi"
    ],
@@ -3582,13 +4113,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "MVC'de kullanıcıdan gelen isteği alıp Model ile View arasında bağ kuran parça hangisidir?",
    "opts": [
-    "Entity",
+    "View",
+    "Controller",
     "H2",
     "Model",
-    "View",
-    "Controller"
+    "Entity"
    ],
-   "a": 4,
+   "a": 1,
    "exp": "Tahtadaki çizimde Controller ortadadır."
   },
   {
@@ -3596,13 +4127,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "H12 kitap projesinde `Book` sınıfı MVC'nin hangi parçasıdır?",
    "opts": [
+    "Controller",
     "Model",
     "Hiçbiri",
-    "View",
-    "Controller",
-    "Sunucu"
+    "Sunucu",
+    "View"
    ],
-   "a": 0,
+   "a": 1,
    "exp": "@Entity ile veritabanı tablosuna karşılık gelir."
   },
   {
@@ -3610,13 +4141,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "`@GetMapping(\"/getAllBooks\")` ne sağlar?",
    "opts": [
-    "Kitapların silinmesini",
-    "Bu adrese gelen GET isteğinde metodun çalışmasını",
-    "Metodun private olmasını",
+    "Veritabanının kurulmasını",
     "Sınıfın soyut olmasını",
-    "Veritabanının kurulmasını"
+    "Bu adrese gelen GET isteğinde metodun çalışmasını",
+    "Kitapların silinmesini",
+    "Metodun private olmasını"
    ],
-   "a": 1,
+   "a": 2,
    "exp": "GET okuma isteğidir."
   },
   {
@@ -3624,13 +4155,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "CRUD hangi işlemlerin kısaltmasıdır?",
    "opts": [
-    "Create, Return, Upload, Download",
-    "Class, Return, Use, Data",
     "Create, Read, Update, Delete",
+    "Connect, Read, Use, Disconnect",
     "Copy, Run, Undo, Debug",
-    "Connect, Read, Use, Disconnect"
+    "Class, Return, Use, Data",
+    "Create, Return, Upload, Download"
    ],
-   "a": 2,
+   "a": 0,
    "exp": "Ekleme, okuma, güncelleme, silme."
   },
   {
@@ -3638,13 +4169,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "`interface BookRepo extends JpaRepository<Book, Long>` içi boşken `bookRepo.findAll()` nasıl çalışır?",
    "opts": [
-    "Metodu Book sınıfı yazar",
+    "Çalışmaz, derleme hatası verir",
+    "Metotlar JpaRepository'den gelir",
     "main metodu içinde tanımlıdır",
     "Tomcat yazar",
-    "Metotlar JpaRepository'den gelir",
-    "Çalışmaz, derleme hatası verir"
+    "Metodu Book sınıfı yazar"
    ],
-   "a": 3,
+   "a": 1,
    "exp": "findAll, findById, save, deleteById hazır gelir."
   },
   {
@@ -3652,13 +4183,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "spring",
    "q": "`@Autowired` ne işe yarar?",
    "opts": [
-    "Sınıfı sabit yapar",
-    "Metodu otomatik siler",
     "Nesneyi new ile üretmek yerine Spring'in vermesini sağlar",
     "Hataları yakalar",
+    "Sınıfı sabit yapar",
+    "Metodu otomatik siler",
     "Portu değiştirir"
    ],
-   "a": 2,
+   "a": 0,
    "exp": "BookController, BookRepo'yu new yapmadan kullanır."
   },
   {
@@ -3691,11 +4222,11 @@ window.TOPIC_QUESTIONS = {
    "topic": "desen",
    "q": "Tasarım deseni nedir?",
    "opts": [
-    "Ekran tasarımı programı",
+    "Hazır bir Java kütüphanesi",
     "Sık karşılaşılan tasarım problemlerine tekrar kullanılabilir çözüm kalıbı",
     "Veritabanı tablosu",
     "Bir programlama dili",
-    "Hazır bir Java kütüphanesi"
+    "Ekran tasarımı programı"
    ],
    "a": 1,
    "exp": "Hazır kod değil, çözüm kalıbıdır."
@@ -3706,12 +4237,12 @@ window.TOPIC_QUESTIONS = {
    "q": "GoF (Gang of Four) kimlerdir?",
    "opts": [
     "Dört temel prensibin adı",
+    "Dört sınıf çeşidi",
     "Spring Boot'un kurucuları",
-    "23 deseni anlatan kitabın dört yazarı",
     "Java'yı geliştiren ekip",
-    "Dört sınıf çeşidi"
+    "23 deseni anlatan kitabın dört yazarı"
    ],
-   "a": 2,
+   "a": 4,
    "exp": "Gamma, Helm, Johnson, Vlissides."
   },
   {
@@ -3719,13 +4250,13 @@ window.TOPIC_QUESTIONS = {
    "topic": "desen",
    "q": "GoF desenleri hangi üç gruba ayrılır?",
    "opts": [
+    "Public, private, protected",
     "Yaratımsal, yapısal, davranışsal",
     "Liste, küme, harita",
     "Soyut, somut, genel",
-    "Public, private, protected",
     "Model, view, controller"
    ],
-   "a": 0,
+   "a": 1,
    "exp": "Creational, structural, behavioral.",
    "why": {
     "4": "Bu MVC'dir."
@@ -3736,9 +4267,9 @@ window.TOPIC_QUESTIONS = {
    "topic": "desen",
    "q": "Nesnenin **nasıl oluşturulacağıyla** ilgilenen desen grubu hangisidir?",
    "opts": [
-    "Yapısal",
-    "Yaratımsal",
     "Jenerik",
+    "Yaratımsal",
+    "Yapısal",
     "Soyut",
     "Davranışsal"
    ],
@@ -3750,351 +4281,204 @@ window.TOPIC_QUESTIONS = {
    "topic": "desen",
    "q": "Uyumsuz iki arayüzü birlikte çalıştıran desen hangisidir?",
    "opts": [
-    "Adapter",
     "State",
     "Memento",
+    "Adapter",
     "Singleton",
     "Builder"
    ],
-   "a": 0,
+   "a": 2,
    "exp": "Priz dönüştürücü gibi; yapısal gruptadır."
   },
   {
    "type": "mc",
    "topic": "desen",
-   "q": "Factory (fabrika) deseninin temel amacı nedir?",
+   "q": "Kargo programında türü verince doğru kargo nesnesini üreten **tek bir yer** isteniyor. Hangi desen uygundur?",
    "opts": [
-    "Nesne üretme işini tek bir yerde toplamak",
-    "Sınıftan yalnız bir nesne üretilmesini sağlamak",
-    "Algoritmayı çalışırken değiştirmek",
-    "Nesneyi parça parça kurmak",
-    "Değişikliği abonelere duyurmak"
-   ],
-   "a": 0,
-   "exp": "Kullanan kod `new` yazmaz, nesneyi fabrikadan ister.",
-   "why": {
-    "1": "Bu Singleton'dır.",
-    "4": "Bu Observer'dır.",
-    "3": "Bu Builder'dır.",
-    "2": "Bu Strategy'dir."
-   },
-   "alt": "factory"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Kargo programında `new StandartKargo()` ve `new HizliKargo()` satırları her yere dağılmış. Türü verince doğru kargoyu üreten **tek bir yer** isteniyor. Hangi desen uygundur?",
-   "opts": [
-    "Factory",
-    "Builder",
     "Observer",
+    "Singleton",
+    "Builder",
     "Strategy",
-    "Singleton"
-   ],
-   "a": 0,
-   "exp": "İstenen türe göre doğru sınıftan nesne üretmek fabrikanın işidir.",
-   "why": {
-    "1": "Builder hangi türün üretileceğini seçmez, tek nesneyi adım adım kurar."
-   },
-   "alt": "factory"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Factory deseninde kullanan kod, üretilen nesneyi hangi tiple tutar?",
-   "opts": [
-    "Somut alt sınıfın kendi tipiyle",
-    "Ortak üst tiple (arayüz ya da üst sınıf)",
-    "İlkel bir tiple",
-    "Her zaman `Object` tipiyle",
-    "Fabrika sınıfının tipiyle"
-   ],
-   "a": 1,
-   "exp": "Böylece hangi alt sınıfın üretildiğini bilmesi gerekmez: çok biçimlilik.",
-   "alt": "factory"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Factory kullanılan programa yeni bir ürün türü ekleniyor. Kullanan kodda ne değişir?",
-   "opts": [
-    "Bütün eski ürün sınıfları silinir",
-    "Ürünlerin yapıcıları public static yapılır",
-    "Kullanan kod her ürün için yeniden yazılır",
-    "Bütün `new` satırları tek tek düzeltilir",
-    "Bir şey değişmez; yeni sınıf yazılır, fabrikaya eklenir"
+    "Factory"
    ],
    "a": 4,
-   "exp": "Üretim tek yerde olduğu için değişiklik de tek yerdedir.",
-   "alt": "factory"
+   "exp": "İstenen türe göre nesne üretmek fabrikanın işidir.",
+   "why": {
+    "2": "Builder tür seçmez, tek nesneyi adım adım kurar."
+   }
   },
   {
    "type": "mc",
    "topic": "desen",
    "q": "Bir nesne değiştiğinde abonelerine haber veren desen hangisidir?",
    "opts": [
-    "Builder",
     "Observer",
-    "Prototype",
+    "Builder",
     "Singleton",
+    "Prototype",
     "Facade"
    ],
-   "a": 1,
-   "exp": "Davranışsal gruptadır.",
-   "alt": "observer"
+   "a": 0,
+   "exp": "Yayıncı değişir, gözlemciler haber alır."
   },
   {
    "type": "mc",
    "topic": "desen",
-   "q": "YouTube kanalına video yüklenince bütün abonelere bildirim gidiyor. Bu durum hangi desene örnektir?",
+   "q": "Ürünün fiyatı düşünce onu takip eden bütün kullanıcılara mesaj gidiyor. Hangi desen kullanılmıştır?",
    "opts": [
-    "Builder",
+    "Strategy",
     "Observer",
+    "Singleton",
+    "Factory",
+    "Builder"
+   ],
+   "a": 1,
+   "exp": "Ürün yayıncı, kullanıcılar gözlemcidir."
+  },
+  {
+   "type": "mc",
+   "topic": "desen",
+   "q": "Haritada rota; araba, yürüyüş ya da bisiklet seçimine göre başka türlü hesaplanıyor ve seçim **çalışırken** değişiyor. Hangi desen uygundur?",
+   "opts": [
     "Factory",
     "Singleton",
-    "Strategy"
-   ],
-   "a": 1,
-   "exp": "Kanal yayıncı (subject), aboneler gözlemcidir (observer).",
-   "alt": "observer"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Observer deseninde yayıncının (subject) görevi nedir?",
-   "opts": [
-    "Abonelerin algoritmasını seçer",
-    "Kendisinden yalnız bir nesne oluşmasını sağlar",
-    "Abone listesini tutar, değişince hepsine haber verir",
-    "Aboneler için yeni nesne sınıfları üretir",
-    "Aboneleri adım adım kurar"
-   ],
-   "a": 2,
-   "exp": "Haberi alan gözlemci kendi işini yapar.",
-   "alt": "observer"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Observer deseninde yayıncı ile gözlemciler arasındaki ilişki nasıldır?",
-   "opts": [
-    "Gözlemci yayıncının alt sınıfıdır",
-    "Bire bir: her yayıncıya tek gözlemci",
-    "Yayıncı gözlemcinin içinde tanımlanır",
-    "Aralarında hiçbir ilişki yoktur",
-    "Bire çok: bir yayıncı, birçok gözlemci"
-   ],
-   "a": 4,
-   "exp": "Bir değişiklik bütün abonelere duyurulur.",
-   "alt": "observer"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Strategy (strateji) deseni ne sağlar?",
-   "opts": [
-    "Aynı işi yapan algoritmaların çalışırken birbirinin yerine seçilebilmesini",
-    "Nesne değişince abonelere haber gitmesini",
-    "Aynı sınıftan ikinci bir nesne üretilememesini",
-    "Uyumsuz iki arayüzün birlikte çalışmasını",
-    "Karmaşık nesnenin adım adım kurulmasını"
-   ],
-   "a": 0,
-   "exp": "Yapılan iş aynı, yapılış yolu değişir.",
-   "alt": "strategy"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Alışveriş sitesinde ödeme kart, havale ya da nakit ile yapılabiliyor; yöntem kullanıcının seçimine göre **çalışırken** değişiyor. Hangi desen uygundur?",
-   "opts": [
-    "Singleton",
-    "Strategy",
     "Builder",
     "Observer",
-    "Factory"
-   ],
-   "a": 1,
-   "exp": "Her ödeme yöntemi ayrı bir stratejidir.",
-   "why": {
-    "4": "Factory nesne üretir; burada istenen, işin yapılış yolunu değiştirmek."
-   },
-   "alt": "strategy"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Strategy deseninde farklı algoritmalar nasıl yazılır?",
-   "opts": [
-    "Yapıcının parametreleri olarak",
-    "Tek nesneli bir sınıfın private alanları olarak",
-    "Abone listesine eklenen metinler olarak",
-    "Tek metotta uzun bir if–else zinciri olarak",
-    "Ortak bir arayüzü uygulayan ayrı sınıflar olarak"
+    "Strategy"
    ],
    "a": 4,
-   "exp": "Arayüz ortak olduğu için biri çıkarılıp yerine öteki konabilir.",
-   "alt": "strategy"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Strategy kullanmak hangi sorunu azaltır?",
-   "opts": [
-    "Her seçenek için uzayan if–else zincirini",
-    "Arayüzlerin gövdesiz metot içermesini",
-    "Hataların catch ile yakalanmasını",
-    "Bellekte birden çok nesne bulunmasını",
-    "Sınıfların paketlere ayrılmasını"
-   ],
-   "a": 0,
-   "exp": "Yeni seçenek için yeni sınıf yazılır, eski koda dokunulmaz.",
-   "alt": "strategy"
+   "exp": "Her hesaplama yolu ayrı bir stratejidir.",
+   "why": {
+    "0": "Factory nesne üretir; burada istenen, işin yapılış yolunu değiştirmek."
+   }
   },
   {
    "type": "mc",
    "topic": "desen",
    "q": "Bir sınıftan yalnız **bir** nesne oluşmasını sağlayan desen hangisidir?",
    "opts": [
-    "Adapter",
-    "Observer",
     "Singleton",
     "Strategy",
-    "Decorator"
+    "Decorator",
+    "Observer",
+    "Adapter"
    ],
-   "a": 2,
-   "exp": "private yapıcı + static getInstance().",
-   "alt": "singleton"
+   "a": 0,
+   "exp": "Her isteyene aynı nesne verilir."
   },
   {
    "type": "mc",
    "topic": "desen",
-   "q": "Singleton sınıfının yapıcısı neden `private` yapılır?",
-   "opts": [
-    "Sınıf kalıtım alabilsin diye",
-    "Dışarıdan `new` ile nesne üretilemesin diye",
-    "Yapıcı birden çok parametre alsın diye",
-    "Aboneler yapıcıyı görebilsin diye",
-    "Nesne daha hızlı oluşsun diye"
-   ],
-   "a": 1,
-   "exp": "Nesneyi yalnız sınıfın kendisi üretir ve hep aynısını verir.",
-   "alt": "singleton"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Singleton nesnesine dışarıdan nasıl ulaşılır?",
-   "opts": [
-    "`build()` metodunu çağırarak",
-    "Alt sınıfını yazarak",
-    "Abone listesine eklenerek",
-    "`getInstance()` gibi static bir metotla",
-    "Her seferinde `new` yazarak"
-   ],
-   "a": 3,
-   "exp": "Metot her çağrıda aynı nesneyi döndürür.",
-   "why": {
-    "0": "build() Builder desenindedir.",
-    "2": "Abone listesi Observer desenindedir."
-   },
-   "alt": "singleton"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Hangi durum için Singleton uygundur?",
-   "opts": [
-    "Hamburgerin malzemelerinin tek tek seçilmesi",
-    "Sınıftaki her öğrenci için ayrı nesne tutulması",
-    "Haber çıkınca kayıtlı kişilere bildirim gitmesi",
-    "Ödeme yönteminin kullanıcıya göre değişmesi",
-    "Bütün programın aynı ayar nesnesini kullanması"
-   ],
-   "a": 4,
-   "exp": "Ortak kullanılan ve tek olması gereken nesneler: ayarlar, veritabanı bağlantısı, log.",
-   "why": {
-    "3": "Bu Strategy'dir.",
-    "0": "Bu Builder'dır.",
-    "2": "Bu Observer'dır."
-   },
-   "alt": "singleton"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "Builder deseni ne iş yapar?",
-   "opts": [
-    "Değişikliği abonelere bildirir",
-    "Var olan nesnenin kopyasını çıkarır",
-    "Sınıftan tek nesne üretilmesini sağlar",
-    "Çok parçalı bir nesneyi adım adım kurar",
-    "Algoritmayı çalışırken değiştirir"
-   ],
-   "a": 3,
-   "exp": "Parçalar tek tek eklenir, sonda build() nesneyi verir.",
-   "alt": "builder"
-  },
-  {
-   "type": "mc",
-   "topic": "desen",
-   "q": "`Bilgisayar` nesnesinin çoğu isteğe bağlı 10 parçası var (RAM, disk, ekran kartı...). Yalnız istenen parçaları ekleyerek nesneyi kurmak için hangi desen uygundur?",
+   "q": "Bütün sınıflar aynı veritabanı bağlantısını kullanmalı, ikincisi oluşmamalı. Hangi desen uygundur?",
    "opts": [
     "Observer",
+    "Builder",
+    "Singleton",
+    "Strategy",
+    "Factory"
+   ],
+   "a": 2,
+   "exp": "Tek nesne, herkes için ortak."
+  },
+  {
+   "type": "mc",
+   "topic": "desen",
+   "q": "`Bilgisayar` nesnesinin çoğu isteğe bağlı 10 parçası var. Yalnız istenen parçaları ekleyerek kurmak için hangi desen uygundur?",
+   "opts": [
+    "Observer",
+    "Builder",
     "Factory",
     "Singleton",
-    "Builder",
     "Strategy"
    ],
-   "a": 3,
+   "a": 1,
    "exp": "Adım adım, isteğe göre kurma işi Builder'ındır.",
    "why": {
-    "1": "Factory hangi türün üretileceğini seçer, parçaları tek tek eklemez."
-   },
-   "alt": "builder"
+    "2": "Factory hangi türün üretileceğini seçer, parçaları tek tek eklemez."
+   }
+  },
+  {
+   "type": "mc",
+   "topic": "desen",
+   "q": "Factory kullanılan programa yeni bir ürün türü ekleniyor. Nesneyi isteyen kodda ne değişir?",
+   "opts": [
+    "Bütün eski ürün sınıfları silinir",
+    "Ürünlerin hepsi tek nesneye çevrilir",
+    "Kod her ürün için yeniden yazılır",
+    "Bir şey değişmez; yeni sınıf yazılır, fabrikaya eklenir",
+    "Bütün `new` satırları tek tek düzeltilir"
+   ],
+   "a": 3,
+   "exp": "Üretim tek yerde olduğu için değişiklik de tek yerdedir."
+  },
+  {
+   "type": "mc",
+   "topic": "desen",
+   "q": "Observer deseninde yayıncı ile gözlemciler arasındaki ilişki nasıldır?",
+   "opts": [
+    "Aralarında hiçbir ilişki yoktur",
+    "Bire bir: her yayıncıya tek gözlemci",
+    "Yayıncı gözlemcinin içinde tanımlanır",
+    "Gözlemci yayıncının alt sınıfıdır",
+    "Bire çok: bir yayıncı, birçok gözlemci"
+   ],
+   "a": 4,
+   "exp": "Bir değişiklik bütün abonelere duyurulur."
+  },
+  {
+   "type": "mc",
+   "topic": "desen",
+   "q": "Strategy kullanmak hangi sorunu azaltır?",
+   "opts": [
+    "Sınıfların paketlere ayrılmasını",
+    "Arayüzlerin gövdesiz metot içermesini",
+    "Bellekte birden çok nesne bulunmasını",
+    "Her seçenek için uzayan if–else zincirini",
+    "Hataların catch ile yakalanmasını"
+   ],
+   "a": 3,
+   "exp": "Yeni seçenek için yeni sınıf yazılır, eski koda dokunulmaz."
   },
   {
    "type": "mc",
    "topic": "desen",
    "q": "Builder deseni en çok hangi sorunu çözer?",
    "opts": [
-    "Aynı nesnenin herkesçe paylaşılmasını",
+    "Programın çalışırken hata vermesini",
+    "Arayüzün birden çok sınıfta kullanılmasını",
     "Abonelere geç haber gitmesini",
     "Çok parametreli, okunması zor yapıcıları",
-    "Arayüzün birden çok sınıfta kullanılmasını",
-    "Programın çalışırken hata vermesini"
+    "Aynı nesnenin herkesçe paylaşılmasını"
    ],
-   "a": 2,
-   "exp": "`new Hamburger(true, false, true, 2)` yerine adları belli adımlar yazılır.",
-   "alt": "builder"
+   "a": 3,
+   "exp": "`new Hamburger(true, false, true, 2)` yerine adları belli adımlar yazılır."
   },
   {
    "type": "mc",
    "topic": "desen",
    "q": "Factory ile Builder arasındaki fark nedir?",
    "opts": [
+    "Factory tek nesne üretir, Builder abonelere haber verir",
     "Factory arayüzle, Builder yalnız ilkel tiplerle çalışır",
     "Factory hangi nesnenin üretileceğini seçer, Builder tek nesneyi adım adım kurar",
-    "Factory tek nesne üretir, Builder abonelere haber verir",
-    "Factory davranışsal, Builder yapısal gruptadır",
-    "İkisi aynı desenin iki adıdır"
+    "İkisi aynı desenin iki adıdır",
+    "Factory davranışsal, Builder yapısal gruptadır"
    ],
-   "a": 1,
-   "exp": "İkisi de yaratımsaldır ama işleri farklıdır.",
-   "alt": "builder"
+   "a": 2,
+   "exp": "İkisi de nesne üretmekle ilgilidir ama işleri farklıdır."
   },
   {
    "type": "mc",
    "topic": "desen",
    "q": "Hangi üçlünün **hepsi** yaratımsal desendir?",
    "opts": [
-    "Observer, Strategy, State",
-    "Builder, Facade, Observer",
-    "Factory, Singleton, Builder",
     "Singleton, Strategy, Adapter",
-    "Factory, Observer, Builder"
+    "Factory, Singleton, Builder",
+    "Factory, Observer, Builder",
+    "Observer, Strategy, State",
+    "Builder, Facade, Observer"
    ],
-   "a": 2,
+   "a": 1,
    "exp": "Üçü de nesnenin nasıl oluşturulacağıyla ilgilenir."
   },
   {
@@ -4105,8 +4489,8 @@ window.TOPIC_QUESTIONS = {
     "Yaratımsal",
     "Hiçbiri; GoF deseni değiller",
     "Davranışsal",
-    "Yapısal",
-    "Biri yaratımsal, biri yapısal"
+    "Biri yaratımsal, biri yapısal",
+    "Yapısal"
    ],
    "a": 2,
    "exp": "Nesnelerin nasıl haberleştiği ve işi nasıl paylaştığıyla ilgilenirler."

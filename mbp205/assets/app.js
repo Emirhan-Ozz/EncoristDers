@@ -282,28 +282,30 @@
     var order = { mc: 0, fill: 1, code: 2, open: 3 };
     return picked.sort(function (a, b) { return (order[a.type] - order[b.type]) || (topicIndex(a.topic) - topicIndex(b.topic)); });
   }
-  // Bölümlü rastgele deneme: C.randomBolum = [{sec, type, n, topics | alt}]; alt ya da konu olabildiğince tekrar etmez
-  function randomBolumlu() {
-    return C.randomBolum.reduce(function (out, b) {
-      var pool = [];
-      Object.keys(TQ).forEach(function (tid) {
-        if (b.topics && b.topics.indexOf(tid) === -1) return;
-        TQ[tid].forEach(function (q) {
-          if (q.type !== b.type || (b.alt && b.alt.indexOf(q.alt) === -1) || (q.type === 'mc' && q.code)) return;
-          pool.push(copy(q, { topic: tid, sec: b.sec }));
-        });
-      });
-      var used = {}, sel = [];
-      pool = freshFirst(pool);
-      pool.forEach(function (q) { var k = q.alt || q.topic; if (sel.length < b.n && !used[k]) { used[k] = 1; sel.push(q); } });
-      pool.forEach(function (q) { if (sel.length < b.n && sel.indexOf(q) === -1) sel.push(q); });
-      return out.concat(sel);
-    }, []);
+  // Rastgele genel sınav: C.sinav.konular'daki her konudan bir soru (kod kadarı kod tamamlama, kalanı test) + tek bir desenin soruları
+  function randomSinav() {
+    var X = C.sinav, seen = getSeen();
+    function havuz(type, tids) {
+      var out = [];
+      tids.forEach(function (tid) { TQ[tid].forEach(function (q) { if (q.type === type && !(type === 'mc' && q.code)) out.push(copy(q, { topic: tid })); }); });
+      return freshFirst(out);
+    }
+    var konular = X.konular.map(function (tids) { return { tids: tids }; });
+    havuz('code', [].concat.apply([], X.konular)).forEach(function (q) {   // az görülen kod soruları önce, her biri başka konudan
+      var k = konular.filter(function (x) { return x.tids.indexOf(q.topic) !== -1; })[0];
+      if (!k.kod && konular.filter(function (x) { return x.kod; }).length < X.kod) k.kod = q;
+    });
+    var ds = EXAMS.filter(function (e) { return e.id === X.desen; })[0].questions, gor = {};
+    ds.forEach(function (q) { gor[q.alt] = (gor[q.alt] || 0) + (seen[sig(q)] || 0); });
+    var alt = shuffle(Object.keys(gor)).sort(function (a, b) { return gor[a] - gor[b]; })[0];
+    return ds.filter(function (q) { return q.alt === alt; }).map(function (q) { return copy(q, { sec: 'desen' }); })
+      .concat(konular.filter(function (k) { return !k.kod; }).map(function (k) { return copy(havuz('mc', k.tids)[0], { sec: 'tanim' }); }))
+      .concat(konular.filter(function (k) { return k.kod; }).map(function (k) { return copy(k.kod, { sec: 'kod' }); }));
   }
   TESTS.push({
     id: 'rastgele', group: 'vize', title: C.randomTitle || 'Rastgele test', desc: C.randomDesc || 'Her açılışta farklı sorular.',
-    mode: 'exam', random: true, showTopic: true, count: C.randomBolum ? C.randomBolum.reduce(function (t, b) { return t + b.n; }, 0) : (C.randomMix || []).length || 10,
-    build: C.randomBolum ? randomBolumlu : C.randomMix ? randomMixed : function () {
+    mode: 'exam', random: true, showTopic: true, count: C.sinav ? C.sinav.count : (C.randomMix || []).length || 10,
+    build: C.sinav ? randomSinav : C.randomMix ? randomMixed : function () {
       var nOpen = RX.open || 0;
       if (RX.openMax) nOpen += Math.floor(Math.random() * (RX.openMax - nOpen + 1));
       var qs = pickSpread(poolOf('mc'), (RX.mc || 0) - (nOpen - (RX.open || 0)));
@@ -434,7 +436,7 @@
       (Object.keys(getWrong()).length ? group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') : '') +
       group(C.hocaTitle || 'Hocanın çalışma soruları', 'hoca', C.hocaNote || 'Cevap anahtarındaki açıklamalarla, her soru anında kontrol edilir.') +
       group('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.') +
-      group('Karma denemeler', 'vize', 'Bütün konulardan, 100 puan üzerinden. Cevaplar sonda topluca puanlanır.') +
+      group('Genel sınavlar', 'vize', 'Bütün konular + 1 desen, 100 puan üzerinden. Cevaplar sonda topluca puanlanır.') +
       group('Ek pratik', 'ek');
   }
 

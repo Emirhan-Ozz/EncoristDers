@@ -1,11 +1,12 @@
 """MBP205 finali: tanım, tasarım deseni ve kod yazma soruları (yazili.py'nin listelerine ekler).
-Deneme = 1 desen (20) + 4 tanım (10) + 2 kod (20): 20 desen + 40 tanım + 40 kod. Desenlerin kodu sorulmaz.
+Genel sınav = tahtadaki 8 başlığın her birinden bir soru: 1 desen (20) + 5 tanım (8) + 2 kod (20) = 20 + 40 + 40.
+Desenlerin ve Spring'in kodu sorulmaz, tanımı sorulur.
 Kod sorusu (kod()): anahtarlar düzenli ifadedir, ağırlıkların toplamı 20. Hocanın puanlaması: vizede 15 puanlık kalıtım
 sorusunda extends 10, içerik 5 puandı; burada da puanın çoğu anahtar kelimelerden gelir."""
 import re
 from yazili import S, SLOTS, q
 
-SLOTS.update({0: 'Dört temel prensip', 8: 'Generic sınıflar', 9: 'Exception handling', 10: 'List, HashSet, HashMap', 11: 'Spring Boot ve MVC', 12: 'Tasarım desenleri'})
+SLOTS.update({0: 'Dört temel prensip', 8: 'Generic sınıflar', 9: 'Exception handling', 10: 'List, HashSet, HashMap', 11: 'Spring, Spring Boot ve MVC', 12: 'Tasarım desenleri'})
 
 def kod(slot, id, soru, keys, cevap, kod, out=None):
     assert abs(sum(k[2] for k in keys) - 20) < 1e-9, id
@@ -87,6 +88,53 @@ public class Main {
     }
 }''', '70')
 
+q(7, 'uml3', 'UML\'de aggregation ile composition arasındaki fark nedir? Nasıl çizilirler? Birer örnek veriniz.',
+  [('İkisi de parça–bütün ilişkisi', ['parca', 'butun'], 2),
+   ('Aggregation: zayıf bağ, bütün yok olsa da parça kalır', ['zayif', 'kalir', 'surdur', 'varligini', 'bagimsiz'], 2.5),
+   ('Composition: güçlü bağ, bütün yok olunca parça da yok olur', ['guclu', 'yok olur', 'beraber yok', 'birlikte yok'], 2.5),
+   ('Çizim: içi boş elmas / içi dolu elmas', ['elmas'], 1.5),
+   ('Örnek: araba–tekerlek, insan–kalp', ['tekerlek', 'kalp', 'araba', 'insan', 'oda', 'ornegin'], 1.5)],
+  ['İkisi de **parça–bütün** ilişkisidir; fark bağın gücündedir.',
+   '• **Aggregation:** **zayıf** bağdır, bütün yok olsa da parça **kalır**. **İçi boş elmasla** çizilir. Örnek: araba–tekerlek. • **Composition:** **güçlü** bağdır, bütün yok olunca parça da **yok olur**. **İçi dolu elmasla** çizilir. Örnek: insan–kalp.',
+   'Elmas, bütün olan sınıfın tarafına konur.'],
+  '''class Kalp { }
+class Insan {
+    private Kalp kalp = new Kalp();                       // composition: içeride üretilir
+}
+class Tekerlek { }
+class Araba {
+    private Tekerlek tekerlek;
+    public Araba(Tekerlek t) { tekerlek = t; }            // aggregation: dışarıdan gelir
+}
+public class Main {
+    public static void main(String[] args) {
+        Tekerlek t = new Tekerlek();
+        Araba a = new Araba(t);
+        a = null;                                         // araba gitti, tekerlek duruyor
+        System.out.println(t != null);
+    }
+}''', 'true')
+
+q(7, 'uml4', '"is-a" ve "has-a" ilişkileri ne demektir? UML\'de nasıl çizilir, Java\'da nasıl yazılır? Birer örnek veriniz.',
+  [('is-a: kalıtım, "bir ...dır"', ['kalitim', 'extends', 'miras'], 2.5),
+   ('is-a çizimi: düz çizgi + içi boş üçgen', ['ucgen'], 2),
+   ('has-a: sahiplik, sınıfın içinde başka sınıftan alan', ['sahip', 'alan', 'icinde'], 2.5),
+   ('has-a çizimi: ok (association)', ['ok ile', 'duz ok', 'acik ok', 'association', 'baglanti'], 1.5),
+   ('Örnek: Kedi–Hayvan, Müşteri–Hesap', ['kedi', 'hayvan', 'musteri', 'hesap', 'karakter', 'random', 'araba'], 1.5)],
+  ['• **is-a (kalıtım):** "Kedi **bir** Hayvandır". Java\'da `extends` ile yazılır, UML\'de alt sınıftan üst sınıfa **düz çizgi + içi boş üçgen** ile çizilir. • **has-a (sahiplik):** "Müşterinin bir hesabı **vardır**". Java\'da sınıfın **içinde** başka sınıf tipinde bir **alan** olarak yazılır, UML\'de **ok ile** çizilir (association / bağlantı).'],
+  '''class Hayvan { }
+class Kedi extends Hayvan { }             // is-a
+class Hesap { int bakiye = 100; }
+class Musteri {
+    Hesap hesap = new Hesap();            // has-a
+}
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Kedi() instanceof Hayvan);
+        System.out.println(new Musteri().hesap.bakiye);
+    }
+}''', 'true\n100')
+
 q(8, 'gen1', 'Generic (jenerik) sınıf nedir, neden kullanılır? Bir örnekle açıklayınız.',
   [('Tipi parametre olarak alan sınıf', ['tip parametre', 'tipi parametre', 'tipi sonradan', 'tur parametre', 'parametre olarak', 'farkli tip', 'her tip'], 3),
    ('Kod tekrarını azaltır', ['tekrar', 'tek sinif', 'ayni kod'], 2),
@@ -130,6 +178,25 @@ public class Main {
         System.out.println(k.al() + 1);
     }
 }''', '6')
+
+q(8, 'gen3', '`ArrayList<String>` neden generic bir sınıftır? `class Kutu<T extends Number>` yazılırsa ne değişir? Açıklayınız.',
+  [('ArrayList tutacağı tipi < > içinde alır', ['tutacagi tip', 'tipi parametre', 'tip parametre', 'tipi al', 'icinde yaz', 'tipi belirt', 'eleman tip'], 3),
+   ('Yalnız o tipte eleman konabilir', ['yalniz string', 'sadece string', 'baska tip', 'yalniz o tip', 'sadece o tip', 'derleme'], 2.5),
+   ('extends Number: tip sınırlanır', ['sinirla', 'sinirlandir', 'kisitla'], 2.5),
+   ('Yalnız sayı tipleri olur: Integer, Double', ['sayi', 'integer', 'double'], 2)],
+  ['`ArrayList`, **tutacağı tipi** `< >` içinde aldığı için generic bir sınıftır: `ArrayList<String>` yalnız `String`, `ArrayList<Integer>` yalnız `Integer` tutar. Başka tip koymak derleme hatası verir. `HashMap<Integer, String>` de generic\'tir ve iki tip alır.',
+   '`class Kutu<T extends Number>` yazılırsa tip **sınırlanır**: `T` yerine yalnız **sayı** tipleri (`Integer`, `Double`) gelebilir, `Kutu<String>` derlenmez.'],
+  '''class Kutu<T extends Number> {
+    private T sayi;
+    public Kutu(T sayi) { this.sayi = sayi; }
+    public double ikiKati() { return sayi.doubleValue() * 2; }
+}
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Kutu<Integer>(5).ikiKati());
+        // new Kutu<String>("Ali");   // derleme hatası
+    }
+}''', '10.0')
 
 q(9, 'exc1', 'Exception handling nedir? `try`, `catch` ve `finally` bloklarının görevlerini örnekle açıklayınız.',
   [('Çalışırken oluşan hatayı yakalama, program durmaz', ['calisma', 'calisirken', 'yakala', 'devam', 'durma', 'cokme'], 2.5),
@@ -176,6 +243,28 @@ public class Main {
     }
 }''', 'Bir hata!')
 
+q(9, 'exc3', 'Exception (istisna) nedir? Sık görülen üç hata türünü ve ne zaman oluştuklarını yazınız. Birden çok `catch` varsa sıraları nasıl olmalıdır?',
+  [('Program çalışırken oluşan hata', ['calisirken', 'calisma zaman', 'calisma an'], 2),
+   ('ArithmeticException: sıfıra bölme', ['arithmetic', 'sifira bol'], 2),
+   ('ArrayIndexOutOfBounds: dizi sınırını aşma', ['arrayindex', 'dizi sinir', 'dizinin sinir', 'dizide olmayan'], 2),
+   ('NullPointer ya da NumberFormat', ['nullpointer', 'numberformat', 'null'], 2),
+   ('Sıra: özelden genele, Exception en sonda', ['ozelden genele', 'en son', 'sona yaz', 'en alta'], 2)],
+  ['**Exception**, program **çalışırken** oluşan hatadır; yakalanmazsa program durur.',
+   '• **ArithmeticException:** tam sayı sıfıra bölününce. • **ArrayIndexOutOfBoundsException:** dizinin sınırı aşılınca. • **NullPointerException:** `null` olan değişkenin metodu çağrılınca. • **NumberFormatException:** sayı olmayan metin sayıya çevrilince.',
+   'Birden çok `catch` **özelden genele** yazılır. `Exception` hepsini yakaladığı için **en sonda** olmalıdır; başa yazılırsa kod derlenmez.'],
+  '''public class Main {
+    public static void main(String[] args) {
+        try {
+            int[] dizi = new int[10];
+            dizi[15] = 1;
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Dizi siniri asildi");
+        } catch (Exception e) {
+            System.out.println("Baska bir hata");
+        }
+    }
+}''', 'Dizi siniri asildi')
+
 q(10, 'kol1', 'List, HashSet ve HashMap arasındaki farkları açıklayınız. Her birini hangi durumda kullanırsınız?',
   [('List: sıralı, tekrar eden eleman olabilir', ['list', 'arraylist'], 2),
    ('List tekrar kabul eder, sıra korunur', ['tekrar edebilir', 'tekrar eklen', 'tekrarli', 'sirali', 'sira', 'ayni eleman'], 1.5),
@@ -196,6 +285,60 @@ public class Main {
         System.out.println(liste.size() + " " + kume.size() + " " + map.get(35));
     }
 }''', '2 1 Izmir')
+
+q(10, 'kol2', 'HashMap nedir? `put` ve `get` metotları ne yapar, aynı anahtar ikinci kez eklenirse ne olur? Örnekle açıklayınız.',
+  [('Anahtar–değer ikilisi tutar', ['anahtar', 'key'], 3),
+   ('put ile eklenir', ['put'], 1.5),
+   ('get ile anahtardan değer okunur', ['get'], 1.5),
+   ('Aynı anahtar: eski değer güncellenir', ['guncelle', 'uzerine yaz', 'eski deger', 'yerine gec', 'degisir'], 2.5),
+   ('Örnek: plaka–şehir', ['plaka', 'sehir', 'numara', 'ogrenci', 'sozluk', 'telefon'], 1.5)],
+  ['**HashMap**, verileri **anahtar → değer** ikilisi olarak tutan hazır sınıftır. `put(anahtar, değer)` ekler, `get(anahtar)` o anahtarın değerini verir; anahtar yoksa `null` döner.',
+   'Anahtar tekrar etmez. **Aynı anahtar** yeniden eklenirse yeni kayıt açılmaz, eski değer **güncellenir**. Örneğin plaka → şehir: `map.put(35, "Izmir")`.'],
+  '''import java.util.HashMap;
+public class Main {
+    public static void main(String[] args) {
+        HashMap<Integer, String> map = new HashMap<>();
+        map.put(35, "Izmir");
+        map.put(35, "Izmir (Yeni)");
+        System.out.println(map.get(35) + " " + map.size());
+    }
+}''', 'Izmir (Yeni) 1')
+
+q(10, 'kol3', 'ArrayList nedir? Diziden farkları nelerdir? `List<String> l = new ArrayList<>();` satırında `List` ve `ArrayList` nedir?',
+  [('ArrayList: sıralı eleman listesi', ['liste', 'sirali', 'sira'], 2),
+   ('Boyutu kendiliğinden büyür', ['buyur', 'boyutu degis', 'dinamik', 'boyut'], 3),
+   ('Hazır metotlar: add, get, remove, size', ['add', 'remove', 'size', 'hazir metot'], 2),
+   ('List arayüz, ArrayList onu uygulayan sınıf', ['arayuz', 'interface', 'uygulayan'], 3)],
+  ['**ArrayList**, elemanları **sırayla** tutan hazır listedir; aynı eleman tekrar eklenebilir.',
+   'Dizinin **boyutu** oluşturulurken belirlenir ve değişmez, ArrayList eleman eklendikçe **kendiliğinden büyür**. Ayrıca `add`, `get`, `remove`, `size` gibi hazır metotları vardır.',
+   '`List` bir **arayüzdür**, `ArrayList` onu uygulayan **sınıftır**. Üst tipteki referans alt tipin nesnesini tutar; bu da çok biçimliliktir.'],
+  '''import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = new ArrayList<>();
+        l.add("Sali");
+        l.add("Cuma");
+        l.remove("Sali");
+        System.out.println(l.size() + " " + l.get(0));
+    }
+}''', '1 Cuma')
+
+q(10, 'kol4', 'HashSet nedir? Aynı eleman ikinci kez eklenirse ne olur? List yerine ne zaman HashSet kullanırsınız?',
+  [('Benzersiz eleman tutan küme', ['benzersiz', 'kume', 'tekrarsiz', 'tekrar etmeyen'], 3),
+   ('İkinci kez eklenmez, add false döner', ['eklenmez', 'false', 'kabul etmez', 'eklemez'], 3),
+   ('Sıra garanti edilmez', ['sira'], 1.5),
+   ('Kullanım: tekrar istenmeyen yerler (okul numarası gibi)', ['numara', 'tekrar isten', 'e posta', 'kimlik', 'plaka', 'ogrenci'], 2.5)],
+  ['**HashSet**, her elemandan **yalnız bir tane** tutan kümedir (benzersiz elemanlar). Elemanların sırası garanti edilmez.',
+   'Var olan eleman yeniden eklenirse küme **değişmez, eklenmez**; `add` metodu `false` döndürür.',
+   '**Tekrar istenmeyen** yerlerde kullanılır, örneğin okul numaraları. Sıra ya da tekrar önemliyse List seçilir.'],
+  '''import java.util.HashSet;
+public class Main {
+    public static void main(String[] args) {
+        HashSet<String> kume = new HashSet<>();
+        kume.add("2022");
+        System.out.println(kume.add("2022") + " " + kume.size());
+    }
+}''', 'false 1')
 
 SPRING = '''@RestController
 public class BookController {
@@ -234,16 +377,46 @@ public class H12DbcrudApplication {
     }
 }''')
 
+q(11, 'spr3', 'Spring nedir, ne iş yapar, nerede kullanılır?',
+  [('Ne olduğu: Java framework\'ü (hazır çatı)', ['framework', 'cati'], 3.5),
+   ('Ne yaptığı: nesneleri üretir, yönetir, birbirine bağlar', ['nesneleri uret', 'nesneleri yonet', 'nesneleri', 'bagla', 'bean', 'dependency', 'ioc', 'bagimlilik'], 3.5),
+   ('Nerede: web uygulamaları, kurumsal ve büyük projeler', ['web', 'kurumsal', 'buyuk proje', 'buyuk uygulama', 'banka', 'servis'], 3)],
+  ['**Spring**, Java ile büyük uygulamalar geliştirmek için kullanılan açık kaynaklı bir **framework**\'tür (hazır çatı).',
+   '**Ne yapar?** Uygulamadaki **nesneleri üretir, yönetir ve birbirine bağlar**; bu nesnelere **bean** denir. Geliştirici yalnız kendi işinin kodunu yazar.',
+   '**Nerede kullanılır?** **Web** uygulamaları ve servislerinde, banka ve alışveriş sistemi gibi kurumsal projelerde.'],
+  '')
+
+q(11, 'spr4', 'Spring Boot nedir, ne iş yapar, nerede kullanılır?',
+  [('Ne olduğu: Spring\'in üzerine kurulu, onu kolay kullandırır', ['uzerine', 'springi kolay', 'kolaylastir', 'springi hizli', 'hazir hali', 'kolay kullan'], 3),
+   ('Ne yaptığı: ayarları otomatik yapar', ['otomatik', 'kendisi yap', 'kendiliginden', 'hazir ayar', 'auto'], 3),
+   ('Tomcat sunucusunu hazır (gömülü) getirir', ['tomcat', 'gomulu', 'sunucu'], 2),
+   ('Nerede: web uygulaması ve servisleri', ['web', 'servis', 'rest', 'api', 'site'], 2)],
+  ['**Spring Boot**, Spring\'in **üzerine kurulu**, Spring projelerini kolay ve hızlı başlatmayı sağlayan araçtır. Spring\'in yerine geçmez.',
+   '**Ne yapar?** Ayarların çoğunu **otomatik** yapar, **Tomcat** sunucusunu gömülü getirir, gerekli kütüphaneleri `starter` paketleriyle toplar.',
+   '**Nerede kullanılır?** Hızla çalışır hâle gelmesi istenen **web** uygulamaları ve servislerde. Derste kitap projesi (H12) Spring Boot ile yazıldı.'],
+  '')
+
+q(11, 'spr5', 'Spring\'deki dependency injection (bağımlılık enjeksiyonu) ve IoC ne demektir? Kısaca açıklayınız.',
+  [('DI: ihtiyaç duyulan nesne dışarıdan verilir', ['disaridan', 'spring ver', 'springin ver', 'enjekte'], 3.5),
+   ('new ile kendimiz üretmeyiz', ['new'], 2),
+   ('IoC: nesne üretme / yönetme işi Spring\'e bırakılır', ['springe birak', 'springe ver', 'springe gec', 'kontrol', 'frameworke', 'tersine'], 3),
+   ('Örnek: @Autowired ile BookRepo', ['autowired', 'bookrepo', 'ornegin', 'mesela', 'controller'], 1.5)],
+  ['**Dependency injection**, bir sınıfın ihtiyaç duyduğu nesneyi içeride `new` ile üretmemesi, nesnenin ona **dışarıdan verilmesidir**.',
+   '**IoC (Inversion of Control)**, nesneleri üretme ve yönetme **kontrolünün** bizden alınıp Spring\'e bırakılmasıdır; kontrol tersine döner. Dependency injection bunun yoludur.',
+   '**Örneğin** derste `BookController`, `BookRepo` nesnesini `new` yazmadan, `@Autowired` ile Spring\'den aldı.'],
+  '')
+
 # ======================================================================= tasarım desenleri (20 puan)
-# Kimlik: desenin ilk üç harfi + sıra (fac1); 1 = tanım sorusu, 2 = durumdan deseni bulma. gof1 genel sorudur, rastgele denemeye girmez.
-def desen(id, soru, keys, cevap, kod, out=None):
+# Yalnız tanım istenir: ne olduğu (7), ne yaptığı (7), nerede kullanıldığı (6). gof1 genel sorudur, sınavlara girmez.
+def desen(id, soru, keys, cevap, kod='', out=None):
     assert abs(sum(k[2] for k in keys) - 20) < 1e-9, id
     S.append({'slot': 12, 'id': id, 'q': soru, 'tur': 'anlat' if id == 'gof1' else 'desen', 'puan': 20,
               'keys': [{'k': k[0], 'any': k[1], 'w': k[2]} for k in keys], 'cevap': cevap, 'kod': kod.strip('\n'), 'out': out})
-YARATIMSAL = ('Grup: yaratımsal', ['yaratimsal', 'creational'], 2)
-DAVRANISSAL = ('Grup: davranışsal', ['davranissal', 'behavioral'], 2)
+def desen3(id, ad, nedir, yapar, nerede, cevap):
+    desen(id, '**%s** tasarım deseni nedir, ne iş yapar, nerede kullanılır?' % ad,
+          [('Ne olduğu: ' + nedir[0], nedir[1], 7), ('Ne yaptığı: ' + yapar[0], yapar[1], 7), ('Nerede kullanıldığı: ' + nerede[0], nerede[1], 6)], cevap)
 
-desen( 'gof1', 'Tasarım deseni nedir? GoF kimdir ve desenler hangi üç gruba ayrılır? Her gruptan birer örnek veriniz.',
+desen('gof1', 'Tasarım deseni nedir? GoF kimdir ve desenler hangi üç gruba ayrılır? Her gruptan birer örnek veriniz.',
   [('Sık problemlere tekrar kullanılabilir çözüm', ['cozum', 'kalip', 'tekrar kullan'], 5),
    ('GoF: Gang of Four, dört yazar', ['gang of four', 'dortlu', 'dort yazar', 'dort kisi'], 4),
    ('Yaratımsal (Singleton, Factory...)', ['yaratimsal', 'creational', 'olusturucu'], 3),
@@ -266,254 +439,41 @@ public class Main {
     }
 }''', 'true')
 
-FAC = """interface Kargo { int ucret(); }
-class StandartKargo implements Kargo { public int ucret() { return 25; } }
-class HizliKargo implements Kargo { public int ucret() { return 40; } }
-class KargoFabrikasi {
-    public static Kargo uret(String tur) {
-        if (tur.equals("hizli")) return new HizliKargo();
-        return new StandartKargo();
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        Kargo k = KargoFabrikasi.uret("hizli");
-        System.out.println(k.ucret());
-    }
-}"""
-desen('fac1', '**Factory (fabrika)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.',
-  [('Tanım: nesne üretme işini tek yere (fabrikaya) toplar', ['nesne uret', 'nesne olustur', 'uretme isi', 'uretimi', 'uretim isi', 'nesnenin uretil', 'nesnenin olustur'], 6),
-   ('Ne iş yapar: istenen türe göre doğru sınıftan nesne verir', ['ture gore', 'turune gore', 'istenen tur', 'hangi sinif', 'hangi nesne', 'dogru sinif', 'dogru nesne'], 5),
-   ('Kullanan kod üretilen sınıfı bilmez, ortak üst tiple çalışır', ['bilmez', 'bilmeden', 'bilmesi gerek', 'bilmek zorunda', 'ust tip', 'arayuz', 'ust sinif'], 3),
-   YARATIMSAL,
-   ('Örnek: kargo, araç, pizza fabrikası gibi', ['kargo', 'pizza', 'arac', 'araba', 'hayvan', 'sekil', 'ornegin', 'mesela'], 4)],
-  ['**Factory**, **nesne üretme işini** (`new`) tek bir yerde, fabrikada toplayan **yaratımsal** bir tasarım desenidir.',
-   '**Ne iş yapar?** İstenen **türe göre** doğru sınıftan nesne üretir ve ortak üst tiple (arayüz ya da üst sınıf) geri verir. Kullanan kod hangi sınıfın üretildiğini **bilmek zorunda kalmaz**. Yeni bir tür eklenince yalnız fabrika değişir.',
-   '**Örneğin** kargo programında `KargoFabrikasi.uret("hizli")` çağrısı `HizliKargo`, başka bir tür istenince `StandartKargo` nesnesi verir.'],
-  FAC, '40')
-desen('fac2', 'Bir oyunda "kedi", "köpek", "kuş" gibi bir ad verilince o hayvanın nesnesi üretilecek; oyunun geri kalanı sınıf adlarını bilmeyecek. Hangi tasarım desenini kullanırsınız? Bu desenin ne iş yaptığını ve faydasını açıklayınız.',
-  [('Desenin adı: Factory (fabrika)', ['factory', 'fabrika'], 7),
-   ('Ne iş yapar: türe göre nesne üretir', ['ture gore', 'turune gore', 'ada gore', 'adina gore', 'nesne uret', 'nesne olustur', 'nesnesini uret', 'nesnesini olustur'], 5),
-   ('Üretim (new) tek yerde toplanır', ['tek yer', 'tek bir yer', 'bir yerde', 'dagilmaz'], 3),
-   ('Fayda: yeni tür eklemek kolay, kullanan kod değişmez', ['yeni tur', 'yeni hayvan', 'yeni bir', 'degismez', 'kolay'], 3),
-   YARATIMSAL],
-  ['Uygun desen **Factory**\'dir (fabrika); **yaratımsal** gruptadır.',
-   'Fabrikaya hayvanın adı verilir, o da **ada göre** doğru sınıftan **nesne üretip** ortak `Hayvan` tipiyle geri verir. Böylece `new Kedi()`, `new Kopek()` satırları koda dağılmaz, üretim **tek bir yerde** toplanır.',
-   '**Faydası:** oyuna **yeni bir hayvan** eklenince sınıfı yazılır ve yalnız fabrikaya eklenir; oyunun geri kalanı **değişmez**.'],
-  """interface Hayvan { String ses(); }
-class Kedi implements Hayvan { public String ses() { return "Miyav"; } }
-class Kopek implements Hayvan { public String ses() { return "Hav"; } }
-class HayvanFabrikasi {
-    public static Hayvan uret(String ad) {
-        if (ad.equals("kedi")) return new Kedi();
-        return new Kopek();
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        System.out.println(HayvanFabrikasi.uret("kedi").ses());
-    }
-}""", 'Miyav')
-
-desen('obs1', '**Observer (gözlemci)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.',
-  [('Tanım: bir nesne değişince ona bağlı nesneler haber alır', ['degisince', 'degistiginde', 'degisiklik', 'degisirse', 'durumu degis'], 5),
-   ('Ne iş yapar: abonelere kendiliğinden haber verir', ['haber ver', 'haber gid', 'haberdar', 'bildirim', 'bildirir', 'haber gonder', 'duyur'], 6),
-   ('Parçalar: yayıncı (subject) ve gözlemciler / aboneler', ['abone', 'gozlemci', 'subject', 'yayinci'], 3),
-   DAVRANISSAL,
-   ('Örnek: YouTube kanalı, haber sitesi, buton tıklaması', ['youtube', 'kanal', 'haber sitesi', 'buton', 'dergi', 'hava durumu', 'ornegin', 'mesela'], 4)],
-  ['**Observer**, bir nesnenin durumu **değişince** ona **abone** olan bütün nesnelere kendiliğinden **haber verilmesini** sağlayan **davranışsal** bir tasarım desenidir. İlişki bire çoktur.',
-   '**Ne iş yapar?** Yayıncı (subject) abone listesini tutar. Bir değişiklik olunca listedeki her gözlemciye (observer) haber verir; gözlemci de kendi işini yapar. Aboneler "değişti mi?" diye sürekli sormak zorunda kalmaz.',
-   '**Örneğin** bir YouTube kanalına video yüklenince bütün abonelere bildirim gider: kanal yayıncı, aboneler gözlemcidir.'],
-  """import java.util.ArrayList;
-interface Gozlemci { void haberAl(String video); }
-class Abone implements Gozlemci {
-    public void haberAl(String video) { System.out.println("Yeni video: " + video); }
-}
-class Kanal {
-    private ArrayList<Gozlemci> aboneler = new ArrayList<>();
-    public void aboneOl(Gozlemci g) { aboneler.add(g); }
-    public void videoYukle(String video) {
-        for (Gozlemci g : aboneler) g.haberAl(video);
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        Kanal k = new Kanal();
-        k.aboneOl(new Abone());
-        k.videoYukle("Java dersi");
-    }
-}""", 'Yeni video: Java dersi')
-desen('obs2', 'Bir mağaza uygulamasında ürünün fiyatı düşünce, o ürünü takip eden bütün kullanıcılara mesaj gidecek. Hangi tasarım desenini kullanırsınız? Bu desenin parçalarını ve ne iş yaptığını açıklayınız.',
-  [('Desenin adı: Observer (gözlemci)', ['observer', 'gozlemci'], 7),
-   ('Yayıncı (subject): ürün, takipçi listesini tutar', ['subject', 'yayinci', 'liste'], 4),
-   ('Gözlemciler: takip eden kullanıcılar', ['kullanici', 'abone', 'takipci', 'takip eden'], 3),
-   ('Ne iş yapar: değişince hepsine haber verir', ['haber ver', 'haber gid', 'haberdar', 'bildirim', 'mesaj gid', 'mesaj gonder', 'hepsine'], 4),
-   DAVRANISSAL],
-  ['Uygun desen **Observer**\'dır (gözlemci); **davranışsal** gruptadır.',
-   '• **Yayıncı (subject):** üründür; kendisini takip edenlerin **listesini** tutar. • **Gözlemciler (observer):** ürünü takip eden **kullanıcılardır**.',
-   '**Ne iş yapar?** Fiyat değişince ürün, listedeki gözlemcilerin **hepsine haber verir**. Yeni bir kullanıcı takibe başlarsa yalnız listeye eklenir, ürünün kodu değişmez.'],
-  """import java.util.ArrayList;
-interface Gozlemci { void haberAl(int fiyat); }
-class Kullanici implements Gozlemci {
-    public void haberAl(int fiyat) { System.out.println("Fiyat dustu: " + fiyat); }
-}
-class Urun {
-    private ArrayList<Gozlemci> takipciler = new ArrayList<>();
-    public void takipEt(Gozlemci g) { takipciler.add(g); }
-    public void fiyatDegisti(int fiyat) {
-        for (Gozlemci g : takipciler) g.haberAl(fiyat);
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        Urun u = new Urun();
-        u.takipEt(new Kullanici());
-        u.takipEt(new Kullanici());
-        u.fiyatDegisti(80);
-    }
-}""", 'Fiyat dustu: 80\nFiyat dustu: 80')
-
-desen('str1', '**Strategy (strateji)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.',
-  [('Tanım: aynı işi yapan algoritmalar ayrı sınıflara konur', ['algoritma', 'farkli yol', 'farkli yontem', 'ayri sinif', 'yapilis yolu'], 6),
-   ('Ne iş yapar: hangisinin kullanılacağı çalışırken seçilir / değişir', ['calisirken', 'calisma zaman', 'calisma an', 'secilir', 'secile', 'secmey', 'degistirilir', 'degistirilebil', 'degistirebil', 'degistirmey', 'birbirinin yerine'], 5),
-   ('Ortak arayüz; if–else zinciri biter', ['arayuz', 'interface', 'if else', 'else'], 3),
-   DAVRANISSAL,
-   ('Örnek: ödeme yöntemi, rota seçimi, sıralama', ['odeme', 'kart', 'nakit', 'rota', 'siralama', 'harita', 'ornegin', 'mesela'], 4)],
-  ['**Strategy**, aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyan **davranışsal** bir tasarım desenidir.',
-   '**Ne iş yapar?** Hangi algoritmanın kullanılacağını program **çalışırken** seçmeyi ve değiştirmeyi sağlar. Algoritmalar ortak bir **arayüzü** uygular, bu yüzden biri çıkarılıp yerine öteki konabilir. Uzun `if – else` zinciri gerekmez.',
-   '**Örneğin** alışverişte ödeme yöntemi: `KartlaOde` ve `NakitOde` birer stratejidir, kullanıcı hangisini seçerse sepet onu çalıştırır.'],
-  """interface OdemeYontemi { void ode(int tutar); }
-class KartlaOde implements OdemeYontemi {
-    public void ode(int tutar) { System.out.println("Kart : " + tutar); }
-}
-class NakitOde implements OdemeYontemi {
-    public void ode(int tutar) { System.out.println("Nakit : " + tutar); }
-}
-class Sepet {
-    private OdemeYontemi yontem;
-    public void setYontem(OdemeYontemi y) { yontem = y; }
-    public void bitir(int tutar) { yontem.ode(tutar); }
-}
-public class Main {
-    public static void main(String[] args) {
-        Sepet s = new Sepet();
-        s.setYontem(new KartlaOde());
-        s.bitir(100);
-        s.setYontem(new NakitOde());
-        s.bitir(50);
-    }
-}""", 'Kart : 100\nNakit : 50')
-desen('str2', 'Harita uygulamasında rota; araba, yürüyüş ya da bisiklet seçimine göre farklı hesaplanıyor ve kullanıcı seçimini istediği an değiştirebiliyor. Hangi tasarım desenini kullanırsınız? Ne iş yaptığını ve faydasını açıklayınız.',
-  [('Desenin adı: Strategy (strateji)', ['strategy', 'strateji'], 7),
-   ('Her hesaplama yolu ayrı bir sınıf / algoritma', ['ayri sinif', 'ayri bir sinif', 'algoritma', 'birer sinif'], 4),
-   ('Ne iş yapar: çalışırken seçilir ve değiştirilir', ['calisirken', 'calisma zaman', 'calisma an', 'secilen', 'secilir', 'secile', 'secmey', 'degistirilir', 'degistirilebil', 'degistirebil', 'degistirmey', 'birbirinin yerine'], 4),
-   ('Fayda: if–else biter, yeni yöntem eklemek kolay', ['if else', 'else', 'yeni yontem', 'yeni sinif', 'yeni bir', 'kolay'], 3),
-   DAVRANISSAL],
-  ['Uygun desen **Strategy**\'dir (strateji); **davranışsal** gruptadır.',
-   'Araba, yürüyüş ve bisiklet hesapları ortak bir arayüzü uygulayan **ayrı sınıflar** olur; her biri bir **algoritmadır**. Harita, seçilen stratejiyi kullanır ve kullanıcı seçimini değiştirince strateji de **çalışırken değiştirilir**.',
-   '**Faydası:** uzun `if – else` zinciri gerekmez. Otobüs rotası istenirse **yeni bir sınıf** yazmak yeter, eski hesaplara dokunulmaz.'],
-  """interface Rota { int dakika(int km); }
-class Araba implements Rota { public int dakika(int km) { return km * 2; } }
-class Yuruyus implements Rota { public int dakika(int km) { return km * 12; } }
-class Harita {
-    private Rota rota;
-    public void setRota(Rota r) { rota = r; }
-    public int sure(int km) { return rota.dakika(km); }
-}
-public class Main {
-    public static void main(String[] args) {
-        Harita h = new Harita();
-        h.setRota(new Araba());
-        System.out.println(h.sure(5));
-        h.setRota(new Yuruyus());
-        System.out.println(h.sure(5));
-    }
-}""", '10\n60')
-
-SIN = """class Ayarlar {
-    private static Ayarlar nesne;
-    private Ayarlar() { }
-    public static Ayarlar getInstance() {
-        if (nesne == null) nesne = new Ayarlar();
-        return nesne;
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        System.out.println(Ayarlar.getInstance() == Ayarlar.getInstance());
-    }
-}"""
-desen('sin1', '**Singleton** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.',
-  [('Tanım: sınıftan yalnız bir nesne oluşur', ['tek nesne', 'tek bir nesne', 'yalniz bir', 'yalnizca bir', 'sadece bir', 'sadece tek', 'bir nesne olus', 'bir nesne uret', 'bir tane nesne', 'en fazla bir', 'tek ornek', 'ikinci nesne'], 7),
-   ('Ne iş yapar: herkes aynı nesneye tek noktadan ulaşır', ['ayni nesne', 'her yerden', 'tek nokta', 'ayni nokta', 'ortak kullan', 'herkes'], 4),
-   ('Nasıl: private yapıcı, static getInstance()', ['private', 'getinstance', 'static'], 3),
-   YARATIMSAL,
-   ('Örnek: ayarlar, veritabanı bağlantısı, log', ['ayar', 'veritabani', 'veri tabani', 'log', 'yazici', 'ornegin', 'mesela'], 4)],
-  ['**Singleton**, bir sınıftan **yalnız bir nesne** oluşmasını sağlayan **yaratımsal** bir tasarım desenidir.',
-   '**Ne iş yapar?** Programın her yerinden **aynı nesneye** tek noktadan ulaşılır; ikinci bir kopya oluşmaz. Bunun için yapıcı `private` yapılır (dışarıdan `new` yazılamaz), tek nesne `static` alanda tutulur ve `getInstance()` metodu hep onu verir.',
-   '**Örneğin** program ayarları ya da veritabanı bağlantısı bir tanedir; bütün sınıflar aynısını kullanır.'],
-  SIN, 'true')
-desen('sin2', 'Bir programda bütün sınıflar aynı veritabanı bağlantısını kullanmalı, ikinci bir bağlantı nesnesi oluşmamalı. Hangi tasarım desenini kullanırsınız? Bunun nasıl sağlandığını açıklayınız.',
-  [('Desenin adı: Singleton', ['singleton'], 7),
-   ('Sınıftan yalnız bir nesne olur', ['tek nesne', 'tek bir nesne', 'yalniz bir', 'yalnizca bir', 'sadece bir', 'sadece tek', 'bir nesne olus', 'bir nesne uret', 'bir tane nesne', 'en fazla bir', 'tek ornek', 'ikinci nesne', 'ikinci bir'], 4),
-   ('Yapıcı private: dışarıdan new yapılamaz', ['private', 'new yap', 'new yaz', 'new ile'], 4),
-   ('static getInstance() hep aynı nesneyi verir', ['getinstance', 'static', 'ayni nesne'], 3),
-   YARATIMSAL],
-  ['Uygun desen **Singleton**\'dır; **yaratımsal** gruptadır. Sınıftan **yalnız bir nesne** olmasını sağlar.',
-   '**Nasıl sağlanır?** • Yapıcı `private` yapılır, böylece dışarıdan `new` **yazılamaz**. • Tek nesne sınıfın içinde `static` bir alanda tutulur. • `getInstance()` metodu nesne yoksa üretir, varsa **aynı nesneyi** verir.',
-   'Bütün sınıflar `Baglanti.getInstance()` ile aynı bağlantıyı kullanır.'],
-  SIN.replace('Ayarlar', 'Baglanti'), 'true')
-
-desen('bui1', '**Builder (inşa edici)** tasarım deseni nedir, ne iş yapar? Hangi gruba girdiğini yazıp bir örnekle açıklayınız.',
-  [('Tanım: çok parçalı / karmaşık nesneyi kurar', ['karmasik', 'cok parca', 'cok parametre', 'parcali', 'parcalar'], 5),
-   ('Ne iş yapar: adım adım, istenen parçalar eklenerek kurulur', ['adim adim', 'parca parca', 'tek tek', 'sirayla', 'asama asama'], 6),
-   ('Uzun yapıcılardan kurtarır; sonda build() nesneyi verir', ['build', 'yapici', 'constructor', 'okunma', 'okunakli'], 3),
-   YARATIMSAL,
-   ('Örnek: hamburger, bilgisayar, ev kurma', ['hamburger', 'pizza', 'bilgisayar', 'ev', 'araba', 'ornegin', 'mesela'], 4)],
-  ['**Builder**, çok parçalı, **karmaşık** bir nesneyi **adım adım** kuran **yaratımsal** bir tasarım desenidir.',
-   '**Ne iş yapar?** İstenen parçalar tek tek eklenir, en sonda `build()` metodu hazır nesneyi verir. Böylece `new Hamburger(true, false, true, 2)` gibi çok parametreli ve okunmayan **yapıcılara** gerek kalmaz; istenmeyen parça hiç yazılmaz.',
-   '**Örneğin** hamburger siparişinde peynir ve domates eklenir, turşu eklenmez; sonunda istenen hamburger hazır olur.'],
-  """class Hamburger {
-    private String icindekiler;
-    private Hamburger(String i) { icindekiler = i; }
-    public String toString() { return icindekiler; }
-    static class Builder {
-        private String liste = "Ekmek, kofte";
-        public Builder peynir() { liste += ", peynir"; return this; }
-        public Builder domates() { liste += ", domates"; return this; }
-        public Hamburger build() { return new Hamburger(liste); }
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        System.out.println(new Hamburger.Builder().peynir().domates().build());
-    }
-}""", 'Ekmek, kofte, peynir, domates')
-desen('bui2', '`Bilgisayar` sınıfının yapıcısı RAM, disk, ekran kartı, kasa gibi çoğu isteğe bağlı 10 parametre alıyor; kod okunmuyor. Hangi tasarım desenini kullanırsınız? Ne iş yaptığını açıklayıp Factory deseninden farkını yazınız.',
-  [('Desenin adı: Builder (inşa edici)', ['builder', 'insa edici'], 7),
-   ('Ne iş yapar: nesneyi adım adım kurar', ['adim adim', 'parca parca', 'tek tek', 'asama asama'], 5),
-   ('Yalnız istenen parçalar eklenir, sonda build()', ['istenen parca', 'istedigi parca', 'istenmeyen', 'build', 'istege bagli'], 3),
-   ('Factory farkı: o hangi nesnenin üretileceğini seçer', ['hangi nesne', 'hangi sinif', 'hangi tur', 'ture gore', 'tek seferde', 'tek adimda'], 3),
-   YARATIMSAL],
-  ['Uygun desen **Builder**\'dır (inşa edici); **yaratımsal** gruptadır.',
-   '**Ne iş yapar?** Nesneyi **adım adım** kurar: `ram(16)`, `disk(512)` gibi adımlarla yalnız **istenen parçalar** eklenir, sonda `build()` hazır nesneyi verir. Hangi değerin ne olduğu koddan okunur.',
-   '**Factory\'den farkı:** Factory **hangi nesnenin** üretileceğini seçer ve onu tek seferde verir. Builder ise tek bir nesneyi parçalarını seçerek kurar.'],
-  """class Bilgisayar {
-    private int ram, disk;
-    private Bilgisayar(int ram, int disk) { this.ram = ram; this.disk = disk; }
-    public String toString() { return ram + " GB RAM, " + disk + " GB disk"; }
-    static class Builder {
-        private int ram = 8, disk = 256;
-        public Builder ram(int r) { ram = r; return this; }
-        public Builder disk(int d) { disk = d; return this; }
-        public Bilgisayar build() { return new Bilgisayar(ram, disk); }
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        System.out.println(new Bilgisayar.Builder().ram(16).build());
-    }
-}""", '16 GB RAM, 256 GB disk')
+desen3('fac1', 'Factory (fabrika)',
+  ('nesne üretme işini tek yerde toplar', ['nesne uret', 'nesne olustur', 'uretme isi', 'uretimi', 'uretim isi', 'nesnenin uretil', 'nesnenin olustur']),
+  ('istenen türe göre doğru nesneyi verir', ['ture gore', 'turune gore', 'tipe gore', 'tipine gore', 'istenen tur', 'istedigimiz tur', 'hangi sinif', 'hangi nesne', 'dogru sinif', 'dogru nesne']),
+  ('türün çalışırken belli olduğu yerler (kargo, oyun karakteri, belge türü)', ['kargo', 'oyun', 'karakter', 'dusman', 'belge', 'pizza', 'arac', 'araba', 'hayvan', 'sekil', 'urun']),
+  ['**Nedir?** Factory, **nesne üretme işini** (`new`) tek bir yerde, fabrikada toplayan tasarım desenidir.',
+   '**Ne yapar?** İstenen **türe göre** doğru sınıftan nesne üretip verir. Nesneyi isteyen kod hangi sınıfın üretildiğini bilmek zorunda kalmaz.',
+   '**Nerede kullanılır?** Hangi türden nesne gerekeceğinin çalışırken belli olduğu yerlerde: **kargo** türü (standart / hızlı), oyunda karakter üretme, belge türü (PDF / Word).'])
+desen3('obs1', 'Observer (gözlemci)',
+  ('bir nesnedeki değişikliği bağlı nesnelere duyurur', ['degisince', 'degistiginde', 'degisiklik', 'degisirse', 'durumu degis']),
+  ('abonelere kendiliğinden haber verir', ['haber ver', 'haber gid', 'haberdar', 'bildirim', 'bildirir', 'haber gonder', 'duyur']),
+  ('bildirim ve olay sistemleri (YouTube, haber, buton)', ['youtube', 'kanal', 'haber sitesi', 'buton', 'dergi', 'hava durumu', 'bildirim sistem', 'olay sistem', 'fiyat', 'borsa', 'instagram', 'sosyal medya']),
+  ['**Nedir?** Observer, bir nesnedeki **değişikliği** ona **abone** olan bütün nesnelere duyuran tasarım desenidir.',
+   '**Ne yapar?** Yayıncı nesne abone listesini tutar; durumu değişince listedeki herkese kendiliğinden **haber verir**. Aboneler sürekli "değişti mi?" diye sormaz.',
+   '**Nerede kullanılır?** Bildirim ve olay sistemlerinde: **YouTube** aboneliği, fiyatı düşen ürün için mesaj, buton tıklaması.'])
+desen3('str1', 'Strategy (strateji)',
+  ('aynı işin farklı yollarını (algoritmaları) ayrı sınıflara koyar', ['algoritma', 'farkli yol', 'farkli yontem', 'ayri sinif', 'yapilis yolu', 'farkli sekil']),
+  ('hangisinin kullanılacağını çalışırken seçtirir / değiştirir', ['calisirken', 'calisma zaman', 'calisma an', 'secilir', 'secebil', 'secmey', 'degistirilir', 'degistirilebil', 'degistirebil', 'degistirmey', 'birbirinin yerine']),
+  ('birden çok yapılış yolu olan işler (ödeme, rota, sıralama)', ['odeme', 'kart', 'nakit', 'rota', 'siralama', 'harita', 'navigasyon', 'indirim']),
+  ['**Nedir?** Strategy, aynı işi farklı yollarla yapan **algoritmaları ayrı sınıflara** koyan tasarım desenidir.',
+   '**Ne yapar?** Hangi yolun kullanılacağını program **çalışırken seçmeyi** ve değiştirmeyi sağlar. Uzayan `if – else` zinciri gerekmez.',
+   '**Nerede kullanılır?** Bir işin birden çok yapılış yolu olan yerlerde: **ödeme** yöntemi (kart / nakit), haritada rota (araba / yürüyüş), sıralama yöntemi.'])
+desen3('sin1', 'Singleton (tek nesne)',
+  ('bir sınıftan yalnız bir nesne olur', ['tek nesne', 'tek bir nesne', 'yalniz bir', 'yalnizca bir', 'sadece bir', 'sadece tek', 'bir nesne olus', 'bir nesne uret', 'bir tane nesne', 'en fazla bir', 'tek ornek']),
+  ('herkese aynı nesneyi verir, ikincisini engeller', ['ayni nesne', 'her yerden', 'herkes', 'ikinci', 'getinstance', 'engelle', 'ortak kullan', 'ayni ornek']),
+  ('tek olması gereken ortak şeyler (ayarlar, veritabanı bağlantısı, log)', ['ayar', 'veritabani', 'veri tabani', 'log', 'yazici', 'baglanti']),
+  ['**Nedir?** Singleton, bir sınıftan **yalnız bir nesne** oluşmasını sağlayan tasarım desenidir.',
+   '**Ne yapar?** Her isteyene **aynı nesneyi** verir, **ikinci** bir kopya oluşmasını engeller. Böylece herkes aynı bilgiyi görür.',
+   '**Nerede kullanılır?** Programda tek olması gereken ortak şeylerde: program **ayarları**, veritabanı bağlantısı, kayıt (log) tutucu.'])
+desen3('bui1', 'Builder (inşa edici)',
+  ('çok parçalı, karmaşık nesneyi kurar', ['karmasik', 'cok parca', 'cok parametre', 'parcali', 'cok ozellik']),
+  ('parçaları adım adım ekler, sonda hazır nesneyi verir', ['adim adim', 'parca parca', 'tek tek', 'sira ile', 'asama asama', 'build']),
+  ('çoğu isteğe bağlı parçalı nesneler (hamburger, bilgisayar, rapor)', ['hamburger', 'pizza', 'bilgisayar', 'ev', 'araba', 'rapor', 'siparis']),
+  ['**Nedir?** Builder, çok parçalı, **karmaşık** bir nesneyi kurmaya yarayan tasarım desenidir.',
+   '**Ne yapar?** İstenen parçaları **adım adım** ekler, en sonda hazır nesneyi verir. Çok parametreli, okunması zor yapıcılardan kurtarır.',
+   '**Nerede kullanılır?** Çoğu isteğe bağlı parçası olan nesnelerde: **hamburger** siparişi, parçaları seçilen bilgisayar, bölümleri seçilen rapor.'])
 
 # ======================================================================= kod yazma (20 puan)
 MAIN = '\npublic class Main {\n    public static void main(String[] args) {\n        %s\n    }\n}'
@@ -689,26 +649,34 @@ public class Main {
     }
 }''', '2 1')
 
-kod(11, 'kk12', 'Bütün kitapları listeleyen bir Spring Boot **controller** sınıfı yazınız (`BookRepo` hazır).',
-  [('@RestController', [r'@(Rest)?Controller'], 7),
-   ('@GetMapping ve adres', [r'@(Get|Request)Mapping\s*\(\s*"'], 7),
-   ('Repo\'nun Spring\'den alınması', [r'@Autowired', r'private\s+final\s+BookRepo'], 2),
-   ('Metot kitapları döndürüyor', [r'findAll\s*\('], 4)],
-  ['Anahtarlar işaretlerdir: sınıfın üstünde **`@RestController`**, metodun üstünde **`@GetMapping("/adres")`**.'],
-  SPRING)
+kod(8, 'kk12', 'Generic bir `Kitap<T>` sınıfı yazınız: `T` tipinde bir alanı, yapıcısı ve getter metodu olsun. Biri `String`, biri `Integer` tutan iki kitap oluşturunuz.',
+  [('Sınıf adından sonra <T>', [r'class\s+\w+\s*<\s*[A-Z]\w*\s*>'], 9),
+   ('T tipinde alan', [r'\bT\s+\w+\s*;'], 3),
+   ('T döndüren getter', [r'\bT\s+\w+\s*\(\s*\)'], 3),
+   ('İki farklı tiple kullanım', [r'<\s*String\s*>[\s\S]*<\s*Integer\s*>', r'<\s*Integer\s*>[\s\S]*<\s*String\s*>'], 5)],
+  ['Tahtadaki örnek bu: **`class Kitap<T>`**. Aynı sınıf iki farklı tiple kullanılıyor; generic\'in faydası burada görünür.'],
+  '''class Kitap<T> {
+    private T bilgi;
+    public Kitap(T bilgi) { this.bilgi = bilgi; }
+    public T getBilgi() { return bilgi; }
+}''' + MAIN % '''Kitap<String> a = new Kitap<>("Roman");
+        Kitap<Integer> b = new Kitap<>(2026);
+        System.out.println(a.getBilgi() + " " + b.getBilgi());''', 'Roman 2026')
 
-TANIM = lambda *s: {'tur': 'anlat', 'slot': list(s)}
-KOD = lambda *s: {'tur': 'kod', 'slot': list(s)}
-DESEN = {'tur': 'desen', 'slot': [12]}
-# Rastgele deneme: 1 desen (20) + 4 tanım (10) + 2 kod (20). Tanım ve kod tahtadaki öteki 7 başlıktan gelir.
-KALIP = [DESEN, TANIM(0, 1, 2, 3, 4), TANIM(5, 6, 7), TANIM(8, 9, 10), TANIM(7, 11), KOD(1, 2, 4, 5, 6, 7), KOD(8, 9, 10, 11)]
-DENEMELER = [   # her desen bir denemede; tanım soruları denemeler arasında tekrar etmez
-    {'id': 'final1', 'title': 'Final denemesi 1', 'ids': ['fac1', 'pol1', 'kar1', 'exc1', 'spr1', 'kk1', 'kk7']},
-    {'id': 'final2', 'title': 'Final denemesi 2', 'ids': ['obs1', 'kap1', 'abs1', 'gen1', 'uml1', 'kk5', 'kk8']},
-    {'id': 'final3', 'title': 'Final denemesi 3', 'ids': ['str1', 'kal1', 'ara1', 'kol1', 'spr2', 'kk4', 'kk9']},
-    {'id': 'final4', 'title': 'Final denemesi 4', 'ids': ['sin1', 'soy1', 'ara2', 'exc2', 'uml2', 'kk2', 'kk10']},
-    {'id': 'final5', 'title': 'Final denemesi 5', 'ids': ['bui1', 'ntp1', 'abs2', 'gen2', 'kedi1', 'kk3', 'kk12']},
+# Tahtadaki 8 başlık. Genel sınav her birinden bir soru sorar: desen, 5 tanım, 2 kod.
+BASLIK = {0: 'ntp', 1: 'ntp', 2: 'ntp', 3: 'ntp', 4: 'ntp', 5: 'soyut', 6: 'soyut', 7: 'uml', 8: 'generic', 9: 'exception', 10: 'koleksiyon', 11: 'spring', 12: 'desen'}
+for x in S:
+    x.setdefault('tur', 'anlat'); x.setdefault('puan', 8)
+    x['bas'] = 'soyut' if x['id'] in ('kar1', 'kargo1', 'kk6') else BASLIK[x['slot']]
+# Rastgele sınav: kod başlıklarından 2'si kod, kalan 5 başlık tanım olarak sorulur
+KALIP = {'tanim': ['ntp', 'soyut', 'generic', 'exception', 'koleksiyon', 'uml', 'spring'], 'kod': ['ntp', 'soyut', 'generic', 'exception', 'koleksiyon']}
+DENEMELER = [   # her desen bir sınavda; sınavlar arasında ortak soru yok
+    {'id': 'final1', 'title': 'Final denemesi 1', 'ids': ['fac1', 'kar1', 'exc1', 'kol1', 'uml1', 'spr3', 'kk1', 'kk7']},
+    {'id': 'final2', 'title': 'Final denemesi 2', 'ids': ['obs1', 'pol1', 'gen1', 'kol2', 'uml2', 'spr1', 'kk5', 'kk8']},
+    {'id': 'final3', 'title': 'Final denemesi 3', 'ids': ['str1', 'abs1', 'gen2', 'exc2', 'uml3', 'spr4', 'kk2', 'kk10']},
+    {'id': 'final4', 'title': 'Final denemesi 4', 'ids': ['sin1', 'ntp1', 'exc3', 'kol3', 'uml4', 'spr2', 'kk4', 'kk12']},
+    {'id': 'final5', 'title': 'Final denemesi 5', 'ids': ['bui1', 'ara1', 'gen3', 'kol4', 'kedi1', 'spr5', 'kk3', 'kk9']},
 ]
+CALISMA = {'id': 'desenler', 'title': '5 desen çalışması', 'ids': ['fac1', 'obs1', 'str1', 'sin1', 'bui1']}   # 5 × 20 = 100
 KONU = {'kalitim': 1, 'kapsulleme': 2, 'soyutlama': 3, 'polimorfizm': 4, 'soyut': 5, 'arayuz': 6, 'karsilastirma': 7, 'uml': 7, 'kargo': 7,
         'generic': 8, 'exception': 9, 'koleksiyon': 10, 'spring': 11, 'desen': 12}
-for x in S: x.setdefault('tur', 'anlat'); x.setdefault('puan', 10)
