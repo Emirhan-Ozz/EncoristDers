@@ -708,7 +708,10 @@
   }
   function sina(kod, testler) {
     return testler.map(t => {
-      const r = calistir(kod, { girdi: t.g, rastgele: t.r }), n = r.durum === 'bitti' ? uymaz(r.cikti, t) : r.durum === 'girdi' ? 'Program, verilen değerler bittikten sonra da giriş bekledi. Kaç değer okuduğunu ve döngünün ne zaman bittiğini kontrol et.' : (r.hata.satir ? 'Satır ' + r.hata.satir + ': ' : '') + r.hata.mesaj;
+      const r = calistir(kod, { girdi: t.g, rastgele: t.r });
+      // Tek girişli sınıflandırma sorusunda istem metni de iki olası yanıtı içerebilir.
+      const cikti = t.girisSonrasi ? r.parca.slice(r.parca.findIndex(p => p.g) + 1).map(p => p.s).join('') : r.cikti;
+      const n = r.durum === 'bitti' ? uymaz(cikti, t) : r.durum === 'girdi' ? 'Program, verilen değerler bittikten sonra da giriş bekledi. Kaç değer okuduğunu ve döngünün ne zaman bittiğini kontrol et.' : (r.hata.satir ? 'Satır ' + r.hata.satir + ': ' : '') + r.hata.mesaj;
       return { ok: !n, neden: n, r };
     });
   }

@@ -291,7 +291,7 @@
           ['–', 'Es ist **heiß / warm / kalt**.', 'çok sıcak / sıcak / soğuk']
         ] },
         { t: 'p', text: '**Yönler (hepsi der):** `im Norden` (kuzeyde) · `im Süden` (güneyde) · `im Westen` (batıda) · `im Osten` (doğuda).' },
-        { t: 'p', text: '**Mevsimler (hepsi der):** `im Frühling / im Frühjahr` · `im Sommer` · `im Herbst` · `im Winter`.' },
+        { t: 'p', text: '**Mevsimler (der Frühling, das Frühjahr, der Sommer, der Herbst, der Winter):** `im Frühling / im Frühjahr` · `im Sommer` · `im Herbst` · `im Winter`.' },
         { t: 'trap', text: 'Derece çoğul: `Es **sind** 20 Grad.` Yalnız 1 için tekil: `Es **ist** minus ein Grad.`' },
         { t: 'trap', text: '`Es ist regnet.` YANLIŞ → `Es **regnet**.` Fiil zaten yüklem; sıfatla ise `Es ist sonnig.`' }
       ]

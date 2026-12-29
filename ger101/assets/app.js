@@ -116,7 +116,12 @@
   /* ---------- Test tanımları ---------- */
   // Rastgele testlerde az görülen sorular öne alınır (tarayıcıda sayılır)
   var SEEN_KEY = BEST_KEY + '-seen';
-  function sig(q) { return (q.k || q.q + '|' + (q.code || '')).slice(0, 160); }
+  function sig(q) {
+    var metin = q.q;
+    if (q.topic === 'perfekt') metin = metin.replace('→ es hat', '→ er hat');
+    if (q.topic === 'artikel') metin = metin.replace('(yetişkin erkek)', '(yetişkin)');
+    return (q.k || metin + '|' + (q.code || '')).slice(0, 160);
+  }
 
   /* ---------- Yanlışlarım ---------- */
   var WRONG_KEY = BEST_KEY + '-yanlis';
@@ -204,7 +209,7 @@
     }],
     ['cekim-perfekt', 'Partizip II (şıklı)', 'machen → gemacht mı, gemachen mi? 20 fiil.', function () { return U.perfekt(20); }],
     ['cekim-perfekt-yaz', 'Partizip II (yazarak)', 'Mastar verilir, Partizip’i yazarsın.', function () {
-      return yazili(20, function (v) { return v.p && v.inf !== 'sein' ? { type: 'fill', q: 'Partizip II yaz: `' + v.inf + '` (' + v.t + ')', code: 'er ' + (v.aux === 'sein' ? 'ist' : 'hat') + ' ____', ans: [v.p], exp: '`' + v.inf + '` → er ' + (v.aux === 'sein' ? 'ist' : 'hat') + ' **' + v.p + '**.', topic: 'partizip' } : null; });
+      return yazili(20, function (v) { return v.p && v.inf !== 'sein' ? { type: 'fill', q: 'Partizip II yaz: `' + v.inf + '` (' + v.t + ')', code: (v.es ? 'es ' : 'er ') + (v.aux === 'sein' ? 'ist' : 'hat') + ' ____', ans: [v.p], exp: '`' + v.inf + '` → ' + (v.es ? 'es ' : 'er ') + (v.aux === 'sein' ? 'ist' : 'hat') + ' **' + v.p + '**.', topic: 'partizip' } : null; });
     }],
     ['cekim-aux', 'haben mi, sein mı?', '20 Perfekt cümlesi: doğru yardımcı fiili seç.', function () { return U.yardimci(20); }],
     ['cekim-akk', 'Akkusativ: der, den, einen …', '20 cümle: artikeli cinse ve hâle göre seç.', function () { return U.akkusativ(20); }]
@@ -391,7 +396,7 @@
     if (w.a && !w.pl) s += w.p ? ', çoğul **die ' + w.p + '**' : ' (çoğulu yok)';
     return s + ' = ' + w.t + ' (Lektion ' + w.l + ')';
   }
-  var ARTRULE = 'Artikeli kelimeyle birlikte ezberle. İpuçları: **-e** ile biten çoğu kelime **die** (die Lampe, die Banane); **-ung, -in, -ion** → **die**; **-chen** → **das** (das Brötchen); günler, aylar, mevsimler, yönler → **der**. Kişide doğal cinsiyet: der Vater, die Mutter.';
+  var ARTRULE = 'Artikeli kelimeyle birlikte ezberle. İpuçları: **-e** ile biten çoğu kelime **die** (die Lampe, die Banane); **-ung, -in, -ion** → **die**; **-chen** → **das** (das Brötchen); günler, aylar, çoğu mevsim adı (istisna: das Frühjahr), yönler → **der**. Kişide doğal cinsiyet: der Vater, die Mutter.';
   if (WORDS.length) {
     window.TOPIC_RULES = window.TOPIC_RULES || {};
     TESTS.push({
@@ -399,7 +404,7 @@
       mode: 'practice', random: true, count: 20,
       build: function () {
         return secKelime(nounOk)(function (w) {
-          return { type: 'mc', q: '**' + w.w + '** kelimesinin artikeli? (' + w.t + ')', opts: ARTS.slice(), a: ARTS.indexOf(w.a), exp: wInfo(w), why: {}, topic: 'artikel' };
+          return { type: 'mc', q: '**' + w.w + '** kelimesinin artikeli? (' + (w.w === 'Erwachsene' ? 'yetişkin erkek' : w.t) + ')', opts: ARTS.slice(), a: ARTS.indexOf(w.a), exp: wInfo(w), why: {}, topic: 'artikel' };
         });
       }
     });
@@ -417,7 +422,7 @@
       mode: 'practice', random: true, count: 20,
       build: function () {
         return secKelime(function () { return true; })(function (w) {
-          var others = shuffle(WORDS.filter(function (x) { return x.t !== w.t && (!!x.a) === (!!w.a); })).slice(0, 3).map(function (x) { return x.t; });
+          var others = shuffle(Array.from(new Set(WORDS.filter(function (x) { return x.t !== w.t && (!!x.a) === (!!w.a); }).map(function (x) { return x.t; })))).slice(0, 3);
           var opts = shuffle([w.t].concat(others));
           return { type: 'mc', q: '**' + wDe(w) + '** ne demek?', opts: opts, a: opts.indexOf(w.t), exp: wInfo(w), why: {} };
         });
@@ -429,7 +434,18 @@
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
     get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    build: function () {
+      var w = getWrong();
+      return shuffle(Object.keys(w).map(function (k) {
+        var q = copy(w[k].q);
+        if (q.topic === 'perfekt' && /^`(regnen|schneien)` /.test(q.q)) {
+          q.q = q.q.replace('→ er hat', '→ es hat');
+          q.exp = q.exp.replace('→ er **hat', '→ es **hat');
+        }
+        if (q.topic === 'artikel' && q.q.includes('Erwachsene')) q.q = q.q.replace('(yetişkin)', '(yetişkin erkek)');
+        return q;
+      }));
+    }
   });
 
   /* ---------- Sekmeler ---------- */

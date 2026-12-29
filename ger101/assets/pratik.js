@@ -58,22 +58,22 @@ window.PRATIK = (function () {
       '<div class="g-cek">' + (v.es ? [2] : [0, 3, 1, 4, 2, 5]).map(function (i) {
         return '<div><i>' + (v.es ? 'es' : KISI[i]) + '</i><b class="g-form' + h + '" data-say="' + A.esc((v.es ? 'es' : kisiSes(i)) + ' ' + v.f[i]) + '">' + vurgu(v, i) + '</b></div>';
       }).join('') + '</div>' +
-      (v.p ? '<div class="g-per"><i>Perfekt</i><b class="g-form' + h + '" data-say="er ' + (v.aux === 'sein' ? 'ist ' : 'hat ') + A.esc(v.p) + '"><em class="' + v.aux + '">' + (v.aux === 'sein' ? 'ist' : 'hat') + '</em> ' + A.esc(v.p) + '</b><span>' + kalip(v) + '</span></div>' : '<div class="g-per"><i>Asıl fiil</i><b>mastar, en sonda</b></div>') +
+      (v.p ? '<div class="g-per"><i>Perfekt</i><b class="g-form' + h + '" data-say="' + (v.es ? 'es ' : 'er ') + (v.aux === 'sein' ? 'ist ' : 'hat ') + A.esc(v.p) + '"><em class="' + v.aux + '">' + (v.aux === 'sein' ? 'ist' : 'hat') + '</em> ' + A.esc(v.p) + '</b><span>' + kalip(v) + '</span></div>' : '<div class="g-per"><i>Asıl fiil</i><b>mastar, en sonda</b></div>') +
       '<footer>' + (desen(v) ? '<span class="g-et v">' + desen(v) + '</span>' : '') + (v.tur !== 'v' ? '<span class="g-et ' + v.tur + '">' + TUR[v.tur] + '</span>' : '') + (v.aux === 'sein' ? '<span class="g-et s">sein ile</span>' : '') + '<span class="g-ders">L' + v.l + '</span></footer>' +
       (v.n ? '<p class="hint">' + A.esc(v.n) + '</p>' : '') + '</article>';
   }
   function perfektListe(l) {
     var G = [['sein ile (hareket, bleiben, aufstehen)', function (v) { return v.aux === 'sein'; }],
-      ['haben + ge…t (düzenli)', function (v) { return !v.pre && /^ge.*t$/.test(v.p); }],
+      ['haben + ge…t (gehabt, gewusst, gekannt ve gebracht da bu biçimdedir)', function (v) { return !v.pre && /^ge.*t$/.test(v.p); }],
       ['haben + ge…en (düzensiz, ezber)', function (v) { return !v.pre && /^ge.*n$/.test(v.p) && v.inf !== 'gefallen'; }],
       ['haben + önek + ge … (ayrılanlar)', function (v) { return !!v.pre; }],
       ['haben, ge- almayanlar (-ieren, be-, ver-, ge-)', function () { return true; }]], kalan = l.filter(function (v) { return v.p; });
     return G.map(function (g) {
       var b = kalan.filter(g[1]); kalan = kalan.filter(function (v) { return b.indexOf(v) < 0; }); if (!b.length) return '';
       b.sort(function (x, y) { return (y.k ? 1 : 0) - (x.k ? 1 : 0); });
-      return '<section class="card wcard"><h2>' + g[0] + ' <small>(' + b.length + ')</small></h2><div class="tbl-wrap"><table class="words"><thead><tr><th>Mastar</th><th>Perfekt (er …)</th><th>Türkçe</th></tr></thead><tbody>' + b.map(function (v) {
+      return '<section class="card wcard"><h2>' + g[0] + ' <small>(' + b.length + ')</small></h2><div class="tbl-wrap"><table class="words"><thead><tr><th>Mastar</th><th>Perfekt (er / es …)</th><th>Türkçe</th></tr></thead><tbody>' + b.map(function (v) {
         var ist = v.aux === 'sein' ? 'ist' : 'hat';
-        return '<tr><td class="de" data-say="' + A.esc(v.inf) + '"><b>' + A.esc(v.inf) + '</b></td><td class="g-pt' + (F.gizle ? ' hid' : '') + '"><em class="' + v.aux + '">' + ist + '</em> <b>' + A.esc(v.p) + '</b>' + (v.k ? ' <span class="g-yildiz" title="Kitapta geçiyor">★</span>' : '') + '</td><td class="tr">' + A.esc(v.t) + '</td></tr>';
+        return '<tr><td class="de" data-say="' + A.esc(v.inf) + '"><b>' + A.esc(v.inf) + '</b></td><td class="g-pt' + (F.gizle ? ' hid' : '') + '">' + (v.es ? 'es ' : 'er ') + '<em class="' + v.aux + '">' + ist + '</em> <b>' + A.esc(v.p) + '</b>' + (v.k ? ' <span class="g-yildiz" title="Kitapta geçiyor">★</span>' : '') + '</td><td class="tr">' + A.esc(v.t) + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
     }).join('');
   }
@@ -86,7 +86,7 @@ window.PRATIK = (function () {
       ['ich (ben)', 'bin', 'habe', 'mein · meine', 'mir'], ['du (sen)', 'bist', 'hast', 'dein · deine', 'dir'], ['er / es / sie (o)', 'ist', 'hat', '', ''],
       ['wir (biz)', 'sind', 'haben', '', ''], ['ihr (siz, samimi)', 'seid', 'habt', '', ''], ['Sie (siz, resmî)', 'sind', 'haben', 'Ihr · Ihre', 'Ihnen'], ['sie (onlar)', 'sind', 'haben', '', '']], 'Akkusativ’de iyelik de **-en** alır: Ich suche **meinen** Stuhl. Eşyada: der → **er**, das → **es**, die → **sie**.'],
     ['Artikel ipuçları', ['artikel', 'hangi kelimeler', 'örnek'], [
-      ['**der**', 'günler, gün bölümleri, mevsimler, yönler, hava', 'der Montag, der Abend (ama **die** Nacht), der Sommer, der Norden, der Regen'],
+      ['**der**', 'günler, gün bölümleri, çoğu mevsim adı (istisna: das Frühjahr), yönler, hava', 'der Montag, der Abend (ama **die** Nacht), der Sommer, der Norden, der Regen'],
       ['**der**', 'erkek kişiler, çoğu **-er**', 'der Vater, der Freund, der Hamburger, der Terminkalender (ama **das** Zimmer, **die** Butter)'],
       ['**die**', '**-ung, -ion, -in, -ät, -ur, -keit, -heit**', 'die Wohnung, die Präsentation, die Freundin, die Temperatur, die Möglichkeit'],
       ['**die**', 'çoğu **-e**', 'die Woche, die Reise, die Gitarre (ama **der** Käse, **das** Ende)'],
@@ -151,12 +151,19 @@ window.PRATIK = (function () {
     });
   }
   var O = {
-    artikel: { t: 'Artikel oyunu', s: 'kelimeler', geri: '#kelimeler', a: 'Kelimenin artikeli hangisi?', uret: function () { return deste(isim).map(function (w) { return { q: w.w, alt: w.t, opts: ART, a: ART.indexOf(w.a), sabit: 1, exp: '**' + w.a + ' ' + w.w + '**' + (w.p ? ', die ' + w.p : '') + ' = ' + w.t + (w.a2 ? '. Sözlükte „' + w.a2 + '“ da var, kitapta **' + w.a + '**.' : ''), say: w.a + ' ' + w.w }; }); } },
+    artikel: { t: 'Artikel oyunu', s: 'kelimeler', geri: '#kelimeler', a: 'Kelimenin artikeli hangisi?', uret: function () { return deste(isim).map(function (w) { return { q: w.w, alt: w.w === 'Erwachsene' ? 'yetişkin erkek' : w.t, opts: ART, a: ART.indexOf(w.a), sabit: 1, exp: '**' + w.a + ' ' + w.w + '**' + (w.p ? ', die ' + w.p : '') + ' = ' + w.t + (w.a2 ? '. Sözlükte „' + w.a2 + '“ da var, kitapta **' + w.a + '**.' : ''), say: w.a + ' ' + w.w }; }); } },
     plural: { t: 'Çoğul oyunu', s: 'kelimeler', geri: '#kelimeler', a: 'Çoğulu hangisi?', uret: function () { return deste(function (w) { return isim(w) && w.p; }).map(function (w) {
-      var u = umlaut(w.w), y = A.shuffle([w.w, w.w + 'e', w.w + 'en', w.w + 's', w.w + 'er', u + 'e', u + 'er', u].filter(function (x, i, l) { return x !== w.p && x !== w.p2 && l.indexOf(x) === i && !/ee|^(Lande|Busen)$/.test(x); })).slice(0, 3), o = A.shuffle([w.p].concat(y));
+      var u = w.w === 'Mountainbike' ? w.w : umlaut(w.w);
+      var kok = w.w.replace(/e$/, '');
+      var aday = [w.w, kok + 'e', kok + 'en', w.w + 's', kok + 'er', u, kok + 'es', w.w + 'n'];
+      if (u !== w.w) aday.push(u + 'e', u + 'er');
+      var y = A.shuffle(aday.filter(function (x, i) {
+        return x !== w.p && x !== w.p2 && aday.indexOf(x) === i && !/^(Lande|Busen)$/.test(x);
+      })).slice(0, 3);
+      var o = A.shuffle([w.p].concat(y));
       return { q: w.a + ' ' + w.w, alt: w.t, opts: o.map(function (x) { return 'die ' + x; }), a: o.indexOf(w.p), exp: w.a + ' ' + w.w + ' → **die ' + w.p + '**', say: 'die ' + w.p }; }); } },
     cekim: { t: 'Çekim oyunu', s: 'cekimler', geri: '#cekimler', a: 'Doğru çekimi seç.', uret: function () { return U.simdiki(40); } },
-    partizip: { t: 'Partizip oyunu', s: 'cekimler', geri: '#cekimler', a: 'Partizip II hangisi?', uret: function () { return U.perfekt(40).map(function (q) { q.say = 'er ' + (/er ist/.test(q.q) ? 'ist ' : 'hat ') + q.opts[q.a]; return q; }); } },
+    partizip: { t: 'Partizip oyunu', s: 'cekimler', geri: '#cekimler', a: 'Partizip II hangisi?', uret: function () { return U.perfekt(40); } },
     aux: { t: 'haben mi, sein mı?', s: 'cekimler', geri: '#cekimler', a: 'Boşluğa hangisi gelir?', uret: function () { return U.yardimci(40); } },
     akkusativ: { t: 'Akkusativ oyunu', s: 'cekimler', geri: '#cekimler', a: 'Boşluğu doldur.', uret: function () { return U.akkusativ(30); } },
     saat: { t: 'Saat oyunu', s: 'cekimler', geri: '#cekimler', a: 'Saati oku.', uret: saatler }

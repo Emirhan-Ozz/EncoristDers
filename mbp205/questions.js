@@ -173,7 +173,7 @@ window.EXAMS = [
      "Metot yazılamaz, sadece alan olur"
     ],
     "a": 2,
-    "exp": "Kural: \"Tüm metotları soyuttur → private ve default normal metot yazılabilir.\"",
+    "exp": "Tahtadaki özet gövdesiz metotları anlatır. Java 8 ile default ve static, Java 9 ile private metotlar da gövde alabilir.",
     "src": "Temel"
    },
    {
@@ -187,7 +187,7 @@ window.EXAMS = [
      "Paket düzeyi (default)"
     ],
     "a": 0,
-    "exp": "Kural: \"Herşey public.\"",
+    "exp": "Tahtada “Her şey public” yazıyor. Bu kural alanlar ve erişim belirleyicisi yazılmayan metotlar için geçerlidir. Java 9 ile private yardımcı metot da yazılabilir.",
     "src": "Temel"
    },
    {
@@ -2679,7 +2679,9 @@ window.TOPIC_QUESTIONS = {
     },
     {
      "ans": [
-      "Hayvan"
+      "Hayvan",
+      "Kedi",
+      "var"
      ],
      "cs": true
     },
@@ -2693,7 +2695,7 @@ window.TOPIC_QUESTIONS = {
    "exps": [
     "Soyut sınıf.",
     "Soyut sınıf extends ile.",
-    "Referans soyut sınıf tipinde olabilir.",
+    "Hayvan veya Kedi tipi kullanılabilir. Java 10 ve sonrasında var da geçerlidir.",
     "Nesne alt sınıftan üretilir."
    ],
    "expect": "Kedi kosuyor!"
@@ -2781,7 +2783,7 @@ window.TOPIC_QUESTIONS = {
     "protected ve final"
    ],
    "a": 0,
-   "exp": "Kural: \"private ve default normal metot yazılabilir.\""
+   "exp": "İkisi de gövdeli olabilir. Ayrıca static metot da gövde alır."
   },
   {
    "type": "mc",
@@ -2855,10 +2857,18 @@ window.TOPIC_QUESTIONS = {
    "q": "Boşluğu doldurun: arayüzde gövdeli metot.",
    "code": "____ void istisna() {\n    System.out.println(\"Bu bir default metot\");\n}",
    "ans": [
-    "default"
+    "default",
+    "static",
+    "private",
+    "private static",
+    "public default",
+    "default public",
+    "public static",
+    "static public",
+    "static private"
    ],
    "cs": true,
-   "exp": "Arayüzde gövdeli public metot default ile."
+   "exp": "Örnek metot default ile devralınabilir. static ve Java 9 ile gelen private metotlar da gövdeli olabilir."
   },
   {
    "type": "code",
@@ -3457,7 +3467,8 @@ window.TOPIC_QUESTIONS = {
    ],
    "a": 2,
    "exp": "T yerine String geldi, al() ilk elemanı String olarak döndürür.",
-   "code": "Kutu<String> k = new Kutu<>();\nk.koy(\"Pazar\");\nk.koy(\"Sali\");\nString s = k.al();\nSystem.out.println(s);"
+   "code": "class Kutu<T> {\n    ArrayList<T> liste = new ArrayList<>();\n    void koy(T e) { liste.add(e); }\n    T al() { return liste.get(0); }\n}\n\nKutu<String> k = new Kutu<>();\nk.koy(\"Pazar\");\nk.koy(\"Sali\");\nString s = k.al();\nSystem.out.println(s);",
+   "oldSig": "Ekrana ne yazar?|Kutu<String> k = new Kutu<>();\nk.koy(\"Pazar\");\nk.koy(\"Sali\");\nString s = k.al();\nSystem.out.println(s);"
   },
   {
    "type": "mc",

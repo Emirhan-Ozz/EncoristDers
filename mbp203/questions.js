@@ -1137,14 +1137,14 @@ window.EXAMS = [
     "topic": "iliskisel",
     "q": "Örnek diyagram tablolara dönüştürülürse en az kaç tablo oluşur?",
     "opts": [
-     "4",
+     "5",
      "6",
      "3",
-     "5",
+     "4",
      "2"
     ],
     "a": 0,
-    "exp": "3 varlık + M:N ilişki (Icerir) için 1 ara tablo (siparis_detay gibi) = 4. 1:N ilişki tablo istemez.",
+    "exp": "3 varlık + Icerir için siparis_detay + çok değerli telefon için musteri_telefon = 5 tablo. Verir (1:N) için Siparis tablosundaki yabancı anahtar yeterlidir.",
     "src": "ER görsel",
     "svg": "<svg viewBox=\"0 0 820 290\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"140\" y1=\"145\" x2=\"173\" y2=\"145\"/><line x1=\"277\" y1=\"142\" x2=\"340\" y2=\"142\"/><line x1=\"277\" y1=\"148\" x2=\"340\" y2=\"148\"/><line x1=\"460\" y1=\"145\" x2=\"528\" y2=\"145\"/><line x1=\"632\" y1=\"145\" x2=\"680\" y2=\"145\"/><text class=\"card\" x=\"156.5\" y=\"132\">1</text><text class=\"card\" x=\"308.5\" y=\"131\">N</text><text class=\"card\" x=\"494\" y=\"132\">M</text><text class=\"card\" x=\"656\" y=\"132\">N</text><line x1=\"80\" y1=\"145\" x2=\"70\" y2=\"57\"/><line x1=\"80\" y1=\"145\" x2=\"155\" y2=\"75\"/><line x1=\"80\" y1=\"145\" x2=\"65\" y2=\"233\"/><line x1=\"80\" y1=\"145\" x2=\"165\" y2=\"220\"/><line x1=\"400\" y1=\"145\" x2=\"350\" y2=\"57\"/><line x1=\"400\" y1=\"145\" x2=\"460\" y2=\"57\"/><line x1=\"740\" y1=\"145\" x2=\"700\" y2=\"50\"/><line x1=\"740\" y1=\"145\" x2=\"760\" y2=\"233\"/><line x1=\"740\" y1=\"145\" x2=\"792\" y2=\"90\"/><g class=\"rel\"><polygon points=\"173,145 225,119 277,145 225,171\"/><text x=\"225\" y=\"146\">Verir</text></g><g class=\"rel\"><polygon points=\"528,145 580,119 632,145 580,171\"/><text x=\"580\" y=\"146\">Icerir</text></g><g class=\"att pk\"><ellipse cx=\"70\" cy=\"57\" rx=\"59\" ry=\"17\"/><text x=\"70\" y=\"58\">musteri_no</text></g><g class=\"att\"><ellipse cx=\"155\" cy=\"75\" rx=\"46\" ry=\"17\"/><text x=\"155\" y=\"76\">ad</text></g><g class=\"att multi\"><ellipse cx=\"65\" cy=\"233\" rx=\"46.1\" ry=\"17\"/><ellipse class=\"in\" cx=\"65\" cy=\"233\" rx=\"41.1\" ry=\"12\"/><text x=\"65\" y=\"234\">telefon</text></g><g class=\"att derived\"><ellipse cx=\"165\" cy=\"220\" rx=\"46\" ry=\"17\"/><text x=\"165\" y=\"221\">yas</text></g><g class=\"att pk\"><ellipse cx=\"350\" cy=\"57\" rx=\"59\" ry=\"17\"/><text x=\"350\" y=\"58\">siparis_no</text></g><g class=\"att\"><ellipse cx=\"460\" cy=\"57\" rx=\"46\" ry=\"17\"/><text x=\"460\" y=\"58\">tarih</text></g><g class=\"att pk\"><ellipse cx=\"700\" cy=\"50\" rx=\"46.1\" ry=\"17\"/><text x=\"700\" y=\"51\">urun_no</text></g><g class=\"att\"><ellipse cx=\"760\" cy=\"233\" rx=\"50.4\" ry=\"17\"/><text x=\"760\" y=\"234\">urun_adi</text></g><g class=\"att\"><ellipse cx=\"792\" cy=\"90\" rx=\"46\" ry=\"17\"/><text x=\"792\" y=\"91\">fiyat</text></g><g class=\"ent\"><rect x=\"20\" y=\"125\" width=\"120\" height=\"40\"/><text x=\"80\" y=\"146\">Musteri</text></g><g class=\"ent\"><rect x=\"340\" y=\"125\" width=\"120\" height=\"40\"/><text x=\"400\" y=\"146\">Siparis</text></g><g class=\"ent\"><rect x=\"680\" y=\"125\" width=\"120\" height=\"40\"/><text x=\"740\" y=\"146\">Urun</text></g></svg>"
    },
@@ -4106,7 +4106,7 @@ window.EXAMS = [
     ],
     "a": 2,
     "exp": "Toplama fonksiyonu WHERE'de kullanılamaz (#1111 Invalid use of group function).",
-    "code": "SELECT sehir FROM musteriler WHERE COUNT(*) > 1;"
+    "oldSig": "Hangi sorgu **hata verir**?|SELECT sehir FROM musteriler WHERE COUNT(*) > 1;"
    },
    {
     "type": "mc",
@@ -8792,7 +8792,7 @@ window.TOPIC_QUESTIONS = {
    ],
    "a": 3,
    "exp": "Yapı değişikliği ALTER TABLE ile yapılır.",
-   "code": "ALTER TABLE ogrenci ADD telefon VARCHAR(15);"
+   "oldSig": "Var olan `ogrenci` tablosuna `telefon` sütunu eklemek için hangi komut kullanılır?|ALTER TABLE ogrenci ADD telefon VARCHAR(15);"
   },
   {
    "type": "mc",
@@ -11014,7 +11014,7 @@ window.TOPIC_QUESTIONS = {
    ],
    "a": 2,
    "exp": "Toplama fonksiyonu WHERE'de kullanılamaz (#1111 Invalid use of group function).",
-   "code": "SELECT sehir FROM musteriler WHERE COUNT(*) > 1;"
+   "oldSig": "Hangi sorgu **hata verir**?|SELECT sehir FROM musteriler WHERE COUNT(*) > 1;"
   },
   {
    "type": "mc",
@@ -14265,7 +14265,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "gorunum",
-   "q": "Aynı tetikleyiciyle iki satış yapılırsa (adet 2 ve 4) stok 10'dan kaça düşer?",
+   "q": "Her satıştan sonra stoktan satılan adedi düşen tetikleyici etkinse iki satış yapılırsa (adet 2 ve 4) stok 10'dan kaça düşer?",
    "opts": [
     "10",
     "6",
@@ -14275,7 +14275,8 @@ window.TOPIC_QUESTIONS = {
    ],
    "a": 3,
    "exp": "Her satış için ayrı çalışır: 10 - 2 - 4 = 4.",
-   "code": "INSERT INTO satis (urun_id, adet) VALUES (1, 2), (1, 4);\nSELECT stok FROM urun WHERE id = 1;"
+   "code": "INSERT INTO satis (urun_id, adet) VALUES (1, 2), (1, 4);\nSELECT stok FROM urun WHERE id = 1;",
+   "oldSig": "Aynı tetikleyiciyle iki satış yapılırsa (adet 2 ve 4) stok 10'dan kaça düşer?|INSERT INTO satis (urun_id, adet) VALUES (1, 2), (1, 4);\nSELECT stok FROM urun WHE"
   },
   {
    "type": "mc",

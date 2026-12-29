@@ -44,7 +44,7 @@ def hazirla(Q, topics, seed, sabit=False):
             hatalar.append('tekrar ' + ad)
         gorulen[kimlik] = 1
         k = q['topic'] + '-' + hashlib.md5(kimlik.encode()).hexdigest()[:7]
-        o = {'k': k}
+        o = {'k': q.get('eski_k') or k}
         for alan in ('durum', 'tablo', 'svg', 'cap'):
             if q.get(alan): o[alan] = q[alan]
         o['q'] = q['q']

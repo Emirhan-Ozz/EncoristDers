@@ -83,7 +83,7 @@ match('Kavramları tanımlarıyla eşleştir.', [
 
 # ===================================================================== 2. Problem tanımlama (20)
 topic('problem')
-mc('CB Insights\'ın kapanan girişimleri incelediği 2021 analizinde en sık verilen kapanma nedeni hangisidir?',
+mc('CB Insights\'ın kapanan girişimleri incelediği 2021 analizinde girişimlerin %35’inin belirttiği kapanma nedeni hangisidir?',
    ['Pazar ihtiyacı yoktu', 'Ekip içinde anlaşmazlık çıktı', 'Rakipler daha ucuzdu', 'Yasal düzenlemeler engelledi', 'Ürün teknik olarak çalışmadı'],
    'Girişimlerin %35\'i "pazar ihtiyacı yoktu" dedi: çözdükleri problem ödeme yapılacak kadar gerçek ya da büyük değildi.')
 mc('CB Insights 2021 analizinde girişimlerin yüzde kaçı "pazar ihtiyacı yoktu" cevabını vermiştir?',
@@ -424,7 +424,7 @@ mc('Bir ürün için TAM 80 milyar $\'dır. SAM, TAM\'ın %25\'i; SOM ise SAM\'i
 mc('Top-down (yukarıdan aşağıya) pazar hesabı nasıl yapılır?',
    ['Sektör raporundaki büyük rakamdan başlanır, yüzdelerle daraltılır', 'Müşteri sayısı × fiyat × satın alma sıklığı ile kurulur',
     'Rakiplerin cirosu toplanır', 'Müşterilere anket yapılır', 'Geçen yılın satışları ikiyle çarpılır'],
-   'İkinci şık bottom-up yöntemidir.')
+   'Müşteri sayısı × fiyat × satın alma sıklığı hesabı bottom-up yöntemidir.')
 mc('Bottom-up (aşağıdan yukarıya) pazar hesabı hangi çarpımla kurulur?',
    ['Müşteri sayısı × fiyat × satın alma sıklığı', 'TAM × pazar payı', 'Toplam gelir ÷ kullanıcı sayısı',
     'Reklam harcaması ÷ yeni müşteri', 'Kâr × müşteri ömrü'],
@@ -498,7 +498,7 @@ mc('Google\'ın konaklama özelliği Airbnb için hangi tür rakiptir?',
 mc('SWOT analizinde iç faktörler hangileridir?',
    ['Güçlü ve zayıf yönler', 'Fırsatlar ve tehditler', 'Güçlü yönler ve fırsatlar', 'Zayıf yönler ve tehditler', 'Rakipler ve müşteriler'],
    'Fırsatlar ve tehditler dış faktörlerdir.')
-mc('Bir girişim için "Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor." bilgisi SWOT\'ta nereye yazılır?',
+mc('Belediyelere dijital atık takip yazılımı satan bir girişim için "Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor." bilgisi SWOT\'ta nereye yazılır?',
    ['Fırsatlar', 'Güçlü yönler', 'Zayıf yönler', 'Tehditler', 'Hiçbiri, SWOT\'a yazılmaz'],
    'Girişimin dışında olan ve lehine çalışan bir gelişme: fırsat (dış faktör).')
 mc('"Ekibimizde pazarlama deneyimi olan kimse yok." bilgisi SWOT\'ta nereye yazılır?',
@@ -526,7 +526,7 @@ mc('Ryanair ve Walmart hangi temel rekabet stratejisine örnektir?',
    'Pazarın en ucuz seçeneği olmak.')
 mc('Maliyet liderliği stratejisinin nottaki tehlikesi nedir?',
    ['Fiyat savaşında kâr marjı erir', 'Farklılık taklit edilebilir', 'Pazar küçükse büyüme sınırlı kalır', 'Müşteri eğitimi gerekir', 'Patent alınamaz'],
-   'İkinci şık farklılaşmanın, üçüncü şık odaklanmanın tehlikesidir.')
+   'Taklit edilme riski farklılaşmayla, küçük pazarın büyümeyi sınırlaması odaklanmayla ilgilidir.')
 mc('Apple ve Dyson\'ın izlediği farklılaşma stratejisinin tehlikesi nedir?',
    ['Farklılık taklit edilebilir', 'Fiyat savaşında kâr marjı erir', 'Pazar küçükse büyüme sınırlı kalır', 'Ürün çok ucuz algılanır', 'Ağ etkisi oluşmaz'],
    'Farklılaşma: müşterinin fazla ödemeye razı olduğu özgün değer.')
@@ -632,7 +632,7 @@ mc('Notlara göre sunum ile pitch arasındaki fark nedir?',
    ['Sunum bilgi aktarır; pitch ikna eder ve bir sonraki görüşmeyi kazanmayı hedefler', 'Pitch daha uzun, sunum daha kısadır',
     'Sunum yatırımcıya, pitch müşteriye yapılır', 'İkisi aynı şeydir', 'Pitch\'te slayt kullanılmaz'],
    'Her pitch bir sunumdur ama her sunum bir pitch değildir.')
-mc('Yatırımcının pitch\'te cevap aradığı beş sorudan biri değildir?',
+mc('Aşağıdakilerden hangisi yatırımcının pitch\'te cevap aradığı beş sorudan biri değildir?',
    ['"Logonuz akılda kalıcı mı?"', '"Problem gerçek mi?"', '"Neden siz?"', '"Neden şimdi?"', '"Kanıt var mı?"'],
    'Beşinci soru: Pazar yeterince büyük mü?')
 mc('One-liner formülünün son kısmı hangisidir? "[Hedef müşteri] için, [problem] yaşayanlara, [ürün adı] bir [kategori]dir ve [temel fayda] sağlar. ____"',

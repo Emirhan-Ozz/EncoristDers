@@ -146,7 +146,7 @@ TEST = [
     q('Örnek diyagramda kaç **ilişki** vardır?', ['2', '1', '3', '4', '9'], 'Baklavalar: Verir, Icerir.', ORNEK),
     q('Örnek diyagramda **Musteri – Siparis** ilişkisinin türü nedir?', ['1:N', '1:1', 'M:N', 'N:1 ama ara tablo gerekir', 'İlişki yoktur'], 'Musteri tarafında 1, Siparis tarafında N: bir müşteri çok sipariş verir.', ORNEK),
     q('Örnek diyagramda **Siparis – Urun** ilişkisinin türü nedir?', ['M:N', '1:N', '1:1', 'N:1', 'İlişki yoktur'], 'Bir siparişte çok ürün, bir ürün çok siparişte: M:N.', ORNEK),
-    q('Örnek diyagram tablolara dönüştürülürse en az kaç tablo oluşur?', ['4', '3', '5', '2', '6'], '3 varlık + M:N ilişki (Icerir) için 1 ara tablo (siparis_detay gibi) = 4. 1:N ilişki tablo istemez.', ORNEK),
+    q('Örnek diyagram tablolara dönüştürülürse en az kaç tablo oluşur?', ['5', '3', '4', '2', '6'], '3 varlık + Icerir için siparis_detay + çok değerli telefon için musteri_telefon = 5 tablo. Verir (1:N) için Siparis tablosundaki yabancı anahtar yeterlidir.', ORNEK),
     q('Örnek diyagramda `musteri_no` hangi tabloya **yabancı anahtar** olarak eklenir?', ['siparis', 'urun', 'musteri', 'Ara tabloya', 'Hiçbirine'], '1:N ilişkide FK çok tarafına: siparis.musteri_no.', ORNEK),
     q('Örnek diyagramda **Musteri** varlığının birincil anahtarı hangisidir?', ['musteri_no', 'ad', 'telefon', 'yas', 'siparis_no'], 'Altı çizili nitelik PK\'dir.', ORNEK),
     q('Örnek diyagramda `telefon` neden **çift elips** ile çizilmiştir?', ['Bir müşterinin birden çok telefonu olabilir (çok değerli nitelik)', 'Telefon birincil anahtardır', 'Telefon hesaplanarak bulunur', 'Telefon zorunlu alandır', 'Telefon başka tabloya FK\'dir'],

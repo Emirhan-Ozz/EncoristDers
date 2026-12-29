@@ -394,8 +394,8 @@ add('arayuz', 'Arayüz (Interface)', 'Tahta: Sınıf çeşitleri 2 · H6',
           ['implements ile kullanılır', '`class Kedi implements YemekYiyebilir`'],
           ['Bir sınıfın sınırsız arayüzü olabilir', '`implements Kosabilir, SesCikarabilir, Surunebilir` (virgülle)'],
           ['Tüm metotları soyuttur', 'Gövdesiz metotlar; `public abstract` yazılmasa da öyledir'],
-          ['↳ private ve default normal metot yazılabilir', 'Java 8+ `default`, Java 9+ `private` gövdeli metotlar'],
-          ['Her şey public', 'Metotlar ve alanlar otomatik public'],
+          ['↳ private ve default normal metot yazılabilir', 'Java 8+ `default` ve `static`, Java 9+ `private` gövdeli metotlar'],
+          ['Her şey public', 'Alanlar public, erişim belirleyicisi yazılmayan metotlar public'],
           ['Özellikler SABİT (final)', 'Alanlar otomatik `public static final`: `int YAS = 5;` değiştirilemez'],
           ['Constructor yok', 'Nesne üretilmediği için yapıcı da yok']),
     code('''interface YemekYiyebilir {
@@ -403,7 +403,7 @@ add('arayuz', 'Arayüz (Interface)', 'Tahta: Sınıf çeşitleri 2 · H6',
     String RENK = "Beyaz";
     void cigneme();                // = public abstract void cigneme();
     void yutma();
-    private void yardimci() {      // sadece default metotlar içinde kullanılır
+    private void yardimci() {      // arayüz içindeki yardımcı metot
         System.out.println("Private metot kullanildi");
     }
     default void istisna() {       // gövdeli default metot
@@ -443,9 +443,9 @@ add('karsilastirma', 'Soyut sınıf mı, arayüz mü?', 'Tahta: Sınıf çeşitl
           ['Nesne üretilir mi?', 'Hayır', 'Hayır'],
           ['Referans olur mu?', 'Evet', 'Evet'],
           ['Kaç tane?', 'Bir sınıfın **en fazla bir** üst sınıfı', 'Bir sınıf **sınırsız** arayüz uygular'],
-          ['Metotlar', 'Soyut + normal metot karışık', 'Hepsi soyut (istisna: private ve default)'],
+          ['Metotlar', 'Soyut + normal metot karışık', 'Gövdesizler soyut, default/static/private gövdeli'],
           ['Alanlar', 'Her türlü alan, private olabilir', 'Sadece sabit (`public static final`)'],
-          ['Erişim', 'public / private / protected', 'Her şey public'],
+          ['Erişim', 'public / private / protected', 'Alanlar public, metotlar public veya private'],
           ['Constructor', 'Var', 'Yok'],
           ['İlişki', '"is-a": Kedi **bir** Hayvandır', '"can-do": Kedi yemek **yiyebilir**'],
           ['UML', 'İtalik ad / «abstract», düz çizgi + boş üçgen', '«interface», kesikli çizgi + boş üçgen']),
@@ -799,8 +799,8 @@ TRAPS = [
     {'t': 'Çağrılabilecek metotlar **referans tipine**, çalışacak sürüm **nesnenin tipine** göre.', 'topic': 'polimorfizm'},
     {'t': '`Hayvan h = new Kedi();` geçerli, `Kedi k = new Hayvan();` geçersiz.', 'topic': 'polimorfizm'},
     {'t': 'Soyut sınıf: nesne yok, referans var, constructor **var**, normal + soyut metot karışık.', 'topic': 'soyut'},
-    {'t': 'Arayüz: nesne yok, referans var, constructor **yok**, alanlar sabit (final), her şey public.', 'topic': 'arayuz'},
-    {'t': 'Arayüzde gövdeli metot sadece `default` ve `private` olabilir.', 'topic': 'arayuz'},
+    {'t': 'Arayüz: nesne yok, referans var, constructor **yok**, alanlar public static final.', 'topic': 'arayuz'},
+    {'t': 'Arayüzde `default` ve `static` metotlar gövdelidir. Java 9 ile `private` yardımcı metotlar da yazılabilir.', 'topic': 'arayuz'},
     {'t': 'Sıra: `class Kedi extends Hayvan implements A, B` (önce extends).', 'topic': 'arayuz'},
     {'t': 'Kalıtım oku düz + boş üçgen, gerçekleşme oku kesikli + boş üçgen; elmas bütün tarafında.', 'topic': 'uml'},
     {'t': 'Aggregation boş elmas (araba–tekerlek), composition dolu elmas (insan–kalp).', 'topic': 'uml'},
@@ -813,7 +813,7 @@ TOPIC_RULES = {
     'soyutlama': 'Soyutlama: ne yapıldığını gösterip nasıl yapıldığını gizlemek. Java\'da abstract class ve interface ile. Kapsülleme veriyi korur, soyutlama karmaşıklığı gizler.',
     'polimorfizm': 'Çok biçimlilik: üst tip referans alt tip nesneyi tutar (Hayvan h = new Kedi()), aynı çağrı nesneye göre farklı çalışır. Çağrılabilir metotlar referans tipine, çalışan sürüm nesnenin tipine bağlı.',
     'soyut': 'Soyut sınıf: abstract class, nesne üretilmez ama referans olur, extends ile kullanılır, soyut ve normal metot, private alan ve constructor içerebilir. Soyut metotları alt sınıf yazmak zorunda.',
-    'arayuz': 'Arayüz: interface, implements ile, nesne ve constructor yok, sınıf birden çok arayüz uygulayabilir. Metotlar soyut (default/private hariç), her şey public, alanlar sabit (final).',
+    'arayuz': 'Arayüz: interface, implements ile, nesne ve constructor yok, sınıf birden çok arayüz uygulayabilir. Gövdesiz metotlar public abstract, alanlar public static final. default, static ve private metotlar gövdelidir.',
     'karsilastirma': 'Soyut sınıf: tek extends, constructor var, her türlü alan. Arayüz: çok implements, constructor yok, sadece sabit. İkisinden de nesne üretilmez, ikisi de referans olur.',
     'uml': 'UML sınıf kutusu: ad / özellikler / metotlar, + - # erişim. Kalıtım düz çizgi + boş üçgen, gerçekleşme kesikli + boş üçgen, bağlantı düz ok (has-a), aggregation boş elmas, composition dolu elmas.',
     'oyun': 'Oyunda kalıtım (Vampir extends Karakter), kapsülleme (private can + getCan), override (bilgiGoster), çok biçimlilik (ArrayList<Karakter>), soyutlama (new Oyun().baslat()) birlikte kullanılır.',

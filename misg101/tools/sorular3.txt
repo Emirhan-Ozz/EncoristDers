@@ -77,18 +77,19 @@
 - Koruyucu ayakkabı
 - Parmak koruyuculu ayakkabı
 ! İş ayakkabısı TS EN ISO 20347’dir; darbe ve sıkışma dışındaki risklere karşı korur.
-? Virüs, bakteri ve tüm toksik tozlara karşı hangi maske kullanılır?
+? P1, P2 ve P3 parçacık filtrelerinden hangisinin süzme verimi en yüksektir?
+@id ea972485
 + P3
 - P1
 - P2
 - P2 özel
-! Koruma P1’den P3’e doğru artar.
+! Süzme verimi P1’den P3’e doğru artar. Filtre sınıfı tek başına her ortamda yeterli korumayı garanti etmez.
 ? P1 sınıfı maske neye karşı kullanılır?
-+ Toksik içermeyen tozlara
++ Toksik olmayan tozlara
 - Virüs ve bakterilere
 - Kansere yol açabilecek tozlara
 - Asit gazlarına
-! Kansere yol açabilecek tozlar, demir ve talaş tozları için P2 gerekir.
+! P1 düşük riskli parçacıklar içindir. Filtre seçiminde tozun türü, yoğunluğu ve gereken koruma faktörü dikkate alınır.
 ? Gaz maskesi filtrelerinde **yeşil** renk ve **K** harfi hangi maddeyi gösterir?
 + Amonyak
 - Cıva buharı
@@ -168,18 +169,19 @@
 - İşçiyi yıllık izne çıkararak
 - Fazla çalışma ücretini iki katına çıkararak
 ! Ücret peşin ödenirse sözleşme hemen sona erdirilebilir.
-? İşe iade davası, fesih bildiriminin tebliğinden itibaren ne kadar sürede açılabilir?
+? İşe iade talebiyle arabulucuya, fesih bildiriminin tebliğinden itibaren ne kadar sürede başvurulmalıdır?
+@id 423648d6
 + 1 ay
 - 10 iş günü
 - 4 ay
 - 1 yıl
-! Dava, fesihte sebep gösterilmediği veya sebebin geçerli olmadığı iddiasıyla açılır.
+! 4857 m. 20 uyarınca arabulucuya başvuru süresi bir aydır. Anlaşma olmazsa son tutanağın düzenlendiği tarihten itibaren iki hafta içinde dava açılabilir.
 ? İşe iade davasını kazanan işçi, kesinleşen kararın tebliğinden itibaren ne kadar sürede işverene başvurmalıdır?
 + 10 iş günü
 - 30 iş günü
 - 1 ay
 - 3 ay
-! Dava açma süresi 1 ay, karar sonrası başvuru süresi 10 iş günüdür.
+! Arabulucuya başvuru süresi bir ay, kesinleşen kararın tebliğinden sonra işverene başvuru süresi 10 iş günüdür.
 ? Feshin geçersizliğine karar verilirse işveren işçiyi ne kadar sürede işe başlatmak zorundadır?
 + 1 ay
 - 10 gün
@@ -234,12 +236,13 @@
 - 14
 - 24
 ! 14 saat, çocuk ve genç işçilerin 24 saat içindeki kesintisiz dinlenme süresidir.
-? Gece çalışmasında günlük çalışma süresi en fazla kaç saattir?
+? 4857 sayılı Kanun’a göre istisnalar dışında gece çalışma süresi en fazla kaç saattir?
+@id f6e38ac2
 + 7,5
 - 6
 - 9
 - 11
-! Gece çalışmalarında fazla çalışma da yaptırılamaz.
+! Genel sınır 7,5 saattir. Kanunun 69. maddesinde belirtilen işlerde işçinin yazılı onayıyla bu süre aşılabilir.
 == hukuk2 | İş hukuku: izinler, özel gruplar, ILO ve WHO
 ? 4 saat veya daha kısa süren işlerde ara dinlenmesi ne kadardır?
 + 15 dakika
@@ -265,7 +268,8 @@
 - Yalnızca yarısı sayılır
 - Yalnızca gece vardiyasında sayılır
 ! Ara dinlenmeleri çalışma süresine dahil edilmez.
-? İşyerinde tam 5 yılını doldurmuş yetişkin işçinin yıllık ücretli izni en az kaç gündür?
+? Yer üstünde çalışan 30 yaşındaki bir işçi aynı işyerinde tam 5 yılını doldurmuştur. Yıllık ücretli izni en az kaç gündür?
+@id 306a9830
 + 14
 - 18
 - 20
@@ -353,8 +357,8 @@
 + 1932
 - 1919
 - 1936
-- 1949
-! 1919 ILO’nun kuruluşu, 1936 ilk iş kanunu, 1949 Türkiye’nin WHO üyeliğidir.
+- 1948
+! Türkiye 1932’de ILO’ya, 1948’de WHO’ya üye oldu.
 ? Dünya Sağlık Örgütü’nün (WHO) kuruluşu 1948’de hangi tarihte netleşmiş ve bu tarih örgütün günü olmuştur?
 + 7 Nisan
 - 1 Mayıs
@@ -396,7 +400,7 @@
 - Hemen inip uzaklaşmalıdır
 - Kabloyu eliyle itmelidir
 - Arabaya su döktürmelidir
-! Lastikler yalıtkan görevi görür; içeride kaldıkça devre toprağa tamamlanmaz.
+! Araç ve zemine aynı anda dokunmak elektrik çarpmasına yol açabilir. Yangın gibi acil tahliye gerektiren bir durum yoksa araçta kalıp 112’den yardım isteyin.
 ? Kum daha çok hangi yangınlarda kullanılır?
 + Orman yangınlarında
 - Elektrik yangınlarında
@@ -490,8 +494,8 @@
 - Uygun asgari ücret
 ! Hedefler çalışanın korunmasıyla ilgilidir.
 ? Türkiye, Dünya Sağlık Örgütü’ne hangi yıl resmen üye olmuştur?
-+ 1949
++ 1948
 - 1932
 - 1945
 - 1952
-! 9 Haziran 1949, 5062 sayılı kanun. 1932 ise ILO üyeliğidir.
+! Türkiye’nin DSÖ Anayasası’nı kabul belgesi 2 Ocak 1948 tarihlidir. Anayasa 7 Nisan 1948’de yürürlüğe girdi.

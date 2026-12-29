@@ -228,7 +228,20 @@
   }
   // Rastgele testlerde az görülen sorular öne alınır (tarayıcıda sayılır)
   var SEEN_KEY = BEST_KEY + '-seen';
-  function sig(q) { return (q.q + '|' + (q.code || '')).slice(0, 160); }
+  // Metni düzeltilen soruların eski ilerleme anahtarlarını koru.
+  var eskiImza = {
+    "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde girişimlerin %35’inin belirttiği kapanma nedeni hangisidir?": "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde en sık verilen kapanma nedeni hangisidir?|",
+    "Belediyelere dijital atık takip yazılımı satan bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?": "Bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?|",
+    "Aşağıdakilerden hangisi yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?": "Yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?|"
+  };
+  function sig(q) { return eskiImza[q.q] || (q.q + '|' + (q.code || '')).slice(0, 160); }
+  function guncelYanlis(k, saved) {
+    var aday = (TQ[saved.topic] || []).concat(EXTRA);
+    EXAMS.forEach(function (e) { aday = aday.concat(e.questions); });
+    return copy(aday.find(function (q) {
+      return q.type === saved.type && sig(q) === k;
+    }) || saved);
+  }
 
   /* ---------- Yanlışlarım ---------- */
   var WRONG_KEY = BEST_KEY + '-yanlis';
@@ -344,7 +357,7 @@
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
     get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return guncelYanlis(k, w[k].q); })); }
   });
 
   /* ---------- Sekmeler ---------- */

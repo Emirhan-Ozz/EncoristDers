@@ -20,6 +20,7 @@ def okul(*names): return [OT[n] for n in names]
 def mc(q, opts, exp, sql=None, mode=None, db=None, tables=None, code=None, why=None, setup=None, src=None):
     d = {'type': 'mc', 'topic': CUR['t'], 'q': q, 'opts': list(opts), 'a': 0, 'exp': exp}
     if sql is not None and code is None: code = sql
+    if code == '': d['oldSig'] = (q + '|' + dd(sql))[:160]
     if code: d['code'] = dd(code)
     if tables: d['tables'] = tables
     if why: d['why'] = why
@@ -208,7 +209,7 @@ mc('`bolum` tablosundan 1 numaralı bölüm silinmek istendi; `ders` tablosunda 
    sql="DELETE FROM bolum WHERE bolum_no = 1;", mode='err', db='okul_db')
 mc('Var olan `ogrenci` tablosuna `telefon` sütunu eklemek için hangi komut kullanılır?', ['ALTER TABLE ogrenci ADD telefon VARCHAR(15);', 'UPDATE ogrenci ADD telefon VARCHAR(15);', 'INSERT INTO ogrenci telefon VARCHAR(15);', 'CREATE COLUMN telefon ON ogrenci;', 'MODIFY TABLE ogrenci telefon;'],
    'Yapı değişikliği ALTER TABLE ile yapılır.',
-   sql="ALTER TABLE ogrenci ADD telefon VARCHAR(15);", mode='ok', code=None,
+   sql="ALTER TABLE ogrenci ADD telefon VARCHAR(15);", mode='ok', code='',
    setup="CREATE TABLE ogrenci (ogrenci_no INT PRIMARY KEY, ad VARCHAR(50) NOT NULL);")
 mc('Bir sütunun **veri tipini** değiştirmek için hangisi kullanılır?', ['ALTER TABLE ogrenci MODIFY eposta VARCHAR(150);', 'UPDATE ogrenci SET eposta VARCHAR(150);', 'ALTER TABLE ogrenci RENAME eposta;', 'CHANGE TYPE eposta TO VARCHAR(150);', 'DROP eposta VARCHAR(150);'],
    'MODIFY tipi değiştirir; CHANGE hem adı hem tipi değiştirebilir.')
@@ -355,7 +356,7 @@ mc('Ürünlerin ortalama fiyatını 2 basamağa yuvarlamak için hangisi yazıl�
    'Uygulama soru 2.')
 mc('Hangi sorgu **hata verir**?', ['SELECT sehir FROM musteriler WHERE COUNT(*) > 1;', 'SELECT sehir, COUNT(*) FROM musteriler GROUP BY sehir;', 'SELECT sehir, COUNT(*) FROM musteriler GROUP BY sehir HAVING COUNT(*) > 1;', 'SELECT COUNT(*) FROM musteriler;', 'SELECT sehir FROM musteriler WHERE sehir = \'İzmir\';'],
    'Toplama fonksiyonu WHERE\'de kullanılamaz (#1111 Invalid use of group function).',
-   sql="SELECT sehir FROM musteriler WHERE COUNT(*) > 1;", mode='err', db='magaza', code=None)
+   sql="SELECT sehir FROM musteriler WHERE COUNT(*) > 1;", mode='err', db='magaza', code='')
 mc('Toplama fonksiyonu içeren koşul (ör. `COUNT(*) > 1`) nereye yazılır?', ['HAVING', 'WHERE', 'ORDER BY', 'FROM', 'SELECT'], 'HAVING grupları süzer.')
 mc('WHERE ile HAVING için hangisi doğrudur?', ['WHERE gruplamadan önce satırları, HAVING gruplamadan sonra grupları süzer', 'HAVING gruplamadan önce çalışır', 'İkisi aynı anda çalışır', 'HAVING sadece ORDER BY ile kullanılır', 'WHERE toplama fonksiyonu alır'],
    'Uygulamadaki kısa hatırlatma.')
@@ -581,7 +582,7 @@ DELIMITER ;
 INSERT INTO urun VALUES (1, 'Kulaklık', 10);
 INSERT INTO satis (urun_id, adet) VALUES (1, 3);
 SELECT stok FROM urun WHERE id = 1;""")
-mc('Aynı tetikleyiciyle iki satış yapılırsa (adet 2 ve 4) stok 10\'dan kaça düşer?', ['4', '6', '8', '10', '2'], 'Her satış için ayrı çalışır: 10 - 2 - 4 = 4.',
+stok_soru = mc('Aynı tetikleyiciyle iki satış yapılırsa (adet 2 ve 4) stok 10\'dan kaça düşer?', ['4', '6', '8', '10', '2'], 'Her satış için ayrı çalışır: 10 - 2 - 4 = 4.',
    sql="""CREATE TABLE urun (id INT PRIMARY KEY, ad VARCHAR(50), stok INT);
 CREATE TABLE satis (id INT AUTO_INCREMENT PRIMARY KEY, urun_id INT, adet INT);
 DELIMITER $$
@@ -595,6 +596,8 @@ INSERT INTO urun VALUES (1, 'Kulaklık', 10);
 INSERT INTO satis (urun_id, adet) VALUES (1, 2), (1, 4);
 SELECT stok FROM urun WHERE id = 1;""", mode='val',
    code="INSERT INTO satis (urun_id, adet) VALUES (1, 2), (1, 4);\nSELECT stok FROM urun WHERE id = 1;")
+stok_soru['oldSig'] = (stok_soru['q'] + '|' + stok_soru['code'])[:160]
+stok_soru['q'] = stok_soru['q'].replace('Aynı tetikleyiciyle', 'Her satıştan sonra stoktan satılan adedi düşen tetikleyici etkinse')
 mc('`BEFORE INSERT` tetikleyicisi `IF NEW.stok < 0 THEN SET NEW.stok = 0; END IF;` içeriyor. `INSERT INTO urun VALUES (1, -5);` sonrası stok kaçtır?', ['0', '-5', '5', 'NULL', 'Satır eklenmez'],
    'BEFORE tetikleyicisi eklenecek değeri değiştirebilir.',
    sql="""CREATE TABLE urun (id INT PRIMARY KEY, stok INT);

@@ -126,7 +126,7 @@ window.YAZILI = {
     {
      "k": "super(...): üst sınıfın yapıcısını çağırır",
      "any": [
-      "super(",
+      "re:\\bsuper\\s*\\(",
       "ust sinifin yapici",
       "ust sinifin constructor",
       "yapiciyi cagir",
@@ -137,7 +137,7 @@ window.YAZILI = {
     {
      "k": "super.metot(): üst sınıfın metodunu çağırır",
      "any": [
-      "super.",
+      "re:\\bsuper\\s*\\.\\s*\\w+\\s*\\(",
       "ust sinifin metod",
       "ust sinifin kos",
       "super kos",
@@ -146,9 +146,10 @@ window.YAZILI = {
      "w": 2
     },
     {
-     "k": "super yapıcının ilk satırında olmalı",
+     "k": "Java 17’de super çağrısı yapıcının ilk deyimi olmalı",
      "any": [
       "ilk satir",
+      "ilk deyim",
       "en basta",
       "ilk sirada",
       "ilk komut"
@@ -166,7 +167,7 @@ window.YAZILI = {
    ],
    "cevap": [
     "**Is-a** ilişkisi kalıtımı anlatır: alt sınıf, üst sınıfın bir türüdür. \"Vampir **bir** Karakterdir\", \"Tavşan **bir** Hayvandır\". Java'da `extends` ile kurulur.",
-    "`super` üst sınıfa erişmek için kullanılır: **1)** `super(...)` üst sınıfın **yapıcısını** çağırır ve alt sınıf yapıcısının **ilk satırında** olmalıdır. Hocanın oyununda `Vampir()` yapıcısı `super(100, 60, 20, 20)` ile Karakter'in can, saldırı, savunma, kritik değerlerini verir. **2)** `super.metot()` üst sınıftaki metodun **ezilmeden önceki** sürümünü çağırır: `AnaKarakter`, `bilgiGoster()`'i ezip önce ASCII resmini çizer, sonra `super.bilgiGoster()` ile ortak bilgileri yazar."
+    "`super` üst sınıfa erişmek için kullanılır: **1)** `super(...)` üst sınıfın **yapıcısını** çağırır ve Java 17’de alt sınıf yapıcısının **ilk deyimi** olmalıdır. Java 25’te belirli işlemler çağrıdan önce yapılabilir. Hocanın oyununda `Vampir()` yapıcısı `super(100, 60, 20, 20)` ile Karakter'in can, saldırı, savunma, kritik değerlerini verir. **2)** `super.metot()` üst sınıftaki metodun **ezilmeden önceki** sürümünü çağırır: `AnaKarakter`, `bilgiGoster()`'i ezip önce ASCII resmini çizer, sonra `super.bilgiGoster()` ile ortak bilgileri yazar."
    ],
    "kod": "class Karakter {\n    private int can;\n    public Karakter(int can) {\n        this.can = can;\n    }\n    public void bilgiGoster() {\n        System.out.println(\"Can : \" + can);\n    }\n}\nclass Vampir extends Karakter {\n    public Vampir() {\n        super(100);                    // 1) üst sınıfın yapıcısı\n    }\n    @Override\n    public void bilgiGoster() {\n        System.out.println(\"( o  o )\");\n        super.bilgiGoster();           // 2) üst sınıfın metodu\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Vampir().bilgiGoster();\n    }\n}",
    "out": "( o  o )\nCan : 100",
@@ -299,11 +300,7 @@ window.YAZILI = {
     {
      "k": "UML simgeleri + − #",
      "any": [
-      "arti",
-      "eksi",
-      "diyez",
-      "simge",
-      "uml"
+      "re:^(?=[\\s\\S]*\\bpublic\\b[\\s`(*:]*(?:UML.de\\s*)?[*]*(?:\\+|art[ıi]))(?=[\\s\\S]*\\bprivate\\b[\\s`(*:]*(?:[-−]|eksi))(?=[\\s\\S]*\\bprotected\\b[\\s`(*:]*(?:#|diyez))"
      ],
      "w": 1
     },
@@ -401,7 +398,7 @@ window.YAZILI = {
   {
    "slot": 2,
    "id": "kap3",
-   "q": "`protected` erişim belirleyicisi ne işe yarar? Kalıtımla ilişkisini bir örnekle açıklayınız.",
+   "q": "`protected` erişim belirleyicisi ne işe yarar? UML simgesini belirtiniz. Kalıtımla ilişkisini bir örnekle açıklayınız.",
    "keys": [
     {
      "k": "protected: aynı paket + alt sınıflardan erişilir",
@@ -435,8 +432,7 @@ window.YAZILI = {
      "k": "UML'de # (diyez)",
      "any": [
       "diyez",
-      "uml",
-      "simge"
+      "re:#"
      ],
      "w": 1
     },
@@ -1106,7 +1102,7 @@ window.YAZILI = {
      "w": 1
     },
     {
-     "k": "Metotlar soyut (default/private hariç)",
+     "k": "Gövdesiz metotlar soyut",
      "any": [
       "soyut",
       "govdesiz",
@@ -1116,7 +1112,7 @@ window.YAZILI = {
      "w": 1.5
     },
     {
-     "k": "Alanlar sabit (final), her şey public",
+     "k": "Alanlar public static final",
      "any": [
       "sabit",
       "final",
@@ -1135,8 +1131,8 @@ window.YAZILI = {
     }
    ],
    "cevap": [
-    "**Arayüz**, bir sınıfın **ne yapabileceğini** belirten bir sözleşmedir (yetenek listesi): `public interface YemekYiyebilir`. Sınıflar arayüzü `implements` ile uygular ve içindeki metotları yazmak zorundadır.",
-    "• Nesne üretilmez, ama **referans olabilir**. • `implements` ile kullanılır; bir sınıf **sınırsız sayıda** arayüz uygulayabilir. • Tüm metotları **soyuttur**; Java 8'den sonra `default`, Java 9'dan sonra `private` gövdeli metot yazılabilir. • Her şey **public**. • Özellikler **sabittir** (`public static final`). • **Constructor yoktur**.",
+    "**Arayüz**, bir sınıfın **ne yapabileceğini** belirten bir sözleşmedir (yetenek listesi): `public interface YemekYiyebilir`. Sınıflar arayüzü `implements` ile uygular ve somut sınıflar soyut metotların uygulamasını sağlar.",
+    "• Nesne üretilmez, ama **referans olabilir**. • `implements` ile kullanılır; bir sınıf **sınırsız sayıda** arayüz uygulayabilir. • Gövdesiz metotlar **public abstract** olur. Java 8 ile `default` ve `static`, Java 9 ile `private` gövdeli metot yazılabilir. • Özellikler **sabittir** (`public static final`). • **Constructor yoktur**.",
     "Örnek: `class Kedi extends Hayvan implements Kosabilir, SesCikarabilir, Surunebilir`: tek üst sınıf, üç arayüz."
    ],
    "kod": "interface Kosabilir { void kos(); }\ninterface SesCikarabilir { void sesCikar(); }\nabstract class Hayvan {\n    public void uyu() { System.out.println(\"Zzz\"); }\n}\nclass Kedi extends Hayvan implements Kosabilir, SesCikarabilir {\n    @Override public void kos() { System.out.println(\"Kedi kosuyor\"); }\n    @Override public void sesCikar() { System.out.println(\"Miyav\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kedi k = new Kedi();\n        k.kos();\n        k.sesCikar();\n        k.uyu();\n        SesCikarabilir s = k;                 // arayüz tipinde referans\n        s.sesCikar();\n    }\n}",
@@ -1236,7 +1232,7 @@ window.YAZILI = {
      "w": 2
     },
     {
-     "k": "private metot sadece default metotlar içinde kullanılır",
+     "k": "private metot arayüz içinde kullanılır",
      "any": [
       "private"
      ],
@@ -1255,7 +1251,7 @@ window.YAZILI = {
    ],
    "cevap": [
     "Arayüzdeki değişkenler otomatik olarak `public static final`'dır, yani **sabittir**: `int YAS = 5;` yazılınca sonradan değiştirilemez (`YemekYiyebilir.YAS = 10;` hata). Sınıf adıyla erişilir.",
-    "Metotlar yazılmasa da `public abstract`'tır. **`default` metot** ise gövdelidir; uygulayan sınıf isterse ezer, istemezse hazır sürümü kullanır. **`private` metot** sadece arayüzün içindeki default metotlarda yardımcı olarak kullanılır."
+    "Gövdesiz metotlar varsayılan olarak `public abstract`'tır. **`default` metot** ise gövdelidir; uygulayan sınıf isterse ezer, istemezse hazır sürümü kullanır. **`private` metot** yalnız arayüz içinde yardımcı olarak kullanılır."
    ],
    "kod": "interface YemekYiyebilir {\n    int YAS = 5;                  // public static final\n    String RENK = \"Beyaz\";\n    void cigneme();               // public abstract\n    private void yardimci() { System.out.println(\"Private metot kullanildi\"); }\n    default void istisna() {\n        System.out.println(\"Bu bir default metot\");\n        yardimci();\n    }\n}\nclass Kedi implements YemekYiyebilir {\n    public void cigneme() { System.out.println(\"Kedi cigniyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        YemekYiyebilir y = new Kedi();\n        y.cigneme();\n        y.istisna();\n        System.out.println(YemekYiyebilir.YAS + \" \" + YemekYiyebilir.RENK);\n    }\n}",
    "out": "Kedi cigniyor\nBu bir default metot\nPrivate metot kullanildi\n5 Beyaz",
@@ -1296,7 +1292,7 @@ window.YAZILI = {
      "w": 1.5
     },
     {
-     "k": "Normal metot/alan serbest – alanlar sabit, metotlar soyut",
+     "k": "Normal metot/alan serbest – alanlar sabit, gövdesiz metotlar soyut",
      "any": [
       "sabit",
       "final",
@@ -1306,7 +1302,7 @@ window.YAZILI = {
      "w": 1.5
     },
     {
-     "k": "Erişim: arayüzde her şey public; soyut sınıfta private/protected olabilir",
+     "k": "Erişim: arayüzde alanlar public; soyut sınıfta private/protected olabilir",
      "any": [
       "public",
       "private",
@@ -1327,7 +1323,7 @@ window.YAZILI = {
     }
    ],
    "cevap": [
-    "• Soyut sınıf `extends`, arayüz `implements` ile kullanılır. • Bir sınıfın **en fazla bir** üst sınıfı olur ama **sınırsız** arayüz uygulayabilir. • Soyut sınıfta **constructor vardır**, arayüzde **yoktur**. • Soyut sınıf soyut ve normal metot ile her türlü alanı içerebilir; arayüzde metotlar soyuttur (default/private hariç), alanlar **sabittir** (final). • Arayüzde **her şey public**tir; soyut sınıfta private/protected kullanılır (kapsülleme). • Ortak nokta: ikisinden de **nesne üretilmez**, ikisi de **referans** olabilir.",
+    "• Soyut sınıf `extends`, arayüz `implements` ile kullanılır. • Bir sınıfın **en fazla bir** üst sınıfı olur ama **sınırsız** arayüz uygulayabilir. • Soyut sınıfta **constructor vardır**, arayüzde **yoktur**. • Soyut sınıf soyut ve normal metot ile her türlü alanı içerebilir; arayüzde gövdesiz metotlar soyuttur (default, static ve private metotlar gövdelidir), alanlar **sabittir** (final). • Arayüzde alanlar public, metotlar public veya private olabilir; soyut sınıfta private/protected kullanılır (kapsülleme). • Ortak nokta: ikisinden de **nesne üretilmez**, ikisi de **referans** olabilir.",
     "**Seçim:** alt sınıflar **ortak alan ve kod** paylaşıyorsa (\"is-a\": Kedi bir Hayvandır) soyut sınıf; farklı türden sınıflara **ortak bir yetenek** kazandırılacaksa (\"can-do\": Kedi de Robot da koşabilir) arayüz."
    ],
    "kod": "interface Kosabilir { void kos(); }\nabstract class Hayvan {\n    private String isim;\n    public Hayvan(String isim) { this.isim = isim; }\n    public String getIsim() { return isim; }\n}\nclass Kedi extends Hayvan implements Kosabilir {\n    public Kedi(String isim) { super(isim); }\n    public void kos() { System.out.println(getIsim() + \" kosuyor\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Kosabilir k = new Kedi(\"Tekir\");\n        k.kos();\n    }\n}",
@@ -1389,8 +1385,7 @@ window.YAZILI = {
       "association",
       "baglanti",
       "sahip",
-      "0..*",
-      "1..*",
+      "re:\\b[01]\\s*\\.\\.\\s*\\*",
       "cokluk"
      ],
      "w": 1.5
@@ -3240,14 +3235,14 @@ window.YAZILI = {
     {
      "k": "abstract class",
      "re": [
-      "abstract\\s+class\\s+\\w+"
+      "abstract\\s+(?:public\\s+)?class\\s+\\w+"
      ],
      "w": 8
     },
     {
      "k": "Gövdesiz soyut metot",
      "re": [
-      "abstract\\s+(?!class)[\\w<>]+\\s+\\w+\\s*\\([^)]*\\)\\s*;"
+      "abstract\\s+(?:(?:public|protected)\\s+)?(?!class)[\\w<>]+\\s+\\w+\\s*\\([^)]*\\)\\s*;"
      ],
      "w": 5
     },
@@ -3375,17 +3370,17 @@ window.YAZILI = {
      "w": 11
     },
     {
-     "k": "İçeride T tipinin kullanılması",
+     "k": "İçeride tip parametresinin kullanılması",
      "re": [
-      "<\\s*T\\s*>\\s*\\w+\\s*=",
-      "\\bT\\s+\\w+"
+      "class\\s+\\w+\\s*<\\s*(\\w+)\\s*>[^}]*\\b\\1\\b"
      ],
      "w": 4
     },
     {
      "k": "Kullanırken tip verilmesi: Kutu<Integer>",
      "re": [
-      "\\w+\\s*<\\s*(Integer|String|Double|Character|Boolean|Long)\\s*>\\s*\\w+\\s*=\\s*new"
+      "\\w+\\s*<\\s*(Integer|String|Double|Character|Boolean|Long)\\s*>\\s*\\w+\\s*=\\s*new",
+      "\\bvar\\s+\\w+\\s*=\\s*new\\s+Kutu\\s*<\\s*Integer\\s*>"
      ],
      "w": 5
     }
@@ -3462,9 +3457,10 @@ window.YAZILI = {
      "w": 5
     },
     {
-     "k": "throws (metot başlığında)",
+     "k": "throws veya denetimsiz istisna",
      "re": [
-      "\\)\\s*throws\\s+\\w+"
+      "\\)\\s*throws\\s+\\w+",
+      "class\\s+(\\w+)\\s+extends\\s+RuntimeException\\b[\\s\\S]*\\bthrow\\s+new\\s+\\1\\b"
      ],
      "w": 4
     },
@@ -3477,7 +3473,7 @@ window.YAZILI = {
     }
    ],
    "cevap": [
-    "Üç anahtar: **`extends Exception`**, **`throw new`**, **`throws`**."
+    "`Exception` alt sınıfını `throw new` ile fırlatıp metotta `throws` ile bildiririz. `RuntimeException` alt sınıfında bildirim isteğe bağlıdır."
    ],
    "kod": "class YasHatasi extends Exception {\n    public YasHatasi(String mesaj) { super(mesaj); }\n}\npublic class Main {\n    static void kontrol(int yas) throws YasHatasi {\n        if (yas < 18) throw new YasHatasi(\"Yas kucuk!\");\n        System.out.println(\"Uygun\");\n    }\n    public static void main(String[] args) {\n        try {\n            kontrol(20);\n            kontrol(15);\n        } catch (YasHatasi e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}",
    "out": "Uygun\nYas kucuk!",

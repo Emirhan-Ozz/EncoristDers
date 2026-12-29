@@ -207,7 +207,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "pitch",
-    "q": "Yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?",
+    "q": "Aşağıdakilerden hangisi yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?",
     "opts": [
      "\"Kanıt var mı?\"",
      "\"Problem gerçek mi?\"",
@@ -244,7 +244,7 @@ window.EXAMS = [
      "Müşteri eğitimi gerekir"
     ],
     "a": 0,
-    "exp": "İkinci şık farklılaşmanın, üçüncü şık odaklanmanın tehlikesidir."
+    "exp": "Taklit edilme riski farklılaşmayla, küçük pazarın büyümeyi sınırlaması odaklanmayla ilgilidir."
    },
    {
     "type": "mc",
@@ -872,7 +872,7 @@ window.EXAMS = [
      "Müşterilere anket yapılır"
     ],
     "a": 1,
-    "exp": "İkinci şık bottom-up yöntemidir."
+    "exp": "Müşteri sayısı × fiyat × satın alma sıklığı hesabı bottom-up yöntemidir."
    },
    {
     "type": "mc",
@@ -1587,7 +1587,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "rekabet",
-    "q": "Bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?",
+    "q": "Belediyelere dijital atık takip yazılımı satan bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?",
     "opts": [
      "Zayıf yönler",
      "Tehditler",
@@ -1769,7 +1769,7 @@ window.EXAMS = [
    {
     "type": "mc",
     "topic": "problem",
-    "q": "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde en sık verilen kapanma nedeni hangisidir?",
+    "q": "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde girişimlerin %35’inin belirttiği kapanma nedeni hangisidir?",
     "opts": [
      "Ürün teknik olarak çalışmadı",
      "Rakipler daha ucuzdu",
@@ -3267,7 +3267,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "problem",
-   "q": "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde en sık verilen kapanma nedeni hangisidir?",
+   "q": "CB Insights'ın kapanan girişimleri incelediği 2021 analizinde girişimlerin %35’inin belirttiği kapanma nedeni hangisidir?",
    "opts": [
     "Ürün teknik olarak çalışmadı",
     "Rakipler daha ucuzdu",
@@ -4592,7 +4592,7 @@ window.TOPIC_QUESTIONS = {
     "Müşterilere anket yapılır"
    ],
    "a": 1,
-   "exp": "İkinci şık bottom-up yöntemidir."
+   "exp": "Müşteri sayısı × fiyat × satın alma sıklığı hesabı bottom-up yöntemidir."
   },
   {
    "type": "mc",
@@ -4909,7 +4909,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "rekabet",
-   "q": "Bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?",
+   "q": "Belediyelere dijital atık takip yazılımı satan bir girişim için \"Yeni çıkan bir yasa, belediyelerin atık takibini dijital yapmasını zorunlu kılıyor.\" bilgisi SWOT'ta nereye yazılır?",
    "opts": [
     "Zayıf yönler",
     "Tehditler",
@@ -5030,7 +5030,7 @@ window.TOPIC_QUESTIONS = {
     "Müşteri eğitimi gerekir"
    ],
    "a": 0,
-   "exp": "İkinci şık farklılaşmanın, üçüncü şık odaklanmanın tehlikesidir."
+   "exp": "Taklit edilme riski farklılaşmayla, küçük pazarın büyümeyi sınırlaması odaklanmayla ilgilidir."
   },
   {
    "type": "mc",
@@ -5458,7 +5458,7 @@ window.TOPIC_QUESTIONS = {
   {
    "type": "mc",
    "topic": "pitch",
-   "q": "Yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?",
+   "q": "Aşağıdakilerden hangisi yatırımcının pitch'te cevap aradığı beş sorudan biri değildir?",
    "opts": [
     "\"Kanıt var mı?\"",
     "\"Problem gerçek mi?\"",

@@ -24,7 +24,7 @@
 - Bulaşıcı hastalık
 ! 6331 sayılı Kanun meslek hastalığını mesleki risklere maruziyetle tanımlar.
 ? 6331 sayılı Kanun’daki iş kazası tanımında aşağıdakilerden hangisi yer alır?
-+ Vücut bütünlüğünü ruhen ya da bedenen özre uğratma
++ Vücut bütünlüğünü ruhen ya da bedenen engelli hâle getirme
 - Üretimin bir süre durması
 - Makine ve teçhizatın zarara uğraması
 - Uzun süreli mesleki maruziyet
@@ -254,7 +254,7 @@
 - Seroprofilaksi
 - Kemoprofilaksi
 - Portör taraması
-! Aşı hasta olmayan kişiye yapılır, vücut bağışıklığı kendisi kazanır: aktif.
+! Aşı bağışıklık sistemini uyarır. Vücut kendi yanıtını oluşturur.
 ? “Pasif bağışıklama” hangisidir?
 + Seroprofilaksi
 - Aşılama
@@ -262,11 +262,11 @@
 - Beslenme
 ! Seroprofilakside serum verilir, bağışıklık hazır alınır: pasif.
 ? Aşı ile serum arasındaki fark hangisidir?
-+ Aşı hasta olmayan kişiye, serum hasta kişiye verilir
++ Aşı aktif, bağışık serum pasif bağışıklık sağlar
 - Aşı hasta kişiye, serum hasta olmayan kişiye verilir
 - Aşı pasif, serum aktif bağışıklamadır
 - İkisi arasında fark yoktur
-! Aşı = aktif bağışıklama, serum = pasif bağışıklama.
+! Aşı bağışıklık yanıtını uyarır, bağışık serum hazır antikor sağlar. İkisi de hastalık gelişmeden uygulanabilir.
 ? Sıtma riskinin yüksek olduğu bataklık bölgede çalışan **sağlıklı** işçilere koruyucu ilaç verilmesi neye örnektir?
 + Kemoprofilaksi
 - Seroprofilaksi
@@ -419,12 +419,13 @@
 - İşverene para cezası keser
 - İşçileri işten çıkarır
 ! Uzmanın yetkisi bildirmek ve rapor etmektir; ceza ve kapatma yetkisi yoktur.
-? Acil müdahale gereken hayati tehlikede uzman işi hangi şartla geçici olarak durdurabilir?
-+ İşveren veya vekilinin onayını alarak
-- Hiç kimseye sormadan
-- Yalnızca sendikanın kararıyla
-- Mahkeme kararıyla
-! Durdurma geçicidir ve onay kaydına bağlıdır.
+? Acil müdahale gerektiren ciddi ve önlenemez hayati tehlikede iş güvenliği uzmanı işin durdurulması için kime başvurur?
+@id cd6a2899
++ İşverene
+- Sendikaya
+- Belediyeye
+- Mahkemeye
+! Uzmanlık Yönetmeliği m. 10 uzmana işin durdurulması için işverene başvurma yetkisi verir.
 ? Tam süreli uzmanın eğitim, seminer ve panellerde geçirdiği sürenin yılda ne kadarı çalışma süresinden sayılır?
 + Toplam 5 iş günü
 - Toplam 3 iş günü
@@ -444,11 +445,11 @@
 - Bölüm amiri
 ! Uzman yazar, ama defterin imza ve düzeninden işveren (vekili) sorumludur.
 ? Onaylı defter yükümlülüğünü yerine getirmediği için uyarılan uzman bunu tekrarlarsa ne olur?
-+ Belgesi bir yıl süreyle askıya alınır
++ Yaptırım, ihlal ve biriken ihtar puanlarına göre belirlenir
 - Belgesi ömür boyu iptal edilir
 - Bir ay ücretsiz izne çıkarılır
 - C sınıfına düşürülür
-! Önce Bakanlıkça yazılı uyarı, tekrarında bir yıl askı.
+! Tekrar tek başına bir yıllık askı gerektirmez. Uzmanlık Yönetmeliği m. 33–34 uyarınca kişinin ihtar puanı 100’e ulaşınca belgesi altı ay askıya alınır.
 ? İşyeri hekimliği eğitimi toplam kaç saattir?
 + 220 saat (180 teorik + 40 uygulama)
 - 180 saat (140 teorik + 40 uygulama)

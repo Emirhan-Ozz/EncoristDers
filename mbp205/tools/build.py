@@ -65,7 +65,10 @@ def grade(q, text):
         ok = [any(re.search(x, t) for x in k['re']) for k in q['keys']]
         return sum(k['w'] for k, o in zip(q['keys'], ok) if o), [k['k'] for k, o in zip(q['keys'], ok) if not o]
     toks = tokens(text)
-    return sum(k['w'] for k in q['keys'] if any(phrase_in(toks, tokens(a)) for a in k['any'])), [k['k'] for k in q['keys'] if not any(phrase_in(toks, tokens(a)) for a in k['any'])]
+    def hit(a):
+        return re.search(a[3:], text, re.I) if a.startswith('re:') else phrase_in(toks, tokens(a))
+    ok = [any(hit(a) for a in k['any']) for k in q['keys']]
+    return sum(k['w'] for k, o in zip(q['keys'], ok) if o), [k['k'] for k, o in zip(q['keys'], ok) if not o]
 
 for q in yazili.S:
     st, out = ('OK', q['out']) if q['slot'] == 11 or not q['kod'] else run_java(q['kod'])   # Spring kodu javac ile tek başına derlenmez

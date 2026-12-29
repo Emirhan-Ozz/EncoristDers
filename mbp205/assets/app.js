@@ -216,10 +216,20 @@
   }
   // Rastgele testlerde az görülen sorular öne alınır (tarayıcıda sayılır)
   var SEEN_KEY = BEST_KEY + '-seen';
-  function sig(q) { return (q.q + '|' + (q.code || '')).slice(0, 160); }
+  function sig(q) { return q.oldSig || (q.q + '|' + (q.code || '')).slice(0, 160); }
 
   /* ---------- Yanlışlarım ---------- */
   var WRONG_KEY = BEST_KEY + '-yanlis';
+  // Eski yanlış kaydının tarihini ve anahtarını koruyup güncel soruyu göster.
+  function currentQuestion(k, saved) {
+    function matches(q) {
+      return q.type === saved.type && q.topic === saved.topic && sig(q) === k &&
+        (q.oldSig || (q.q === saved.q && q.code === saved.code));
+    }
+    var found = (TQ[saved.topic] || []).find(matches);
+    for (var i = 0; !found && i < EXAMS.length; i++) found = EXAMS[i].questions.find(matches);
+    return found || saved;
+  }
   function getWrong() { try { return JSON.parse(localStorage.getItem(WRONG_KEY)) || {}; } catch (e) { return {}; } }
   function logWrong(q, r) {
     if (!q || !r || r.empty) return;
@@ -346,7 +356,7 @@
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', showTopic: true,
     desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
     get count() { return Object.keys(getWrong()).length; },
-    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(w[k].q); })); }
+    build: function () { var w = getWrong(); return shuffle(Object.keys(w).map(function (k) { return copy(currentQuestion(k, w[k].q)); })); }
   });
 
   /* ---------- Sekmeler ---------- */

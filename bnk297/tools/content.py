@@ -335,8 +335,8 @@ topic('yatirim', 'Yatırım araçları', 'Not 12',
 
 # ----------------------------------------------------------------------- 13
 topic('kurum', 'Finansal kuruluşlar', 'Not 13',
-    P('Finans kuruluşları **fon toplar, fon kullandırır, riski yönetir ve ödeme sistemlerini işletir**. Mevduat (halktan para) toplayabilenler yalnızca **bankalardır**.'),
-    TB(['Bankacılık sistemi', 'Mevduat toplamayanlar'],
+    P('Finans kuruluşları **fon toplar, fon kullandırır, riski yönetir ve ödeme sistemlerini işletir**. Mevduat bankaları **mevduat**, katılım bankaları **katılım fonu** kabul eder. Kalkınma ve yatırım bankaları ikisini de kabul edemez.'),
+    TB(['Bankacılık sistemi', 'Banka dışı finans kuruluşları'],
         ['Ticari bankalar', 'Sigorta ve emeklilik şirketleri'],
         ['Katılım bankaları', 'Leasing, faktoring, finansman şirketleri'],
         ['Kalkınma ve yatırım bankaları', 'Portföy yönetim şirketleri, aracı kurumlar']),

@@ -29,7 +29,7 @@ def venn(a='A', b='B', sa='', o='', sb='', dis='', boya='', E=False):
     if dis != '': ic += yazi(276, 166, dis, 17)
     return svg(w, h, ic, f'{a} ve {b} kümelerinin Venn şeması')
 
-def sutun(et, d, birim='', baslik='', bitisik=False):
+def sutun(et, d, birim='', baslik='', bitisik=False, deger=False):
     n, w, h, x0, y0 = len(et), 360, 210, 40, 170
     mx = max(d); en = (w - x0 - 10) / n
     adim = next(k for k in (1, 2, 5, 10, 20, 50, 100) if mx / k <= 6)
@@ -42,6 +42,7 @@ def sutun(et, d, birim='', baslik='', bitisik=False):
         bos = 1 if bitisik else en * .18
         hh = 140 * v / ust
         ic += f'<rect x="{x0 + i * en + bos:.1f}" y="{y0 - hh:.1f}" width="{en - 2 * bos:.1f}" height="{hh:.1f}" rx="{0 if bitisik else 4}" fill="{A}" fill-opacity=".78"/>'
+        if deger: ic += yazi(x0 + (i + .5) * en, y0 - hh - 5, v, 13)
         ic += yazi(x0 + (i + .5) * en, y0 + 20, e, 13 if n < 7 else 11.5)
     ic += yazi(x0 - 30, 16, birim, 13, M, 'start') + (yazi((w + x0) / 2, 206, baslik, 13, M) if baslik else '')
     return svg(w, h, ic, 'Sütun grafiği: ' + ', '.join(f'{e} {v}' for e, v in zip(et, d)))
@@ -69,7 +70,7 @@ def daire(et, aci, etiket=None):
         y = 44 + i * 30
         ic += f'<rect x="206" y="{y - 13}" width="16" height="16" rx="4" fill="color-mix(in oklab, {A} {ton[i]}%, {S})"/>' + yazi(230, y, f'{e}: {(etiket or [str(x) + "°" for x in aci])[i]}', 15, X, 'start')
         a = b
-    return svg(360, 192, ic, 'Daire grafiği: ' + ', '.join(f'{e} {d} derece' for e, d in zip(et, aci)))
+    return svg(360, 192, ic, 'Daire grafiği: ' + ', '.join(f'{e} {d}' for e, d in zip(et, etiket or [str(x) + ' derece' for x in aci])))
 
 def eksen(x0, x1, y0, y1, egriler=(), noktalar=(), w=300, h=None):
     """egriler: (fonksiyon, renk) ya da ((f, a, b), renk). noktalar: (x, y, etiket, dx, dy)."""

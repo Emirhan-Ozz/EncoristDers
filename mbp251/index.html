@@ -123,7 +123,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
 <dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="dlgNo">Vazgeç</button><button class="del" id="dlgYes">Sil</button></div></dialog>
 <script src="../gezin.js?v=20261226a"></script>
 <script src="../takip.js?v=20261231g"></script><script src="../bildirim.js?v=20261231f"></script>
-<script src="sorular.js?v=20261210a"></script>
+<script src="sorular.js?v=20261230c"></script>
 <script>
 (function(){
   var KEY = 'mbp251-cevaplar', Q = window.SORULAR, L = 'ABCD';
@@ -161,7 +161,7 @@ dialog button.del, dialog button.del:hover{background:var(--bad); color:var(--su
       el.classList.add('done'); if (st) el.classList.add(st);
       [].forEach.call(el.querySelectorAll('.opt'), function(b, i){
         b.classList.toggle('right', i === q.a);
-        b.classList.toggle('wrong', i === ans[q.n] && i !== q.a);
+        b.classList.toggle('wrong', q.a >= 0 && i === ans[q.n] && i !== q.a);
         b.setAttribute('aria-disabled', 'true');
       });
     } else if (!q.opts && ans[q.n] === 'open'){

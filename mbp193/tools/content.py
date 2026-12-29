@@ -196,7 +196,7 @@ else
 
  dict(id='switch', title='switch – case', src='Sunum 13 · slayt 2–5', blocks=[
   P('Tek bir değişkenin **belirli değerlerine** göre dallanırken `if` zinciri yerine kullanılır. Menü soruları için idealdir.'),
-  UL('`case`: beklenen değer. Eşleşen case’in altı çalışır.', '`break`: switch’ten çıkarır; her case’in sonunda **zorunludur**.', '`default`: hiçbiri tutmazsa çalışır, `else` gibidir.'),
+  UL('`case`: beklenen değer. Eşleşen case’in altı çalışır.', '`break`: switch’ten çıkarır; aynı gövdeyi paylaşan etiketler arasına yazılmaz. Metottan return ile de çıkılabilir.', '`default`: hiçbiri tutmazsa çalışır, `else` gibidir.'),
   K('''
 Console.Write("1. sayı: ");
 int s1 = Convert.ToInt32(Console.ReadLine());
@@ -488,12 +488,12 @@ foreach (int x in sayilar)
 ]
 
 TRAPS = [
- dict(topic='donusum', t='`Console.ReadLine()` string verir. Sayı için `Convert.ToInt32(...)` şart; yoksa `+` toplamaz, yan yana yazar.'),
+ dict(topic='donusum', t='Console.ReadLine() metin verir. Sayısal toplama için girdiyi sayıya çevir. Tam sayılarda örneğin Convert.ToInt32 veya int.Parse kullanabilirsin.'),
  dict(topic='islem', t='`int / int` ondalığı atar: `7 / 2` → 3. Ortalama ve oran sorularında `double` kullan.'),
  dict(topic='degisken', t='Kodda ondalık **nokta** (`7.5`), klavyeden girişte **virgül** (`7,5`).'),
  dict(topic='kosul', t='Eşitlik `==`, atama `=`. Aralık `x >= 0 && x <= 100` diye yazılır.'),
  dict(topic='kosul', t='`if (...)`, `for (...)` ve `while (...)` satırının sonuna `;` konmaz.'),
- dict(topic='switch', t='Her `case` `break;` ile biter, `default` dahil.'),
+ dict(topic='switch', t='Birden çok case aynı gövdeyi paylaşabilir. Gövdenin sonunda genellikle break kullanılır. Metottan return ile çıkmak da mümkündür.'),
  dict(topic='for', t='"Dahil" ifadesine bak: `i < 10` ile `i <= 10` farklı sayıda döner.'),
  dict(topic='for', t='Toplam ve sayaç döngüden **önce** tanımlanır, sonuç döngüden **sonra** yazılır.'),
  dict(topic='while', t='Koşulu değiştiren satır unutulursa döngü sonsuza girer.'),

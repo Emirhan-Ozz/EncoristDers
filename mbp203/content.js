@@ -412,7 +412,7 @@ window.TOPICS = [
    },
    {
     "t": "p",
-    "text": "**Diyagram nasıl okunur?** Aşağıdaki örnekte: 3 dikdörtgen → **3 varlık** (Musteri, Siparis, Urun). 2 baklava → **2 ilişki** (Verir, Icerir). Musteri tarafında **1**, Siparis tarafında **N** → bir müşteri çok sipariş verir (**1:N**), FK siparis tablosuna (`musteri_no`). Siparis–Urun **M:N** → ara tablo gerekir. Toplam tablo: 3 varlık + 1 ara tablo = **4**. `telefon` çift elips (çok değerli), `yas` kesikli (türetilmiş, saklanmaz). Siparis tarafındaki **çift çizgi**: her sipariş mutlaka bir müşteriye ait."
+    "text": "**Diyagram nasıl okunur?** Aşağıdaki örnekte: 3 dikdörtgen → **3 varlık** (Musteri, Siparis, Urun). 2 baklava → **2 ilişki** (Verir, Icerir). Musteri tarafında **1**, Siparis tarafında **N** → bir müşteri çok sipariş verir (**1:N**), FK siparis tablosuna (`musteri_no`). Siparis–Urun **M:N** → ara tablo gerekir. Toplam tablo: 3 varlık + 1 ara tablo + 1 `musteri_telefon` tablosu = **5**. `telefon` çift elips (çok değerli), `yas` kesikli (türetilmiş, saklanmaz). Siparis tarafındaki **çift çizgi**: her sipariş mutlaka bir müşteriye ait."
    },
    {
     "t": "erd",

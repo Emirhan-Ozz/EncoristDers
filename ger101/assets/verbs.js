@@ -153,8 +153,9 @@
     var l = V.filter(function (v) { return v.p && !/^(sein|wissen|heißen|liegen|kennen|spazieren gehen)$/.test(v.inf); });
     l = karistir(l.concat(l.filter(function (v) { return v.k; }), l.filter(function (v) { return v.k; }))).filter(function (v, i, a) { return a.indexOf(v) === i; });
     return l.slice(0, n || 20).map(function (v) {
-      return mc('`' + v.inf + '` (' + v.t + ') → er ' + aux3(v) + ' **…**', v.p, karistir(yanlisPart(v).slice(0, 2)).concat(yanlisPart(v).slice(2)),
-        '`' + v.inf + '` → er **' + aux3(v) + ' ' + v.p + '**' + (v.aux === 'sein' ? '. Bir yerden bir yere hareket ya da durum değişikliği: **sein** ile.' : '.') + (v.k ? ' Kitapta geçen bir Partizip.' : ''), 'perfekt');
+      var ozne = v.es ? 'es' : 'er';
+      return mc('`' + v.inf + '` (' + v.t + ') → ' + ozne + ' ' + aux3(v) + ' **…**', v.p, karistir(yanlisPart(v).slice(0, 2)).concat(yanlisPart(v).slice(2)),
+        '`' + v.inf + '` → ' + ozne + ' **' + aux3(v) + ' ' + v.p + '**' + (v.aux === 'sein' ? '. Bir yerden bir yere hareket ya da durum değişikliği: **sein** ile.' : '.') + (v.k ? ' Kitapta geçen bir Partizip.' : ''), 'perfekt', { say: ozne + ' ' + aux3(v) + ' ' + v.p });
     });
   }
   function yardimci(n) {

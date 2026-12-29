@@ -61,7 +61,7 @@ double yuzde = Convert.ToDouble(Console.ReadLine());
 
 double satis = alis + alis * yuzde / 100;
 Console.WriteLine("Satış fiyatı: " + satis);
-''', [D([200, 30], v=['260']), D([750, 18], v=['885'])], ['Kâr = alış × yüzde / 100.', 'Satış = alış + kâr.'], 'Sunum 12 · slayt 31')
+''', [D([200, 30], v=['260']), D([750, 18], v=['885']), D([125, 30], v=['162,5'])], ['Kâr = alış × yüzde / 100.', 'Satış = alış + kâr.'], 'Sunum 12 · slayt 31')
 G('dikdortgen', 20, 'islem', 'Dikdörtgenin alanı ve çevresi', 'Kısa ve uzun kenarı klavyeden al, dikdörtgenin **alanını ve çevresini** yazdır. (Slaytta kenarlar 5 ve 10 olarak verilmiş.)', '''
 Console.Write("Kısa kenar: ");
 int kisa = Convert.ToInt32(Console.ReadLine());
@@ -90,7 +90,7 @@ else
 {
     Console.WriteLine("50'den küçük bir değer girişi yaptınız");
 }
-''', [D([72], v=['den büyük bir'], y=['den küçük bir']), D([13], v=['den küçük bir'], y=['den büyük bir'])], ['Koşul: `sayi > 50`.', 'Metnin içindeki kesme işareti sorun çıkarmaz, çift tırnak kullanman yeter.'], 'Sunum 12 · slayt 43')
+''', [D([72], v=['den büyük bir'], y=['den küçük bir']), D([13], v=['den küçük bir'], y=['den büyük bir'])], ['Koşul: `sayi > 50`. Slayttaki iki mesajı kullan. 50 de else dalına girer, ancak matematiksel olarak 50’ye eşittir.', 'Metnin içindeki kesme işareti sorun çıkarmaz, çift tırnak kullanman yeter.'], 'Sunum 12 · slayt 43')
 G('parola', 20, 'kosul', 'Parola doğru mu?', 'Programın içinde bir parola belirle: **ekonomi123**. Kullanıcıdan parola iste; doğruysa **“Şifre Girişi Başarılı”**, değilse **“Hatalı Giriş Yaptınız”** yazdır.', '''
 string parola = "ekonomi123";
 Console.Write("Parola: ");
@@ -115,7 +115,7 @@ else
 {
     Console.WriteLine("Tek");
 }
-''', [D([18], v=['Çift']), D([7], v=['Tek'], y=['Çift']), D([0], v=['Çift'])], ['2’ye bölümünden kalan 0 ise çifttir: `sayi % 2 == 0`.'], 'Sunum 12 · slayt 45')
+''', [dict(D([n], v=[dogru], y=[yanlis]), girisSonrasi=True) for n, dogru, yanlis in [(18, 'Çift', 'Tek'), (7, 'Tek', 'Çift'), (0, 'Çift', 'Tek')]], ['2’ye bölümünden kalan 0 ise çifttir: `sayi % 2 == 0`.'], 'Sunum 12 · slayt 45')
 G('aralik', 20, 'kosul', '0–100 arasında mı?', 'Kullanıcıdan alınan değer 0 ile 100 arasındaysa (**0 ve 100 dahil**) **“Doğru”**, değilse **“Yanlış”** yazdır.', '''
 Console.Write("Değer: ");
 int x = Convert.ToInt32(Console.ReadLine());
@@ -164,7 +164,7 @@ double vize = Convert.ToDouble(Console.ReadLine());
 Console.Write("Final: ");
 double final = Convert.ToDouble(Console.ReadLine());
 
-double ort = vize * 0.4 + final * 0.6;
+double ort = (2 * vize + 3 * final) / 5.0;
 Console.WriteLine("Ortalama: " + ort);
 
 if (ort >= 80)
@@ -187,7 +187,7 @@ else
 {
     Console.WriteLine("Kaldınız");
 }
-''', [D([50, 90], v=['74', 'CC'], y=['AA', 'BB', 'DD', 'Kaldınız']), D([90, 85], v=['87', 'AA'], y=['BB', 'CC', 'DD']), D([40, 45], v=['43', 'Kaldınız'], y=['DD', 'AA']), D([60, 60], v=['60', 'DD'], y=['Kaldınız', 'CC']), D([70, 80], v=['76', 'BB'], y=['AA', 'CC'])],
+''', [D([50, 90], v=['74', 'CC'], y=['AA', 'BB', 'DD', 'Kaldınız']), D([90, 85], v=['87', 'AA'], y=['BB', 'CC', 'DD']), D([40, 45], v=['43', 'Kaldınız'], y=['DD', 'AA']), D([6, 96], v=['60', 'DD'], y=['Kaldınız', 'CC']), D([60, 60], v=['60', 'DD'], y=['Kaldınız', 'CC']), D([70, 80], v=['76', 'BB'], y=['AA', 'CC'])],
  ['Ortalama ondalıklı çıkabilir: `double`.', 'En büyük sınırdan başla: `>= 80`, sonra `>= 75` … Böylece üst sınırı yazman gerekmez.', 'Zinciri `else if` ile kur; ayrı ayrı `if` yazarsan birden çok harf çıkar.'], 'Sunum 12 · slayt 50 (slaytta BB aralığı CC ile aynı yazıldığı için burada 75–80 alındı; sınavda hocanın verdiği aralığı kullan)')
 G('hesapmak', 40, 'switch islem', 'switch ile hesap makinesi', 'İki sayı ve işlem numarası al: **1** toplama, **2** çıkarma, **3** çarpma, **4** bölme. Sonucu **switch** ile bulup yazdır. Başka bir numara girilirse **“Hatalı Giriş”** yazdır.', '''
 Console.Write("1. sayı: ");
@@ -236,7 +236,7 @@ int i = 0;
 while (i <= 10)
 {
     Console.WriteLine(i);
-    System.Threading.Thread.Sleep(5000);
+    if (i < 10) System.Threading.Thread.Sleep(5000);
     i++;
 }
 ''', [D([], s=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], y=['11'])], ['`Thread.Sleep` milisaniye ister: 5 saniye = 5000.', '`i++` satırını unutursan döngü bitmez.'], 'Sunum 13 · slayt 20')
@@ -303,17 +303,24 @@ while (secim != 3)
     Console.WriteLine();
 }
 ''', [D([1, 2, 3], s=['33,20', '36,50', 'çıkılıyor'], y=['Geçersiz']), D([7, 2, 3], s=['Geçersiz', '36,50', 'çıkılıyor'], y=['33,20'])], ['`secim` değişkenini döngüden önce 0 yap, koşul `secim != 3`.', 'Menü yazıları da döngünün içinde olmalı ki her turda gelsin.', 'Seçimleri `if – else if` ya da `switch` ile ayır.'], 'Sunum 13 · slayt 21–22')
-G('faktoriyel', 40, 'while', 'while ile faktöriyel', 'Kullanıcıdan alınan sayının **faktöriyelini** `while` döngüsüyle hesaplayıp yazdır. (5! = 5·4·3·2·1 = 120, 0! = 1)', '''
+G('faktoriyel', 40, 'while', 'while ile faktöriyel', 'Kullanıcıdan alınan sayının **faktöriyelini** `while` döngüsüyle hesaplayıp yazdır. (5! = 5·4·3·2·1 = 120, 0! = 1) Sayı 0–12 arasında olmalı (sınırlar dahil). Aralık dışında yalnız **“Geçersiz giriş”** yazdır.', '''
 Console.Write("Faktöriyeli bulunacak sayı: ");
 int sayi = Convert.ToInt32(Console.ReadLine());
-int sonuc = 1;
-while (sayi > 1)
+if (sayi < 0 || sayi > 12)
 {
-    sonuc *= sayi;
-    sayi--;
+    Console.WriteLine("Geçersiz giriş");
 }
-Console.WriteLine("Sonuç: " + sonuc);
-''', [D([5], v=['120']), D([7], v=['5040']), D([0], v=['1'])], ['Çarpım 1’den başlar; 0’dan başlarsa sonuç hep 0 olur.', 'Her turda `sonuc *= sayi` sonra `sayi--`.', 'Koşul `sayi > 1`.'], 'Sunum 13 · slayt 23–24')
+else
+{
+    int sonuc = 1;
+    while (sayi > 1)
+    {
+        sonuc *= sayi;
+        sayi--;
+    }
+    Console.WriteLine("Sonuç: " + sonuc);
+}
+''', [D([5], v=['120']), D([7], v=['5040']), D([0], v=['1']), D([12], v=['479001600']), D([13], v=['Geçersiz giriş']), D([-1], v=['Geçersiz giriş'])], ['Çarpım 1’den başlar; 0’dan başlarsa sonuç hep 0 olur.', 'Her turda `sonuc *= sayi` sonra `sayi--`.', 'Koşul `sayi > 1`.'], 'Sunum 13 · slayt 23–24')
 G('giris3', 40, 'while kosul', '3 haklı giriş ekranı', '`do – while` kullanarak kullanıcı adı ve şifre iste. Doğrusu **admin** ve **deneme1234**.\nDoğru girişte **“Giriş Başarılı”** yazıp bitir.\nHer hatada kalan hakkı göster: `Kalan hak: 2`\n3. yanlıştan sonra **“Program kilitlendi”** yazıp bitir.', '''
 string dogruAd = "admin";
 string dogruSifre = "deneme1234";
@@ -510,7 +517,7 @@ else
     Console.WriteLine("Sayılar eşit");
 }
 ''', [D([48, 31], v=['Büyük: 48'], y=['eşit']), D([12, 57], v=['Büyük: 57'], y=['eşit']), D([20, 20], v=['eşit'], y=['Büyük: 20'])], ['Üç durum var: a büyük, b büyük, eşit.'])
-G('rakam', 20, 'islem', 'İki basamaklı sayının rakamları', 'İki basamaklı bir sayı al. **Onlar basamağını, birler basamağını ve rakamların toplamını** yazdır.', '''
+G('rakam', 20, 'islem', 'İki basamaklı sayının rakamları', 'İki basamaklı pozitif bir tam sayı al. **Onlar basamağını, birler basamağını ve rakamların toplamını** yazdır.', '''
 Console.Write("İki basamaklı sayı: ");
 int sayi = Convert.ToInt32(Console.ReadLine());
 int onlar = sayi / 10;
@@ -718,7 +725,7 @@ for (int i = 1; i < sayilar.Length; i++)
 Console.WriteLine("En büyük: " + enBuyuk);
 Console.WriteLine("Sıra: " + sira);
 ''', [D([14, 62, 90, 35, 71], v=['En büyük: 90', 'Sıra: 3']), D([-8, -3, -25, -11, -40], v=['En büyük: -3', 'Sıra: 2']), D([55, 20, 31, 9, 40], v=['En büyük: 55', 'Sıra: 1'])], ['En büyüğü 0’dan değil `sayilar[0]`’dan başlat; eksi sayılar da girilebilir.', 'Daha büyüğünü bulunca hem değeri hem `i + 1`’i sakla.'])
-G('atm', 40, 'while switch', 'ATM menüsü', 'Bakiye **1000 TL** ile başlasın. Menü: **1** bakiye göster, **2** para çek, **3** para yatır, **4** çıkış. 4’e basılana kadar menü yeniden gelsin.\n2 ve 3’te tutarı sor. Çekilecek tutar bakiyeden büyükse **“Yetersiz bakiye”** yazdır.\n1’de `Bakiye: 1000`, 4’te **“Çıkış yapıldı”** yazdır.', '''
+G('atm', 40, 'while switch', 'ATM menüsü', 'Bakiye **1000 TL** ile başlasın. Menü: **1** bakiye göster, **2** para çek, **3** para yatır, **4** çıkış. 4’e basılana kadar menü yeniden gelsin.\n2 ve 3’te tutarı sor. Sıfır veya negatif tutarda işlem yapmadan **“Geçersiz tutar”** yazdır. Çekilecek tutar bakiyeden büyükse **“Yetersiz bakiye”** yazdır.\n1’de `Bakiye: 1000`, 4’te **“Çıkış yapıldı”** yazdır.', '''
 double bakiye = 1000;
 int secim = 0;
 
@@ -736,7 +743,8 @@ while (secim != 4)
         case 2:
             Console.Write("Çekilecek tutar: ");
             double cek = Convert.ToDouble(Console.ReadLine());
-            if (cek > bakiye)
+            if (cek <= 0) Console.WriteLine("Geçersiz tutar");
+            else if (cek > bakiye)
             {
                 Console.WriteLine("Yetersiz bakiye");
             }
@@ -748,7 +756,8 @@ while (secim != 4)
         case 3:
             Console.Write("Yatırılacak tutar: ");
             double yatir = Convert.ToDouble(Console.ReadLine());
-            bakiye += yatir;
+            if (yatir <= 0) Console.WriteLine("Geçersiz tutar");
+            else bakiye += yatir;
             break;
         case 4:
             Console.WriteLine("Çıkış yapıldı");
@@ -758,7 +767,7 @@ while (secim != 4)
             break;
     }
 }
-''', [D([1, 2, 300, 1, 4], s=['Bakiye: 1000', 'Bakiye: 700', 'Çıkış yapıldı'], y=['Yetersiz']), D([2, 5000, 3, 250, 1, 4], s=['Yetersiz bakiye', 'Bakiye: 1250', 'Çıkış yapıldı'])], ['`bakiye` ve `secim` döngüden önce tanımlanır.', 'Döngü koşulu `secim != 4`, içeride `switch (secim)`.', 'Para çekmeden önce `cek > bakiye` denetle.'])
+''', [D([1, 2, 300, 1, 4], s=['Bakiye: 1000', 'Bakiye: 700', 'Çıkış yapıldı'], y=['Yetersiz']), D([2, 5000, 3, 250, 1, 4], s=['Yetersiz bakiye', 'Bakiye: 1250', 'Çıkış yapıldı']), D([2, -100, 3, 0, 1, 4], s=['Geçersiz tutar', 'Geçersiz tutar', 'Bakiye: 1000'])], ['`bakiye` ve `secim` döngüden önce tanımlanır.', 'Döngü koşulu `secim != 4`, içeride `switch (secim)`.', 'Para çekmeden önce `cek > bakiye` denetle.'])
 G('palindrom', 40, 'dizi foreach', 'Kelimeyi ters çevir, palindrom mu?', 'Bir kelime al, **tersini** yazdır. Tersi kendisiyle aynıysa **“Palindrom”**, değilse **“Palindrom değil”** yazdır. (Küçük harfle girilecek.)', '''
 Console.Write("Kelime: ");
 string kelime = Console.ReadLine();
@@ -999,26 +1008,33 @@ Console.WriteLine("Toplam: " + toplam);
 Console.WriteLine("İndirim: " + indirim);
 Console.WriteLine("Ödenecek: " + (toplam - indirim));
 ''', [D([200, 350, 70, 0], v=['Toplam: 620', 'İndirim: 62', 'Ödenecek: 558']), D([120, '45,5', 0], v=['Toplam: 165,5', 'İndirim: 0', 'Ödenecek: 165,5']), D([500, 0], v=['Toplam: 500', 'İndirim: 50', 'Ödenecek: 450'])], ['İlk fiyatı döngüden önce, sonrakileri döngünün sonunda oku.', 'İndirimi döngü bittikten sonra hesapla.', 'İndirim değişkeni 0’dan başlarsa “indirim yok” durumu kendiliğinden doğru çıkar.'])
-G('fibonacci', 40, 'dizi for', 'Fibonacci dizisi', 'Kullanıcıdan eleman sayısını al (en az 2). Fibonacci sayılarını (1, 1, 2, 3, 5, 8 …) **diziye** doldurup yan yana yazdır, sonunda toplamını `Toplam: 20` biçiminde yaz.', '''
+G('fibonacci', 40, 'dizi for', 'Fibonacci dizisi', 'Kullanıcıdan eleman sayısını al (en az 2). Fibonacci sayılarını (1, 1, 2, 3, 5, 8 …) **diziye** doldurup yan yana yazdır, sonunda toplamını `Toplam: 20` biçiminde yaz. Eleman sayısı 2–44 arasında olmalı (sınırlar dahil). Aralık dışında yalnız **“Geçersiz giriş”** yazdır.', '''
 Console.Write("Kaç eleman? ");
 int n = Convert.ToInt32(Console.ReadLine());
-int[] f = new int[n];
-f[0] = 1;
-f[1] = 1;
-for (int i = 2; i < n; i++)
+if (n < 2 || n > 44)
 {
-    f[i] = f[i - 1] + f[i - 2];
+    Console.WriteLine("Geçersiz giriş");
 }
+else
+{
+    int[] f = new int[n];
+    f[0] = 1;
+    f[1] = 1;
+    for (int i = 2; i < n; i++)
+    {
+        f[i] = f[i - 1] + f[i - 2];
+    }
 
-int toplam = 0;
-foreach (int x in f)
-{
-    Console.Write(x + " ");
-    toplam += x;
+    int toplam = 0;
+    foreach (int x in f)
+    {
+        Console.Write(x + " ");
+        toplam += x;
+    }
+    Console.WriteLine();
+    Console.WriteLine("Toplam: " + toplam);
 }
-Console.WriteLine();
-Console.WriteLine("Toplam: " + toplam);
-''', [D([6], s=['1', '1', '2', '3', '5', '8', 'Toplam: 20'], y=['13']), D([9], s=['1', '1', '2', '3', '5', '8', '13', '21', '34', 'Toplam: 88'], y=['55'])], ['İlk iki eleman 1’dir, döngü `i = 2`’den başlar.', 'Her eleman önceki ikisinin toplamıdır: `f[i] = f[i - 1] + f[i - 2];`'])
+''', [D([6], s=['1', '1', '2', '3', '5', '8', 'Toplam: 20'], y=['13']), D([9], s=['1', '1', '2', '3', '5', '8', '13', '21', '34', 'Toplam: 88'], y=['55']), D([44], v=['Toplam: 1836311902']), D([45], v=['Geçersiz giriş']), D([1], v=['Geçersiz giriş'])], ['İlk iki eleman 1’dir, döngü `i = 2`’den başlar.', 'Her eleman önceki ikisinin toplamıdır: `f[i] = f[i - 1] + f[i - 2];`'])
 G('bolunen', 40, 'for kosul', 'Aralıkta 3’e ya da 5’e bölünenler', 'Alt ve üst sınırı al. Bu aralıkta (**sınırlar dahil**) 3’e **ya da** 5’e bölünen sayıların **adedini** ve **toplamını** yazdır.\nÇıktı biçimi: `Adet: 7` ve `Toplam: 60`', '''
 Console.Write("Alt sınır: ");
 int alt = Convert.ToInt32(Console.ReadLine());
@@ -1050,23 +1066,33 @@ for (int i = 1; i <= n; i++)
     Console.WriteLine();
 }
 ''', [D([4], v=['*\n**\n***\n****'], y=['*****']), D([6], v=['*\n**\n***\n****\n*****\n******'], y=['*******'])], ['Dıştaki döngü satırları, içteki o satırdaki yıldızları sayar.', 'İçteki döngü `i` kadar döner: `j <= i`.', 'Her satırın sonunda boş bir `Console.WriteLine();`'])
-G('us', 40, 'for kosul', 'Üs alma', 'Önce tabanı, sonra üssü (0 ya da pozitif tam sayı) al. `Math.Pow` **kullanmadan** sonucu döngüyle hesapla: `Sonuç: 243`. Sonuç **1000’den büyükse** alt satıra ayrıca **“Büyük sayı”** yazdır.', '''
+G('us', 40, 'for kosul', 'Üs alma', 'Önce tabanı, sonra üssü (0 ya da pozitif tam sayı) al. `Math.Pow` **kullanmadan** sonucu döngüyle hesapla: `Sonuç: 243`. Sonuç **1000’den büyükse** alt satıra ayrıca **“Büyük sayı”** yazdır. Taban tam sayı, üs 0–31 arasında olmalı ve sonuç int aralığına sığmalı. Aralık dışında yalnız **“Geçersiz giriş”** yazdır.', '''
 Console.Write("Taban: ");
 int taban = Convert.ToInt32(Console.ReadLine());
 Console.Write("Üs: ");
 int us = Convert.ToInt32(Console.ReadLine());
-int sonuc = 1;
-
-for (int i = 1; i <= us; i++)
+double sonuc = 1;
+for (int i = 0; i < us && i < 31; i++)
 {
     sonuc *= taban;
+    if (sonuc < -2147483648.0 || sonuc > 2147483647)
+    {
+        break;
+    }
 }
-Console.WriteLine("Sonuç: " + sonuc);
-if (sonuc > 1000)
+if (us < 0 || us > 31 || sonuc < -2147483648.0 || sonuc > 2147483647)
 {
-    Console.WriteLine("Büyük sayı");
+    Console.WriteLine("Geçersiz giriş");
 }
-''', [D([3, 5], v=['Sonuç: 243'], y=['Büyük']), D([2, 12], v=['Sonuç: 4096', 'Büyük sayı']), D([9, 0], v=['Sonuç: 1'], y=['Büyük'])], ['Çarpım 1’den başlar; üs 0 iken döngü hiç dönmez ve sonuç 1 kalır.', 'Döngü üs kadar döner.'])
+else
+{
+    Console.WriteLine("Sonuç: " + sonuc);
+    if (sonuc > 1000)
+    {
+        Console.WriteLine("Büyük sayı");
+    }
+}
+''', [D([3, 5], v=['Sonuç: 243'], y=['Büyük']), D([2, 12], v=['Sonuç: 4096', 'Büyük sayı']), D([9, 0], v=['Sonuç: 1'], y=['Büyük']), D([10, 9], v=['Sonuç: 1000000000', 'Büyük sayı']), D([2, 31], v=['Geçersiz giriş'])], ['Çarpım 1’den başlar; üs 0 iken döngü hiç dönmez ve sonuç 1 kalır.', 'Ara çarpımı double ile hesapla ve int sınırlarını aşınca dur.'])
 
 GOREV = {g['id']: g for g in G_}; assert len(GOREV) == len(G_)
 SINAV = [
