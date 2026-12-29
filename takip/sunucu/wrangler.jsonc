@@ -7,6 +7,7 @@
   ],
   // Kaba kuvvet ve taşma sınırı (IP başına; IP kaydedilmez)
   "ratelimits": [
+    { "name": "BILDIRIM", "namespace_id": "7303", "simple": { "limit": 20, "period": 60 } },
     { "name": "GIRIS", "namespace_id": "7301", "simple": { "limit": 8, "period": 60 } },
     { "name": "OLAY", "namespace_id": "7302", "simple": { "limit": 60, "period": 60 } }
   ],

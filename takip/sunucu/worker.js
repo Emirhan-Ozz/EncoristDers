@@ -2,7 +2,8 @@
    POST /olay   siteden gelen kayıtlar (herkese açık, yalnız yazar)
    POST /eski   takipten önceki sonuçlar, tarayıcı başına bir kez
    POST /giris  { ad, sifre } → 12 saatlik imzalı anahtar
-   GET  /ozet, /kisi, /akis, /eski · POST /sil   yalnız anahtarla */
+   POST /bildirim   "Bu yanlış" ve "Dersim yok" formları (herkese açık, yalnız yazar)
+   GET  /ozet, /kisi, /akis, /eski, /bildirim · POST /sil, /bakildi   yalnız anahtarla */
 const TURLER = new Set(['giris', 'sayfa', 'sure', 'test', 'cevap', 'sonuc', 'nerdhouse', 'dugme', 'baglanti']);
 const KIMLIK = /^[a-z0-9-]{8,40}$/, SAAT = 36e5, GUN = 864e5;
 const enc = new TextEncoder();
@@ -56,6 +57,62 @@ async function eskiYaz(req, env) {
     is.push(env.DB.prepare('INSERT OR IGNORE INTO eski (id,z,ders,tur,n,toplam,veri,zaman) VALUES (?,?,?,?,?,?,?,?)').bind(o.id, g.z, kes(o.ders, 20), o.tur, n, top, JSON.stringify(v), simdi));
   }
   await env.DB.batch(is);
+  return [200, { ok: 1 }];
+}
+
+async function bildirimYaz(req, env) {
+  const ham = await req.text();
+  if (ham.length > 12000) return [413, { hata: 'buyuk' }];
+  const hata = [400, { hata: 'bicim' }];
+  let g;
+  try { g = JSON.parse(ham); } catch { return hata; }
+  if (!g || typeof g.id !== 'string' || !KIMLIK.test(g.id) || !['soru', 'ders'].includes(g.tur)) return hata;
+  const soru = g.tur === 'soru', v = {};
+  const alanlar = soru
+    ? { test: 120, soru: 160, sik: 160, neden: 20, yol: 180, metin: 3500, resim: 80 }
+    : { bolum: 120, tarih: 10 };
+  for (const [k, n] of Object.entries({ ...alanlar, not: 300, ad: 40, z: 40, ders: 100 })) {
+    if (g[k] === undefined) continue;
+    if (typeof g[k] !== 'string' || g[k].length > n) return hata;
+    v[k] = k === 'metin' ? g[k] : kes(g[k], n);
+  }
+  if (!v.ders || (v.z && !KIMLIK.test(v.z))) return hata;
+  if (!v.z) delete v.ad;
+  if (soru) {
+    if (!/^[a-z]{2,8}\d{3}$/.test(v.ders) || !v.test || !v.soru ||
+        !Number.isInteger(g.no) || g.no < 1 || g.no > 10000 ||
+        !['Cevap yanlış', 'Soru belirsiz', 'Yazım hatası'].includes(v.neden) ||
+        typeof g.anahtar !== 'string' || !/^[a-f0-9]{16}$/.test(g.anahtar) ||
+        (v.yol && !/^#[a-z0-9_/-]+$/i.test(v.yol)) ||
+        (v.resim && !/^assets\/isaret\/[a-z0-9_-]+\.webp$/i.test(v.resim))) return hata;
+    v.no = g.no;
+  } else if (v.tarih && (!/^\d{4}-\d{2}-\d{2}$/.test(v.tarih) || !Number.isFinite(Date.parse(v.tarih)) ||
+      new Date(v.tarih).toISOString().slice(0, 10) !== v.tarih)) return hata;
+  await env.DB.prepare('INSERT OR IGNORE INTO bildirim (id,zaman,tur,ders,anahtar,veri) VALUES (?,?,?,?,?,?)')
+    .bind(g.id, Date.now(), g.tur, v.ders, soru ? g.anahtar : g.id, JSON.stringify(v)).run();
+  return [200, { ok: 1 }];
+}
+
+async function bildirimler(u, env) {
+  const p = u.searchParams, id = p.get('id');
+  if (id) {
+    const r = await env.DB.prepare("SELECT veri FROM bildirim WHERE id=? AND tur='soru'").bind(id).first();
+    if (!r) return [404, { hata: 'yok' }];
+    const { soru, metin, resim, test, no } = JSON.parse(r.veri);
+    return [200, { soru, metin, resim, test, no }];
+  }
+  const r = await env.DB.prepare("SELECT id,zaman,ders,anahtar,bakildi,json_remove(veri,'$.metin','$.resim') veri FROM bildirim WHERE tur=? AND zaman>=? ORDER BY bakildi, zaman DESC LIMIT 2000")
+    .bind(p.get('tur') === 'ders' ? 'ders' : 'soru', aralik(u)).all();
+  return [200, { liste: r.results.map(satir) }];
+}
+
+async function bakildi(req, env) {
+  const g = await req.json().catch(() => null);
+  if (!g || ![0, 1].includes(g.deger) || !Array.isArray(g.idler) || !g.idler.length || g.idler.length > 5000 ||
+      g.idler.some(id => typeof id !== 'string' || !KIMLIK.test(id))) return [400, { hata: 'bicim' }];
+  // Yalnız panelde görünen kayıtlar, sonradan gelenler yeni kalır.
+  await env.DB.prepare('UPDATE bildirim SET bakildi=? WHERE id IN (SELECT value FROM json_each(?))')
+    .bind(g.deger, JSON.stringify(g.idler)).run();
   return [200, { ok: 1 }];
 }
 
@@ -145,6 +202,7 @@ export default {
     let c;
     try {
       if (!izinli) c = [403, { hata: 'kaynak' }];
+      else if (yol === 'POST /bildirim') c = (await env.BILDIRIM.limit({ key: ip })).success ? await bildirimYaz(req, env) : [429, { hata: 'sinir' }];
       else if (yol === 'POST /olay' || yol === 'POST /eski') {
         /* okulda bütün sınıf aynı IP'den çıkar: sınır IP + ziyaretçi başına */
         const kopya = req.clone(), z = ((await kopya.text()).match(/"z":"([a-z0-9-]{8,40})"/) || [])[1] || '';
@@ -157,13 +215,15 @@ export default {
         }
       } else if (!(await yetkili(req, env))) c = [401, { hata: 'giris' }];
       else if (yol === 'GET /ozet') c = await ozet(u, env);
+      else if (yol === 'GET /bildirim') c = await bildirimler(u, env);
+      else if (yol === 'POST /bakildi') c = await bakildi(req, env);
       else if (yol === 'GET /kisi') c = await kisi(u, env);
       else if (yol === 'GET /eski') c = await eski(env);
       else if (yol === 'GET /akis') c = await akis(u, env);
       else if (yol === 'POST /sil') {
         const g = await req.json().catch(() => ({}));
         if (!KIMLIK.test(g.id)) c = [400, { hata: 'bicim' }];
-        else { await env.DB.batch([env.DB.prepare('DELETE FROM olay WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM eski WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM ziyaretci WHERE id=?').bind(g.id)]); c = [200, { ok: 1 }]; }
+        else { await env.DB.batch([env.DB.prepare('DELETE FROM olay WHERE z=?').bind(g.id), env.DB.prepare('DELETE FROM eski WHERE z=?').bind(g.id), env.DB.prepare("DELETE FROM bildirim WHERE json_extract(veri,'$.z')=?").bind(g.id), env.DB.prepare('DELETE FROM ziyaretci WHERE id=?').bind(g.id)]); c = [200, { ok: 1 }]; }
       } else c = [404, { hata: 'yok' }];
     } catch (e) { console.error(yol, e && e.message); c = [500, { hata: 'sunucu' }]; }
     return new Response(JSON.stringify(c[1]), { status: c[0], headers: bas });

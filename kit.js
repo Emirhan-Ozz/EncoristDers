@@ -161,7 +161,16 @@
     }
     hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     hits = hits.slice(0, 60);
-    if (!hits.length) { ui.res.innerHTML = '<div class="sk-empty">Sonuç yok.</div>'; return; }
+    if (!hits.length) {
+      ui.res.innerHTML = '<div class="sk-empty">Sonuç yok.</div>';
+      var istek = document.getElementById('dersYok');
+      if (istek && !istek.hidden) {
+        var b = istek.cloneNode(true); b.removeAttribute('id');
+        b.onclick = function () { close(); document.dispatchEvent(new CustomEvent('dersiste', { detail: ui.inp.value })); };
+        ui.res.firstChild.appendChild(b);
+      }
+      return;
+    }
     ui.res.innerHTML = hits.map(function (h, n) {
       var x = IDX[h[1]], sn = snippet(x.s, terms);
       return '<a href="' + esc(x.h) + '"' + (n === 0 ? ' class="on"' : '') + '>' + (x.k ? '<span class="sk-k">' + esc(x.k) + '</span>' : '') +

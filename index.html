@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EncoristDers · Çalışma siteleri</title>
+<title>DersDolabı · Çalışma siteleri</title>
 <meta name="description" content="Güz 2026–2027 final çalışma siteleri ve sınav geri sayımı: Sosyal Psikoloji, Python, Java, İSG, Yapay Zeka, Girişimcilik.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4fa">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15191f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%2323334f'/%3E%3Cg fill='none' stroke='%23a8c8ff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Cpath d='M24 20h58a12 12 0 0 1 12 12v72H36a12 12 0 0 1-12-12zM24 92a12 12 0 0 1 12-12h58M44 40h30M44 56h18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%2323334f'/%3E%3Cg fill='none' stroke='%23a8c8ff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='30' y='22' width='60' height='68' rx='9'/%3E%3Cpath d='M60 22v68M48 50v12M72 50v12M41 90v9M79 90v9'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=HouseNrdDnizEmha&display=swap">
-<link rel="stylesheet" href="tema.css?v=20261230c">
+<link rel="stylesheet" href="tema.css?v=20261231c">
 <script src="gecis.js?v=20261227a"></script>
 <style>
   /* Renkler, yazı tipleri ve ders motifleri tema.css'te. Bir kart ya da satır data-ders="kod" alınca kendi tonuna geçer. */
@@ -34,8 +34,10 @@
   /* ---------- üst satır ---------- */
   .topbar-inner{display:flex; align-items:center; gap:14px; width:min(1532px,100% - 28px); margin:0 auto; padding:14px 8px 12px 14px}
   .marka{display:flex; align-items:center; gap:12px; font:700 1.12rem/1 var(--display); text-decoration:none; margin-right:6px}
-  .marka i{width:27px; height:27px; background:radial-gradient(circle,var(--accent) 3.1px,transparent 3.6px) 0 0/9px 9px; transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-  .marka:hover i{transform:rotate(90deg)}
+  /* marka işareti: iki kapaklı küçük dolap */
+  .marka i{width:24px; height:27px; box-sizing:border-box; border:2.5px solid var(--accent); border-radius:6px; transition:transform .5s cubic-bezier(.3,1.5,.5,1);
+    background:linear-gradient(var(--accent),var(--accent)) 50% 0/2.5px 100% no-repeat, linear-gradient(var(--accent),var(--accent)) 4.5px 50%/2.5px 7px no-repeat, linear-gradient(var(--accent),var(--accent)) calc(100% - 4.5px) 50%/2.5px 7px no-repeat}
+  .marka:hover i{transform:rotate(-8deg)}
   .gezin:not(:has(a:not([hidden]))){display:none}
   .topbar-tools{display:flex; gap:4px; margin-left:auto}
   .theme-btn{width:40px; height:40px; border:0; border-radius:11px; background:none; color:var(--muted); font-size:19px; line-height:1; cursor:pointer; transition:background .15s, color .15s, rotate .5s cubic-bezier(.3,1.4,.5,1)}
@@ -345,7 +347,7 @@
   <i>Oyna</i>
 </a>
 <header class="topbar-inner">
-  <a class="marka" href="./" aria-label="EncoristDers, ana sayfa"><i></i>EncoristDers</a>
+  <a class="marka" href="./" aria-label="DersDolabı, ana sayfa"><i></i>DersDolabı</a>
   <nav class="gezin" aria-label="Sayfalar arası">
     <a class="geri" href="#" aria-label="Önceki sayfaya dön" title="Önceki sayfa" data-yoksa-gizle hidden><i></i><span>Geri</span></a>
     <a class="ana" id="anaBtn" href="#" aria-label="Ana sayfaya dön" title="Ana sayfa" hidden><i></i><span>Ana sayfa</span></a>
@@ -355,7 +357,7 @@
 <main>
   <section class="home" id="home">
     <a class="next-strip" id="nextStrip" href="#final" hidden></a>
-    <p class="eyebrow">Emirhan Öz · EncoristDers</p>
+    <p class="eyebrow">Emirhan Öz · DersDolabı</p>
     <h1 class="ask">Ne çalışmak istiyorsun?</h1>
     <div class="big-grid">
       <a class="card big all old" href="#vize" aria-label="Güz 2026–2027 Vize (arşiv): 5 dersin çalışma sitelerini aç">
@@ -417,7 +419,7 @@
   </section>
 
   <section id="vize" hidden>
-  <p class="eyebrow">EncoristDers</p>
+  <p class="eyebrow">DersDolabı</p>
   <h1>Güz 2026–2027 Vize</h1>
   <p class="lead">Güz 2026–2027 vize çalışma siteleri. Kartın üstüne gel, açılacak sitenin temasını gör.</p>
   <ul class="stats"><li><b>5</b>ders</li><li>Almanca · Mobil · Python · Java · SQL</li></ul>
@@ -900,6 +902,7 @@
       </div>
     </a>
     </div>
+    <button type="button" class="ders-yok" id="dersYok" hidden>Dersim yok</button>
     <h2 class="sec gap">Sınav takvimi</h2>
     <div class="cd" id="cdAll"></div>
   </section>
@@ -937,7 +940,7 @@
   /* VİZE GİZLİ: geri getirmek için true → false yap. Gizliyken site doğrudan final sayfasıyla açılır. */
   var VIZE_GIZLI = true;
   var V = { '': document.getElementById('home'), '#vize': document.getElementById('vize'), '#final': document.getElementById('final') };
-  var T = { '': 'EncoristDers · Ne çalışmak istiyorsun?', '#vize': 'Güz 2026–2027 Vize · EncoristDers', '#final': 'Güz 2026–2027 Final · EncoristDers' };
+  var T = { '': 'DersDolabı · Ne çalışmak istiyorsun?', '#vize': 'Güz 2026–2027 Vize · DersDolabı', '#final': 'Güz 2026–2027 Final · DersDolabı' };
   function route(){
     var h = location.hash === '#dersler' ? '#vize' : location.hash;
     if (!V[h]) h = '';
@@ -953,8 +956,8 @@
 })();
 </script>
 <script src="gezin.js?v=20261226a"></script>
-<script src="takip.js?v=20261228b"></script>
-<script src="kit.js?v=20261227a"></script>
+<script src="takip.js?v=20261231d"></script><script src="bildirim.js?v=20261231d"></script>
+<script src="kit.js?v=20261231c"></script>
 <script src="pano.js?v=20261227a"></script>
 <script>
 /* Tema düğmesi (ana sayfanın kendi kaydı; ders siteleri kendi temalarını tutar) */
@@ -1215,6 +1218,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
   }
   function soruKutuYaz(h){ ana.hidden = true; soruKutu.hidden = false; soruKutu.innerHTML = h; soruKutu.style.animation = 'none'; void soruKutu.offsetWidth; soruKutu.style.animation = ''; }
   function soruYaz(k, q){
+    soruKutu.dataset.kod = k.toLowerCase();
     simdi = { k:k, q:q, bitti:false };
     soruKutuYaz('<div class="s-ust"><b>'+esc(EXAMS[sira(k)].name)+'</b><span class="seri" id="sSeri">'+seriYazi()+'</span><button type="button" class="s-kapat" data-s="kapat" aria-label="Soruyu kapat, panoya dön" title="Panoya dön">✕</button></div>'+
       '<p class="s-metin">'+bicim(q.q)+'</p>'+(q.code ? '<pre class="s-kod">'+esc(q.code)+'</pre>' : '')+

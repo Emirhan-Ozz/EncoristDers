@@ -5,6 +5,40 @@
    hepsi ondan türetilir; açık/koyu temada parlaklıkları aşağıdaki sayılar belirler.
    Yeni ders: en alttaki listeye [data-ders="kod"] satırı ekle, sayfada <html data-ders="kod"> yaz. */
 
+/* Soru bildirimi ve ders isteği */
+button.bildir, button.ders-yok, dialog.bildirim button {
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 11px;
+  padding: 9px 16px; min-height: 44px; font: 600 1rem var(--font);
+}
+button.bildir { display: block; margin: 8px 0 0 auto; min-height: 34px; padding: 5px 9px; font-size: .85rem; background: transparent; border-color: transparent; color: inherit; opacity: .8; }
+button.bildir:hover, button.bildir:focus-visible { opacity: 1; border-color: currentColor; }
+button.ders-yok:not([hidden]) { display: block; margin: 18px auto; color: var(--accent); background: var(--surface); }
+.bildirim-hedef { outline: 3px solid var(--accent); outline-offset: 3px; }
+dialog.bildirim {
+  width: min(440px, 94vw); max-height: 90dvh; padding: clamp(16px,4vw,24px);
+  margin: auto; border: 1px solid var(--border); border-radius: 20px;
+  color: var(--text); background: var(--surface); font: 1rem/1.45 var(--font);
+  box-shadow: var(--golge-ust); text-align: left; overflow: auto; overscroll-behavior: contain;
+}
+dialog.bildirim::backdrop { background: rgb(10 7 24 / .55); }
+.bildirim h2 { margin: 0 0 12px; font: 700 1.5rem var(--display); }
+.bildirim fieldset { margin: 0; border: none; padding: 0; }
+.bildirim label { display: block; margin: 10px 0; font-size: .94rem; }
+.bildirim fieldset label { padding: 10px; background: var(--bg); border-radius: 10px; cursor: pointer; }
+.bildirim input[type=radio] { accent-color: var(--accent); }
+.bildirim input:not([type=radio]), .bildirim textarea {
+  display: block; width: 100%; min-width: 0; margin-top: 4px; font: 1rem var(--font);
+  background: var(--bg); color: var(--text); padding: 10px; border: 1px solid var(--border); border-radius: 9px;
+}
+.bildirim small { display: block; color: var(--muted); }
+.bildirim p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0; }
+.bildirim img { display: block; max-width: 100%; }
+.bildirim .eslesme a { display: block; padding: 6px 0; color: var(--accent); }
+dialog.bildirim button[type=submit] { background: var(--accent); color: var(--on-accent); }
+dialog.bildirim button:disabled { opacity: .55; cursor: default; }
+@media print { button.bildir, button.ders-yok:not([hidden]) { display: none; } }
+
 :root {
   --h: 262; --h2: 80;
   --k: 1; /* zemin doygunluğu çarpanı: koyu temada ağır kaçan tonlar için düşür */

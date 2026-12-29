@@ -138,6 +138,10 @@
     boya();
   }
   var gozcu = null, kilit = 0;
+  app.addEventListener('soruyagit', function (e) {
+    var i = T ? T.sorular.indexOf(e.target) : -1;
+    if (i >= 0) git(i, true);
+  });
   /* haritanın kendi alt çubuğu: ilerleme çubuğu olmayan sayfada ve sınav bittikten sonra */
   function altaAl(sar) { var alt = document.querySelector('.canli-alt') || document.body.appendChild(yap('div', 'canli-alt')); alt.innerHTML = ''; alt.appendChild(sar); }
 

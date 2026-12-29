@@ -36,9 +36,9 @@
   }
 
   /* ---------- Çerçeve ---------- */
-  var SEKME = { genel: 'Genel', kisiler: 'Kişiler', dersler: 'Dersler', nerdhouse: 'NerdHouse', akis: 'Akış', sorular: 'Zor sorular', eski: '28 Aralık öncesi' };
+  var SEKME = { genel: 'Genel', bildirim: 'Bildirimler', istek: 'İstenen dersler', kisiler: 'Kişiler', dersler: 'Dersler', nerdhouse: 'NerdHouse', akis: 'Akış', sorular: 'Zor sorular', eski: '28 Aralık öncesi' };
   function cerceve() {
-    var say = localStorage.getItem('encorist-takip-kapali') === '1';
+    var say = localStorage.getItem('encorist-takip-kapali') !== '0'; /* kayıt yalnız '0' iken açık */
     kok.innerHTML = '<div class="ust"><h1>Panel</h1><select id="gun" aria-label="Zaman aralığı">' + [[1, 'Son 24 saat'], [7, 'Son 7 gün'], [30, 'Son 30 gün'], [3650, 'Tümü']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === D.gun ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
       '</select><button class="d" data-is="yenile">Yenile</button><button class="d" data-is="csv">CSV indir</button><button class="d" data-is="say">' + (say ? 'Bu cihazı say' : 'Bu cihazı sayma') + '</button><button class="d" data-is="cik">Çıkış</button></div>' +
       '<div class="sekme" role="tablist">' + Object.keys(SEKME).map(function (s) { return '<button role="tab" data-sekme="' + s + '">' + SEKME[s] + '</button>'; }).join('') + '</div><div id="ic"><p class="sus">Yükleniyor…</p></div>';
@@ -50,10 +50,49 @@
     var n = ++istek; sekmeler();
     if (D.kisi) return iste('/kisi?id=' + encodeURIComponent(D.kisi)).then(function (j) { return (j.eski.length ? sorular() : Promise.resolve()).then(function () { if (n === istek) kisi(j); }); }, hata);
     if (D.sekme === 'akis') return akis(false);
+    if (D.sekme === 'bildirim' || D.sekme === 'istek') {
+      var soru = D.sekme === 'bildirim';
+      return iste('/bildirim?tur=' + (soru ? 'soru' : 'ders') + '&gun=' + D.gun).then(function (j) {
+        if (n === istek) bildirimler(j.liste, soru);
+      }, hata);
+    }
     if (D.sekme === 'eski') return Promise.all([iste('/eski'), sorular()]).then(function (j) { if (n === istek) eski(j[0]); }, hata);
     return iste('/ozet?gun=' + D.gun).then(function (j) { if (n === istek) { D.veri = j; ciz(); } }, hata);
   }
   function ic(h) { document.getElementById('ic').innerHTML = h; }
+  function bildirimler(liste, soru) {
+    const gruplar = new Map();
+    for (const x of liste) {
+      const k = soru ? x.ders + ':' + x.anahtar : x.ders.toLocaleLowerCase('tr').replace(/[^\p{L}\d]/gu, '');
+      if (!gruplar.has(k)) gruplar.set(k, []);
+      gruplar.get(k).push(x);
+    }
+    /* bakılmamış bildirimi olan satır üstte, sonra en yeni */
+    const yeni = g => g.some(x => !x.bakildi), son = g => Math.max(...g.map(x => x.zaman));
+    const gr = [...gruplar.values()].sort((a, b) => yeni(b) - yeni(a) || son(b) - son(a));
+    const satirlar = gr.map(grup => {
+      const x = grup[0], v = x.veri;
+      const url = '../' + encodeURIComponent(x.ders) + '/?soru=' + encodeURIComponent(x.anahtar) +
+        '&bildirim=' + encodeURIComponent(x.id) + (v.yol || '');
+      const bas = soru ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        esc(ders(x.ders) + ' · ' + v.test + ' · Soru ' + v.no) + ' ↗</a><p>' + esc(v.soru) + '</p>' : esc(x.ders);
+      const detay = grup.map(y => {
+        const a = y.veri;
+        const bilgi = soru ? [a.neden, a.sik && 'Seçim ' + a.sik] : [a.bolum, a.tarih];
+        return '<p>' + esc([tarih(y.zaman), a.ad || (a.z ? 'Adsız ' + a.z.slice(0, 4) : 'Anonim'), ...bilgi, a.not].filter(Boolean).join(' · ')) + '</p>';
+      }).join('');
+      return '<tr><td>' + bas + '</td><td>' + (grup.length > 1 ?
+        '<details><summary>' + grup.length + (soru ? ' bildirim' : ' istek') + '</summary>' + detay + '</details>' : detay) +
+        '</td><td><label><input type="checkbox" ' + (grup.every(y => y.bakildi) ? 'checked' : '') + '> Bakıldı</label></td></tr>';
+    });
+    ic(kutu(SEKME[D.sekme], '<div class="bildirimler">' + tablo([soru ? 'Soru' : 'Ders', 'Ayrıntı', 'Durum'], satirlar) + '</div>'));
+    kok.querySelectorAll('.bildirimler input').forEach((b, i) => {
+      b.onchange = function () {
+        b.disabled = true;
+        iste('/bakildi', { idler: gr[i].map(x => x.id), deger: +b.checked }).then(() => { b.disabled = false; }, hata);
+      };
+    });
+  }
   function sayi(l) { return '<div class="sayilar">' + l.map(function (x) { return '<div><b>' + esc(x[1]) + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>'; }
 
   function gunGrafik(l) {
@@ -159,7 +198,7 @@
       /* başa ' : Excel, = + - @ ile başlayan yazıyı formül sanmasın */
       function h(x) { x = String(x == null ? '' : x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }
       var s = ['Zaman;Kişi;Numara;Cihaz;Ders;Hareket;Sayfa;Ayrıntı'].concat(j.olaylar.map(function (o) { return [tarih(o.zaman, 1), ad(o), o.z, o.cihaz, ders(o.ders), TUR[o.tur], o.sayfa, JSON.stringify(o.veri)].map(h).join(';'); }));
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + s.join('\r\n')], { type: 'text/csv' })); a.download = 'encorist-kayitlar.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + s.join('\r\n')], { type: 'text/csv' })); a.download = 'dersdolabi-kayitlar.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     }, hata);
   }
   function sor(m, evet, olur) { onay.querySelector('p').textContent = m; onay.querySelector('[value=e]').textContent = evet; onay.onclick = function (e) { if (e.target.tagName !== 'BUTTON') return; onay.close(); if (e.target.value === 'e') olur(); }; onay.showModal(); }
@@ -174,7 +213,7 @@
     if (i === 'devam') akis(true);
     if (i === 'csv') csv();
     if (i === 'cik') { anahtar(''); D.kisi = null; giris(); }
-    if (i === 'say') { var k = localStorage.getItem('encorist-takip-kapali') === '1'; if (k) localStorage.removeItem('encorist-takip-kapali'); else localStorage.setItem('encorist-takip-kapali', '1'); b.textContent = k ? 'Bu cihazı sayma' : 'Bu cihazı say'; }
+    if (i === 'say') { var k = localStorage.getItem('encorist-takip-kapali') !== '0'; localStorage.setItem('encorist-takip-kapali', k ? '0' : '1'); b.textContent = k ? 'Bu cihazı sayma' : 'Bu cihazı say'; }
     if (i === 'sil') sor(b.dataset.ad + ' adlı kişinin bütün kayıtları kalıcı olarak silinsin mi?', 'Sil', function () { iste('/sil', { id: D.kisi }).then(function () { D.kisi = null; yukle(); }, hata); });
   });
   kok.addEventListener('change', function (e) {
