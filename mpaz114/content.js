@@ -8,85 +8,125 @@ window.COURSE = {
   "mc": 2.5,
   "match": 2.5
  },
- "randomMix": [
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "mc",
-  "match",
-  "match"
+ "sinav": [
+  {
+   "topics": [
+    "kuram"
+   ],
+   "by": "alt",
+   "n": 2
+  },
+  {
+   "topics": [
+    "benlik",
+    "iliski",
+    "cinsiyet",
+    "tuketim",
+    "ruh",
+    "sizo"
+   ],
+   "n": 3
+  }
+ ],
+ "randomCount": 40,
+ "finalTopics": [
+  "kuram",
+  "benlik",
+  "iliski",
+  "cinsiyet",
+  "tuketim",
+  "ruh",
+  "sizo"
  ],
  "randomTitle": "Rastgele deneme (40 soru)",
- "randomDesc": "250 soruluk havuzdan; 10 bölüme yayılır, az gördüğün sorular önce gelir.",
+ "randomDesc": "Her açılışta yeni sınav: 22 + 18 soru, şıklar da karışır. Az gördüğün sorular önce gelir.",
  "examGroupTitle": "Final denemeleri (40 soru · 100 puan)",
  "reviewTitle": "Sosyal Psikoloji",
- "reviewLead": "Ders notunun 10 bölümü: temel kavramlar, düşünceler, duygular, davranışlar, benlik, romantik ilişkiler, cinsiyet, tüketim, ruh sağlığı ve şizoanaliz. Kaynak hocanın 61 slaytlık notu; notta olmayan bilgi eklenmedi.",
- "testLead": "Toplam **250 soruluk havuz**. Önce **6 final denemesini** çöz (40'ar soru, ortak soru yok), sonra **rastgele deneme** ile karışık tekrar yap. Konu testleri her bölümün bütün sorularını içerir.",
- "formatTitle": "Sınav formatı (varsayım)",
- "formatNote": "Final formatı açıklanmadı. Burada 40 soru × 2,5 puan = 100 puan varsayıldı; sorular çoktan seçmeli ve birkaç eşleştirme.",
+ "reviewLead": "Finalde sorulacaklar: **dönem ödevi kuramları** (11. konu) ve ders notunun **5–10. bölümleri** (benlik, romantik ilişkiler, cinsiyet, tüketim, ruh sağlığı, şizoanaliz). İlk dört bölüm finalde yok, notları duruyor.",
+ "testLead": "Önce **hocanın 33 çalışma sorusunu** çöz, sonra **final denemelerine** geç: her biri gerçek dağılımla 22 çalışma sorusu + 18 ders notu sorusu. İlk dört konu testi finalde sorulmayan bölümlerden.",
+ "formatTitle": "Sınav formatı",
+ "formatNote": "Kaynak: hocanın çalışma soruları dosyası. Sınavda şıkların sırası değişebilir, harfi değil cevabı öğren. Her sorunun 2,5 puan olması bizim varsayımımız.",
  "hocaLink": {
-  "href": "#test/deneme1",
-  "text": "Deneme sınavı 1'i çöz →"
+  "href": "#test/hoca33",
+  "text": "Hocanın 33 çalışma sorusunu çöz →"
  },
- "hocaTitle": "Ders notu",
- "hocaNote": "MPAZ114 Sosyal Psikoloji, Öğr. Gör. Halil Pak (61 slayt, 10 bölüm).",
+ "hocaTitle": "Hocanın çalışma soruları",
+ "hocaNote": "Öğr. Gör. Halil Pak'ın dönem ödevi okumalarından hazırladığı sorular. Her soru anında kontrol edilir.",
  "trapsLead": "Testlerde en çok karıştırılan noktalar."
 };
 window.EXAM_FORMAT = [
  {
-  "range": "≈38 soru",
-  "what": "Çoktan seçmeli (5 şık)",
-  "big": "95",
+  "range": "22 soru",
+  "what": "Hocanın 33 çalışma sorusundan",
+  "big": "55",
   "small": "puan"
  },
  {
-  "range": "≈2 soru",
-  "what": "Eşleştirme",
-  "big": "5",
+  "range": "18 soru",
+  "what": "Ders notundan, Bölüm 5–10",
+  "big": "45",
   "small": "puan"
  },
  {
   "range": "Toplam",
-  "what": "40 soru · varsayım",
+  "what": "Çoktan seçmeli (5 şık)",
   "big": "40",
   "small": "soru"
  }
 ];
 window.TRAPS = [
+ {
+  "t": "**Sert çekirdek** (suskunluk sarmalı) baskıya rağmen konuşur; **taşıyıcı gruplar** (kültürel travma) travmayı topluma anlatır.",
+  "topic": "kuram"
+ },
+ {
+  "t": "**Fredrickson ve Roberts** kendini nesneleştirme, **Ryan ve Deci** öz belirleme, **Roccas ve Brewer** sosyal kimlik karmaşıklığı, **Tajfel ve Turner** sosyal kimlik.",
+  "topic": "kuram"
+ },
+ {
+  "t": "Göreli yoksunluğu ilk kullanan **Stouffer** ve ekibidir; şıklardaki Runciman, Gurr ve Crosby değil. **Mutlak** yoksunluk temel gereksinimleri karşılayamamaktır.",
+  "topic": "kuram"
+ },
+ {
+  "t": "Adil dünya inancını korumanın **rasyonel** yolu kurbana **yardım etmektir**; kurbanı suçlamak rasyonel değildir.",
+  "topic": "kuram"
+ },
+ {
+  "t": "Sosyal temasın koşulları: eşit statü, ortak amaç, iş birliği, otorite desteği. **Rekabet** koşul **değildir**.",
+  "topic": "kuram"
+ },
+ {
+  "t": "Benlik \"Ben kimim?\", kimlik \"Hangi gruplara aidim?\", kişilik \"Nasıl bir insanım?\". **Ayna benlik**: Cooley (1902); **sosyal karşılaştırma**: Festinger (1954).",
+  "topic": "benlik"
+ },
+ {
+  "t": "Goffman'da sahne önü \"sahte\", sahne arkası \"gerçek\" **değildir**; gerçek–sahte benlik ayrımı yoktur.",
+  "topic": "benlik"
+ },
+ {
+  "t": "Bağlanma: güvenli (iyi/iyi), kaygılı (kötü/iyi), kaçınmacı (iyi/kötü), **korkulu (kötü/kötü)**. Sternberg'de **tutku en hızlı yükselip azalan** bileşen.",
+  "topic": "iliski"
+ },
+ {
+  "t": "Butler: performatif **≠ rol yapmak**. Bem: hedef **şemasız toplum**. Pleck (1981): erkeklik öğrenilen bir roldür.",
+  "topic": "cinsiyet"
+ },
+ {
+  "t": "Feminizm dalgaları: 1. **siyasal** (oy), 2. **sosyal-kültürel** (\"kişisel olan politiktir\", 1960'lar), 3. **çeşitlilik** (1990'lar).",
+  "topic": "cinsiyet"
+ },
+ {
+  "t": "Veblen **gösterişçi tüketim, aylak sınıf, trickle-down**; Bourdieu **kültürel sermaye, habitus, ayrım**. Dittmar: **içimizdeki kafes**.",
+  "topic": "tuketim"
+ },
+ {
+  "t": "Scheff: **artık kural ihlalleri** ruhsal hastalık etiketi alır; etiket etrafında kimlik kurmak **ikincil sapmadır**. İyileşme: **CHIME**.",
+  "topic": "ruh"
+ },
+ {
+  "t": "Psikanaliz: arzu **eksiklik**. Şizoanaliz: arzu **üretim**, \"fabrika\". Şizoid özne **klinik tanı değildir**.",
+  "topic": "sizo"
+ },
  {
   "t": "İnsan **biyopsikososyotinsel** bir varlıktır; tinsel boyut dini olabilir ama **zorunlu olarak dini değildir**.",
   "topic": "temel"
@@ -134,38 +174,6 @@ window.TRAPS = [
  {
   "t": "Sosyal değişim kuramı **kar–zarar hesabı**; özgecilik onun **tam zıttı**. Seyirci etkisinde kalabalık arttıkça yardım **azalır**.",
   "topic": "davranis"
- },
- {
-  "t": "Benlik \"Ben kimim?\", kimlik \"Hangi gruplara aidim?\", kişilik \"Nasıl bir insanım?\". **Ayna benlik**: Cooley (1902); **sosyal karşılaştırma**: Festinger (1954).",
-  "topic": "benlik"
- },
- {
-  "t": "Goffman'da sahne önü \"sahte\", sahne arkası \"gerçek\" **değildir**; gerçek–sahte benlik ayrımı yoktur.",
-  "topic": "benlik"
- },
- {
-  "t": "Bağlanma: güvenli (iyi/iyi), kaygılı (kötü/iyi), kaçınmacı (iyi/kötü), **korkulu (kötü/kötü)**. Sternberg'de **tutku en hızlı yükselip azalan** bileşen.",
-  "topic": "iliski"
- },
- {
-  "t": "Butler: performatif **≠ rol yapmak**. Bem: hedef **şemasız toplum**. Pleck (1981): erkeklik öğrenilen bir roldür.",
-  "topic": "cinsiyet"
- },
- {
-  "t": "Feminizm dalgaları: 1. **siyasal** (oy), 2. **sosyal-kültürel** (\"kişisel olan politiktir\", 1960'lar), 3. **çeşitlilik** (1990'lar).",
-  "topic": "cinsiyet"
- },
- {
-  "t": "Veblen **gösterişçi tüketim, aylak sınıf, trickle-down**; Bourdieu **kültürel sermaye, habitus, ayrım**. Dittmar: **içimizdeki kafes**.",
-  "topic": "tuketim"
- },
- {
-  "t": "Scheff: **artık kural ihlalleri** ruhsal hastalık etiketi alır; etiket etrafında kimlik kurmak **ikincil sapmadır**. İyileşme: **CHIME**.",
-  "topic": "ruh"
- },
- {
-  "t": "Psikanaliz: arzu **eksiklik**. Şizoanaliz: arzu **üretim**, \"fabrika\". Şizoid özne **klinik tanı değildir**.",
-  "topic": "sizo"
  }
 ];
 window.TOPICS = [
@@ -174,6 +182,10 @@ window.TOPICS = [
   "title": "Temel kavramlar",
   "src": "Bölüm I · slayt 3–7",
   "blocks": [
+   {
+    "t": "low",
+    "text": "**Finalde bu bölümden soru yok.** Hoca ders notlarından yalnız 5–10. bölümleri sorumlu tuttu."
+   },
    {
     "t": "p",
     "text": "**İnsan biyopsikososyotinsel bir varlıktır**: yalnızca beden, yalnızca zihin, yalnızca toplum ürünü ya da yalnızca anlam arayan bir varlık değildir; **bunların hepsidir**. Boyutlar birbirinden bağımsız değildir, birbirini besler."
@@ -360,6 +372,10 @@ window.TOPICS = [
   "src": "Bölüm II · slayt 9–15",
   "blocks": [
    {
+    "t": "low",
+    "text": "**Finalde bu bölümden soru yok.** Hoca ders notlarından yalnız 5–10. bölümleri sorumlu tuttu."
+   },
+   {
     "t": "p",
     "text": "**Düşünce** zihnimizde bilinçli ya da bilinçsiz şekilde \"beliren\"dir. **İkili süreç teorisi**: düşünce iki farklı sürecin sonucu olarak ortaya çıkabilir."
    },
@@ -488,6 +504,10 @@ window.TOPICS = [
   "title": "Duygular",
   "src": "Bölüm III · slayt 17–23",
   "blocks": [
+   {
+    "t": "low",
+    "text": "**Finalde bu bölümden soru yok.** Hoca ders notlarından yalnız 5–10. bölümleri sorumlu tuttu."
+   },
    {
     "t": "table",
     "head": [
@@ -651,6 +671,10 @@ window.TOPICS = [
   "title": "Davranışlar",
   "src": "Bölüm IV · slayt 25–28",
   "blocks": [
+   {
+    "t": "low",
+    "text": "**Finalde bu bölümden soru yok.** Hoca ders notlarından yalnız 5–10. bölümleri sorumlu tuttu."
+   },
    {
     "t": "table",
     "head": [
@@ -1521,9 +1545,231 @@ window.TOPICS = [
     "text": "**Sosyal psikoloji ve şizoanaliz**: \"birey\" dediğimiz şey **toplumsal akışların bir kavşağıdır**. LinkedIn'in \"sürekli başarılı ol\" beklentisi **molar** bir düzendir; profile \"Bugün sadece hayal kuruyorum\" yazmak **moleküler** bir hareket, bireysel bir **kaçış çizgisidir**. Bir grubun platformu mizah ve dayanışma alanına çevirmesi ise **kolektif kaçış çizgisidir**."
    }
   ]
+ },
+ {
+  "id": "kuram",
+  "title": "Dönem ödevi kuramları",
+  "src": "11 kuram · hocanın 33 çalışma sorusu; aradaki kısa açıklamalar genel bilgi",
+  "blocks": [
+   {
+    "t": "tip",
+    "text": "Finaldeki 40 sorunun **22'si** hocanın bu 11 kuramdan hazırladığı 33 sorudan gelecek. 33 sorunun **9'u** \"kim geliştirdi?\" diye soruyor: önce şu tabloyu ezberle."
+   },
+   {
+    "t": "table",
+    "head": [
+     "Kuram",
+     "Kim?",
+     "Tek cümlede"
+    ],
+    "rows": [
+     [
+      "**Suskunluk sarmalı**",
+      "Elisabeth **Noelle-Neumann**",
+      "Dışlanma korkusu, farklı düşüneni susturur"
+     ],
+     [
+      "**Adil dünya inancı**",
+      "Melvin J. **Lerner**",
+      "Herkesin hak ettiğini elde ettiğine inanma ihtiyacı"
+     ],
+     [
+      "**Belirsizlik kimlik**",
+      "Michael A. **Hogg**",
+      "Kendimizle ilgili belirsizliği grupla özdeşleşerek azaltırız"
+     ],
+     [
+      "**Genişletilmiş benlik**",
+      "Russell W. **Belk**",
+      "Sahip olduğumuz varlıklar benliğin uzantısıdır"
+     ],
+     [
+      "**Göreli yoksunluk**",
+      "İlk kez Samuel A. **Stouffer** ve ekibi",
+      "Yoksunluk duygusu sosyal karşılaştırmadan doğar"
+     ],
+     [
+      "**Kendini nesneleştirme**",
+      "Barbara L. **Fredrickson** ve Tomi-Ann **Roberts** (1997)",
+      "Kişi bedenine üçüncü şahıs gözüyle bakar"
+     ],
+     [
+      "**Kimlik kaynaşımı**",
+      "William B. **Swann** ve Ángel **Gómez**",
+      "Bireysel ve sosyal benlik birleşir"
+     ],
+     [
+      "**Kültürel travma**",
+      "Jeffrey C. **Alexander**",
+      "Travma, topluluğun kolektif kimliğini kalıcı değiştirir"
+     ],
+     [
+      "**Öz belirleme**",
+      "Richard M. **Ryan** ve Edward L. **Deci**",
+      "Üç temel ihtiyaç: özerklik, yeterlilik, ilişkili olma"
+     ],
+     [
+      "**Sosyal kimlik karmaşıklığı**",
+      "Sonia **Roccas** ve Marilynn B. **Brewer**",
+      "Karmaşıklık arttıkça dış gruplara tolerans artar"
+     ],
+     [
+      "**Sosyal temas**",
+      "Gordon W. **Allport** (1954)",
+      "Uygun koşullarda temas önyargıyı azaltır"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**1. Suskunluk sarmalı**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Kişi baskın görüşten farklı düşünüyorsa **dışlanma korkusu** yüzünden susar. O sustukça baskın görüş daha güçlü görünür, başkaları da susar: sarmal budur.",
+     "**Sert çekirdek**: baskılara rağmen görüşünü savunmayı sürdüren kişiler."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**2. Adil dünya inancı**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "İnsanlar **herkesin hak ettiğini elde ettiğine** inanma ihtiyacı duyar. Lerner bunu **temel bir yanılsama** olarak niteler.",
+     "İnancı korumanın **rasyonel** yolu **kurbana yardım etmektir**. Kurbanı suçlamak, değersizleştirmek, adaletsizliği reddetmek ve olayı görmezden gelmek rasyonel değildir."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**3. Belirsizlik kimlik**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Kişi \"Ben kimim, nasıl davranmalıyım?\" belirsizliğini en etkili biçimde **grupla özdeşleşerek** azaltır.",
+     "**Bütünlüğü yüksek grup**: **sınırları iyi tanımlanmıştır**, kimin üye olduğu nettir, üyeler birbirine benzer, bağ güçlüdür, ortak hedef vardır."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**4. Genişletilmiş benlik**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Eşyalarımız, sahip olduklarımız **benliğin uzantısıdır**.",
+     "**Diderot etkisi**: kişiyi tüketim nesneleri arasında **kültürel tutarlılık** sağlamaya yöneltir. Örnek: yeni koltuk alınca perde ve halı da ona uysun diye değiştirilir."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**5. Göreli yoksunluk**"
+   },
+   {
+    "t": "table",
+    "head": [
+     "Mutlak yoksunluk",
+     "Göreli yoksunluk"
+    ],
+    "rows": [
+     [
+      "Beslenme, barınma gibi **temel gereksinimleri** karşılayamamak",
+      "Kendini **başkalarına göre** eksik hissetmek; kaynağı **sosyal karşılaştırma**"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**6. Kendini nesneleştirme**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Kişi bedenini kendi duyumlarına göre değil, **üçüncü şahıs gözüyle** (dışarıdan bakan biri gibi) değerlendirir.",
+     "Yol açabileceği sorunlardan biri: **yeme bozuklukları**."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**7. Kimlik kaynaşımı**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "**Bireysel ve sosyal benlik** birleşir; kişi grubun öteki üyelerini **aile fertleri gibi** görür.",
+     "**Değişmezlik ilkesi**: kaynaşma zaman içinde sürme eğilimindedir. Öteki ilkeler: etkin bireysel öz, kimlik sinerjisi, ilişkisel bağlar."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**8. Kültürel travma**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Topluluğun en çok **kolektif kimliğini** kalıcı biçimde değiştirir.",
+     "**Taşıyıcı gruplar**: travma sürecinin kolektif temsilcisi olan aktörler; yaşananı topluma travma olarak anlatırlar."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**9. Öz belirleme**"
+   },
+   {
+    "t": "table",
+    "head": [
+     "İhtiyaç",
+     "Anlamı"
+    ],
+    "rows": [
+     [
+      "**Özerklik**",
+      "Kendi kararlarını kendisinin verebilmesi"
+     ],
+     [
+      "**Yeterlilik**",
+      "Yapabildiğini, başarabildiğini hissetmesi"
+     ],
+     [
+      "**İlişkili olma**",
+      "Başkalarına bağlı ve ait hissetmesi"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**10. Sosyal kimlik karmaşıklığı**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "İki alt bileşeni: **örtüşüm** (gruplarımızın üyeleri ne kadar aynı kişiler?) ve **benzerlik** (grupların özellikleri ne kadar benziyor?).",
+     "Karmaşıklık arttıkça dış gruplara yönelik **tolerans** da artar."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "**11. Sosyal temas**"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Olumlu temasın dört koşulu: **eşit statü, ortak amaç, iş birliğine dayalı ilişki, otorite desteği**. Gruplar arası **rekabet koşul değildir**.",
+     "**Yayılmacı temas**: dış gruptan arkadaşı olan bir **iç grup üyesini** tanımak bile önyargıyı azaltır. **Doğrudan temasta** kişi kendisi tanışır, **hayali temasta** zihninde canlandırır."
+    ]
+   },
+   {
+    "t": "trap",
+    "text": "**Sert çekirdek** suskunluk sarmalının, **taşıyıcı grup** kültürel travmanın kavramıdır; ikisi birbirinin yanlış şıkkı olarak soruluyor."
+   }
+  ]
  }
 ];
 window.TOPIC_RULES = {
+ "kuram": "Noelle-Neumann suskunluk sarmalı; Lerner adil dünya; Hogg belirsizlik kimlik; Belk genişletilmiş benlik; Stouffer göreli yoksunluk; Fredrickson ve Roberts kendini nesneleştirme; Swann ve Gómez kimlik kaynaşımı; Alexander kültürel travma; Ryan ve Deci öz belirleme; Roccas ve Brewer sosyal kimlik karmaşıklığı; Allport sosyal temas.",
  "temel": "İnsan biyopsikososyotinsel bir varlıktır. Sosyal psikoloji psikoloji ve sosyolojinin birleşme noktasında doğdu; Allport: başkalarının gerçek, hayali veya sembolik varlığından etkilenme. Sembolik etkileşimcilik (Mead, Goffman, Blumer) benliğe, sosyal inşacılık (Berger, Luckmann) gerçekliğin inşasına odaklanır.",
  "dusunce": "Sistem 1 hızlı ve otomatik, Sistem 2 yavaş ve kontrollü. Şema yeni bilginin özümsenmesini etkiler. Heider naif psikoloji; Weiner üç boyut. Tutum ABC; Ajzen niyet; Festinger dışsal gerekçe yoksa tutum değişir.",
  "duygu": "Duygulanım → duygu → duygudurum. Sosyal referans alma: görsel uçurum (Sorce ve ark., 1985). Sara Ahmed: duygular dolaşır, politik ve performatiftir. Utanç benlik, suçluluk davranış, mahcubiyet sosyal kimlik.",

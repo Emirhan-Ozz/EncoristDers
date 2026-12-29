@@ -1,4 +1,4 @@
-"""MPAZ114 Sosyal Psikoloji soru havuzu (250 soru). İlk şık (a=0) doğru cevaptır; build sırasında karıştırılır.
+"""MPAZ114 Sosyal Psikoloji ders notu soruları (250 soru; hocanın 33 çalışma sorusu hoca.py'de). İlk şık (a=0) doğru cevaptır; build sırasında karıştırılır.
 Kaynak: 61 slaytlık ders notu. Senaryo soruları notlardaki kavramların yeni örneklere uygulanmasıdır."""
 
 Q = []

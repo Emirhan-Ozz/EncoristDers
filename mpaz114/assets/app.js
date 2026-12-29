@@ -218,8 +218,8 @@
   function poolOf(type) {
     var seen = [], out = [];
     function add(q, tid) {
-      if (q.type !== type || seen.indexOf(q) !== -1) return;
-      seen.push(q);
+      if (q.type !== type || seen.indexOf(sig(q)) !== -1) return;
+      seen.push(sig(q));
       out.push(copy(q, tid ? { topic: tid } : null));
     }
     Object.keys(TQ).forEach(function (tid) { TQ[tid].forEach(function (q) { add(q, tid); }); });
@@ -300,10 +300,27 @@
     var order = { mc: 0, fill: 1, match: 2, code: 3, open: 4 };
     return picked.sort(function (a, b) { return (order[a.type] - order[b.type]) || (topicIndex(a.topic) - topicIndex(b.topic)); });
   }
+  // Rastgele final (C.sinav): her konudan, by verilirse konunun her alt başlığından n soru; sıra ve şıklar karışır
+  function randomSinav() {
+    var out = [];
+    C.sinav.forEach(function (b) {
+      b.topics.forEach(function (tid) {
+        var say = {};
+        freshFirst(TQ[tid].filter(function (q) { return q.type === 'mc'; })).forEach(function (q) {
+          var g = b.by ? q[b.by] : tid;
+          say[g] = (say[g] || 0) + 1;
+          if (say[g] > b.n) return;
+          var opts = shuffle(q.opts.slice());
+          out.push(copy(q, { topic: tid, opts: opts, a: opts.indexOf(q.opts[q.a]) }));
+        });
+      });
+    });
+    return shuffle(out);
+  }
   TESTS.push({
     id: 'rastgele', group: 'vize', title: C.randomTitle || 'Rastgele test', desc: C.randomDesc || 'Her açılışta farklı sorular.',
-    mode: 'exam', random: true, showTopic: true, count: (C.randomMix || []).length || 10,
-    build: C.randomMix ? randomMixed : function () {
+    mode: 'exam', random: true, showTopic: true, count: C.randomCount || (C.randomMix || []).length || 10,
+    build: C.sinav ? randomSinav : C.randomMix ? randomMixed : function () {
       var nOpen = RX.open || 0;
       if (RX.openMax) nOpen += Math.floor(Math.random() * (RX.openMax - nOpen + 1));
       var qs = pickSpread(poolOf('mc'), (RX.mc || 0) - (nOpen - (RX.open || 0)));
@@ -335,9 +352,9 @@
     });
   }
   TESTS.push({
-    id: 'karisik', group: 'ek', title: 'Karışık 20 soru', desc: 'Konu testlerinden rastgele, anında kontrol.',
+    id: 'karisik', group: 'ek', title: 'Karışık 20 soru', desc: C.finalTopics ? 'Finalde sorulan konulardan rastgele, anında kontrol.' : 'Konu testlerinden rastgele, anında kontrol.',
     mode: 'practice', random: true, showTopic: true, count: 20,
-    build: function () { return freshFirst(poolOf('mc').concat(poolOf('fill'), poolOf('match'), poolOf('open'))).slice(0, 20); }
+    build: function () { return freshFirst(poolOf('mc').concat(poolOf('fill'), poolOf('match'), poolOf('open')).filter(function (q) { return !C.finalTopics || C.finalTopics.indexOf(q.topic) !== -1; })).slice(0, 20); }
   });
 
   TESTS.push({

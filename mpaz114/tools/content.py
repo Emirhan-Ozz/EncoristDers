@@ -1,5 +1,6 @@
 """MPAZ114 Sosyal Psikoloji (Öğr. Gör. Halil Pak) · konu özetleri.
-Kaynak: MPAZ114 kıtalanabilir formattaki ders notu (61 slayt, 10 bölüm). Notta olmayan bilgi eklenmedi."""
+Kaynak: MPAZ114 kıtalanabilir formattaki ders notu (61 slayt, 10 bölüm). Notta olmayan bilgi eklenmedi.
+"kuram" konusu hocanın 33 çalışma sorusundan (hoca.py) çıkarıldı; bağlayan cümleler genel bilgidir."""
 
 T = []
 def topic(id, title, src, *blocks):
@@ -341,7 +342,65 @@ topic('sizo', 'Psikanaliz ve şizoanaliz', 'Bölüm X · slayt 56–60',
     P('**Sosyal psikoloji ve şizoanaliz**: "birey" dediğimiz şey **toplumsal akışların bir kavşağıdır**. LinkedIn\'in "sürekli başarılı ol" beklentisi **molar** bir düzendir; profile "Bugün sadece hayal kuruyorum" yazmak **moleküler** bir hareket, bireysel bir **kaçış çizgisidir**. Bir grubun platformu mizah ve dayanışma alanına çevirmesi ise **kolektif kaçış çizgisidir**.'),
 )
 
+# ----------------------------------------------------------------------- dönem ödevi okumaları (hoca.py)
+topic('kuram', 'Dönem ödevi kuramları', '11 kuram · hocanın 33 çalışma sorusu; aradaki kısa açıklamalar genel bilgi',
+    TIP('Finaldeki 40 sorunun **22\'si** hocanın bu 11 kuramdan hazırladığı 33 sorudan gelecek. 33 sorunun **9\'u** "kim geliştirdi?" diye soruyor: önce şu tabloyu ezberle.'),
+    TB(['Kuram', 'Kim?', 'Tek cümlede'], [
+        ['**Suskunluk sarmalı**', 'Elisabeth **Noelle-Neumann**', 'Dışlanma korkusu, farklı düşüneni susturur'],
+        ['**Adil dünya inancı**', 'Melvin J. **Lerner**', 'Herkesin hak ettiğini elde ettiğine inanma ihtiyacı'],
+        ['**Belirsizlik kimlik**', 'Michael A. **Hogg**', 'Kendimizle ilgili belirsizliği grupla özdeşleşerek azaltırız'],
+        ['**Genişletilmiş benlik**', 'Russell W. **Belk**', 'Sahip olduğumuz varlıklar benliğin uzantısıdır'],
+        ['**Göreli yoksunluk**', 'İlk kez Samuel A. **Stouffer** ve ekibi', 'Yoksunluk duygusu sosyal karşılaştırmadan doğar'],
+        ['**Kendini nesneleştirme**', 'Barbara L. **Fredrickson** ve Tomi-Ann **Roberts** (1997)', 'Kişi bedenine üçüncü şahıs gözüyle bakar'],
+        ['**Kimlik kaynaşımı**', 'William B. **Swann** ve Ángel **Gómez**', 'Bireysel ve sosyal benlik birleşir'],
+        ['**Kültürel travma**', 'Jeffrey C. **Alexander**', 'Travma, topluluğun kolektif kimliğini kalıcı değiştirir'],
+        ['**Öz belirleme**', 'Richard M. **Ryan** ve Edward L. **Deci**', 'Üç temel ihtiyaç: özerklik, yeterlilik, ilişkili olma'],
+        ['**Sosyal kimlik karmaşıklığı**', 'Sonia **Roccas** ve Marilynn B. **Brewer**', 'Karmaşıklık arttıkça dış gruplara tolerans artar'],
+        ['**Sosyal temas**', 'Gordon W. **Allport** (1954)', 'Uygun koşullarda temas önyargıyı azaltır']]),
+    H('1. Suskunluk sarmalı'),
+    UL('Kişi baskın görüşten farklı düşünüyorsa **dışlanma korkusu** yüzünden susar. O sustukça baskın görüş daha güçlü görünür, başkaları da susar: sarmal budur.',
+       '**Sert çekirdek**: baskılara rağmen görüşünü savunmayı sürdüren kişiler.'),
+    H('2. Adil dünya inancı'),
+    UL('İnsanlar **herkesin hak ettiğini elde ettiğine** inanma ihtiyacı duyar. Lerner bunu **temel bir yanılsama** olarak niteler.',
+       'İnancı korumanın **rasyonel** yolu **kurbana yardım etmektir**. Kurbanı suçlamak, değersizleştirmek, adaletsizliği reddetmek ve olayı görmezden gelmek rasyonel değildir.'),
+    H('3. Belirsizlik kimlik'),
+    UL('Kişi "Ben kimim, nasıl davranmalıyım?" belirsizliğini en etkili biçimde **grupla özdeşleşerek** azaltır.',
+       '**Bütünlüğü yüksek grup**: **sınırları iyi tanımlanmıştır**, kimin üye olduğu nettir, üyeler birbirine benzer, bağ güçlüdür, ortak hedef vardır.'),
+    H('4. Genişletilmiş benlik'),
+    UL('Eşyalarımız, sahip olduklarımız **benliğin uzantısıdır**.',
+       '**Diderot etkisi**: kişiyi tüketim nesneleri arasında **kültürel tutarlılık** sağlamaya yöneltir. Örnek: yeni koltuk alınca perde ve halı da ona uysun diye değiştirilir.'),
+    H('5. Göreli yoksunluk'),
+    TB(['Mutlak yoksunluk', 'Göreli yoksunluk'], [
+        ['Beslenme, barınma gibi **temel gereksinimleri** karşılayamamak', 'Kendini **başkalarına göre** eksik hissetmek; kaynağı **sosyal karşılaştırma**']]),
+    H('6. Kendini nesneleştirme'),
+    UL('Kişi bedenini kendi duyumlarına göre değil, **üçüncü şahıs gözüyle** (dışarıdan bakan biri gibi) değerlendirir.',
+       'Yol açabileceği sorunlardan biri: **yeme bozuklukları**.'),
+    H('7. Kimlik kaynaşımı'),
+    UL('**Bireysel ve sosyal benlik** birleşir; kişi grubun öteki üyelerini **aile fertleri gibi** görür.',
+       '**Değişmezlik ilkesi**: kaynaşma zaman içinde sürme eğilimindedir. Öteki ilkeler: etkin bireysel öz, kimlik sinerjisi, ilişkisel bağlar.'),
+    H('8. Kültürel travma'),
+    UL('Topluluğun en çok **kolektif kimliğini** kalıcı biçimde değiştirir.',
+       '**Taşıyıcı gruplar**: travma sürecinin kolektif temsilcisi olan aktörler; yaşananı topluma travma olarak anlatırlar.'),
+    H('9. Öz belirleme'),
+    TB(['İhtiyaç', 'Anlamı'], [
+        ['**Özerklik**', 'Kendi kararlarını kendisinin verebilmesi'],
+        ['**Yeterlilik**', 'Yapabildiğini, başarabildiğini hissetmesi'],
+        ['**İlişkili olma**', 'Başkalarına bağlı ve ait hissetmesi']]),
+    H('10. Sosyal kimlik karmaşıklığı'),
+    UL('İki alt bileşeni: **örtüşüm** (gruplarımızın üyeleri ne kadar aynı kişiler?) ve **benzerlik** (grupların özellikleri ne kadar benziyor?).',
+       'Karmaşıklık arttıkça dış gruplara yönelik **tolerans** da artar.'),
+    H('11. Sosyal temas'),
+    UL('Olumlu temasın dört koşulu: **eşit statü, ortak amaç, iş birliğine dayalı ilişki, otorite desteği**. Gruplar arası **rekabet koşul değildir**.',
+       '**Yayılmacı temas**: dış gruptan arkadaşı olan bir **iç grup üyesini** tanımak bile önyargıyı azaltır. **Doğrudan temasta** kişi kendisi tanışır, **hayali temasta** zihninde canlandırır.'),
+    TRAP('**Sert çekirdek** suskunluk sarmalının, **taşıyıcı grup** kültürel travmanın kavramıdır; ikisi birbirinin yanlış şıkkı olarak soruluyor.'),
+)
+
 TRAPS = [
+    {'t': '**Sert çekirdek** (suskunluk sarmalı) baskıya rağmen konuşur; **taşıyıcı gruplar** (kültürel travma) travmayı topluma anlatır.', 'topic': 'kuram'},
+    {'t': '**Fredrickson ve Roberts** kendini nesneleştirme, **Ryan ve Deci** öz belirleme, **Roccas ve Brewer** sosyal kimlik karmaşıklığı, **Tajfel ve Turner** sosyal kimlik.', 'topic': 'kuram'},
+    {'t': 'Göreli yoksunluğu ilk kullanan **Stouffer** ve ekibidir; şıklardaki Runciman, Gurr ve Crosby değil. **Mutlak** yoksunluk temel gereksinimleri karşılayamamaktır.', 'topic': 'kuram'},
+    {'t': 'Adil dünya inancını korumanın **rasyonel** yolu kurbana **yardım etmektir**; kurbanı suçlamak rasyonel değildir.', 'topic': 'kuram'},
+    {'t': 'Sosyal temasın koşulları: eşit statü, ortak amaç, iş birliği, otorite desteği. **Rekabet** koşul **değildir**.', 'topic': 'kuram'},
     {'t': 'İnsan **biyopsikososyotinsel** bir varlıktır; tinsel boyut dini olabilir ama **zorunlu olarak dini değildir**.', 'topic': 'temel'},
     {'t': 'Allport tanımı: başkalarının **gerçek, hayali veya sembolik** varlığından etkilenme. Sosyal psikoloji psikoloji ile sosyolojinin **birleşme noktasında** doğdu.', 'topic': 'temel'},
     {'t': 'Sosyal gerçekliğin inşası: **dışsallaştırma → nesnelleştirme → içselleştirme** (Berger ve Luckmann).', 'topic': 'temel'},
@@ -365,6 +424,7 @@ TRAPS = [
 ]
 
 TOPIC_RULES = {
+    'kuram': 'Noelle-Neumann suskunluk sarmalı; Lerner adil dünya; Hogg belirsizlik kimlik; Belk genişletilmiş benlik; Stouffer göreli yoksunluk; Fredrickson ve Roberts kendini nesneleştirme; Swann ve Gómez kimlik kaynaşımı; Alexander kültürel travma; Ryan ve Deci öz belirleme; Roccas ve Brewer sosyal kimlik karmaşıklığı; Allport sosyal temas.',
     'temel': 'İnsan biyopsikososyotinsel bir varlıktır. Sosyal psikoloji psikoloji ve sosyolojinin birleşme noktasında doğdu; Allport: başkalarının gerçek, hayali veya sembolik varlığından etkilenme. Sembolik etkileşimcilik (Mead, Goffman, Blumer) benliğe, sosyal inşacılık (Berger, Luckmann) gerçekliğin inşasına odaklanır.',
     'dusunce': 'Sistem 1 hızlı ve otomatik, Sistem 2 yavaş ve kontrollü. Şema yeni bilginin özümsenmesini etkiler. Heider naif psikoloji; Weiner üç boyut. Tutum ABC; Ajzen niyet; Festinger dışsal gerekçe yoksa tutum değişir.',
     'duygu': 'Duygulanım → duygu → duygudurum. Sosyal referans alma: görsel uçurum (Sorce ve ark., 1985). Sara Ahmed: duygular dolaşır, politik ve performatiftir. Utanç benlik, suçluluk davranış, mahcubiyet sosyal kimlik.',

@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from content import T as TOPICS, TRAPS, TOPIC_RULES
 import qs
+from hoca import HOCA, KURAM
 
 bad = 0
 def err(*a):
@@ -70,6 +71,14 @@ def shuffled(d, seed):
         d['choices'] = ch
     return d
 
+# Final (hocanın duyurusu): 40 sorunun 22'si 33 çalışma sorusundan, 18'i ders notunun 5-10. bölümlerinden
+NOT = ['benlik', 'iliski', 'cinsiyet', 'tuketim', 'ruh', 'sizo']
+YOK = ['temel', 'dusunce', 'duygu', 'davranis']
+for t in TOPICS:
+    if t['id'] in YOK: t['blocks'].insert(0, {'t': 'low', 'text': '**Finalde bu bölümden soru yok.** Hoca ders notlarından yalnız 5–10. bölümleri sorumlu tuttu.'})
+TRAPS.sort(key=lambda x: x['topic'] in YOK)
+qs.Q += HOCA
+
 seen = Counter(q['q'] for q in qs.Q)
 for k, v in seen.items():
     if v > 1: err('aynı soru %d kez: %s' % (v, k[:70]))
@@ -81,47 +90,59 @@ for n, d in enumerate(qs.Q):
     TQ[d['topic']].append({k: v for k, v in s.items() if k != 'chk'})
 assert set(TQ) == set(tids)
 total = sum(len(v) for v in TQ.values())
-if total != 250: err('havuz %d soru, 250 olmalı' % total)
+if total != 283: err('havuz %d soru, 283 olmalı' % total)
+if len(HOCA) != 33 or set(Counter(q['alt'] for q in HOCA).values()) != {3} or len(KURAM) != 11: err('33 çalışma sorusu, 11 kuram × 3 olmalı')
 
-# ---------------- 8 deneme × 25 soru: her konudan karışık sırayla dağıt, ortak soru yok
+# ---------------- 6 deneme × 40 soru: 11 kuramdan ikişer (22) + 6 bölümden üçer (18), sıra ve şıklar karışık
 rng = random.Random(114)
-deck = [q for t in tids for q in TQ[t] if q['type'] == 'match']   # önce eşleştirmeler: her denemeye en az 1
-rng.shuffle(deck)
-for t in tids:
-    qq = [q for q in TQ[t] if q['type'] == 'mc']; rng.shuffle(qq); deck += qq
+def hoca_sec(seed):   # 33 soru üçe bölünür (her parçada her kuramdan 1 soru), her deneme iki parça alır
+    r, parca = random.Random(seed), [[], [], []]
+    for k in KURAM:
+        uc = [q for q in HOCA if q['alt'] == k]; r.shuffle(uc)
+        for p, q in zip(parca, uc): p.append(q)
+    return [parca[0] + parca[1], parca[2] + parca[0], parca[1] + parca[2]]
 N = 6
-DEN = [[] for _ in range(N)]
-for i, q in enumerate(deck[:N * 40]): DEN[i % N].append(q)
-for k in range(N):
-    rng.shuffle(DEN[k])
-    # eşleştirmeleri sona al (sınav akışı)
-    DEN[k].sort(key=lambda q: q['type'] == 'match')
-ids = [id(q) for den in DEN for q in den]
-if len(ids) != len(set(ids)): err('denemeler arasında ortak soru var')
-EXAMS = [{'id': 'deneme%d' % (k + 1), 'title': 'Deneme sınavı %d' % (k + 1), 'group': 'vize', 'mode': 'exam', 'featured': k == 0,
-          'desc': '%d soru · 100 puan; 10 bölümün hepsinden. Diğer denemelerle ortak soru yok.' % len(DEN[k]), 'questions': DEN[k]} for k in range(N)]
+DEN = hoca_sec(1) + hoca_sec(2)
+DEN = [[shuffled(q, 1000 * (k + 1) + HOCA.index(q)) for q in d] for k, d in enumerate(DEN)]
+for t in NOT:
+    qq = [q for q in TQ[t] if q['type'] == 'mc']; rng.shuffle(qq)
+    for k in range(N): DEN[k] += [dict(q) for q in qq[k * 3:k * 3 + 3]]
+for d in DEN: rng.shuffle(d)
+for k, d in enumerate(DEN):
+    c = Counter(q['topic'] for q in d)
+    if c != Counter(dict({t: 3 for t in NOT}, kuram=22)): err('deneme dağılımı', k + 1, dict(c))
+    if len({q['q'] for q in d}) != 40: err('denemede tekrar', k + 1)
+c = Counter(q['q'] for d in DEN for q in d)
+if any(c[q['q']] != 4 for q in HOCA): err('çalışma soruları denemelere eşit dağılmadı')
+if any(c[q['q']] > 1 for t in NOT for q in TQ[t]): err('ders notu sorusu iki denemede')
+HOCA33 = [shuffled(q, 500 + i * 31) for i, q in enumerate(HOCA)]
+rng.shuffle(HOCA33)
+EXAMS = [{'id': 'hoca33', 'title': 'Hocanın 33 çalışma sorusu', 'group': 'hoca', 'mode': 'practice', 'featured': True,
+          'desc': 'Finaldeki 40 sorunun 22\'si bunlardan çıkacak. Sorular ve şıklar karışık sırada.', 'questions': HOCA33}]
+EXAMS += [{'id': 'final%d' % (k + 1), 'title': 'Final denemesi %d' % (k + 1), 'group': 'vize', 'mode': 'exam', 'featured': k == 0,
+           'desc': '22 soru hocanın çalışma sorularından, 18 soru ders notundan (Bölüm 5–10).', 'questions': DEN[k]} for k in range(N)]
 
 course = {
     'id': 'mpaz114', 'lang': 'none', 'storeKey': 'mpaz114-best', 'themeKey': 'mpaz114-theme',
     'points': {'mc': 2.5, 'match': 2.5},
-    'randomMix': ['mc'] * 38 + ['match'] * 2,
+    'sinav': [{'topics': ['kuram'], 'by': 'alt', 'n': 2}, {'topics': NOT, 'n': 3}], 'randomCount': 40, 'finalTopics': ['kuram'] + NOT,
     'randomTitle': 'Rastgele deneme (40 soru)',
-    'randomDesc': '250 soruluk havuzdan; 10 bölüme yayılır, az gördüğün sorular önce gelir.',
+    'randomDesc': 'Her açılışta yeni sınav: 22 + 18 soru, şıklar da karışır. Az gördüğün sorular önce gelir.',
     'examGroupTitle': 'Final denemeleri (40 soru · 100 puan)',
     'reviewTitle': 'Sosyal Psikoloji',
-    'reviewLead': 'Ders notunun 10 bölümü: temel kavramlar, düşünceler, duygular, davranışlar, benlik, romantik ilişkiler, cinsiyet, tüketim, ruh sağlığı ve şizoanaliz. Kaynak hocanın 61 slaytlık notu; notta olmayan bilgi eklenmedi.',
-    'testLead': 'Toplam **%d soruluk havuz**. Önce **6 final denemesini** çöz (40\'ar soru, ortak soru yok), sonra **rastgele deneme** ile karışık tekrar yap. Konu testleri her bölümün bütün sorularını içerir.' % total,
-    'formatTitle': 'Sınav formatı (varsayım)',
-    'formatNote': 'Final formatı açıklanmadı. Burada 40 soru × 2,5 puan = 100 puan varsayıldı; sorular çoktan seçmeli ve birkaç eşleştirme.',
-    'hocaLink': {'href': '#test/deneme1', 'text': 'Deneme sınavı 1\'i çöz →'},
-    'hocaTitle': 'Ders notu',
-    'hocaNote': 'MPAZ114 Sosyal Psikoloji, Öğr. Gör. Halil Pak (61 slayt, 10 bölüm).',
+    'reviewLead': 'Finalde sorulacaklar: **dönem ödevi kuramları** (11. konu) ve ders notunun **5–10. bölümleri** (benlik, romantik ilişkiler, cinsiyet, tüketim, ruh sağlığı, şizoanaliz). İlk dört bölüm finalde yok, notları duruyor.',
+    'testLead': 'Önce **hocanın 33 çalışma sorusunu** çöz, sonra **final denemelerine** geç: her biri gerçek dağılımla 22 çalışma sorusu + 18 ders notu sorusu. İlk dört konu testi finalde sorulmayan bölümlerden.',
+    'formatTitle': 'Sınav formatı',
+    'formatNote': 'Kaynak: hocanın çalışma soruları dosyası. Sınavda şıkların sırası değişebilir, harfi değil cevabı öğren. Her sorunun 2,5 puan olması bizim varsayımımız.',
+    'hocaLink': {'href': '#test/hoca33', 'text': 'Hocanın 33 çalışma sorusunu çöz →'},
+    'hocaTitle': 'Hocanın çalışma soruları',
+    'hocaNote': 'Öğr. Gör. Halil Pak\'ın dönem ödevi okumalarından hazırladığı sorular. Her soru anında kontrol edilir.',
     'trapsLead': 'Testlerde en çok karıştırılan noktalar.',
 }
 EXAM_FORMAT = [
-    {'range': '≈38 soru', 'what': 'Çoktan seçmeli (5 şık)', 'big': '95', 'small': 'puan'},
-    {'range': '≈2 soru', 'what': 'Eşleştirme', 'big': '5', 'small': 'puan'},
-    {'range': 'Toplam', 'what': '40 soru · varsayım', 'big': '40', 'small': 'soru'},
+    {'range': '22 soru', 'what': 'Hocanın 33 çalışma sorusundan', 'big': '55', 'small': 'puan'},
+    {'range': '18 soru', 'what': 'Ders notundan, Bölüm 5–10', 'big': '45', 'small': 'puan'},
+    {'range': 'Toplam', 'what': 'Çoktan seçmeli (5 şık)', 'big': '40', 'small': 'soru'},
 ]
 J = lambda x: json.dumps(x, ensure_ascii=False, indent=1)
 dest = os.path.join(HERE, '..')
@@ -133,5 +154,5 @@ open(os.path.join(dest, 'questions.js'), 'w', encoding='utf8').write(
     '/* MPAZ114 test soruları. tools/build.py ile üretildi. */\nwindow.EXAMS = ' + J(EXAMS) + ';\nwindow.TOPIC_QUESTIONS = ' + J(TQ) + ';\nwindow.EXTRA_CODE = [];\n')
 print('hata', bad, '| toplam', total, '| konu', {t: len(TQ[t]) for t in tids}, '| tür', Counter(q['type'] for v in TQ.values() for q in v),
       '| doğru şık', Counter(q['a'] for v in TQ.values() for q in v if q['type'] == 'mc'),
-      '| deneme', [len(d) for d in DEN], '| deneme eşleştirme', [sum(q['type'] == 'match' for q in d) for d in DEN])
+      '| deneme', [len(d) for d in DEN], '| deneme doğru şık', [dict(sorted(Counter(q['a'] for q in d).items())) for d in DEN])
 sys.exit(1 if bad else 0)

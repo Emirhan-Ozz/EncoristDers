@@ -57,6 +57,12 @@
 - **Ana sayfadaki "Şansına soru":** soruları derslerin kendi dosyalarından okur; kök `index.html`'deki `KAYNAK` listesine yeni dersin soru dosyasını ekle. Aramadaki deneme listesi de aynı betiğin sonunda.
 - **Tarayıcı kayıtları:** `encorist-tema` (ana sayfa teması), `encorist-odak` (Tek tek modu), `encorist-seri` (en iyi seri). Test sonuçları ve yanlışlar eskisi gibi her sitenin kendi kaydında.
 
+## MPAZ114 finali (29 Aralık 2026)
+- **Sınav biçimi (hocanın PDF'i):** 40 soru; 22'si hocanın 33 çalışma sorusundan (11 kuram × 3), 18'i ders notunun 5–10. bölümlerinden. Şıkların sırası değişebilir. Soru başına 2,5 puan bizim varsayımımız.
+- **`mpaz114/tools/hoca.py`:** 33 soru, şık ve doğru harf PDF ile aynı; açıklamalar bizim. `qs.py` ders notu soruları (250), `content.py` anlatım, `python3 build.py` üretir ve dağılımı denetler. Sonra `mpaz114/index.html`'de `?v=` artır.
+- **Denemeler `final1`–`final6`:** her kuramdan 2, 5–10. bölümlerin her birinden 3 soru. Çalışma soruları denemelerde tekrar eder (her biri 4 denemede, şık sırası farklı), ders notu soruları etmez. Eski `deneme1`–`deneme6` kaldırıldı, adları panel için `dedem/adlar.js`'te "(eski)".
+- 1–4. bölümler finalde yok: notları ve konu testleri duruyor, denemelere ve "Karışık 20 soru"ya girmiyor.
+
 ## MBP205 sadeleştirme (26 Aralık 2026)
 - Dört sekme var: **ÖNEMLİ** (`#onemli`, açılış sayfası: tahtadaki 8 final başlığı), **Konular** (`#tekrar` ayrıntılı, `#ozet` kısa özet), **Yazılı prova**, **Test**. Konular açılır başlıklardır.
 - **Final biçimi (29 Aralık, Emirhan; kesin değil):** 20 puan tasarım deseni (5 desenden 1'i; ne olduğu, ne yaptığı, nerede kullanıldığı), 40 puan tanım, 40 puan kod yazma. Desenlerden ve Spring'den kod çıkmaz, tanım çıkar. Kodda puanın çoğu anahtar kelimeden gelir (vizede kalıtım sorusu 15 puan: `extends` 10, içerik 5).
