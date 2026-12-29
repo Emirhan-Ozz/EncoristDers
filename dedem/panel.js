@@ -4,7 +4,7 @@
   var YEREL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var SUNUCU = YEREL ? 'http://127.0.0.1:8787' : 'https://encorist-takip.debateastranger.workers.dev';
   var ANAHTAR = 'encorist-panel', kok = document.getElementById('kok'), onay = document.getElementById('onay'), ipucu = document.getElementById('ipucu');
-  var DERS = { ana: 'Ana sayfa', bnk297: 'Finansal Okuryazarlık', ger101: 'Almanca', mbp193: 'Programlama Temelleri', mbp203: 'Veri Tabanı', mbp205: 'Java', mbp207: 'Python', mbp221: 'Mobil', mbp251: 'Yapay Zeka', misg101: 'İSG', mmat113: 'Matematik', mpaz114: 'Sosyal Psikoloji', mtoi225: 'Girişimcilik' };
+  var DERS = { ana: 'Ana sayfa', bnk297: 'Finansal Okuryazarlık', ger101: 'Almanca', mbp191: 'Web Tasarımı', mbp193: 'Programlama Temelleri', mbp203: 'Veri Tabanı', mbp205: 'Java', mbp207: 'Python', mbp221: 'Mobil', mbp251: 'Yapay Zeka', misg101: 'İSG', mmat113: 'Matematik', mpaz114: 'Sosyal Psikoloji', mtoi225: 'Girişimcilik' };
   var TUR = { giris: 'Siteyi açtı', sayfa: 'Sayfa açtı', sure: 'Çalıştı', test: 'Test açtı', cevap: 'Soru cevapladı', sonuc: 'Test bitirdi', nerdhouse: 'NerdHouse’a girdi', dugme: 'Düğmeye bastı', baglanti: 'Dış bağlantı' };
   var D = { gun: 7, sekme: 'genel', kisi: null, veri: null, tur: '', ders: '', akis: [], son: false }, istek = 0;
 

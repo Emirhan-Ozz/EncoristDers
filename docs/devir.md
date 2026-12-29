@@ -63,6 +63,14 @@
 - **Denemeler `final1`–`final6`:** her kuramdan 2, 5–10. bölümlerin her birinden 3 soru. Çalışma soruları denemelerde tekrar eder (her biri 4 denemede, şık sırası farklı), ders notu soruları etmez. Eski `deneme1`–`deneme6` kaldırıldı, adları panel için `dedem/adlar.js`'te "(eski)".
 - 1–4. bölümler finalde yok: notları ve konu testleri duruyor, denemelere ve "Karışık 20 soru"ya girmiyor.
 
+## MBP191 (29 Aralık 2026)
+- **Sınav uygulamalı:** hoca ölçülü bir şablon verir, öğrenci navbar, menü ve footer'ı olan, telefona uyan basit bir site yazar. Sınav tarihi bilinmiyor; öğrenilince `index.html`'de `EXAMS`'e satır eklenir, karttaki "Tarihi bekleniyor" değişir ve kart tarih sırasına taşınır. Çoktan seçmeli test bilerek yok.
+- **`mbp191/sablon.js`** 6 hazır denemeyi (`deneme1` hocanın örnek şablonu) ve rastgele şablonları tek üreticiden kurar: HTML, CSS, ölçü çizgileri, puanlama. Puan dağılımı (10 iskelet, 15 navbar, 15 banner, 25 kartlar, 10 alt bölüm, 10 footer, 15 telefon) bizim varsayımımız.
+- **`mbp191/denetle.js`** yazılan sayfayı 1200 ve 375 piksellik gizli çerçevede ölçer. Sınıf adına değil ölçüye ve yazıya bakar; float ya da grid ile yazılan sayfa da tam puan alır. Çerçeveler `sandbox` içinde, yazılan betik çalışmaz.
+- Konular `tools/content.py`, 24 parça çalışması `tools/gorevler.py`, resimler `tools/resim.py` (hepsi çizim; hocanın dosyaları repoda yok).
+- **Sıra:** `python3 mbp191/tools/build.py`, sonra `node mbp191/tools/denetle.mjs` (Playwright; bütün çözümler, bozuk hâlleri ve 90 rastgele şablon; "hata: 0" olmalı). Canlı örnek değiştiyse betik `yukseklik.json`'u yeniler, build bir kez daha çalıştırılır. Sonra `mbp191/index.html`'de `?v=` artır.
+- Kayıtlar: `mbp191-best` (deneme puanları, `g-…` biten çalışmalar), `mbp191-kod` (yazılan kodlar, yarım kalan rastgele şablon).
+
 ## MBP205 sadeleştirme (26 Aralık 2026)
 - Dört sekme var: **ÖNEMLİ** (`#onemli`, açılış sayfası: tahtadaki 8 final başlığı), **Konular** (`#tekrar` ayrıntılı, `#ozet` kısa özet), **Yazılı prova**, **Test**. Konular açılır başlıklardır.
 - **Final biçimi (29 Aralık, Emirhan; kesin değil):** 20 puan tasarım deseni (5 desenden 1'i; ne olduğu, ne yaptığı, nerede kullanıldığı), 40 puan tanım, 40 puan kod yazma. Desenlerden ve Spring'den kod çıkmaz, tanım çıkar. Kodda puanın çoğu anahtar kelimeden gelir (vizede kalıtım sorusu 15 puan: `extends` 10, içerik 5).

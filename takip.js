@@ -103,10 +103,10 @@
     var out = [];
     function koy(d, tur, v) { out.push({ id: no(), ders: d, tur: tur, v: v }); }
     function puanlar(d, tur, p) { var k = Object.keys(p); for (var i = 0; i < k.length; i += 100) { var x = {}; k.slice(i, i + 100).forEach(function (a) { x[a] = p[a]; }); koy(d, tur, { p: x }); } }
-    var D = { bnk297: 'bnk297-best', ger101: 'ger101-best', mbp193: 'mbp193-best', mbp203: 'mbp203-best', mbp205: 'mbp205-best', mbp207: 'pythonvize-best', mbp221: 'mbp221-best', misg101: 'misg101-best', mmat113: 'mmat113-best', mpaz114: 'mpaz114-best', mtoi225: 'mtoi225-best' };
+    var D = { bnk297: 'bnk297-best', ger101: 'ger101-best', mbp191: 'mbp191-best', mbp193: 'mbp193-best', mbp203: 'mbp203-best', mbp205: 'mbp205-best', mbp207: 'pythonvize-best', mbp221: 'mbp221-best', misg101: 'misg101-best', mmat113: 'mmat113-best', mpaz114: 'mpaz114-best', mtoi225: 'mtoi225-best' };
     Object.keys(D).forEach(function (d) {
       var b = nesne(D[d]), p = {}, g = {};
-      Object.keys(b).forEach(function (k) { if (typeof b[k] === 'number') (d === 'mbp193' && /^g-/.test(k) ? g : p)[k] = b[k]; });
+      Object.keys(b).forEach(function (k) { if (typeof b[k] === 'number') (/^mbp19[13]$/.test(d) && /^g-/.test(k) ? g : p)[k] = b[k]; });
       if (d === 'mbp205') { var y = nesne('mbp205-yazili'); Object.keys(y).forEach(function (k) { if (/^best100:/.test(k)) p['yazili:' + k.slice(8)] = y[k]; }); }
       if (d === 'mbp207') { var r = nesne('mbp207-prova'); Object.keys(r).forEach(function (k) { if (/^res:/.test(k) && r[k] && r[k][1]) p['prova:' + k.slice(4)] = Math.round(100 * r[k][0] / r[k][1]); }); }
       puanlar(d, 'puan', p); puanlar(d, 'gorev', g);

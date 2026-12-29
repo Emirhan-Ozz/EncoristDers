@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Reddit+Mono:wght@400..700&family=Reddit+Sans:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=HouseNrdDnizEmha&display=swap">
-<link rel="stylesheet" href="tema.css?v=20261231c">
+<link rel="stylesheet" href="tema.css?v=20261231g">
 <script src="gecis.js?v=20261227a"></script>
 <style>
   /* Renkler, yazı tipleri ve ders motifleri tema.css'te. Bir kart ya da satır data-ders="kod" alınca kendi tonuna geçer. */
@@ -281,7 +281,7 @@
   .stats li{padding:6px 14px; border-radius:10px; font-size:.95rem; color:var(--muted); background:var(--surface-2)}
   .stats b{color:var(--text); margin-right:6px}
   .more{margin-top:58px}
-  .ql-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .ql-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
   .ql{background:var(--surface); border-radius:20px; padding:18px 20px 14px}
   .ql-h{display:flex; align-items:center; gap:11px; margin:0 0 8px; font:500 1rem var(--mono); color:var(--accent)}
   .ql-h i{width:34px; height:34px; border-radius:10px; background:var(--kapak); display:grid; place-items:center}
@@ -303,7 +303,8 @@
   .steps b{display:block; font-weight:600}
 
   /* ---------- tablet ve telefon ---------- */
-  @media (max-width:1180px){ .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} .grid.ready a.card:nth-child(-n+2){grid-column:auto} }
+  .grid.ready a.card:last-child:nth-child(4n+3){grid-column:1/-1; height:250px} /* son satırda tek kalan kart boşluk bırakmasın */
+  @media (max-width:1180px){ .grid.ready a.card:last-child:nth-child(odd){grid-column:1/-1; height:350px} .grid.ready{grid-template-columns:repeat(2,minmax(0,1fr))} .grid.ready a.card:nth-child(-n+2){grid-column:auto} }
   @media (max-width:980px){
     .week{display:flex; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:22px; margin-inline:calc(clamp(22px,4vw,60px) * -1); padding:4px clamp(22px,4vw,60px) 6px; scrollbar-width:none} .week::-webkit-scrollbar{display:none}
     .week li{flex:none; min-width:112px; scroll-snap-align:start} .week li.bos{display:none} }
@@ -324,7 +325,7 @@
     .grid.ready{grid-template-columns:minmax(0,1fr); gap:12px}
     /* telefonda kart içeriğine göre uzar */
     .grid.ready .face{padding:20px 22px}
-    .grid.ready a.card{height:auto}
+    .grid.ready a.card, .grid.ready a.card:last-child:nth-child(n){height:auto}
     .grid.ready .flip, .grid.ready .front{position:relative; inset:auto}
     .grid.ready a.card.hov .flip{inset:auto}
     .grid.ready a.card:nth-child(-n+2) .front{background:radial-gradient(circle 150px at calc(100% - 84px) 78px,var(--kapak-2) calc(100% - 1px),transparent),var(--kapak)}
@@ -407,6 +408,7 @@
                 <span style="--c:#35b3bd"><em>MMAT113</em>Matematik I<small>300 soru · 15 test</small></span>
                 <span style="--c:#4fb98a"><em>BNK297</em>Finansal Okuryazarlık<small>200 soru · 8 deneme</small></span>
                 <span style="--c:#e5a06c"><em>MBP193</em>Programlama Temelleri<small>63 uygulama · 15 sınav</small></span>
+                <span style="--c:#d9c04a"><em>MBP191</em>Web Tasarımı<small>6 şablon · 24 çalışma</small></span>
                 <span style="--c:#f0a58f"><em>MTOI225</em>Girişimcilik<small>200 soru · 8 deneme</small></span>
                 <span style="--c:#8a90a2"><em>+4</em>Diğer dersler<small>Yakında</small></span>
               </div>
@@ -587,6 +589,12 @@
         <a href="mbp193/#tekrar/for">for döngüsü<span>→</span></a>
         <a href="mbp193/#tekrar/dizi">Diziler<span>→</span></a>
       </div>
+      <div class="ql" data-ders="mbp191"><p class="ql-h"><i></i>MBP191</p>
+        <a href="mbp191/#test/deneme1">Hocanın örnek şablonu<span>→</span></a>
+        <a href="mbp191/#test/g-navbar">Navbar ve menü<span>→</span></a>
+        <a href="mbp191/#tekrar/flex">Flexbox<span>→</span></a>
+        <a href="mbp191/#tekrar/responsive">Telefona uyum<span>→</span></a>
+      </div>
       <div class="ql" data-ders="mtoi225"><p class="ql-h"><i></i>MTOI225</p>
         <a href="mtoi225/#test/deneme1">Final denemesi 1<span>→</span></a>
         <a href="mtoi225/#tekrar/kanvas">Yalın Kanvas<span>→</span></a>
@@ -596,6 +604,7 @@
     </div>
     <div class="duo">
       <div class="panel"><h2 class="sec">Son eklenenler</h2><ol class="tl">
+        <li data-ders="mbp191"><b>MBP191 · Web Tasarımının Temelleri finali</b><span>Yeni site: sekiz sunumdan 12 HTML ve CSS konusu, sayfada yazılıp yanında görünen kod editörü, ölçülü şablondan site yazdıran 6 deneme ve rastgele şablon, ipuçlu 24 parça çalışması.</span></li>
         <li data-ders="mpaz114"><b>MPAZ114 · Hocanın 33 çalışma sorusu</b><span>Finaldeki 40 sorunun 22’si bu sorulardan gelecek: 33 soru açıklamalarıyla eklendi, 11 kuramın özeti yazıldı, 6 final denemesi hocanın dağılımına göre yenilendi (22 çalışma sorusu + 18 ders notu sorusu).</span></li>
         <li data-ders="mbp193"><b>MBP193 · Programlama Temelleri finali</b><span>Yeni site: dört sunumdan 12 C# konusu, sayfada yazılıp çalıştırılan kod editörü, ipuçlu ve çözümlü 63 küçük uygulama, 20-40-40 puanlık 15 uygulama sınavı ve rastgele sınav.</span></li>
         <li data-ders="mmat113"><b>MMAT113 · Matematik I finali</b><span>Yeni site: haftalık plandaki bütün konular formül ve çözümlü örnekle anlatıldı; 300 soruluk havuzdan her seferinde yeni 20 soruluk test, hazır 15 test, parabol ve birim çember çizimi.</span></li>
@@ -838,6 +847,29 @@
         </div>
       </div>
     </a>
+    <a class="card" data-ders="mbp191" href="mbp191/" aria-label="MBP191 Web Tasarımının Temelleri final sitesini aç">
+      <div class="flip">
+        <div class="face front">
+          <span class="tag">MBP191</span>
+          <h2>Web Tasarımının Temelleri<small>Tarihi bekleniyor</small></h2>
+          <p>HTML ve CSS özeti, sayfada site yazma, ölçülü şablon denemeleri.</p>
+          <span class="prog" data-prog="MBP191" hidden></span>
+          <span class="hint ready-pill">Hazır →</span>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <span class="wm">CSS</span>
+          <div class="ui-bar"><i class="on">Sınav ve Uygulama</i><i>Konu Özeti</i></div>
+          <div class="ui-body">
+            <span class="b-title sm">MBP191 · Web Tasarımının Temelleri</span>
+            <div class="code2"><span class="k">nav</span> {
+    <span class="t">height</span>: <span class="n">70px</span>;
+    <span class="t">display</span>: <span class="s">flex</span>;
+}</div>
+            <span class="go">Siteyi aç →</span>
+          </div>
+        </div>
+      </div>
+    </a>
     </div>
     <h2 class="sec gap">Hazırlanıyor</h2>
     <div class="grid soon-grid">
@@ -956,7 +988,7 @@
 })();
 </script>
 <script src="gezin.js?v=20261226a"></script>
-<script src="takip.js?v=20261231f"></script><script src="bildirim.js?v=20261231f"></script>
+<script src="takip.js?v=20261231g"></script><script src="bildirim.js?v=20261231f"></script>
 <script src="kit.js?v=20261231c"></script>
 <script src="pano.js?v=20261227a"></script>
 <script>
@@ -1261,9 +1293,9 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     var D = function(k, n, ad, on){ var o = []; for (var i = 1; i <= n; i++) o.push({ k:k, t:ad+' '+i, h:k.toLowerCase()+'/#test/'+on+i }); return o; };
     StudyKit.init({ accent:'var(--accent)', placeholder:'Ders, sınav ya da deneme ara', ustte:true, index:function(){
       return EXAMS.map(function(e){ return { k:e.code, t:e.name, s:longDate(e)+(LINK[e.code] ? '' : ' · site hazırlanıyor'), h:LINK[e.code] || '#final' }; })
-        .concat(D('MPAZ114',6,'Sosyal Psikoloji deneme','final'), D('MTOI225',8,'Girişimcilik deneme','deneme'), D('BNK297',8,'Finansal Okuryazarlık deneme','deneme'), D('MMAT113',15,'Matematik test','test'), D('MBP193',10,'Programlama uygulama sınavı','deneme'), D('MBP193',5,'Programlama slayt denemesi','slayt'), D('MISG101',3,'İş Güvenliği final denemesi','deneme'), D('GER101',6,'Almanca deneme final','final'), D('GER101',7,'Almanca Test Lektion','tl'),
+        .concat(D('MPAZ114',6,'Sosyal Psikoloji deneme','final'), D('MTOI225',8,'Girişimcilik deneme','deneme'), D('BNK297',8,'Finansal Okuryazarlık deneme','deneme'), D('MMAT113',15,'Matematik test','test'), D('MBP193',10,'Programlama uygulama sınavı','deneme'), D('MBP193',5,'Programlama slayt denemesi','slayt'), D('MBP191',6,'Web tasarımı şablon denemesi','deneme'), D('MISG101',3,'İş Güvenliği final denemesi','deneme'), D('GER101',6,'Almanca deneme final','final'), D('GER101',7,'Almanca Test Lektion','tl'),
           D('MBP207',3,'Python bütün dönem deneme','fin-genel-'), D('MBP207',3,'Python vize sonrası deneme','fin-sonra-'), D('MBP207',3,'Python Kahoot + karma deneme','fin-karma-'), D('MBP207',6,'Python Kahoot','k'),
-          [{ k:'MPAZ114', t:'Sosyal Psikoloji: hocanın 33 çalışma sorusu', h:'mpaz114/#test/hoca33' }, { k:'GER101', t:'Almanca fiil çekimleri ve Perfekt', h:'ger101/#cekimler' }, { k:'GER101', t:'Almanca kelimeler ve artikeller', h:'ger101/#kelimeler' }, { k:'GER101', t:'Almanca artikel oyunu', h:'ger101/#oyun/artikel' }, { k:'MMAT113', t:'Matematik: havuzdan yeni 20 soruluk test', h:'mmat113/#test/rastgele' }, { k:'MBP193', t:'C# kod editörü ve 63 uygulama', h:'mbp193/#test' }],
+          [{ k:'MPAZ114', t:'Sosyal Psikoloji: hocanın 33 çalışma sorusu', h:'mpaz114/#test/hoca33' }, { k:'GER101', t:'Almanca fiil çekimleri ve Perfekt', h:'ger101/#cekimler' }, { k:'GER101', t:'Almanca kelimeler ve artikeller', h:'ger101/#kelimeler' }, { k:'GER101', t:'Almanca artikel oyunu', h:'ger101/#oyun/artikel' }, { k:'MMAT113', t:'Matematik: havuzdan yeni 20 soruluk test', h:'mmat113/#test/rastgele' }, { k:'MBP193', t:'C# kod editörü ve 63 uygulama', h:'mbp193/#test' }, { k:'MBP191', t:'Web Tasarımının Temelleri', h:'mbp191/' }, { k:'MBP191', t:'HTML ve CSS editörü, 24 parça çalışması', h:'mbp191/#test' }],
           ['mpaz114','mtoi225','bnk297','mmat113','misg101','mbp207','ger101'].map(function(d){ var k = d.toUpperCase(); return { k:k, t:EXAMS[sira(k)].name+' yanlışlarım', h:d+'/#test/yanlislar' }; }));
     } });
   }
@@ -1279,6 +1311,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     MPAZ114: function(){ return tests('mpaz114-best', /^(final\d|hoca33|konu-)/, 18); },
     MTOI225: function(){ return tests('mtoi225-best', /^(deneme|konu-)/, 18); },
     MBP193: function(){ var d = Object.keys(get('mbp193-best')).filter(function(x){ return x.indexOf('g-') === 0; }).length; return d && [d+'/63 uygulama çözüldü', d/63]; },
+    MBP191: function(){ var d = Object.keys(get('mbp191-best')).filter(function(x){ return x.indexOf('g-') === 0; }).length; return d && [d+'/24 çalışma tamam', d/24]; },
     MMAT113: function(){ return tests('mmat113-best', /^(test|konu-)/, 25); },
     BNK297: function(){ return tests('bnk297-best', /^(deneme|konu-)/, 21); },
     MISG101: function(){ return tests('misg101-best', /^(?!rastgele)/, 16); },
