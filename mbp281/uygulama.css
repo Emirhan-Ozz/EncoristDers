@@ -73,7 +73,7 @@
 .uyg-l a.ck span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
 
 @media (max-width: 760px) {
-  .gorev-ic { grid-template-columns: 1fr; }
+  .gorev-ic { grid-template-columns: minmax(0, 1fr); }
   .gorev { padding-left: 16px; padding-right: 16px; } .gorev-bas h1, .gorev-bas h2 { font-size: 1.2rem; }
   .gorev-ed, .kodk.acik { margin-left: -6px; margin-right: -6px; }
   .ide-kod { font-size: 16px; } /* iOS odakta yakınlaştırmasın */
@@ -130,3 +130,4 @@ pre.code.tam > span { display: block; min-width: max-content; padding: 0 16px; }
 
 @media (max-width: 1000px) { .den-iz { grid-template-columns: minmax(0, 1fr); } .den-sag { position: static; } .onz-ic { max-height: none; } }
 @media (max-width: 760px) { .alan-ed { margin: 0 -6px; } .genis-y { display: none; } .mod button { padding: 10px 14px; } .progress.sinav-alt { flex-wrap: nowrap; gap: 8px; } .sinav-alt .btn, .sinav-alt .ide-duz { white-space: nowrap; } #sbYaz { font-size: .84rem; line-height: 1.3; } .sinav-alt .ide-duz { padding: 9px 10px; font-size: .84rem; } .sinav-alt .btn { padding-inline: 13px; } }
+.siradaki .btn-link { white-space: normal; } /* uzun ad telefonda taşmasın */

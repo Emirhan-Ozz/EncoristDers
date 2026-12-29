@@ -108,3 +108,4 @@
   html.kagitta .kagit { position: static; }
   html.kagitta .kagit * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.siradaki .btn-link { white-space: normal; } /* uzun ad telefonda taşmasın */
