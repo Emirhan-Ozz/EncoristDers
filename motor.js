@@ -1,6 +1,7 @@
-/* Ortak ders motoru: Genel Tekrar + Test. Kullananlar: bnk297/, mmat113/.
+/* Ortak ders motoru: Genel Tekrar + Test. Kullananlar: bnk297/, mmat113/, mbp193/, mbp208/, mbp281/, mbp191/.
    Veriyi window.COURSE, TOPICS, TRAPS, TOPIC_RULES, EXAMS ve TOPIC_QUESTIONS'tan okur.
-   Soru: { k, topic, durum?, tablo?, svg?, q, onc?, opts, a, exp, why? }
+   Soru: { k, topic, durum?, tablo?, svg?, q, onc?, kod?, opts, a, exp, why? }  (kod içindeki ____ cevaptan sonra dolar)
+   COURSE.sekmeler = { olasi: { test: 'id' }, bash: { sayfa: 'ad' } } #tekrar ve #test dışında sekme açar (örnek: mbp208/).
    Sınıf adları canli.js ile ortaktır (.kapak, #t-format, .q, .opt, #prog, #result .score, .topic). */
 (function () {
   'use strict';
@@ -87,7 +88,7 @@
     }
     return html ? oku() : oku().replace(/ +/g, ' ').trim();
   }
-  function duz(s) { return String(s == null ? '' : s).replace(/\$([^$]+)\$/g, function (m, t) { return tex(t, false); }).replace(/\*\*(.+?)\*\*/g, '$1'); }
+  function duz(s) { return String(s == null ? '' : s).replace(/`[^`]+`|\$([^$]+)\$/g, function (m, t) { return t == null ? m : tex(t, false); }).replace(/\*\*(.+?)\*\*/g, '$1'); }
   // Satır içi biçim: $matematik$, `kod`, **kalın**
   function fmt(s) {
     return String(s).split(/(\$[^$]+\$|`[^`]+`)/).map(function (seg) {
@@ -106,7 +107,7 @@
   function oku(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* yok say */ } }
 
-  // Dersin kendi sayfası (mbp193): EKLENTI = {blok(b), konuLink(konu), test(yol, app), birak(), arama()}
+  // Dersin kendi sayfası (mbp193, mbp208): EKLENTI = {blok(b), kod(k), konuLink(konu), test(yol, app), sayfa(ad, yol, app, acik), birak(), arama()}
   var EK = window.EKLENTI || {};
   var BEST = C.storeKey, SEEN = BEST + '-seen', WRONG = BEST + '-yanlis';
   function saveBest(id, p) { var b = oku(BEST); if (!(id in b) || p > b[id]) { b[id] = p; yaz(BEST, b); } }
@@ -116,7 +117,7 @@
     if (r.ok) { if (!(q.k in w)) return; delete w[q.k]; } else w[q.k] = Date.now();
     yaz(WRONG, w);
   }
-  window.Motor = { esc: esc, fmt: fmt, duz: duz, oku: oku, yaz: yaz, best: saveBest };
+  window.Motor = { esc: esc, fmt: fmt, duz: duz, oku: oku, yaz: yaz, best: saveBest, git: git };
   var HEPSI = [], ID = {};
   TOPICS.forEach(function (t) { (TQ[t.id] || []).forEach(function (q) { q.topic = t.id; HEPSI.push(q); ID[q.k] = q; }); });
   function taze(l) { var s = oku(SEEN); return shuffle(l.slice()).sort(function (a, b) { return (s[a.k] || 0) - (s[b.k] || 0); }); }
@@ -137,15 +138,16 @@
   /* ---------- Test tanımları ---------- */
   var TESTS = [];
   EXAMS.forEach(function (e) {
-    TESTS.push({ id: e.id, group: e.group || 'deneme', title: e.title, desc: e.desc, mode: 'exam', featured: e.featured, count: e.ids.length,
+    TESTS.push({ id: e.id, group: e.group || 'deneme', title: e.title, desc: e.desc, mode: e.mode || 'exam', featured: e.featured, count: e.ids.length,
+      sekme: e.sekme, cozumlu: e.cozumlu, bolumlu: e.bolumlu, baglar: e.baglar,
       build: function () { return e.ids.map(function (k) { return ID[k]; }).filter(Boolean); } });
   });
   (C.rastgele || []).forEach(function (r) {
-    var ids = r.konular || TOPICS.map(function (t) { return t.id; });
+    var ids = (r.konular || TOPICS.map(function (t) { return t.id; })).filter(function (t) { return (TQ[t] || []).length; });
     TESTS.push({ id: r.id, group: 'rastgele', title: r.title, desc: r.desc, mode: r.mode || 'exam', random: true, count: r.n, build: function () { return yayarakSec(r.n, ids); } });
   });
   TOPICS.forEach(function (t, i) {
-    if ((TQ[t.id] || []).length) TESTS.push({ id: 'konu-' + t.id, group: 'konu', title: (i + 1) + '. ' + t.title, mode: 'practice', tekKonu: true, count: TQ[t.id].length, build: function () { return TQ[t.id].slice(); } });
+    if ((TQ[t.id] || []).length) TESTS.push({ id: 'konu-' + t.id, group: t.grup || 'konu', title: (i + 1) + '. ' + t.title, mode: 'practice', tekKonu: true, count: TQ[t.id].length, build: function () { return TQ[t.id].slice(); } });
   });
   TESTS.push({
     id: 'yanlislar', group: 'yanlis', title: 'Yanlışlarım', mode: 'practice', desc: 'Yanlış yaptığın sorular burada birikir; doğru cevapladığında listeden düşer.',
@@ -181,7 +183,7 @@
     function bag(id, no, ad) { return '<a href="#tekrar/' + id + '" data-sec="' + id + '"><span class="num">' + no + '</span>' + ad + '</a>'; }
     var F = window.EXAM_FORMAT || [], TR = window.TRAPS || [];
     var toc = '<aside class="toc"><div class="toc-title">İçindekiler</div>' + bag('format', '·', 'Sınav biçimi') + bag('tuzaklar', '!', 'Kritik tuzaklar') + '<div class="toc-sep"></div>' +
-      TOPICS.map(function (t, i) { return bag(t.id, i + 1, esc(t.title)); }).join('') + '</aside>';
+      TOPICS.map(function (t, i) { return (C.grupAdi && t.grup !== (TOPICS[i - 1] || {}).grup ? '<div class="toc-title">' + esc(C.grupAdi[t.grup]) + '</div>' : '') + bag(t.id, i + 1, esc(t.title)); }).join('') + '</aside>';
     var chips = '<nav class="chips" aria-label="Konular"><a href="#tekrar/tuzaklar" data-sec="tuzaklar">Tuzaklar</a>' +
       TOPICS.map(function (t, i) { return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') + '</nav>';
     var bas = '<section class="card" id="t-format"><h1>' + esc(C.reviewTitle) + '</h1><p class="lead">' + fmt(C.reviewLead || '') + '</p>' +
@@ -193,7 +195,7 @@
       TR.map(function (x) { return '<li>' + fmt(x.t) + ' <a class="go" href="#tekrar/' + x.topic + '">konu →</a></li>'; }).join('') + '</ol></section>';
     var govde = TOPICS.map(function (t, i) {
       return '<section class="card topic" id="t-' + t.id + '"><div class="topic-head"><span class="n">' + (i + 1) + '</span><h2>' + esc(t.title) + '</h2><span class="spacer"></span>' +
-        (EK.konuLink ? EK.konuLink(t) : '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru) →</a>') + '</div><p class="topic-src">' + esc(t.src) + '</p>' + t.blocks.map(blok).join('') + '</section>';
+        (EK.konuLink ? EK.konuLink(t) : TQ[t.id] ? '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru) →</a>' : '') + '</div><p class="topic-src">' + esc(t.src) + '</p>' + t.blocks.map(blok).join('') + '</section>';
     }).join('');
     app.innerHTML = '<div class="review">' + toc + '<div class="review-main">' + chips + bas + tuz + govde + '</div></div>';
     var A = window.ARACLAR || {};
@@ -230,25 +232,26 @@
       var l = TESTS.filter(function (t) { return t.group === key; });
       return l.length ? '<div class="group-title">' + esc(ad) + '</div>' + (not ? '<p class="lead">' + esc(not) + '</p>' : '') + '<div class="test-grid">' + l.map(kart).join('') + '</div>' : '';
     }
-    app.innerHTML = '<header class="kapak"><h1>Test</h1><p class="lead">' + fmt(C.testLead || '') + '</p></header>' +
+    app.innerHTML = '<header class="kapak"><h1>Test</h1><p class="lead">' + fmt(C.testLead || '') + '</p></header>' + (C.gruplar ? C.gruplar.map(function (g) { return grup(g[0], g[1], g[2]); }).join('') :
       grup('Yanlışlarım', 'yanlis') +
       grup(C.rastgeleTitle || 'Rastgele testler', 'rastgele', C.rastgeleNote) +
       grup(C.examTitle || 'Denemeler', 'deneme', C.examNote || 'Cevaplar sonda topluca puanlanır, gerçek sınav gibi.') +
-      grup('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.');
+      grup('Konu testleri', 'konu', 'Her soru anında kontrol edilir ve açıklaması gösterilir.'));
   }
 
   /* ---------- Test ekranı ---------- */
   var S = null;
   function qHtml(q, i) {
     var ex = S.t.mode === 'exam';
-    return '<div class="q" id="q-' + i + '"><div class="q-top"><span class="qn">' + (i + 1) + '.</span>' + (ex ? '<span class="badge">' + S.puan + ' puan</span>' : '') +
-      (S.t.tekKonu ? '' : '<span class="badge konu"' + (ex ? ' hidden' : '') + '>' + esc(konuAdi(q.topic)) + '</span>') + '<span class="res"></span></div>' +
+    return (S.t.bolumlu && q.topic !== (S.qs[i - 1] || {}).topic ? '<div class="section-title"><h2>' + esc(konuAdi(q.topic)) + '</h2><a class="sp" href="#tekrar/' + q.topic + '">Özeti aç →</a></div>' : '') + '<div class="q" id="q-' + i + '"><div class="q-top"><span class="qn">' + (i + 1) + '.</span>' + (ex ? '<span class="badge">' + S.puan + ' puan</span>' : '') +
+      (S.t.tekKonu || S.t.bolumlu ? '' : '<span class="badge konu"' + (ex ? ' hidden' : '') + '>' + esc(konuAdi(q.topic)) + '</span>') + '<span class="res"></span></div>' +
       (q.durum ? '<div class="durum">' + String(q.durum).split('\n').map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') + '</div>' : '') +
       (q.tablo ? tablo(q.tablo) : '') + (q.svg ? sekil(q) : '') + '<div class="q-text">' + fmt(q.q) + '</div>' +
       (q.onc ? '<ol class="oncul">' + q.onc.map(function (o) { return '<li>' + fmt(o) + '</li>'; }).join('') + '</ol>' : '') +
+      (q.kod ? '<div class="codeblock"><pre class="code">' + (EK.kod || esc)(q.kod) + '</pre></div>' : '') +
       '<ul class="opts' + (q.kisa ? ' kisa' + (q.opts.some(function (o) { return duz(o).length > 10; }) ? ' genis' : '') : '') + '">' + q.opts.map(function (o, k) {
         return '<li><button type="button" class="opt" data-q="' + i + '" data-o="' + k + '"><span class="L">' + LETTERS[k] + '</span><span>' + fmt(o) + '</span></button></li>';
-      }).join('') + '</ul><div class="exp" hidden></div></div>';
+      }).join('') + '</ul>' + (S.t.cozumlu ? '<button type="button" class="btn-link coz-ac" data-coz="' + i + '">Çözümü göster</button>' : '') + '<div class="exp" hidden></div></div>';
   }
   function renderTest(id) {
     var t = TESTS.filter(function (x) { return x.id === id; })[0];
@@ -258,33 +261,44 @@
     gorduk(qs);
     S = { t: t, qs: qs, ans: qs.map(function () { return null; }), res: qs.map(function () { return null; }), puan: Math.round(1000 / qs.length) / 10, bitti: false };
     var ex = t.mode === 'exam';
-    app.innerHTML = '<div class="test-head"><a class="back" href="#test">← Testler</a><h1>' + esc(t.title) + '</h1><div class="info">' +
+    app.innerHTML = '<div class="test-head">' + (t.sekme ? '' : '<a class="back" href="#test">← Testler</a>') + '<h1>' + esc(t.title) + '</h1><div class="info">' +
       (ex ? '<span class="badge exam">Sınav modu</span><span>' + qs.length + ' soru · 100 puan · cevaplar sonda puanlanır</span>' : '<span>' + qs.length + ' soru · her soru anında kontrol edilir</span>') +
-      '</div></div><div id="result"></div>' + qs.map(qHtml).join('') +
+      '</div>' + (t.cozumlu || t.baglar ? '<div class="test-ust">' + (t.cozumlu ? '<button type="button" class="btn" data-act="cozumler">Bütün çözümleri göster</button>' : '') + (t.baglar || []).map(function (b) { return '<a class="btn ghost" href="' + b.href + '">' + esc(b.text) + '</a>'; }).join('') + '</div>' : '') +
+      (t.bolumlu ? '<nav class="bolumler" aria-label="Konular">' + qs.map(function (q, i) { return q.topic !== (qs[i - 1] || {}).topic ? '<button type="button" data-scroll="' + i + '">' + esc(konuAdi(q.topic)) + '</button>' : ''; }).join('') + '</nav>' : '') +
+      '</div><div id="result"></div>' + qs.map(qHtml).join('') +
       '<div class="progress" id="prog"><span id="prog-text"></span><span class="grow"></span>' + (ex ? '<button type="button" class="btn" data-act="submit">Sınavı bitir</button>'
         : '<button type="button" class="btn ghost" data-act="retry">' + (t.random ? 'Yeni sorular' : 'Baştan') + '</button>') + '</div>';
     ilerleme();
   }
+  function git(el) { // uzak konuya kaydırmadan atlar; sayfa sonradan uzarsa (bildirim düğmeleri) yerini düzeltir
+    var y; function al() { el.scrollIntoView({ behavior: 'instant', block: 'start' }); y = window.scrollY; }
+    al(); [30, 350].forEach(function (ms) { setTimeout(function () { if (el.isConnected && Math.abs(window.scrollY - y) < 3) al(); }, ms); });
+  }
+  function cozumAc(i) { if (S.res[i]) return; S.res[i] = { ok: false, empty: true, coz: true }; goster(i); } // cevap sayılmaz, puana girmez
   function puanla(i) { var a = S.ans[i], r = { ok: a === S.qs[i].a, empty: a === null }; S.res[i] = r; logWrong(S.qs[i], r); goster(i); }
   function goster(i) {
     var q = S.qs[i], r = S.res[i], a = S.ans[i], el = document.getElementById('q-' + i), h;
-    el.classList.add(r.ok ? 'is-ok' : 'is-bad');
-    var res = el.querySelector('.res'); res.textContent = r.ok ? '✓ Doğru' : r.empty ? '— Boş' : '✗ Yanlış'; res.className = 'res ' + (r.ok ? 'ok' : 'bad');
+    el.classList.add(r.ok ? 'is-ok' : r.coz ? 'nil' : 'is-bad');
+    var res = el.querySelector('.res'); res.textContent = r.ok ? '✓ Doğru' : r.coz ? 'Çözüm' : r.empty ? '— Boş' : '✗ Yanlış'; res.className = 'res ' + (r.ok ? 'ok' : r.coz ? '' : 'bad');
+    var bos = el.querySelector('.bosluk'), ca = el.querySelector('.coz-ac'); if (ca) ca.remove();
+    if (bos) { bos.dataset.c = q.opts[q.a].replace(/^`|`$/g, ''); bos.classList.add('dolu'); }
     var kn = el.querySelector('.konu'); if (kn) kn.hidden = false;
     el.querySelectorAll('.opt').forEach(function (b) {
       var k = +b.dataset.o; b.disabled = true; b.classList.remove('sel');
       if (k === q.a) b.classList.add('right'); else if (k === a) b.classList.add('wrong');
     });
-    h = '<div class="ans ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? 'Doğru.' : 'Doğru cevap: ' + LETTERS[q.a]) + '</div>' + String(q.exp).split('\n').map(function (p) { return '<div>' + fmt(p) + '</div>'; }).join('');
+    h = '<div class="ans ' + (r.ok || r.coz ? 'ok' : 'bad') + '">' + (r.ok ? 'Doğru.' : 'Doğru cevap: ' + LETTERS[q.a]) + '</div>' + String(q.exp).split('\n').map(function (p) { return '<div>' + fmt(p) + '</div>'; }).join('');
     if (!r.ok && a !== null && q.why && q.why[a]) h += '<div class="why"><b>Senin cevabın (' + LETTERS[a] + '):</b> ' + fmt(q.why[a]) + '</div>';
-    if (!r.ok && RULES[q.topic]) h += '<div class="rule"><b>Kural · ' + esc(konuAdi(q.topic)) + ':</b> ' + fmt(RULES[q.topic]) + ' <a href="#tekrar/' + q.topic + '">Konuyu aç →</a></div>';
+    if (!r.ok && !r.coz && RULES[q.topic]) h += '<div class="rule"><b>Kural · ' + esc(konuAdi(q.topic)) + ':</b> ' + fmt(RULES[q.topic]) + ' <a href="#tekrar/' + q.topic + '">Konuyu aç →</a></div>';
     var box = el.querySelector('.exp'); box.innerHTML = h; box.hidden = false;
   }
   function ilerleme() {
     var el = document.getElementById('prog-text'); if (!el || !S) return;
     if (S.t.mode === 'exam') { el.textContent = 'Cevaplanan: ' + S.ans.filter(function (a) { return a !== null; }).length + ' / ' + S.qs.length; return; }
-    var d = S.res.filter(Boolean), ok = d.filter(function (r) { return r.ok; }).length, kalan = S.qs.length - d.length, dy = '<span class="ok">Doğru ' + ok + '</span> · <span class="bad">Yanlış ' + (d.length - ok) + '</span>';
-    if (!kalan) { var p = Math.round(100 * ok / S.qs.length); if (!S.bitti) { S.bitti = true; saveBest(S.t.id, p); } el.innerHTML = '<span class="done">Bitti: %' + p + '</span> · ' + dy; }
+    var d = S.res.filter(Boolean), ok = d.filter(function (r) { return r.ok; }).length, bak = d.filter(function (r) { return r.coz; }).length, kalan = S.qs.length - d.length, dy = '<span class="ok">Doğru ' + ok + '</span> · <span class="bad">Yanlış ' + (d.length - ok - bak) + '</span>' + (bak ? ' · Çözümü açılan ' + bak : '');
+    if (bak === S.qs.length) el.textContent = 'Bütün çözümler açık';
+    else if (!kalan && bak) el.innerHTML = '<span class="done">Bitti</span> · ' + dy;
+    else if (!kalan) { var p = Math.round(100 * ok / S.qs.length); if (!S.bitti) { S.bitti = true; saveBest(S.t.id, p); } el.innerHTML = '<span class="done">Bitti: %' + p + '</span> · ' + dy; }
     else el.innerHTML = dy + ' · Kalan ' + kalan;
   }
   function bitir() {
@@ -316,10 +330,12 @@
       else puanla(i);
       ilerleme(); return;
     }
+    var cz = e.target.closest('[data-coz]');
+    if (cz && S) { cozumAc(+cz.dataset.coz); ilerleme(); return; }
     var act = e.target.closest('[data-act]');
-    if (act && S) { if (act.dataset.act === 'submit') bitir(); else if (act.dataset.act === 'retry') { renderTest(S.t.id); window.scrollTo(0, 0); } return; }
+    if (act && S) { if (act.dataset.act === 'submit') bitir(); else if (act.dataset.act === 'cozumler') { S.qs.forEach(function (q, i) { cozumAc(i); }); ilerleme(); act.remove(); } else if (act.dataset.act === 'retry') { renderTest(S.t.id); window.scrollTo(0, 0); } return; }
     var sc = e.target.closest('[data-scroll]');
-    if (sc) { e.preventDefault(); var q = document.getElementById('q-' + sc.dataset.scroll); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (sc) { e.preventDefault(); var q = document.getElementById('q-' + sc.dataset.scroll), tekTek = document.documentElement.classList.contains('odak'); if (q && tekTek) q.dispatchEvent(new CustomEvent('soruyagit', { bubbles: true })); else if (q && sc.closest('.bolumler')) git(q.previousElementSibling); else if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var l = e.target.closest('a[href^="#tekrar/"]');
     if (l && simdiki === 'tekrar') { e.preventDefault(); history.replaceState(null, '', l.getAttribute('href')); kaydir(l.getAttribute('href').split('/')[1]); }
   });
@@ -329,11 +345,12 @@
     var r = document.documentElement, n = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     r.setAttribute('data-theme', n); try { localStorage.setItem(C.themeKey, n); } catch (e) { /* yok say */ }
   });
-  var simdiki = null;
+  var simdiki = null, SEK = C.sekmeler || {};
   function yol() {
-    var p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), test = p[0] === 'test';
-    document.querySelectorAll('.tabs a').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === (test ? 'test' : 'tekrar')); });
+    var p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), test = p[0] === 'test', sek = Object.prototype.hasOwnProperty.call(SEK, p[0]) ? SEK[p[0]] : null;
+    document.querySelectorAll('.tabs a').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === (sek ? p[0] : test ? 'test' : 'tekrar')); });
     if (EK.birak) EK.birak();
+    if (sek) { var acik = simdiki === p[0]; simdiki = p[0]; if (sek.test) renderTest(sek.test); else { S = null; EK.sayfa(sek.sayfa, p[1], app, acik); } if (!p[1]) window.scrollTo(0, 0); return; }
     if (test) { simdiki = 'test'; if (EK.test) { EK.test(p[1], app); window.scrollTo(0, 0); return; } if (p[1]) renderTest(p[1]); else { S = null; renderTestList(); } window.scrollTo(0, 0); return; }
     S = null;
     if (simdiki !== 'tekrar') { renderReview(); simdiki = 'tekrar'; window.scrollTo(0, 0); }
@@ -349,8 +366,8 @@
       var o = [];
       TOPICS.forEach(function (t, i) { o.push({ k: 'Konu', t: (i + 1) + '. ' + t.title, s: duz(t.src + ' · ' + StudyKit.blocks(t.blocks)), h: '#tekrar/' + t.id, w: -2 }); });
       (window.TRAPS || []).forEach(function (x) { o.push({ k: 'Tuzak', t: duz(x.t), h: '#tekrar/tuzaklar', w: -1 }); });
-      if (!EK.test) TESTS.forEach(function (t) { if (t.group !== 'konu') o.push({ k: 'Test', t: t.title, s: t.desc || '', h: '#test/' + t.id, w: -1 }); });
-      HEPSI.forEach(function (q) { o.push({ k: 'Soru', t: duz(q.durum ? q.durum + ' ' + q.q : q.q), s: duz((q.onc || []).concat(q.opts, q.exp).join(' · ')), h: '#test/konu-' + q.topic }); });
+      if (!EK.test) TESTS.forEach(function (t) { if (t.group !== 'konu') o.push({ k: 'Test', t: t.title, s: t.desc || '', h: '#' + (t.sekme || 'test/' + t.id), w: -1 }); });
+      HEPSI.forEach(function (q) { o.push({ k: 'Soru', t: duz(q.durum ? q.durum + ' ' + q.q : q.q), s: duz((q.kod ? [q.kod] : []).concat(q.onc || [], q.opts, q.exp).join(' · ')), h: '#test/konu-' + q.topic }); });
       return EK.arama ? o.concat(EK.arama()) : o;
     } });
   });

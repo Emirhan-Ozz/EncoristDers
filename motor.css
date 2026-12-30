@@ -100,3 +100,19 @@ caption { caption-side: top; text-align: left; padding: 10px 14px 8px; font-size
 .arac .ikili svg { margin: 0; }
 .arac .ayar.tek { grid-template-columns: 1fr; }
 @media (max-width: 760px) { .arac .ikili { grid-template-columns: 1fr; } .arac .ikili svg { max-width: 320px; margin: 6px auto 0; } }
+
+/* Kod sorusu: boşluk cevaptan sonra doğru ifadeyle dolar (asıl yazı ____ kalır, bildirim anahtarı değişmez) */
+.q .codeblock { margin: 12px 0 0; }
+.bosluk { padding: 1px 4px; border-radius: 6px; background: oklch(.42 .07 var(--h)); color: oklch(.93 .05 var(--h)); font-weight: 600; }
+.bosluk.dolu { padding: 0; background: none; color: transparent; font-size: 0; }
+.bosluk.dolu::after { content: attr(data-c); padding: 2px 6px; border-radius: 6px; background: oklch(.40 .075 155); color: oklch(.94 .06 155); font-size: .9rem; }
+
+/* Başlık altındaki düğmeler, konulara atlama ve "Çözümü göster" */
+.test-ust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.bolumler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.bolumler button { padding: 7px 13px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: 500 .92rem/1.4 var(--font); cursor: pointer; transition: background .15s; }
+.bolumler button:hover { background: var(--accent-soft); }
+.toc { overflow-x: hidden; }
+.section-title a.sp { flex: none; }
+.coz-ac { margin-top: 14px; border: 0; cursor: pointer; }
+@media (max-width: 640px) { .bosluk.dolu::after { font-size: .86rem; } }

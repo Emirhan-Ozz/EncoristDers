@@ -124,7 +124,7 @@
       kip.setAttribute('role', 'group'); kip.setAttribute('aria-label', 'Soruları göster');
       kip.addEventListener('click', function (e) { var b = e.target.closest('[data-kip]'); if (!b) return; e.stopPropagation(); kaydet('encorist-odak', b.dataset.kip === 'odak' ? '1' : ''); odakla(b.dataset.kip === 'odak', true); });
       if (liste) bas.insertBefore(kip, bas.querySelector('.sp')); else bas.appendChild(kip);
-      if (!liste && matchMedia('(hover: hover)').matches) bas.appendChild(yap('span', 'tus', '<kbd>A</kbd>–<kbd>E</kbd> cevapla <kbd>←</kbd> <kbd>→</kbd> gez'));
+      if (!liste && matchMedia('(hover: hover)').matches) bas.appendChild(yap('span', 'tus', '<kbd>A</kbd>–<kbd>' + 'ABCDEF'[Math.max.apply(null, qs.map(function (q) { return q.querySelectorAll('.opt').length; })) - 1 || 4] + '</kbd> cevapla <kbd>←</kbd> <kbd>→</kbd> gez'));
     }
     if (gozcu) gozcu.disconnect();
     if (window.IntersectionObserver) {

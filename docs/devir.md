@@ -29,7 +29,7 @@
 - **Dikkat:** bilgisayarda 29.12 13:54'te açılmış bir `workerd` (8787 portu) hâlâ çalışıyor; bu oturum başlatmadığı için kapatılmadı. Gerçek telefon, Safari/Firefox ve canlı sunucu denenmedi.
 - **Bitti:** Bütün sitenin görünümü yenilendi ("afiş": canlı zemin, koyu mürekkep, noktalı motif). En üste HouseNerd şeridi, en alta "Deniz ve Emirhan tarafından yapıldı." yazısı eklendi (bütün sayfalar). Deniz'in isteğiyle afiş renkleri bir ton koyulaştırıldı ve şerit sabitlendi. Ondan önce İSG 320 soruyla tamamlandı.
 - **Bitti (28 Aralık):** Kullanım kaydı ve `/dedem` paneli eklendi, sunucusu yayında (aşağıda "Kullanım kaydı").
-- **Sırada bekleyen dersler:** sitesi olmayan tek ders MBP208 Sunucu İşletim Sistemi (13 Ocak). Materyal ve sınav biçimi gerekiyor; hocalardan bekleniyor.
+- **Bütün final derslerinin sitesi var** (30 Aralık: MBP208 eklendi). ING101 kartı `hidden`; "Hazırlanıyor" başlığı ve ızgarası da kart kalmadığı için `hidden`.
 - **Dikkat:** İSG'nin 10 Aralık kayıtlarında Panopto'da slayt yok (yalnız kamera görüntüsü); o dersten soru yazılmadı.
 
 ## Kullanım kaydı (28 Aralık 2026)
@@ -50,8 +50,9 @@
 ## Bilinmesi gerekenler
 - **Vizeyi geri getirmek:** kök `index.html` içinde `VIZE_GIZLI = true` → `false`. Hiçbir şey silinmedi.
 - **Repoda Emirhan da çalışıyor:** işe başlamadan `git pull`; kök `index.html` ortak dosya.
+- **MBP208 finali:** soru sayısı ve puan dağılımı bilinmiyor; sitede de öyle yazıyor. Öğrenilirse `mbp208/tools/build.py` içindeki `formatNote`.
 - **İngilizce (ING101):** kartında `hidden` var; geri sayımda duruyor.
-- **Yeni ders hazır olunca:** kartı "Hazırlanıyor" grubundan `.grid.ready` içine taşı, `soon` ve `aria-disabled`'ı kaldır, `href` ver. Geri sayımdaki "Çalış" düğmesi ve takvim bağlantısı kendiliğinden gelir.
+- **Yeni ders hazır olunca:** kartı "Hazırlanıyor" grubundan `.grid.ready` içine taşı, `soon` ve `aria-disabled`'ı kaldır, `href` ver (grup boşsa önce başlıktaki ve ızgaradaki `hidden` kalkar). Geri sayımdaki "Çalış" düğmesi ve takvim bağlantısı kendiliğinden gelir.
 - **İSG soruları:** `misg101/tools/sorular1.txt`, `sorular2.txt`, `sorular3.txt` → `py -3 misg101/tools/build.py` (20 soru, 4 farklı şık, tekrar, yasak kelime kontrolü yapar) → `misg101/index.html`'de `questions.js?v=` artır.
 - **İşaret görselleri:** `misg101/assets/isaret/`; `tools/isaret.py` ekran görüntülerinden kırpar.
 
@@ -117,6 +118,14 @@
 - **Denetim (.NET SDK ister):** `python mbp193/tools/build.py` bütün örnekleri ve çözümleri gerçek .NET'te ve `cs.js`'te çalıştırıp karşılaştırır. `cs.js` değişirse ayrıca `python mbp193/tools/yorumlayici_denetle.py`; "fark: 0" olmalı.
 - **Kontrol et** yalnız çıktıya bakar: `v` bulunması, `s` sırayla bulunması, `y` bulunmaması gereken değerler; `g` klavyeden girilenler, `r` üretilecek rastgele sayılar.
 - Kayıtlar: `mbp193-best` (sınav puanları, `g-…` çözülen uygulamalar), `mbp193-kod` (yazılan kodlar).
+
+## MBP208 Sunucu İşletim Sistemi (30 Aralık 2026)
+- **Sekmeler:** Özet (`#tekrar`, 17 konu), Olası Sınav Soruları (`#olasi`, hocanın 70 soruluk Bash testi, hocanın sırası), Bash Uygulamaları (`#bash`, 30 görev), Test (`#test`).
+- **Kaynaklar `mbp208/tools/`:** `content.py` (özet), `olasi.py` (fotoğraflardaki 70 soru), `sunum.py` (sunum PDF'indeki 80 sorudan tekrarsız 60), `uygulama.py` (Word'deki 30 uygulama). `content.js`, `questions.js`, `uygulamalar.js` elle düzenlenmez; PDF, Word ve fotoğraflar repoda yok.
+- **Üretim:** `py mbp208/tools/build.py` cevapları hocanın anahtarıyla da karşılaştırır. Şıklar karıştırılmaz.
+- **Denetim (Git Bash ister, ~35 sn):** `py mbp208/tools/denetle.py` soruları, uygulamaları ve özetteki örnekleri gerçek Bash'te çalıştırır; "hata: 0" olmalı. Soru 1, 2, 64, 65 çalıştırılarak sınanamaz, elle bakıldı.
+- **`motor.js`'e eklenenler:** `COURSE.sekmeler` (ek sekme), `COURSE.gruplar` (test listesi başlıkları), sorularda `kod` (`____` cevaptan sonra dolar), `EXAMS` girişinde `mode`, `cozumlu` ("Çözümü göster", puana ve yanlışlara girmez), `bolumlu` (konu başlıkları), `baglar`. Kullanmayan dersler aynı çalışır.
+- **Kayıtlar:** `mbp208-best`, `mbp208-best-seen`, `mbp208-best-yanlis`.
 
 ## MBP281 (29 Aralık 2026)
 - Finalde **yalnız PHP** var. Biçim, hocanın "Final Sınavına Hazırlık" çalışmasından: JSON dosyasını okuyan tek sayfalık PHP, 8 soru / 9 kod alanı, 15-15-10-10-15-10-15-10 puan, 60 dakika. Gerçek sınavın dağılımı açıklanmadı. Hocanın ham dosyaları repoda yok.
