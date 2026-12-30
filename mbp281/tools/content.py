@@ -17,6 +17,7 @@ OKU = "$dosya = __DIR__ . '/kitaplar.json';\n$kitaplar = json_decode(file_get_co
 
 T = [
  dict(id='iskelet', title='Sınav dosyası nasıl akar?', src='Hocanın çalışma dosyası · index.php', blocks=[
+  P('Finalde **8 soru** var, hepsi **tek şablondan**; toplam yaklaşık **45–50 satır** kod yazacaksın. Sınav ve Çalışma bölümündeki provalar bu boyda.'),
   P('Hocanın çalışmasında tek bir `index.php` var: hazır kodun içinde **8 numaralı boşluk** bırakılmış. Dosyanın akışını bilirsen her boşlukta hangi değişkenin elinde olduğunu da bilirsin.'),
   TB(['Alan', 'Ne isteniyor?', 'Kalıp', 'Puan'],
      ['1', 'JSON dosyasını diziye çevir', '`json_decode(file_get_contents($dosya), true)`', '15'],
@@ -29,8 +30,8 @@ T = [
      ['8', 'Fonksiyonda toplam hesapla', '`$toplam += …`, `return`', '10']),
   P('Dosya her açılışta **yukarıdan aşağı** bir kez çalışır:'),
   OL('JSON okunur, `$kitaplar` dolar (1).', 'Form gönderildiyse değerler alınır, temizlenir, doğrulanır (4, 5, 6).', 'Hata yoksa kayıt değişir, dosyaya yazılır, sayfa yeniden açılır (7).', 'Toplam hesaplanır (8).', 'HTML basılırken tablo satırları üretilir (2, 3).'),
-  TIP('En çok puan getiren üç kalıp: JSON oku, `foreach` ile gez, JSON yaz. Bu üçünü ezbere yazabilecek hâle gel; 1, 2 ve 7. sorular toplam 45 puan.'),
-  UL('Hazır kodu değiştirme; yalnız numaralı alanlara yaz.', 'Değişken adlarını soruda yazdığı gibi kullan: `$kitaplar`, `$hata`, `$durum`. Aşağıdaki hazır kod o adları bekliyor.', '1. soruda takılırsan “test modu” devreye girer: 2, 3 ve 8’i üç örnek kitapla deneyebilirsin.'),
+  TIP('En çok puan getiren üç kalıp: JSON oku, `foreach` ile gez, JSON yaz. Bu üçünü ezbere yazabilecek hâle gel; 1, 2 ve 7. sorular toplam 45 puan. Satırların yaklaşık yarısı ise 3, 7 ve 8. sorularda.'),
+  UL('Hazır kodu değiştirme; yalnız numaralı alanlara yaz.', 'Boşluklar dosyada sırayla durmayabilir: fonksiyon (8) en üstte, tablo (2 ve 3) en altta olabilir. Sıraya değil numaraya bak.', 'Değişken adlarını soruda yazdığı gibi kullan: `$kitaplar`, `$hata`, `$durum`. Aşağıdaki hazır kod o adları bekliyor.', '1. soruda takılırsan “test modu” devreye girer: 2, 3 ve 8’i üç örnek kitapla deneyebilirsin.'),
   LOW('Puanlar hocanın çalışma kâğıdındaki dağılımdır. Finalde konu ve sayılar değişebilir, aynı becerilerin sorulması beklenir.'),
  ]),
  dict(id='temel', title='Değişken, echo ve hesap', src='Genel tekrar 1 · değer değişimi', blocks=[

@@ -128,8 +128,8 @@
 - **Kayıtlar:** `mbp208-best`, `mbp208-best-seen`, `mbp208-best-yanlis`.
 
 ## MBP281 (29 Aralık 2026)
-- Finalde **yalnız PHP** var. Biçim, hocanın "Final Sınavına Hazırlık" çalışmasından: JSON dosyasını okuyan tek sayfalık PHP, 8 soru / 9 kod alanı, 15-15-10-10-15-10-15-10 puan, 60 dakika. Gerçek sınavın dağılımı açıklanmadı. Hocanın ham dosyaları repoda yok.
-- Kaynaklar `mbp281/tools/`: konular `content.py`, küçük çalışmalar `gorevler.py`, denemeler `denemeler.py`. `content.js` ve `gorevler.js` elle düzenlenmez.
+- Finalde **yalnız PHP** var. Biçim, hocanın "Final Sınavına Hazırlık" çalışmasından: JSON dosyasını okuyan tek sayfalık PHP, 8 soru / 9 kod alanı, 15-15-10-10-15-10-15-10 puan, 60 dakika. Emirhan'ın 30 Aralık'ta aktardığı biçim: **8 soru, tek şablon, toplam yaklaşık 45–50 satır kod**. Puan dağılımı açıklanmadı. Hocanın ham dosyaları repoda yok.
+- Kaynaklar `mbp281/tools/`: konular `content.py`, küçük çalışmalar `gorevler.py`, denemeler `denemeler.py`, sınav provaları `sinavlar.py` (`sinav0`–`sinav6`; çözümü 45–50 satır değilse `build.py` durur). `sinav0` verilen `MBP281_Oyun_Baslangic.zip` dosyasıdır: hazır kod aynen durur; etiket sınırları, süre kuralı ve mesajlar dosyada yazmadığı için bizim seçimimiz. `content.js` ve `gorevler.js` elle düzenlenmez.
 - **`php.js`** tarayıcıda çalışan küçük PHP yorumlayıcısı (heredoc ve sınıf yazımı yok), **`sina.js`** puanlama (yazıma değil davranışa bakar), **`uygulama.js`** arayüz ve önizleme.
 - **Denetim (XAMPP PHP ve Node ister):** `py mbp281/tools/build.py` örnekleri ve çözümleri gerçek PHP ile `php.js`'te karşılaştırır, ardından `denetle.js`'i çalıştırır. `php.js` değişirse ayrıca `py mbp281/tools/yorumlayici_denetle.py`; "fark: 0" olmalı. Sonra `mbp281/index.html`'de `?v=` artır.
 - Kayıtlar: `mbp281-best` (deneme puanları, `g-…` çözülen çalışmalar), `mbp281-kod` (yazılan kodlar).
