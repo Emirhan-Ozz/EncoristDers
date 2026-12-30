@@ -51,7 +51,7 @@
     if (b[0] === '~') return gevsek(x, y) ? null : 'Sonuç ' + PHP.kisa(x) + ' olmalıydı, ' + PHP.kisa(y) + ' döndü.';
     if (JSON.stringify(x) === JSON.stringify(y)) return null;
     if (ad === 'hata' && y && y[0] === 'string' && duz(x[1]) === duz(y[1])) return null;
-    if (b === '$' + d.degisken && U.deger('test')[1]) return '$' + ad + ' boş kaldı, sayfa test moduna geçti. Dosyayı okuyup diziye çeviren satır çalışmıyor.';
+    if (b === '$' + d.degisken && (U.deger('test') || [])[1]) return '$' + ad + ' boş kaldı, sayfa test moduna geçti. Dosyayı okuyup diziye çeviren satır çalışmıyor.';
     if (nesneVar(y)) return '$' + ad + ' dizilerden değil nesnelerden oluşuyor. json_decode’un ikinci parametresine true yaz.';
     return '$' + ad + ' değeri ' + (x && x[0] === 'string' && x[1] === '' ? 'boş' : kirp(PHP.kisa(x))) + ' olmalıydı, ' + kirp(PHP.kisa(y)) + ' oldu.';
   }

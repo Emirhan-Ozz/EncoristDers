@@ -11,7 +11,7 @@ import ders_build as Y
 from php import farklar
 from content import T, TRAPS
 from gorevler import G_
-from denemeler import DENEME
+from sinavlar import DENEME, satir
 
 ids = [t['id'] for t in T]; hata = []; isler = []; ad = []; hedef = []
 def ekle(a, is_, h=None): ad.append(a); isler.append(is_); hedef.append(h)
@@ -23,6 +23,8 @@ for g in G_:
     for k in g['konu']:
         if k not in ids: hata.append(f"{g['id']} bilinmeyen konu {k}")
     for i, x in enumerate(g['testler']): ekle(f"{g['id']} test {i + 1}", istek(x, '<?php\n' + (x['on'] + '\n' if 'on' in x else '') + g['cozum'] + ('\n' + x['son'] if 'son' in x else '')))
+for d in DENEME: # finalin söylenen boyu
+    if d['id'].startswith('sinav') and not 45 <= sum(satir(d)) <= 50: hata.append(f"{d['id']} {sum(satir(d))} satır, 45-50 olmalı")
 # denemeler: kaynağı sina.js kurar, aynı istekler PHP'de de çalışır
 Y.yaz(MBP / 'gorevler.js', GOREVLER=G_, DENEMELER=DENEME)
 K = "const S=require(process.argv[1]),fs=require('fs'),w={};new Function('window',fs.readFileSync(process.argv[2],'utf8'))(w);const o=[];for(const d of w.DENEMELER){const c=S.cozumler(d);for(const s of d.sorular)s.kontrol.forEach(k=>{const z=Object.assign({},c);(k.bos||[]).forEach(b=>z[b]='');const f={};f[d.json]=k.veri||d.veri;o.push([d.id+' s'+s.no+' '+k.ad,{kaynak:S.birlestir(d,z).kaynak+(k.ek?'<?php '+k.ek:''),dosyalar:f,post:k.post||{},get:k.get||{},method:k.post?'POST':'GET',bak:k.bak.filter(b=>/^[$~]/.test(b)).map(b=>b.slice(1))}])})}process.stdout.write(JSON.stringify(o))"
@@ -43,11 +45,13 @@ for t in T:
         if b['t'] == 'kod' and not b.get('cap'): b.pop('cap', None)
 COURSE = {
     'id': 'mbp281', 'storeKey': 'mbp281-best', 'themeKey': 'mbp281-theme', 'reviewTitle': 'İnternet Programcılığı II · PHP Özeti',
-    'reviewLead': 'Finalde yalnız PHP var; bu özet hocanın çalışma dosyasındaki 8 soruyu çözecek kadar PHP anlatır. Koyu kutulardaki kodların hepsi sayfada çalışır: **Çalıştır ve değiştir** düğmesiyle dene.',
-    'formatTitle': 'Hocanın çalışma dosyası', 'formatNote': 'Final uygulamalı. Puanlar ve 60 dakika, hocanın “Final Sınavına Hazırlık” kâğıdından alındı; gerçek sınavın dağılımı açıklanmadı.',
+    'reviewLead': 'Finalde yalnız PHP var: 8 soru, tek şablon, yaklaşık 45–50 satır kod. Bu özet o 8 soruyu çözecek kadar PHP anlatır. Koyu kutulardaki kodların hepsi sayfada çalışır: **Çalıştır ve değiştir** düğmesiyle dene.',
+    'formatTitle': 'Sınav biçimi', 'formatNote': 'Final uygulamalı: 8 soru, tek şablon, toplam yaklaşık 45–50 satır kod. Puanlar ve 60 dakika hocanın “Final Sınavına Hazırlık” kâğıdından; finalin puan dağılımı açıklanmadı.',
     'ilkTest': {'href': '#test/deneme1', 'text': 'Hocanın çalışmasını burada çöz →'}, 'trapsLead': 'Bu dosyada puan kaybettiren hatalar.',
 }
-FORMAT = [dict(range='1, 2 ve 3. soru', what='JSON oku, foreach ile listele, if ile durum seç', big='40', small='puan'), dict(range='4, 5 ve 6. soru', what='Formu al, boşlukları temizle, sayıyı doğrula', big='35', small='puan'), dict(range='7 ve 8. soru', what='Kaydı değiştirip dosyaya yaz, fonksiyonla hesapla', big='25', small='puan')]
+def boy(*n): # provalarda bu sorulara düşen satır
+    l = [sum(satir(d)[i - 1] for i in n) for d in DENEME if d['id'].startswith('sinav')]; return (f'{l[0]}' if len(set(l)) == 1 else f'{min(l)}–{max(l)}') + ' satır'
+FORMAT = [dict(range='1, 2 ve 3. soru', what=f'JSON oku, foreach ile listele, if ile durum seç · {boy(1, 2, 3)}', big='40', small='puan'), dict(range='4, 5 ve 6. soru', what=f'Formu al, boşlukları temizle, sayıyı doğrula · {boy(4, 5, 6)}', big='35', small='puan'), dict(range='7 ve 8. soru', what=f'Kaydı değiştirip dosyaya yaz, fonksiyonla hesapla · {boy(7, 8)}', big='25', small='puan')]
 Y.yaz(MBP / 'content.js', COURSE=COURSE, EXAM_FORMAT=FORMAT, TRAPS=TRAPS, TOPIC_RULES={}, TOPICS=T, TOPIC_QUESTIONS={})
 print(f"{len(T)} konu, {sum(h is not None for h in hedef)} örnek kod, {len(G_)} çalışma, {len(DENEME)} deneme; {len(isler)} çalıştırma gerçek PHP ile aynı")
 sys.exit(subprocess.run(['node', str(BU / 'denetle.js')]).returncode)

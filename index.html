@@ -605,9 +605,9 @@
       </div>
       <div class="ql" data-ders="mbp281"><p class="ql-h"><i></i>MBP281</p>
         <a href="mbp281/#test/deneme1">Hocanın çalışması<span>→</span></a>
-        <a href="mbp281/#test">PHP denemeleri<span>→</span></a>
+        <a href="mbp281/#test/sinav0">Oyun kütüphanesi dosyası<span>→</span></a>
+        <a href="mbp281/#test/kalip">Şablonun tamamı<span>→</span></a>
         <a href="mbp281/#tekrar/json">JSON okuma ve yazma<span>→</span></a>
-        <a href="mbp281/#tekrar/dogrulama">Form doğrulama<span>→</span></a>
       </div>
       <div class="ql" data-ders="mtoi225"><p class="ql-h"><i></i>MTOI225</p>
         <a href="mtoi225/#test/deneme1">Final denemesi 1<span>→</span></a>
@@ -618,6 +618,7 @@
     </div>
     <div class="duo">
       <div class="panel"><h2 class="sec">Son eklenenler</h2><ol class="tl">
+        <li data-ders="mbp281"><b>MBP281 · Sınav provaları</b><span>Finalin biçimi eklendi: 8 soru, tek şablon, yaklaşık 45–50 satır kod. Bu boyda 6 yeni prova, oyun kütüphanesi başlangıç dosyası, satır sayacı ve değişen yerleri işaretli tam şablon.</span></li>
         <li data-ders="mbp208"><b>MBP208 · Sunucu İşletim Sistemi finali</b><span>Yeni site: Linux dağıtımları ve Bash özeti (17 konu), hocanın testinden 70 olası sınav sorusu çözümleriyle, sunumlardan 60 soru, ekran çıktısıyla 30 Bash uygulaması, crontab okuyucu.</span></li>
         <li data-ders="mbp281"><b>MBP281 · İnternet Programcılığı II finali</b><span>Yeni site, yalnız PHP: 13 konu özeti, sayfada çalışan PHP editörü, hocanın çalışması ve aynı düzende 7 yeni deneme (8 soru, 100 puan), tek konuya odaklı 32 küçük çalışma, XAMPP için hazır dosyalar.</span></li>
         <li data-ders="mbp191"><b>MBP191 · Web Tasarımının Temelleri finali</b><span>Yeni site: sekiz sunumdan 12 HTML ve CSS konusu, sayfada yazılıp yanında görünen kod editörü, ölçülü şablondan site yazdıran 6 deneme ve rastgele şablon, ipuçlu 24 parça çalışması.</span></li>
@@ -765,7 +766,7 @@
         <div class="face front">
           <span class="tag">MBP281</span>
           <h2>İnternet Programcılığı II<small>7 Ocak · 18:15</small></h2>
-          <p>PHP özeti, sayfada çalışan editör, hocanın çalışması gibi 8 deneme.</p>
+          <p>PHP özeti, sayfada çalışan editör, 8 soruluk 15 deneme.</p>
           <span class="prog" data-prog="MBP281" hidden></span>
           <span class="hint ready-pill">Hazır →</span>
         </div>
@@ -1316,7 +1317,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
       return EXAMS.map(function(e){ return { k:e.code, t:e.name, s:longDate(e)+(LINK[e.code] ? '' : ' · site hazırlanıyor'), h:LINK[e.code] || '#final' }; })
         .concat(D('MPAZ114',6,'Sosyal Psikoloji deneme','final'), D('MTOI225',8,'Girişimcilik deneme','deneme'), D('BNK297',8,'Finansal Okuryazarlık deneme','deneme'), D('MMAT113',15,'Matematik test','test'), D('MBP193',10,'Programlama uygulama sınavı','deneme'), D('MBP193',5,'Programlama slayt denemesi','slayt'), D('MBP281',8,'PHP denemesi','deneme'), D('MBP191',6,'Web tasarımı şablon denemesi','deneme'), D('MISG101',3,'İş Güvenliği final denemesi','deneme'), D('GER101',6,'Almanca deneme final','final'), D('GER101',7,'Almanca Test Lektion','tl'),
           D('MBP207',3,'Python bütün dönem deneme','fin-genel-'), D('MBP207',3,'Python vize sonrası deneme','fin-sonra-'), D('MBP207',3,'Python Kahoot + karma deneme','fin-karma-'), D('MBP207',6,'Python Kahoot','k'),
-          [{ k:'MPAZ114', t:'Sosyal Psikoloji: hocanın 33 çalışma sorusu', h:'mpaz114/#test/hoca33' }, { k:'GER101', t:'Almanca fiil çekimleri ve Perfekt', h:'ger101/#cekimler' }, { k:'GER101', t:'Almanca kelimeler ve artikeller', h:'ger101/#kelimeler' }, { k:'GER101', t:'Almanca artikel oyunu', h:'ger101/#oyun/artikel' }, { k:'MMAT113', t:'Matematik: havuzdan yeni 20 soruluk test', h:'mmat113/#test/rastgele' }, { k:'MBP193', t:'C# kod editörü ve 63 uygulama', h:'mbp193/#test' }, { k:'MBP281', t:'PHP kod editörü ve 32 küçük çalışma', h:'mbp281/#test' }, { k:'MBP208', t:'Sunucu İşletim Sistemi: 70 olası sınav sorusu', h:'mbp208/#olasi' }, { k:'MBP208', t:'30 Bash uygulaması ve çözümü', h:'mbp208/#bash' }, { k:'MBP208', t:'Linux dağıtımları tek tabloda', h:'mbp208/#tekrar/aile' }, { k:'MBP208', t:'crontab satırını oku', h:'mbp208/#tekrar/cron' }, { k:'MBP191', t:'Web Tasarımının Temelleri', h:'mbp191/' }, { k:'MBP191', t:'HTML ve CSS editörü, 24 parça çalışması', h:'mbp191/#test' }],
+          [{ k:'MPAZ114', t:'Sosyal Psikoloji: hocanın 33 çalışma sorusu', h:'mpaz114/#test/hoca33' }, { k:'GER101', t:'Almanca fiil çekimleri ve Perfekt', h:'ger101/#cekimler' }, { k:'GER101', t:'Almanca kelimeler ve artikeller', h:'ger101/#kelimeler' }, { k:'GER101', t:'Almanca artikel oyunu', h:'ger101/#oyun/artikel' }, { k:'MMAT113', t:'Matematik: havuzdan yeni 20 soruluk test', h:'mmat113/#test/rastgele' }, { k:'MBP193', t:'C# kod editörü ve 63 uygulama', h:'mbp193/#test' }, { k:'MBP281', t:'PHP sınav provaları: 8 soru, 45–50 satır', h:'mbp281/#test' }, { k:'MBP281', t:'PHP kod editörü ve 32 küçük çalışma', h:'mbp281/#test' }, { k:'MBP208', t:'Sunucu İşletim Sistemi: 70 olası sınav sorusu', h:'mbp208/#olasi' }, { k:'MBP208', t:'30 Bash uygulaması ve çözümü', h:'mbp208/#bash' }, { k:'MBP208', t:'Linux dağıtımları tek tabloda', h:'mbp208/#tekrar/aile' }, { k:'MBP208', t:'crontab satırını oku', h:'mbp208/#tekrar/cron' }, { k:'MBP191', t:'Web Tasarımının Temelleri', h:'mbp191/' }, { k:'MBP191', t:'HTML ve CSS editörü, 24 parça çalışması', h:'mbp191/#test' }],
           ['mpaz114','mtoi225','bnk297','mmat113','misg101','mbp207','mbp208','ger101'].map(function(d){ var k = d.toUpperCase(); return { k:k, t:EXAMS[sira(k)].name+' yanlışlarım', h:d+'/#test/yanlislar' }; }));
     } });
   }
@@ -1332,7 +1333,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     MPAZ114: function(){ return tests('mpaz114-best', /^(final\d|hoca33|konu-)/, 18); },
     MTOI225: function(){ return tests('mtoi225-best', /^(deneme|konu-)/, 18); },
     MBP193: function(){ var d = Object.keys(get('mbp193-best')).filter(function(x){ return x.indexOf('g-') === 0; }).length; return d && [d+'/63 uygulama çözüldü', d/63]; },
-    MBP281: function(){ var r = tests('mbp281-best', /^(deneme\d|g-)/, 40); return r && [r[0].replace('test', 'çalışma'), r[1]]; },
+    MBP281: function(){ var r = tests('mbp281-best', /^(sinav\d|deneme\d|g-)/, 47); return r && [r[0].replace('test', 'çalışma'), r[1]]; },
     MBP191: function(){ var d = Object.keys(get('mbp191-best')).filter(function(x){ return x.indexOf('g-') === 0; }).length; return d && [d+'/24 çalışma tamam', d/24]; },
     MBP208: function(){ return tests('mbp208-best', /^(olasi|konu-)/, 17); },
     MMAT113: function(){ return tests('mmat113-best', /^(test|konu-)/, 25); },

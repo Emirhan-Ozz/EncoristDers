@@ -1,4 +1,4 @@
-/* MBP281 uygulama bölümü: hocanın çalışma dosyası gibi 8 alanlı denemeler ve küçük çalışmalar.
+/* MBP281 uygulama bölümü: sınav provaları (8 soru, tek şablon, 45-50 satır), hocanın çalışma dosyası gibi denemeler ve küçük çalışmalar.
    motor.js'e EKLENTI ile bağlanır. Kodu php.js çalıştırır, sina.js puanlar. */
 (function () {
   'use strict';
@@ -14,6 +14,12 @@
   window.addEventListener('pagehide', bosalt);
   function cozuldu(id) { return M().oku(BEST)['g-' + id] === 100; }
   function kodKutu(k) { return '<div class="codeblock"><pre class="code">' + PHP.renkli(k) + '</pre></div>'; }
+
+  function satirSay(k) { return String(k || '').split('\n').filter(function (x) { return x.trim(); }).length; }
+  function soruSatir(s) { return s.alan.reduce(function (t, a) { return t + satirSay(a.coz); }, 0); }
+  function cozSatir(d) { return d.sorular.reduce(function (t, s) { return t + soruSatir(s); }, 0); }
+  function prova(d) { return /^sinav/.test(d.id); }
+  function enler(l) { var a = Math.min.apply(null, l), b = Math.max.apply(null, l); return a === b ? '' + a : a + '–' + b; }
 
   /* ---------- Editör ---------- */
   function editor(kap, a) { // {kod, sakla, enaz, ad, degisti, dugme: html}
@@ -116,7 +122,7 @@
     var mb = mer.reduce(function (t, x) { return t + x.length; }, 0); return new Blob(par.concat(mer, [say([[0x06054b50, 4], [0, 2], [0, 2], [n, 2], [n, 2], [mb, 4], [yer, 4], [0, 2]])]), { type: 'application/zip' });
   }
   function indir(d, kod, ek) {
-    var f = {}, k = {}; SINA.alanlar(d).forEach(function (a) { k[a.id] = kod ? kod[a.id] : a.basla || ''; }); f[d.klasor + '/index.php'] = SINA.birlestir(d, k).kaynak; f[d.klasor + '/' + d.json] = d.veri; f[d.klasor + '/style.css'] = d.css;
+    var f = {}, k = {}; SINA.alanlar(d).forEach(function (a) { k[a.id] = kod ? kod[a.id] : a.basla || ''; }); f[d.klasor + '/index.php'] = SINA.birlestir(d, k).kaynak; f[d.klasor + '/' + d.json] = d.veri; if (d.css) f[d.klasor + '/style.css'] = d.css;
     var a = document.createElement('a'); a.href = URL.createObjectURL(zip(f)); a.download = 'mbp281-' + d.klasor + (ek || '') + '.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
 
@@ -124,7 +130,7 @@
   function denemeSayfa(d) {
     var ed = {}, sinav = sakli('mod') === 'sinav', bitti = false, t0 = 0, dosya = d.veri, istek = null, sekme = 'sayfa';
     function alanK(a) { return '<div class="alan"><div class="alan-ad"><span>Alan ' + a.id + '</span></div><div class="alan-ed" data-alan="' + a.id + '"></div></div>'; }
-    app.innerHTML = '<div class="den"><div class="test-head"><a class="back" href="#test">← Denemeler</a><h1>' + esc(d.ad) + '</h1><div class="info">' + (d.hoca ? '<span class="badge exam">Hocanın çalışması</span>' : '') + '<span>8 soru · 100 puan · 60 dakika</span></div></div><div id="result"></div>' +
+    app.innerHTML = '<div class="den"><div class="test-head"><a class="back" href="#test">← Sınavlar</a><h1>' + esc(d.ad) + '</h1><div class="info">' + (d.hoca ? '<span class="badge exam">Hocanın çalışması</span>' : '') + '<span>8 soru · ' + cozSatir(d) + ' satır · 100 puan · 60 dakika</span></div></div><div id="result"></div>' +
       '<section class="card den-giris"><p>' + M().fmt(d.hikaye) + '</p><p class="hint">Bitince dene: ' + M().fmt(d.son) + '</p><div class="den-ust"><div class="mod" role="group" aria-label="Çalışma biçimi"><button type="button" data-mod="calis">Çalışarak</button><button type="button" data-mod="sinav">Sınav gibi</button></div><p id="modYaz"></p><button type="button" class="btn ghost" data-d="bos">XAMPP için boş dosyaları indir</button></div></section>' +
       '<div class="den-iz"><div class="den-sol">' + d.sorular.map(function (s) {
         return '<section class="card gorev soru" id="s-' + s.no + '"><div class="gorev-bas"><span class="n">' + s.no + '</span><h2>' + s.no + '. soru</h2><span class="puan">' + s.puan + ' puan</span></div><div class="gorev-m"><p>' + M().fmt(s.metin) + '</p></div>' + s.alan.map(alanK).join('') + '<div class="soru-son" aria-live="polite"></div><div class="soru-alt"><button type="button" class="btn" data-kontrol="' + s.no + '">Kontrol et</button><div class="gorev-alt"></div></div></section>';
@@ -132,11 +138,12 @@
       '<div class="progress sinav-alt"><span id="sbYaz"></span><span class="grow"></span><span class="sure" id="sbSure" title="Kalan süre"></span><button type="button" class="ide-duz" data-d="sil">Baştan başla</button><button type="button" class="btn" data-d="bitir">Bitir<span class="genis-y"> ve puanla</span></button></div></div>';
     var ic = app.querySelector('.onz-ic');
     function kodlar() { var o = {}; for (var k in ed) o[k] = ed[k].deger(); return o; }
-    function yazildi() { var k = kodlar(), n = d.sorular.filter(function (s) { return !s.alan.every(function (a) { return SINA.bosMu(a, k[a.id]); }); }).length; document.getElementById('sbYaz').textContent = 'Yazılan: ' + n + ' / 8'; }
+    function satirim() { var k = kodlar(); return SINA.alanlar(d).reduce(function (t, a) { return t + (SINA.bosMu(a, k[a.id]) ? 0 : satirSay(k[a.id])); }, 0); }
+    function yazildi() { var k = kodlar(), n = d.sorular.filter(function (s) { return !s.alan.every(function (a) { return SINA.bosMu(a, k[a.id]); }); }).length; document.getElementById('sbYaz').innerHTML = '<span>Yazılan: ' + n + ' / 8</span> <span>' + satirim() + ' / ' + cozSatir(d) + ' satır</span>'; }
     function kos(ist) { var o = SINA.istek(d, ist || {}), b = SINA.birlestir(d, kodlar()); o.dosyalar[d.json] = dosya; var r = PHP.calistir(b.kaynak, o); r.yer = b.yer; return r; }
     function yerYaz(r, l) { var y = SINA.nerede(r.yer, l); return y ? 'alan ' + y.alan + ', ' + y.satir + '. satır' : 'hazır kod, ' + l + '. satır'; }
     function sayfaKod(c) {
-      var ek = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><style>' + d.css + '</style>'; c = c.replace(/<link rel="stylesheet" href="style\.css">/, ''); return /<head>/.test(c) ? c.replace('<head>', function () { return '<head>' + ek; }) : ek + c;
+      var ek = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><style>' + d.css + '</style>'; c = c.replace(/<link rel="stylesheet" href="style\.css">/, ''); var y = /<head>/.test(c) ? /<head>/ : /<html[^>]*>/; return y.test(c) ? c.replace(y, function (m) { return m + ek; }) : ek + c;
     }
     function goster() { // sekme içeriği; istek varsa önce onu çalıştırır
       app.querySelectorAll('[data-s]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.s === sekme); });
@@ -191,7 +198,7 @@
       var sureli = sinav && !bitti, dk = Math.max(1, Math.round((Date.now() - t0) / 60000)), top = 0, sat = ''; bitti = true; bosalt();
       d.sorular.forEach(function (s) { var r = kontrol(s), p = r.ok ? s.puan : 0; top += p; kart(s.no).querySelector('.puan').textContent = p + ' / ' + s.puan + ' puan'; sat += '<div class="row"><a href="javascript:void 0" data-git="' + s.no + '">' + s.no + '. ' + esc(BASLIK[s.no]) + '</a><div class="bar"><span style="width:' + (r.ok ? 100 : 0) + '%"></span></div><span class="v">' + p + ' / ' + s.puan + '</span></div>'; });
       M().best(d.id, top); modAyar();
-      document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + top + ' <small>/ 100</small></div><p class="ozet">' + (sureli ? dk + ' dakika sürdü. ' : '') + 'Her soru ötekilerden bağımsız denendi; bir soru bütün denemelerden geçerse tam puan alır. Gerçek sınavda hoca kısmi puan verebilir.</p><div class="rows">' + sat + '</div><div class="actions"><a class="btn ghost" href="#test">Denemelere dön</a></div></div>';
+      document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + top + ' <small>/ 100</small></div><p class="ozet">' + (sureli ? dk + ' dakika sürdü. ' : '') + 'Sen ' + satirim() + ' satır yazdın, örnek çözüm ' + cozSatir(d) + ' satır. Her soru ötekilerden bağımsız denendi; bir soru bütün denemelerden geçerse tam puan alır. Gerçek sınavda hoca kısmi puan verebilir.</p><div class="rows">' + sat + '</div><div class="actions"><a class="btn ghost" href="#test">Sınavlara dön</a></div></div>';
       window.scrollTo(0, 0);
     }
     app.querySelector('.den').addEventListener('click', function (e) {
@@ -207,19 +214,41 @@
     });
   }
   var BASLIK = { 1: 'JSON oku', 2: 'foreach ile listele', 3: 'Durum seç', 4: 'Formu al', 5: 'Temizle, boşu yakala', 6: 'Doğrula', 7: 'İşlemi yap', 8: 'Fonksiyonla hesapla' };
-  var FARK = { deneme1: 'Hocanın gönderdiği çalışma. Önce bunu bitir.', deneme2: 'Hocanınkiyle aynı kalıp, başka sayılar. İlk tekrar için.', deneme3: '8. soruda toplam yerine ortalama; boş liste tuzağı.', deneme4: '7. soruda eldekinden çıkarma; eksiye düşmeme.', deneme5: 'Üç alanlı form; seçime göre ekleme ya da çıkarma.', deneme6: '7. soruda yeni kayıt ekleme ve yeni id üretme.', deneme7: '7. soruda kayıt silme; 4 haneli kod kontrolü.', deneme8: 'GET ile arama; şarta uyanları yeni diziye toplama.' };
+  var FARK = { sinav0: 'Hazır başlangıç dosyasındaki 8 boşluk: oyun ekleme, etiket, en az 30 dakikalık oyunların ortalaması.', sinav1: 'Üç alanlı form. Kalan güne ekleme ve paketi değiştirme.', sinav2: 'Stoktan düşme. İstenen adet stokta yoksa hata.', sinav3: 'Vize ve finalden ortalama; iki notu birden güncelleme.', sinav4: 'Yeni kayıt ekleme, id üretme, tutarı hesaplama.', sinav5: 'Kodu kayıtla karşılaştırma, kaydı silme, ortalama.', sinav6: 'GET ile şehir ve kira aralığında arama.',
+    deneme1: 'Hocanın gönderdiği çalışma. Önce bunu bitir.', deneme2: 'Hocanınkiyle aynı kalıp, başka sayılar. İlk tekrar için.', deneme3: '8. soruda toplam yerine ortalama; boş liste tuzağı.', deneme4: '7. soruda eldekinden çıkarma; eksiye düşmeme.', deneme5: 'Üç alanlı form; seçime göre ekleme ya da çıkarma.', deneme6: '7. soruda yeni kayıt ekleme ve yeni id üretme.', deneme7: '7. soruda kayıt silme; 4 haneli kod kontrolü.', deneme8: 'GET ile arama; şarta uyanları yeni diziye toplama.' };
 
   /* ---------- Liste ---------- */
   function listeSayfa(konu) {
-    var b = M().oku(BEST), ck = L.filter(function (g) { return cozuldu(g.id); }).length;
-    app.innerHTML = '<header class="kapak"><h1>Sınav ve Çalışma</h1><p class="lead">PHP kodunu burada yaz, sayfanın nasıl çalıştığını yanında gör. <strong>' + DN.length + ' deneme</strong> hocanın çalışma dosyasıyla aynı düzende, <strong>' + L.length + ' küçük çalışma</strong> tek konuya odaklı.</p></header>' +
-      '<div class="group-title">Denemeler</div><p class="lead">Her biri 8 soru, 100 puan. İstersen boş dosyaları indirip sınavdaki gibi VS Code ve XAMPP ile çöz.</p><div class="test-grid">' + DN.map(function (d) {
-        return '<a class="test-card' + (d.hoca ? ' featured' : '') + '" href="#test/' + d.id + '"><div class="t">' + esc(d.ad) + '</div><div class="d">' + esc(FARK[d.id] || '') + '</div><div class="meta"><span class="badge exam">8 soru · 100 puan</span>' + (d.id in b ? '<span class="badge best">En iyi: ' + b[d.id] + '/100</span>' : '') + '</div></a>';
-      }).join('') + '</div><div class="group-title" id="uyg">Küçük çalışmalar</div><p class="lead">' + ck + ' / ' + L.length + ' çözüldü. Denemede takıldığın sorunun konusundan başla.</p>' + TOPICS.map(function (t) {
+    var b = M().oku(BEST), ck = L.filter(function (g) { return cozuldu(g.id); }).length, PR = DN.filter(prova), KD = DN.filter(function (d) { return !prova(d); });
+    function kart(d) {
+      return '<a class="test-card' + (d.hoca || d.ozel ? ' featured' : '') + '" href="#test/' + d.id + '"><div class="t">' + esc(d.ad) + '</div><div class="d">' + esc(FARK[d.id] || '') + '</div><div class="meta"><span class="badge exam">8 soru · ' + cozSatir(d) + ' satır</span>' + (d.id in b ? '<span class="badge best">En iyi: ' + b[d.id] + '/100</span>' : '') + '</div></a>';
+    }
+    var boy = PR[0].sorular.map(function (s, i) { return PR.map(function (d) { return soruSatir(d.sorular[i]); }); }), enb = Math.max.apply(null, boy.map(function (l) { return Math.max.apply(null, l); }));
+    app.innerHTML = '<header class="kapak"><h1>Sınav ve Çalışma</h1><p class="lead">Finalde <strong>8 soru</strong> var, hepsi <strong>tek şablondan</strong>. Toplam yaklaşık <strong>45–50 satır</strong> PHP yazacaksın. Kodu burada yaz, sayfanın nasıl çalıştığını yanında gör.</p></header>' +
+      '<section class="card bicim"><h2>45–50 satır hangi sorulara gidiyor?</h2><ol>' + PR[0].sorular.map(function (s, i) {
+        return '<li><span class="n">' + s.no + '</span><b>' + esc(BASLIK[s.no]) + '</b><i style="--b:' + Math.round(Math.max.apply(null, boy[i]) / enb * 100) + '%"></i><span>' + enler(boy[i]) + ' satır</span><span>' + s.puan + ' puan</span></li>';
+      }).join('') + '</ol><p class="hint">Satır sayıları aşağıdaki provaların çözümlerinden. Puanlar hocanın çalışma kâğıdından; finalin puan dağılımı açıklanmadı.</p><div class="actions"><a class="btn" href="#test/' + PR[0].id + '">İlk provayı başlat</a><a class="btn ghost" href="#test/kalip">Şablonun tamamını gör</a></div></section>' +
+      '<div class="group-title">Sınav provaları</div><p class="lead">Finalin biçiminde: 8 soru, tek konu, ' + enler(PR.map(cozSatir)) + ' satır. “Sınav gibi” seçersen süre işler, ipucu kapanır.</p><div class="test-grid">' + PR.map(kart).join('') + '</div>' +
+      '<div class="group-title">Hocanın çalışması ve kısa denemeler</div><p class="lead">Aynı şablon, daha kısa: ' + enler(KD.map(cozSatir)) + ' satır. Önce hocanınkini bitir. Boş dosyaları indirip sınavdaki gibi VS Code ve XAMPP ile de çözebilirsin.</p><div class="test-grid">' + KD.map(kart).join('') + '</div><div class="group-title" id="uyg">Küçük çalışmalar</div><p class="lead">' + ck + ' / ' + L.length + ' çözüldü. Denemede takıldığın sorunun konusundan başla.</p>' + TOPICS.map(function (t) {
         var x = L.filter(function (g) { return g.konu[0] === t.id; }); if (!x.length) return '';
         return '<h3 class="uyg-k" id="k-' + t.id + '">' + esc(t.title) + '</h3><ul class="uyg-l">' + x.map(function (g) { return '<li><a href="#test/g-' + g.id + '"' + (cozuldu(g.id) ? ' class="ck"' : '') + '><span>' + esc(g.ad) + '</span></a></li>'; }).join('') + '</ul>';
       }).join('');
     if (konu) setTimeout(function () { var h = document.getElementById('k-' + konu); if (h) h.scrollIntoView(); }, 60);
+  }
+  /* ---------- Şablonun tamamı: konuya göre değişen yerler işaretli ---------- */
+  var SABIT = /^(\$(dosya|hata|durum|gonderildi|liste|i|id|toplam|adet|sayac|etiket|json|yeniId|kalanlar|sonuclar|ortalama|_SERVER|_POST|_GET)|'(|POST|REQUEST_METHOD|id)'|0)$/;
+  function kalipKod(k) { return PHP.renkli(k).replace(/<span class="([tsn])">([^<]*)<\/span>/g, function (m, c, x) { return SABIT.test(x) ? m : '<span class="' + c + ' dg">' + x + '</span>'; }); }
+  function kalipSayfa() {
+    var l = DN.filter(function (d) { return prova(d) || d.hoca; });
+    app.innerHTML = '<div class="test-head genis"><a class="back" href="#test">← Sınavlar</a><h1>Şablonun tamamı</h1></div><section class="card kalip"><p>8 sorunun çözümü alt alta. <span class="dg">İşaretli yerler</span> konuya göre değişir: dizi ve alan adları, sayılar, mesajlar. Konuyu değiştirip neyin aynı kaldığına bak: Kiralık Ev Arama dışında 1–5. sorular neredeyse hiç değişmez.</p><div class="mod" role="group" aria-label="Konu">' + l.map(function (d) { return '<button type="button" data-kal="' + d.id + '">' + esc(d.ad.replace(/^.* · /, '')) + '</button>'; }).join('') + '</div><div class="kal-l"></div></section>';
+    function ciz(d) {
+      app.querySelectorAll('[data-kal]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kal === d.id); });
+      app.querySelector('.kal-l').innerHTML = d.sorular.map(function (s) {
+        return '<div class="gorev-bas"><span class="n">' + s.no + '</span><h2>' + esc(BASLIK[s.no]) + '</h2><span class="puan">' + soruSatir(s) + ' satır</span></div><div class="codeblock"><pre class="code">' + kalipKod(s.alan.map(function (a) { return a.coz; }).join('\n    // 3. soru buraya gelir\n')) + '</pre></div>';
+      }).join('') + '<p class="siradaki"><b>Toplam ' + cozSatir(d) + ' satır.</b> <a class="btn-link" href="#test/' + d.id + '">Bu konuyu kendin yaz →</a></p>';
+    }
+    app.querySelector('.mod').addEventListener('click', function (e) { var b = e.target.closest('[data-kal]'); if (b) ciz(l.filter(function (d) { return d.id === b.dataset.kal; })[0]); });
+    ciz(l[0]);
   }
   function birak() { bosalt(); clearInterval(sayac); clearTimeout(onT); sayac = null; }
 
@@ -232,12 +261,12 @@
     },
     konuLink: function (t) { var n = L.filter(function (g) { return g.konu[0] === t.id; }).length; return n ? '<a class="btn-link" href="#test/konu-' + t.id + '">' + n + ' çalışma →</a>' : ''; },
     test: function (y, el) {
-      app = el; if (!y) return listeSayfa(); var k = /^konu-(.+)$/.exec(y), g = /^g-(.+)$/.exec(y), d = DN.filter(function (x) { return x.id === y; })[0];
+      app = el; if (!y) return listeSayfa(); if (y === 'kalip') return kalipSayfa(); var k = /^konu-(.+)$/.exec(y), g = /^g-(.+)$/.exec(y), d = DN.filter(function (x) { return x.id === y; })[0];
       if (k) return listeSayfa(k[1]); if (g && G[g[1]]) return gorevSayfa(G[g[1]]); if (d) denemeSayfa(d); else listeSayfa();
     },
     birak: birak,
     arama: function () {
-      return DN.map(function (d) { return { k: 'Deneme', t: d.ad, s: FARK[d.id] || '', h: '#test/' + d.id, w: -1 }; }).concat(L.map(function (g) { return { k: 'Çalışma', t: g.ad, s: M().duz(g.metin.join(' ')), h: '#test/g-' + g.id }; }));
+      return [{ k: 'Şablon', t: 'Şablonun tamamı: 8 sorunun çözümü', s: 'Konuya göre değişen yerler işaretli.', h: '#test/kalip', w: -1 }].concat(DN.map(function (d) { return { k: prova(d) ? 'Sınav provası' : 'Deneme', t: d.ad, s: FARK[d.id] || '', h: '#test/' + d.id, w: -1 }; }), L.map(function (g) { return { k: 'Çalışma', t: g.ad, s: M().duz(g.metin.join(' ')), h: '#test/g-' + g.id }; }));
     }
   };
   document.addEventListener('click', function (e) {
