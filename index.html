@@ -1240,7 +1240,7 @@ document.querySelectorAll('.grid.ready a.card .front').forEach(function(f){
     MMAT113:['mmat113/questions.js?v=20261230c', motorSoru],
     BNK297:['bnk297/questions.js?v=20261230c', motorSoru],
     MPAZ114:['mpaz114/questions.js?v=20270103b', function(w){ return duz(w.EXAMS); }],
-    MBP208:['mbp208/questions.js?v=20261230a', function(w){ var t = w.TOPIC_QUESTIONS; return Object.keys(t).reduce(function(l,k){ return l.concat(t[k].map(function(q){ return Object.assign({ code:q.kod }, q); })); }, []); }], // sade() kullanılmaz: `$` burada formül değil
+    MBP208:['mbp208/questions.js?v=20270101a', function(w){ var t = w.TOPIC_QUESTIONS; return Object.keys(t).reduce(function(l,k){ return l.concat(t[k].map(function(q){ return Object.assign({ code:q.kod }, q); })); }, []); }], // sade() kullanılmaz: `$` burada formül değil
     MTOI225:['mtoi225/questions.js?v=20261230c', function(w){ return duz(w.EXAMS); }],
     MISG101:['misg101/questions.js?v=4', function(w){ return duz(w.ISG); }],
     MBP207:['mbp207/final.js?v=20261229a', function(w){ return duz(w.FINAL.exams.concat(w.FINAL.kahoot)); }],

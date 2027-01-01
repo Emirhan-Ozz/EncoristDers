@@ -45,7 +45,7 @@ COURSE = {
     'id': 'mbp208', 'storeKey': 'mbp208-best', 'themeKey': 'mbp208-theme',
     'reviewTitle': 'Sunucu İşletim Sistemi Özeti',
     'reviewLead': 'İki bölüm: önce sunumlardaki **Linux dağıtımları**, sonra **Bash betikleri**. Tablolar ezber, koyu kutular çalışan kod.',
-    'formatTitle': 'Elimizdeki sorular', 'formatNote': 'Final 13 Ocak Çarşamba, 13.00–14.00. Soru sayısı ve puan dağılımı elimizde yok.',
+    'formatTitle': 'Elimizdeki sorular', 'formatNote': 'Final 13 Ocak Çarşamba, 13.00–14.00. Hoca finalde Bash testindeki 70 sorudan 20 tanesini seçip soracak. Puan dağılımı elimizde yok.',
     'ilkTest': {'href': '#olasi', 'text': 'Olası sınav sorularına geç →'},
     'trapsLead': 'Şıklarda en çok karıştırılan yerler.',
     'testLead': 'Sunumlardan **60 soru**, 11 dağıtım; ayrıca olası sorularla karışık denemeler.',
@@ -59,7 +59,7 @@ COURSE = {
     'sekmeler': {'olasi': {'test': 'olasi'}, 'bash': {'sayfa': 'bash'}},
     'rastgele': [
         {'id': 'genel', 'title': 'Genel deneme', 'desc': 'Dağıtımlar ve Bash bir arada.', 'n': 25, 'mode': 'exam'},
-        {'id': 'rastgele-bash', 'title': 'Bash denemesi', 'desc': 'Hocanın 70 sorusundan 20 tanesi.', 'n': 20, 'mode': 'exam', 'konular': bash},
+        {'id': 'rastgele-bash', 'title': 'Final provası: 20 soru', 'desc': 'Finaldeki gibi: hocanın 70 sorusundan rastgele 20 tanesi.', 'n': 20, 'mode': 'exam', 'konular': bash},
         {'id': 'rastgele-sunum', 'title': 'Dağıtım denemesi', 'desc': 'Sunum sorularından 20 tanesi.', 'n': 20, 'mode': 'exam', 'konular': linux},
     ],
 }
@@ -70,8 +70,8 @@ FORMAT = [
 ]
 EXAMS = [
     {'id': 'olasi', 'title': 'Olası sınav soruları', 'mode': 'practice', 'group': 'sekme', 'sekme': 'olasi', 'cozumlu': 1, 'bolumlu': 1,
-     'baglar': [{'href': '#test/olasi-sinav', 'text': 'Sınav gibi çöz'}, {'href': '#test/rastgele-bash', 'text': 'Rastgele 20 soru'}], 'ids': [f"olasi-{o['no']}" for o in O]},
-    {'id': 'olasi-sinav', 'title': 'Olası sorular, sınav gibi', 'desc': 'Hocanın testi baştan sona, cevaplar sonda.', 'group': 'rastgele', 'featured': True, 'ids': [f"olasi-{o['no']}" for o in O]},
+     'baglar': [{'href': '#test/olasi-sinav', 'text': '70 soruyu tek testte çöz'}, {'href': '#test/rastgele-bash', 'text': 'Final provası: 20 soru'}], 'ids': [f"olasi-{o['no']}" for o in O]},
+    {'id': 'olasi-sinav', 'title': 'Hocanın 70 sorusu, tek test', 'desc': 'Finaldeki 20 soru bunların içinden gelecek. Baştan sona, cevaplar sonda.', 'group': 'rastgele', 'featured': True, 'ids': [f"olasi-{o['no']}" for o in O]},
 ]
 def ekran(x): # {desen|örnek} → örnek
     import re

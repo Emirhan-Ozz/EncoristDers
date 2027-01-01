@@ -50,7 +50,7 @@
 ## Bilinmesi gerekenler
 - **Vizeyi geri getirmek:** kök `index.html` içinde `VIZE_GIZLI = true` → `false`. Hiçbir şey silinmedi.
 - **Repoda Emirhan da çalışıyor:** işe başlamadan `git pull`; kök `index.html` ortak dosya.
-- **MBP208 finali:** soru sayısı ve puan dağılımı bilinmiyor; sitede de öyle yazıyor. Öğrenilirse `mbp208/tools/build.py` içindeki `formatNote`.
+- **MBP208 finali:** hoca 70 Bash sorusundan 20 tanesini soracak (Deniz, 1 Ocak); puan dağılımı bilinmiyor, sitede de öyle yazıyor. Öğrenilirse `mbp208/tools/build.py` içindeki `formatNote`.
 - **İngilizce (ING101):** kartında `hidden` var; geri sayımda duruyor.
 - **Yeni ders hazır olunca:** kartı "Hazırlanıyor" grubundan `.grid.ready` içine taşı, `soon` ve `aria-disabled`'ı kaldır, `href` ver (grup boşsa önce başlıktaki ve ızgaradaki `hidden` kalkar). Geri sayımdaki "Çalış" düğmesi ve takvim bağlantısı kendiliğinden gelir.
 - **İSG soruları:** `misg101/tools/sorular1.txt`, `sorular2.txt`, `sorular3.txt` → `py -3 misg101/tools/build.py` (20 soru, 4 farklı şık, tekrar, yasak kelime kontrolü yapar) → `misg101/index.html`'de `questions.js?v=` artır.
