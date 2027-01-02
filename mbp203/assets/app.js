@@ -810,7 +810,7 @@
 
     document.getElementById('result').innerHTML = '<div class="result"><div class="score">' + total + ' <small>/ 100</small></div>' +
       '<div class="rows">' + rows + '</div>' + wl +
-      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? 'Yeni rastgele vize' : 'Tekrar çöz') + '</button>' +
+      '<div class="actions"><button type="button" class="btn" data-act="retry">' + (S.t.random ? 'Yeni rastgele deneme' : 'Tekrar çöz') + '</button>' +
       '<a class="btn ghost" href="#test">Testlere dön</a></div></div>';
 
     var prog = document.getElementById('prog');

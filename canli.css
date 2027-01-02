@@ -171,3 +171,6 @@ tbody tr { transition: background .12s; }
   .kapak, .review-main > #t-format, .result { background:
     radial-gradient(circle 96px at calc(100% - 48px) 58px, var(--kapak-2) calc(100% - 1px), transparent), var(--kapak); }
 }
+
+/* bitiş ekranının en altındaki düğmeler */
+.son-dugme { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 860px; margin: 32px auto 12px; }

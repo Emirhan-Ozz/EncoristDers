@@ -217,11 +217,25 @@
     if (T) { T.durum = T.sorular.map(durumu); if (T.prog && !T.prog.isConnected) { T.prog = null; altaAl(T.serit.parentNode); } simdiYap(0); boya(); T.sorular.forEach(function (q, i) { bildir(i); }); }
     if (!isNaN(puan)) haber('sonuc', T ? { puan: puan, soru: T.durum.length, dogru: T.durum.filter(function (d) { return d === 'ok'; }).length, yanlis: T.durum.filter(function (d) { return d === 'bad'; }).length } : { puan: puan });
     hepsi('.kip [data-kip]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kip === 'liste'); });
+    altDugme(r);
     if (isNaN(puan) || az.matches) return;
     var b = 0, tamam = false; t.nodeValue = '0 ';
     requestAnimationFrame(function say(z) { if (tamam) return; b = b || z; var u = Math.min(1, (z - b) / 1100), v = 1 - Math.pow(1 - u, 4); t.nodeValue = Math.round(puan * v) + ' '; if (u < 1 && r.isConnected) requestAnimationFrame(say); else t.nodeValue = puan + ' '; });
     setTimeout(function () { tamam = true; t.nodeValue = puan + ' '; }, 1500); /* sekme arkadaysa sayaç işlemez, puan yine doğru görünsün */
     if (puan >= 85 && window.Pano) setTimeout(function () { if (!r.isConnected) return; var k = r.getBoundingClientRect(); [.2, .5, .8].forEach(function (u, i) { setTimeout(function () { Pano.patlat(k.left + k.width * u, k.top + k.height * .5, r, 36, 620); }, i * 170); }); }, 700);
+  }
+
+  /* Sorular incelendikten sonra başa dönmeden devam: puan kutusundaki düğmelerin aynısı sayfanın en altında */
+  function altDugme(r) {
+    var eski = app.querySelector('.son-dugme'); if (eski) eski.remove();
+    var asil = hepsi('.actions .btn', r); if (!asil.length) return;
+    var k = yap('div', 'son-dugme');
+    asil.forEach(function (a) {
+      var b = yap(a.tagName.toLowerCase(), a.className); b.textContent = a.textContent;
+      if (a.tagName === 'A') b.href = a.getAttribute('href'); else { b.type = 'button'; b.onclick = function (e) { e.stopPropagation(); a.click(); }; }
+      k.appendChild(b);
+    });
+    app.appendChild(k);
   }
 
   /* ---------- Tekrar sayfası ---------- */
