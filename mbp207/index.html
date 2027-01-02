@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15191f">
   <title>Python Final · MBP 207</title>
-  <meta name="description" content="MBP 207 Python final çalışma sitesi: final denemeleri, hocanın Kahoot soruları, konu testleri.">
+  <meta name="description" content="MBP 207 Python final çalışma sitesi: final denemeleri, hocanın Kahoot soruları, konu anlatımı ve konu testleri.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%2323334f'/%3E%3Cg fill='none' stroke='%23a8c8ff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(18 18) scale(.7)'%3E%3Cg fill='%23a8c8ff' stroke='none'%3E%3Crect x='12' y='13' width='58' height='11' rx='5.5'/%3E%3Crect x='32' y='34' width='50' height='11' rx='5.5' fill-opacity='.5'/%3E%3Crect x='52' y='55' width='56' height='11' rx='5.5'/%3E%3Crect x='52' y='76' width='36' height='11' rx='5.5' fill-opacity='.5'/%3E%3Crect x='32' y='97' width='44' height='11' rx='5.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,29 @@
       if (t) document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
+<style>
+  /* Açılış: solda konu anlatımı, sağda test */
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .ikili .kapak { min-height: 250px; margin: 0; padding: 36px 38px; }
+  .ikili .kapak h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+  .ikili a.kapak { color: inherit; text-decoration: none; transition: transform .18s; }
+  .ikili a.kapak:hover { transform: translateY(-2px); }
+  @media (min-width: 761px) { .ikili .panolu.kapak .lead { max-width: calc(100% - 90px); } }
+  @media (max-width: 760px) {
+    .ikili { grid-template-columns: 1fr; gap: 12px; }
+    .ikili .kapak { min-height: 150px; padding: 24px 20px; }
+  }
+  /* Telefonda tablo yana kaymasın: not, satırın altına iner */
+  @media (max-width: 640px) {
+    .topic .tbl-wrap :is(table, thead, tbody) { display: block; }
+    .topic .tbl-wrap tr { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2px 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    .topic .tbl-wrap thead tr { background: var(--surface-2); }
+    .topic .tbl-wrap tbody tr:last-child { border-bottom: 0; }
+    .topic .tbl-wrap :is(th, td) { padding: 0; border: 0; background: none; }
+    .topic .tbl-wrap :is(th, td):nth-child(3) { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
+    .topic .tbl-wrap td:empty { display: none; }
+  }
+</style>
 <script src="../phase.js?v=20261227a" data-scroll="tekrar"></script>
 </head>
 <body>
@@ -38,8 +61,9 @@
       </nav>
       <a class="brand" href="#test" aria-label="MBP207 Görsel Programlama II"><i></i>MBP207<span>Görsel Programlama II</span></a>
       <nav class="tabs" aria-label="Bölümler">
+        <a href="#tekrar" data-tab="tekrar">Konu anlatımı</a>
         <a href="#test" data-tab="test">Test</a>
-        <a href="#ders" data-tab="ders" data-vize hidden>Konu Anlatımı</a>
+        <a href="#ders" data-tab="ders" data-vize hidden>Ayrıntılı anlatım</a>
         <a href="#kod" data-tab="kod" data-vize hidden>Kod Alıştırmaları</a>
         <a href="#kopya" data-tab="kopya" data-vize hidden>Kopya Kağıdı Fikirleri</a>
         <a href="#prova" data-tab="prova" data-vize hidden>Hazırsanız Başlayalım</a>
@@ -51,7 +75,8 @@
   <main id="app" class="container"></main>
 <footer class="imza"><a href="https://github.com/DeenizAcar" target="_blank" rel="noopener" title="Deniz’in GitHub sayfası">Deniz</a> ve <a href="https://github.com/Emirhan-Ozz" target="_blank" rel="noopener" title="Emirhan’ın GitHub sayfası">Emirhan</a> tarafından yapıldı.</footer>
 
-  <script src="content.js?v=20261224a"></script>
+  <script src="content.js?v=20270102b"></script>
+  <script src="konu.js?v=20270102b"></script>
   <script src="questions.js?v=20261209a"></script>
   <script src="final.js?v=20261229a"></script>
   <!-- Vize bölümleri (konu anlatımı, kod alıştırmaları, kopya kağıdı, prova) final modunda yüklenmiyor; dosyalar duruyor.
@@ -61,11 +86,11 @@
   <script src="prova-data.js?v=20261111c"></script>
   <script src="prova.js?v=20261230b"></script>
   -->
-  <script src="assets/app.js?v=20261229a"></script>
+  <script src="assets/app.js?v=20270102b"></script>
 <script src="../gezin.js?v=20261226a"></script>
 <script src="../takip.js?v=20261231g"></script><script src="../bildirim.js?v=20261231f"></script>
 <script src="../kit.js?v=20261231c"></script>
-<script src="kit-init.js?v=20261209b"></script>
+<script src="kit-init.js?v=20270102b"></script>
 <script src="../pano.js?v=20261227a"></script>
 <script src="../canli.js?v=20270102a"></script>
 <i id="son" hidden></i>

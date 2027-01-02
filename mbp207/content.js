@@ -1,16 +1,17 @@
 /* MBP 207 Python vizesi.
    Kaynak: PythonSunumlar klasöründeki ders kodları, Lab 1 föyü ve vize hazırlık soruları
    (Gelir Analizi, Diyabet Tanı Programı). Hoca test sorusu vermedi; sorular bu kodlardan üretildi.
-   Genel tekrar yok, sadece testler. Satır içi biçim: `kod`, **kalın**. */
+   Konu anlatımı (#tekrar) konu.js'ten gelir: tools/konu_build.py. Satır içi biçim: `kod`, **kalın**. */
 
 window.COURSE = {
   id: 'python',
   lang: 'py',
   storeKey: 'pythonvize-best',
-  noReview: true,
+  reviewTitle: 'Konu anlatımı',
+  reviewLead: 'Az söz, çok gösterim: yazım solda, sonucu sağda. Tırnaklı sonuç metindir, `print` onu tırnaksız yazar.',
   // Final modu: vizeden kalan sekmeler, testler ve sorular gizlenir (silinmez). false yapınca hepsi geri gelir.
   hideVize: true,
-  testLead: 'Her deneme 20 soru, 5’er puan; denemelerde ortak soru yok. Çok satırlı çıktılar şıklarda ` / ` ile ayrıldı.',
+  testLead: 'Her deneme 20 soru, 5’er puan; denemelerde ortak soru yok. Çok satırlı çıktılar şıklarda `/` ile ayrıldı.',
   testLeadVize: 'Hoca test sorusu vermedi; sorular derste yazılan kodlardan, Lab 1’den ve vize hazırlık sorularından üretildi. Bütün çıktılar Python ile çalıştırılarak kontrol edildi. Deneme vizeleri 100 puan: 10 test + 6 boşluk + 1 kod tamamlama + 1 yazma.',
   hocaNote: 'Hocanın vize hazırlık soruları (Gelir Analizi, Diyabet) ve Lab 1’in 6 görevi: hocanın çözüm koduna göre boşluk tamamlama ve model çözümler.',
   codeDesc: 'Hocanın vize hazırlık programları ve Lab 1 görevleri, boşluklu.',

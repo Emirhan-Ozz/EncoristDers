@@ -4,15 +4,16 @@
   var B = StudyKit.blocks, rev = !C.noReview && T.some(function (t) { return t.blocks && t.blocks.length; }), parts = C.topicParts || 1;
   var HIDE = !!C.hideVize;
   if (HIDE) EX = EX.filter(function (e) { return (e.questions || []).some(function (q) { return q.fin; }); });
-  var speak = [];
+  var speak = [], no = 0;
   if (window.WORDS) speak.push({ sel: 'td[data-say]', lang: 'de-DE', text: function (el) { return el.dataset.say; } });
   StudyKit.init({
     speak: speak.length ? speak : null,
     index: function () {
       var out = [], seen = {};
-      T.forEach(function (t, i) {
+      no = 0;
+      T.forEach(function (t) {
         if (HIDE && !(TQ[t.id] || []).some(function (q) { return q.fin; })) return;
-        out.push({ k: 'Konu', t: (i + 1) + '. ' + t.title, s: (t.src ? t.src + ' · ' : '') + B(t.blocks), h: rev ? '#tekrar/' + t.id : '#test/konu-' + t.id + (parts > 1 ? '-1' : ''), w: -2 });
+        out.push({ k: 'Konu', t: ++no + '. ' + t.title, s: (t.src ? t.src + ' · ' : '') + B(t.blocks), h: rev ? '#tekrar/' + t.id : '#test/konu-' + t.id + (parts > 1 ? '-1' : ''), w: -2 });
       });
       if (rev) TR.forEach(function (x) { out.push({ k: 'Tuzak', t: x.t, h: '#tekrar/tuzaklar', w: -1 }); });
       function addQ(q, h) {

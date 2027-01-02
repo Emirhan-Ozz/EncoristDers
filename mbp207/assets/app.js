@@ -242,9 +242,8 @@
   }
   var HIDE = !!C.hideVize;
   function topicQs(id) { return (TQ[id] || []).filter(function (q) { return !HIDE || q.fin; }); }
-  var konuNo = 0;
-  TOPICS.forEach(function (t) {
-    if (!topicQs(t.id).length) return;
+  var konuNo = 0, KONULAR = TOPICS.filter(function (t) { return topicQs(t.id).length; }); // konu anlatımı ve konu testleri aynı numarayı kullanır
+  KONULAR.forEach(function (t) {
     konuNo++;
     TESTS.push({
       id: 'konu-' + t.id, group: 'konu', title: konuNo + '. ' + t.title, mode: 'practice', count: topicQs(t.id).length,
@@ -299,40 +298,39 @@
 
   function renderReview() {
     var toc = '<aside class="toc"><div class="toc-title">İçindekiler</div>' +
-      '<a href="#tekrar/format" data-sec="format"><span class="num">·</span>Vize formatı</a>' +
       '<a href="#tekrar/tuzaklar" data-sec="tuzaklar"><span class="num">!</span>Kritik tuzaklar</a>' +
       '<div class="toc-sep"></div>' +
-      TOPICS.map(function (t, i) {
+      KONULAR.map(function (t, i) {
         return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '"><span class="num">' + (i + 1) + '</span>' + esc(t.title) + '</a>';
       }).join('') + '</aside>';
 
     var chips = '<nav class="chips">' +
       '<a href="#tekrar/tuzaklar" data-sec="tuzaklar">Tuzaklar</a>' +
-      TOPICS.map(function (t, i) { return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') +
+      KONULAR.map(function (t, i) { return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') +
       '</nav>';
 
     var format = '<section class="card" id="t-format"><h1>' + esc(C.reviewTitle || 'Genel tekrar') + '</h1>' +
       '<p class="lead">' + fmt(C.reviewLead || '') + '</p>' +
-      '<h2>' + esc(C.formatTitle || 'Vize formatı') + '</h2><div class="format-grid">' +
+      (!window.EXAM_FORMAT.length ? '' : '<h2>' + esc(C.formatTitle || 'Vize formatı') + '</h2><div class="format-grid">' +
       window.EXAM_FORMAT.map(function (f) {
         return '<div class="format-box"><div class="range">' + esc(f.range) + '</div><div class="what">' + esc(f.what) +
           '</div><div class="pts">' + esc(f.big) + ' <small>' + esc(f.small) + '</small></div></div>';
-      }).join('') + '</div>' +
+      }).join('') + '</div>') +
       (C.formatNote ? '<p class="hint" style="margin:12px 0 0">' + fmt(C.formatNote) + '</p>' : '') +
       (C.hocaLink ? '<p style="margin:14px 0 0"><a class="btn-link" href="' + C.hocaLink.href + '">' + esc(C.hocaLink.text) + '</a></p>' : '') +
       '</section>';
 
     var traps = '<section class="card" id="t-tuzaklar"><h2>Kritik tuzaklar</h2>' +
-      '<p class="topic-src" style="margin-top:4px">Çalışma sorularındaki yanlış şıkların neredeyse hepsi bunlardan biri.</p>' +
+      '<p class="topic-src" style="margin-top:4px">Sınava girmeden önce son bakış.</p>' +
       '<ol class="traps-list">' + window.TRAPS.map(function (x) {
         return '<li>' + fmt(x.t) + ' <a class="go" href="#tekrar/' + x.topic + '">konu →</a></li>';
       }).join('') + '</ol></section>';
 
-    var topics = TOPICS.map(function (t, i) {
+    var topics = KONULAR.map(function (t, i) {
       return '<section class="card topic" id="t-' + t.id + '">' +
         '<div class="topic-head"><span class="n">' + (i + 1) + '</span><h2>' + esc(t.title) + '</h2><span class="spacer"></span>' +
-        '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + TQ[t.id].length + ' soru) →</a></div>' +
-        '<p class="topic-src">' + esc(t.src) + '</p>' +
+        '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + topicQs(t.id).length + ' soru) →</a></div>' +
+        (t.src ? '<p class="topic-src">' + esc(t.src) + '</p>' : '') +
         t.blocks.map(renderBlock).join('') + '</section>';
     }).join('');
 
@@ -382,8 +380,10 @@
       return '<div class="group-title">' + title + '</div>' + (note ? '<p class="lead" style="margin:-4px 0 10px;font-size:.9rem">' + note + '</p>' : '') +
         '<div class="test-grid">' + list.map(card).join('') + '</div>';
     }
-    app.innerHTML = '<header class="kapak"><h1>Test</h1>' +
-      '<p class="lead">' + fmt(C.testLead || '') + '</p></header>' +
+    app.innerHTML = '<div class="ikili"><a class="kapak" href="#tekrar"><h1>Konu anlatımı</h1>' +
+      '<p class="lead">' + KONULAR.length + ' konu: yazım, sonucu ve tuzakları.</p></a>' +
+      '<header class="kapak"><h1>Test</h1>' +
+      '<p class="lead">' + fmt(C.testLead || '') + '</p></header></div>' +
       group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
       group('Final · Bütün dönem', 'fin-genel', 'Her deneme 20 soru, 5 puan: 11 vize öncesi + 9 vize sonrası. Cevaplar sonda puanlanır.') +
       group('Final · Vize sonrası', 'fin-sonra', 'Sadece vizeden sonraki konular: sınıf ve nesne, özel metotlar, hata yakalama, property ve kalıtım.') +
@@ -821,7 +821,7 @@
     if (page === 'kod' && window.KodAlistirma) { setTab('kod'); current = 'kod'; S = null; window.KodAlistirma.render(app, arg, parts[2]); return; }
     if (page === 'prova' && window.Prova) { setTab('prova'); current = 'prova'; S = null; window.Prova.render(app, arg); return; }
     if (page === 'kopya' && window.Kopya) { setTab('kopya'); current = 'kopya'; S = null; window.Kopya.render(app, arg); return; }
-    if (C.noReview) { location.replace('#test'); return; }
+    if (C.noReview || page !== 'tekrar') { location.replace('#test'); return; } // açılış ekranı Test
     setTab('tekrar');
     S = null;
     if (current !== 'tekrar') {
