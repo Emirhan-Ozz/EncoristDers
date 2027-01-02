@@ -34,6 +34,15 @@
     .ikili { grid-template-columns: 1fr; gap: 12px; }
     .ikili .kapak { min-height: 150px; padding: 24px 20px; }
   }
+  /* Önemli konu (Hata türleri): aynı tema, farklı ton. tema.css [data-ders] taşıyan öğede renkleri --h'den yeniden hesaplar */
+  .onemli { --h: 338; --h2: 285; --l-af: .69; --kay: 34; }
+  .kapak.onemli { min-height: 0; padding: 32px 38px; margin-bottom: 20px; }
+  .kapak.onemli h1 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  .kapak.onemli .dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .kapak.onemli .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; text-decoration: none; }
+  .topic.onemli { border: 2px solid var(--accent); }
+  .toc a.onemli, .chips a.onemli { color: var(--accent); font-weight: 600; }
+  @media (max-width: 640px) { .topic.onemli .tbl-wrap td strong { font-size: .88rem; } .topic.onemli .tbl-wrap tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .kapak.onemli { padding: 24px 20px; } .kapak.onemli .btn { flex: 1 1 140px; } }
   /* Telefonda tablo yana kaymasın: not, satırın altına iner */
   @media (max-width: 640px) {
     .topic .tbl-wrap :is(table, thead, tbody) { display: block; }
@@ -75,10 +84,11 @@
   <main id="app" class="container"></main>
 <footer class="imza"><a href="https://github.com/DeenizAcar" target="_blank" rel="noopener" title="Deniz’in GitHub sayfası">Deniz</a> ve <a href="https://github.com/Emirhan-Ozz" target="_blank" rel="noopener" title="Emirhan’ın GitHub sayfası">Emirhan</a> tarafından yapıldı.</footer>
 
-  <script src="content.js?v=20270102b"></script>
-  <script src="konu.js?v=20270102b"></script>
+  <script src="content.js?v=20270102c"></script>
+  <script src="konu.js?v=20270102c"></script>
   <script src="questions.js?v=20261209a"></script>
   <script src="final.js?v=20261229a"></script>
+  <script src="hatalar.js?v=20270102c"></script>
   <!-- Vize bölümleri (konu anlatımı, kod alıştırmaları, kopya kağıdı, prova) final modunda yüklenmiyor; dosyalar duruyor.
   <script src="kod.js?v=20261113g"></script>
   <script src="ders.js?v=20261113f"></script>
@@ -86,11 +96,11 @@
   <script src="prova-data.js?v=20261111c"></script>
   <script src="prova.js?v=20261230b"></script>
   -->
-  <script src="assets/app.js?v=20270102b"></script>
+  <script src="assets/app.js?v=20270102c"></script>
 <script src="../gezin.js?v=20261226a"></script>
 <script src="../takip.js?v=20261231g"></script><script src="../bildirim.js?v=20261231f"></script>
 <script src="../kit.js?v=20261231c"></script>
-<script src="kit-init.js?v=20270102b"></script>
+<script src="kit-init.js?v=20270102c"></script>
 <script src="../pano.js?v=20261227a"></script>
 <script src="../canli.js?v=20270102a"></script>
 <i id="son" hidden></i>

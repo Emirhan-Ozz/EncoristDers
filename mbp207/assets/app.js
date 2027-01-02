@@ -43,6 +43,8 @@
   }
   function copy(q, extra) { return Object.assign({}, q, extra || {}); }
   function topicTitle(id) { var t = TOPICS.find(function (x) { return x.id === id; }); return t ? t.title : ''; }
+  function onemliMi(id) { return TOPICS.some(function (x) { return x.onemli && x.id === id; }); }
+  var RENK = ' data-ders="mbp207"'; // .onemli ile birlikte: öğe renklerini kendi tonunda yeniden hesaplar (tema.css)
   function topicIndex(id) { return TOPICS.findIndex(function (x) { return x.id === id; }); }
 
   /* ---------- PHP / HTML renklendirme ---------- */
@@ -154,7 +156,7 @@
       seen.push(q);
       out.push(copy(q, tid ? { topic: tid } : null));
     }
-    Object.keys(TQ).forEach(function (tid) { TQ[tid].forEach(function (q) { add(q, tid); }); });
+    Object.keys(TQ).forEach(function (tid) { if (!onemliMi(tid)) TQ[tid].forEach(function (q) { add(q, tid); }); });
     EXAMS.forEach(function (e) { e.questions.forEach(function (q) { add(q); }); });
     return out;
   }
@@ -244,9 +246,9 @@
   function topicQs(id) { return (TQ[id] || []).filter(function (q) { return !HIDE || q.fin; }); }
   var konuNo = 0, KONULAR = TOPICS.filter(function (t) { return topicQs(t.id).length; }); // konu anlatımı ve konu testleri aynı numarayı kullanır
   KONULAR.forEach(function (t) {
-    konuNo++;
+    t.no = t.onemli ? '★' : ++konuNo;
     TESTS.push({
-      id: 'konu-' + t.id, group: 'konu', title: konuNo + '. ' + t.title, mode: 'practice', count: topicQs(t.id).length,
+      id: 'konu-' + t.id, group: t.onemli ? 'konu-onemli' : 'konu', title: t.onemli ? t.title : t.no + '. ' + t.title, onemli: t.onemli, mode: 'practice', count: topicQs(t.id).length,
       build: function () { return topicQs(t.id).map(function (q) { return copy(q, { topic: t.id }); }); }
     });
   });
@@ -269,7 +271,7 @@
     build: function () { var w = getWrong(); return shuffle(Object.keys(w).filter(function (k) { return !HIDE || w[k].q.fin; }).map(function (k) { return copy(currentQuestion(k, w[k].q)); })); }
   });
   // Final modu: vizeden kalan testler (hoca, deneme vizeleri, rastgele vize, ek pratik) listeden ve adresten kalkar
-  if (HIDE) TESTS = TESTS.filter(function (t) { return /^(fin-|kahoot$|konu$|yanlis$)/.test(t.group); });
+  if (HIDE) TESTS = TESTS.filter(function (t) { return /^(fin-|kahoot$|konu$|konu-onemli$|yanlis$)/.test(t.group); });
 
   /* ---------- Sekmeler ---------- */
   function setTab(name) {
@@ -300,13 +302,13 @@
     var toc = '<aside class="toc"><div class="toc-title">İçindekiler</div>' +
       '<a href="#tekrar/tuzaklar" data-sec="tuzaklar"><span class="num">!</span>Kritik tuzaklar</a>' +
       '<div class="toc-sep"></div>' +
-      KONULAR.map(function (t, i) {
-        return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '"><span class="num">' + (i + 1) + '</span>' + esc(t.title) + '</a>';
+      KONULAR.map(function (t) {
+        return '<a' + (t.onemli ? RENK + ' class="onemli"' : '') + ' href="#tekrar/' + t.id + '" data-sec="' + t.id + '"><span class="num">' + t.no + '</span>' + esc(t.title) + '</a>';
       }).join('') + '</aside>';
 
     var chips = '<nav class="chips">' +
       '<a href="#tekrar/tuzaklar" data-sec="tuzaklar">Tuzaklar</a>' +
-      KONULAR.map(function (t, i) { return '<a href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + (i + 1) + '. ' + esc(t.title) + '</a>'; }).join('') +
+      KONULAR.map(function (t) { return '<a' + (t.onemli ? RENK + ' class="onemli"' : '') + ' href="#tekrar/' + t.id + '" data-sec="' + t.id + '">' + t.no + (t.onemli ? ' ' : '. ') + esc(t.title) + '</a>'; }).join('') +
       '</nav>';
 
     var format = '<section class="card" id="t-format"><h1>' + esc(C.reviewTitle || 'Genel tekrar') + '</h1>' +
@@ -326,9 +328,9 @@
         return '<li>' + fmt(x.t) + ' <a class="go" href="#tekrar/' + x.topic + '">konu →</a></li>';
       }).join('') + '</ol></section>';
 
-    var topics = KONULAR.map(function (t, i) {
-      return '<section class="card topic" id="t-' + t.id + '">' +
-        '<div class="topic-head"><span class="n">' + (i + 1) + '</span><h2>' + esc(t.title) + '</h2><span class="spacer"></span>' +
+    var topics = KONULAR.map(function (t) {
+      return '<section class="card topic' + (t.onemli ? ' onemli"' + RENK : '"') + ' id="t-' + t.id + '">' +
+        '<div class="topic-head"><span class="n">' + t.no + '</span><h2>' + esc(t.title) + '</h2><span class="spacer"></span>' +
         '<a class="btn-link" href="#test/konu-' + t.id + '">Konu testi (' + topicQs(t.id).length + ' soru) →</a></div>' +
         (t.src ? '<p class="topic-src">' + esc(t.src) + '</p>' : '') +
         t.blocks.map(renderBlock).join('') + '</section>';
@@ -384,6 +386,14 @@
       '<p class="lead">' + KONULAR.length + ' konu: yazım, sonucu ve tuzakları.</p></a>' +
       '<header class="kapak"><h1>Test</h1>' +
       '<p class="lead">' + fmt(C.testLead || '') + '</p></header></div>' +
+      KONULAR.filter(function (t) { return t.onemli; }).map(function (t) {
+        var b = best['konu-' + t.id];
+        return '<section class="kapak onemli"' + RENK + '><h1>' + esc(t.title) + '</h1>' +
+          '<p class="lead">TypeError, ValueError, KeyError ve diğerleri: hangi kod hangi hatayı verir?</p>' +
+          '<div class="dugmeler"><a class="btn ghost" href="#tekrar/' + t.id + '">Konu anlatımı</a>' +
+          '<a class="btn" href="#test/konu-' + t.id + '">' + topicQs(t.id).length + ' soruluk test</a>' +
+          (b == null ? '' : '<span class="badge best">En iyi: %' + b + '</span>') + '</div></section>';
+      }).join('') +
       group('Yanlışlarım', 'yanlis', 'Testlerde yanlış yaptığın sorular. Burada doğru cevapladığında listeden düşer.') +
       group('Final · Bütün dönem', 'fin-genel', 'Her deneme 20 soru, 5 puan: 11 vize öncesi + 9 vize sonrası. Cevaplar sonda puanlanır.') +
       group('Final · Vize sonrası', 'fin-sonra', 'Sadece vizeden sonraki konular: sınıf ve nesne, özel metotlar, hata yakalama, property ve kalıtım.') +
@@ -809,6 +819,9 @@
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var parts = h.split('/');
     var page = parts[0], arg = parts[1];
+    // Önemli konunun testi baştan sona kendi renginde
+    app.dataset.ders = 'mbp207';
+    app.classList.toggle('onemli', page === 'test' && /^konu-/.test(arg || '') && onemliMi(arg.slice(5)));
     if (page === 'test') {
       setTab('test');
       current = 'test';

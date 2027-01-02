@@ -8,6 +8,7 @@ deger(kur, satirlar)  ifade → değeri            satır: 'ifade' ya da ('ifade
 sonra(kur, bak, ...)  komut → `bak`ın yeni hâli  satır: 'komut' ya da ('komut', 'not')
 yazar(kur, satirlar)  komut → ekranda görünen
 kod(metin)            kod bloğu + çıktısı
+bozuk(metin, hata)    kod bloğu + verdiği hatanın adı
 """
 import contextlib, io, json, os, re
 
@@ -58,12 +59,12 @@ def sonra(kur, bak, satirlar):
     return tablo(['Komut', bak + ' artık'], satirlar, h)
 
 
-def yazar(kur, satirlar):
+def yazar(kur, satirlar, bas=('Komut', 'Ekranda')):
     def h(s):
         o, _, hata = kos(kur + '\n' + s)
         parca = [c(re.sub(r'0x[0-9A-Fa-f]+', '0x...', x)) for x in o.split('\n') if x]
         return ' '.join(parca + (['**' + hata + '**'] if hata else []))
-    return tablo(['Komut', 'Ekranda'], satirlar, h)
+    return tablo(list(bas), satirlar, h)
 
 
 def kod(metin, girdi=()):
@@ -71,6 +72,13 @@ def kod(metin, girdi=()):
     o, _, hata = kos(metin, girdi)
     assert not hata, (hata, metin)
     return {'t': 'code', 'code': metin, 'out': o}
+
+
+def bozuk(metin, beklenen):
+    metin = metin.strip('\n')
+    o, _, hata = kos(metin)
+    assert hata == beklenen, (hata, metin)
+    return {'t': 'code', 'code': metin, 'out': (o + '\n' if o else '') + hata}
 
 
 def elle(bas, satirlar): return {'t': 'table', 'head': bas, 'rows': satirlar}
@@ -510,6 +518,108 @@ B()
 '''),
     tuzak('Alt sınıf kendi `__init__`’ini yazıp `super().__init__(ad)` çağırmazsa `o.ad` hiç oluşmaz: **AttributeError**.'),
     ipucu('Alt sınıf boşsa (`pass`) her şey üstten gelir, kurucu da.'),
+]
+
+# ------------------------------------------------------------------ Hata türleri (renkli, ayrı konu; testi hata_build.py)
+def hatalar(satirlar, kur=''): return yazar(kur, satirlar, ('Kod', 'Sonuç'))
+
+
+HATA_SINIF = '''class Kitap:
+    def __init__(self, ad):
+        self.ad = ad
+    def goster(self):
+        print(ad)
+    def yaz():
+        print("A")
+    @property
+    def kod(self):
+        return 7
+
+class Roman(Kitap):
+    def __init__(self, no):
+        self.no = no
+
+k = Kitap("Sefiller")'''
+KONU['hatalar'] = [
+    elle(['Hata', 'Tek cümleyle'], [
+        ['`SyntaxError`', 'yazım bozuk, program hiç başlamaz'],
+        ['`IndentationError`', 'girinti (satır başı boşluğu) yanlış'],
+        ['`NameError`', 'böyle bir **ad** yok'],
+        ['`TypeError`', '**tür** bu işe uymuyor'],
+        ['`ValueError`', 'tür doğru, **değer** uygun değil'],
+        ['`IndexError`', 'listede ya da metinde o **sıra** yok'],
+        ['`KeyError`', 'sözlükte o **anahtar** yok'],
+        ['`AttributeError`', 'noktadan sonraki **nitelik / metot** yok'],
+        ['`ZeroDivisionError`', 'sıfıra bölme'],
+    ]),
+    p('**SyntaxError ve IndentationError**'),
+    hatalar([
+        ('if x = 5: print(x)', '`==` olmalı'), ('print("A"', 'parantez kapanmamış'),
+        ('if True print("A")', '`:` unutulmuş'), ('2ad = "Ali"', 'ad rakamla başlamaz'),
+        ('class = 5', '`class` ayrılmış sözcük'),
+    ]),
+    bozuk('if True:\nprint("A")  # girinti yok', 'IndentationError'),
+    tuzak('SyntaxError varsa üstteki doğru satırlar da çalışmaz. Öbür hatalarda önceki satırlar ekrana yazılır, sonra program durur.'),
+    p('**NameError**'),
+    hatalar([
+        ('print(sayi)', 'hiç tanımlanmadı'), ('ad = "Ali"; print(Ad)', 'büyük küçük harf'),
+        ('print(Merhaba)', 'tırnak yok'), ('prnt("A")', 'yanlış yazılmış fonksiyon'),
+        ('print(x); x = 5', 'önce yazdırıldı, sonra tanımlandı'),
+    ]),
+    bozuk('x = 5\ndef f():\n    x += 1   # x yerel sayılır\nf()', 'UnboundLocalError'),
+    p('**TypeError**'),
+    hatalar([
+        ('"5" + 3', 'metin + sayı'), ('"5" - 3', ''), ('"3" > 2', 'metin ile sayı karşılaştırma'),
+        ('len(5)', 'sayının uzunluğu yok'), ('for i in 5: print(i)', '`range(5)` olmalı'),
+        ('[1, 2]["0"]', 'indeks tam sayı olmalı'), ('x = 5; x()', 'sayı çağrılmaz'),
+        ('s = "ali"; s[0] = "A"', 'metin yerinde değişmez'), ('[3, "a"].sort()', 'karışık tür sıralanmaz'),
+        ('L = [1].append(2); L[0]', '`append` → `None`'), ('int([5])', 'liste sayıya çevrilmez'),
+    ]),
+    bozuk('def topla(a, b):\n    return a + b\ntopla(1)  # eksik argüman', 'TypeError'),
+    p('**ValueError**'),
+    hatalar([
+        ('int("abc")', ''), ('int("3.5")', '`int(3.5)` ise çalışır'), ('int("")', 'boş metin'), ('float("3,5")', 'nokta olmalı'),
+        ('[1, 2].remove(5)', 'listede 5 yok'), ('[1, 2].index(5)', 'adı index, hatası Value'),
+        ('a, b = [1, 2, 3]', '2 ad, 3 değer'),
+    ]),
+    p('**IndexError, KeyError, AttributeError**'),
+    kur('L = [10, 20, 30]\nd = {"ad": "Ali"}'),
+    hatalar([
+        ('L[3]', 'son indeks 2'), ('L[-4]', 'en çok -3'), ('[].pop()', 'boş liste'), ('"Ali"[5]', ''),
+        ('d["yas"]', ''), ('d[0]', 'sözlükte sıra no yok'), ('del d["yas"]', ''), ('d["yas"] += 1', 'önce okur'),
+        ('d.ad', '`d["ad"]` olmalı'), ('L.add(5)', '`append` olmalı'), ('L.len()', '`len(L)` olmalı'),
+        ('None.upper()', '`None` dönen sonuçta çok olur'),
+    ], 'L = [10, 20, 30]\nd = {"ad": "Ali"}'),
+    p('**Sınıf ve nesnede**'),
+    kur(HATA_SINIF),
+    hatalar([
+        ('k.renk', 'böyle nitelik yok'), ('Kitap()', '`ad` verilmedi'), ('k.goster()', 'içeride `self.ad` olmalı'),
+        ('k.yaz()', 'metotta `self` yok'), ('k.kod()', 'property parantezsiz okunur'), ('k.kod = 9', 'setter yok'),
+        ('len(k)', '`__len__` yok'), ('k < k', '`__lt__` yok'), ('k[0]', '`__getitem__` yok'),
+        ('Roman(5).ad', '`super().__init__` çağrılmadı'),
+    ], HATA_SINIF),
+    p('**ZeroDivisionError ve daha seyrek görülenler**'),
+    hatalar([
+        ('5 / 0', ''), ('5 // 0', ''), ('5 % 0', ''), ('sum([]) / len([])', 'boş listenin ortalaması'),
+        ('import maht', 'modül adı yanlış'), ('from math import topla', 'modülde böyle ad yok'),
+        ('open("yok.txt")', 'dosya yok'), ('assert 5 < 3', 'koşul yanlış çıktı'),
+        ('f = lambda: f(); f()', 'kendini durmadan çağırır'), ('2.0 ** 5000', 'sonuç float’a sığmaz'),
+    ]),
+    p('**Karıştırılanlar:** aynı görünen iki satır, farklı sonuç'),
+    kur('L = [1, 2, 3]\nd = {"a": 1}'),
+    hatalar([
+        ('int("a")', 'metin ama değeri kötü'), ('int([1])', 'türü kötü'),
+        ('L[9]', 'sıra yok'), ('L["a"]', 'indeks metin olamaz'),
+        ('d["b"]', 'anahtar'), ('d.b', 'nitelik'), ('b', 'ad'),
+        ('L.index(9)', 'değer bulunamadı'), ('L.pop(9)', 'sıra bulunamadı'),
+    ], 'L = [1, 2, 3]\nd = {"a": 1}'),
+    p('**Hata vermeyenler**'),
+    deger('L = [1, 2, 3]\nd = {"a": 1}', [
+        ('L[9:]', 'dilim taşınca boş liste'), ('d.get("b")', ''), ('"5" * 3', 'metin tekrarlanır'), ('"3" == 3', 'eşitlik sorulabilir'),
+        ('"abc".find("z")', '`index` olsaydı ValueError'), ('int(3.9)', ''), ('True + 1', ''),
+    ]),
+    ipucu('Önce sor: yazım mı bozuk (**Syntax**), ad mı yok (**Name**), tür mü uymuyor (**Type**), tür tamam da değer mi kötü (**Value**)?'),
+    ipucu('Parantez türü ipucu verir: listede `[ ]` → **Index**, sözlükte `[ ]` → **Key**, nokta → **Attribute**.'),
 ]
 
 # ------------------------------------------------------------------ Son bakış

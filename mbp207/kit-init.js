@@ -13,7 +13,7 @@
       no = 0;
       T.forEach(function (t) {
         if (HIDE && !(TQ[t.id] || []).some(function (q) { return q.fin; })) return;
-        out.push({ k: 'Konu', t: ++no + '. ' + t.title, s: (t.src ? t.src + ' · ' : '') + B(t.blocks), h: rev ? '#tekrar/' + t.id : '#test/konu-' + t.id + (parts > 1 ? '-1' : ''), w: -2 });
+        out.push({ k: 'Konu', t: (t.onemli ? '' : ++no + '. ') + t.title, s: (t.src ? t.src + ' · ' : '') + B(t.blocks), h: rev ? '#tekrar/' + t.id : '#test/konu-' + t.id + (parts > 1 ? '-1' : ''), w: -2 });
       });
       if (rev) TR.forEach(function (x) { out.push({ k: 'Tuzak', t: x.t, h: '#tekrar/tuzaklar', w: -1 }); });
       function addQ(q, h) {

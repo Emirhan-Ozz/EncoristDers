@@ -25,6 +25,8 @@ window.EXAM_FORMAT = [];
 window.TRAPS = [];
 
 window.TOPICS = [
+  // onemli: ayrı renk, numarasız, kendi kartı; soruları (hatalar.js) rastgele testlere karışmaz
+  { id: 'hatalar', title: 'Hata türleri (Error)', onemli: true, blocks: [] },
   { id: 'temel', title: 'Temeller: input, tipler, dönüşüm', blocks: [] },
   { id: 'metin', title: 'Metin metotları ve f-string', blocks: [] },
   { id: 'operator', title: 'Operatörler', blocks: [] },
@@ -42,6 +44,7 @@ window.TOPICS = [
 ];
 
 window.TOPIC_RULES = {
+  hatalar: 'yazım bozuk → **SyntaxError** · ad yok → **NameError** · tür uymuyor → **TypeError** · tür tamam, değer kötü → **ValueError** · listede `[ ]` → **IndexError** · sözlükte `[ ]` → **KeyError** · noktadan sonrası yok → **AttributeError**.',
   temel: '`input()` her zaman **str** döndürür; sayı için `int(input())` / `float(input())`. `int("3.5")` **hata** verir. `type(x)` → `<class \'str\'>`. Yorum `#`, çok satırlı metin/yorum `"""..."""`. `print(a, b)` araya **boşluk** koyar.',
   metin: '`strip()` baş/son boşlukları siler · `title()` her kelimenin ilk harfi büyük · `capitalize()` sadece ilk harf · `upper()` / `lower()`. Metotlar **yeni metin döndürür**, değişkeni değiştirmez: `name = name.strip()`. f-string: `f"{x:.2f}"` 2 basamak, `:.0f` yuvarlar (**.5 en yakın çifte**: 2.5 → 2). Yan yana f-string’ler **boşluksuz** birleşir.',
   operator: '`/` her zaman **float** (6/3 = 2.0) · `//` tam bölme · `%` kalan · `**` üs. `x += 1` ⇔ `x = x + 1`. `and` ikisi de, `or` biri yeter, `not` tersi. Zincir karşılaştırma: `90 <= score <= 100`. `=` atama, `==` karşılaştırma.',
